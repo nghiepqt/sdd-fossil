@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 25,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"none\",\n  \"implementation_lines_estimate\": 0,\n  \"is_spec\": true,\n  \"rationale\": \"The spec consists entirely of requirements (SHALL statements and scenarios) with no implementation details or dedicated implementation sections.\",\n  \"requirement_lines_estimate\": 25,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 2362,
+  "eval_count": 127,
+  "total_duration": 7568234219,
+  "load_duration": 1096354,
+  "prompt_eval_duration": 933604000,
+  "eval_duration": 6605637000
+ },
+ "called_utc": "2026-11-23T16:33:22+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T16:33:22.0712958Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 7568234219,
+  "load_duration": 1096354,
+  "prompt_eval_count": 2362,
+  "prompt_eval_cached_count": 2009,
+  "prompt_eval_duration": 933604000,
+  "eval_count": 127,
+  "eval_duration": 6605637000
+ },
+ "item_id": "D056",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

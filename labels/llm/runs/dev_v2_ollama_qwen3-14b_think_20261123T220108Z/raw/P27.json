@@ -1,0 +1,31 @@
+{
+ "status": "ok",
+ "text": "{\"is_spec\":true,\"implementation_lines\":[],\"body_lines_estimate\":100,\"implementation_lines_estimate\":0,\"requirement_lines_estimate\":100,\"implementation_share_percent\":0,\"requirement_share_percent\":100,\"implementation_dedicated_section\":false,\"requirements_extent\":\"dominant\",\"implementation_extent\":\"none\",\"body_completeness\":\"complete\",\"rationale\":\"All lines describe observable behavior (endpoints, scenarios, constraints) with no implementation details. Every requirement has a body and multiple scenarios, meeting 'complete' criteria.\"}",
+ "thinking": "Okay, let's start by checking if this is a spec. The file has a title \"backoffice-admin Specification\" and sections like \"Requirements\" with various requirement and scenario headings. So, is_spec is definitely true.\n\nNext, I need to go through each line in the body and classify them as either requirement or implementation. According to Rule 4, lines that describe what users can observe (like endpoints, scenarios with WHEN/THEN) are requirements. The lines here mention things like \"/admin/login\", \"JWT in an httpOnly cookie\", \"redirects to /admin\", etc. These are all observable from outside, so they should be requirements. There's no mention of internal classes, functions, or implementation details. Even though there are some technical terms like JWT, they're part of the system's behavior that a tester can check without looking at the code.\n\nLooking for implementation lines: the spec doesn't have any lines that talk about internal code, modules, or specific technologies without an outside reason. All the lines are about user interactions, endpoints, and expected outcomes. So, implementation_lines would be empty. \n\nNow, checking for a dedicated implementation section. The spec has sections like \"Requirements\" and \"Scenario:\" but those are part of the standard OpenSpec structure. There's no separate section like \"Implementation Notes\" or \"Architecture\" that would count as a dedicated implementation section. So, no dedicated section exists here.\n\nFor body completeness, each requirement has a body with SHALL statements and multiple scenarios. All scenarios have WHEN/THEN lines. So, body_completeness is complete.\n\nCalculating the shares: since there are no implementation lines, implementation_share_percent is 0%, which means implementation_extent is none. Requirement lines make up 100%, so requirements_extent is dominant. But according to Rule 3, if there's no dedicated section and the share is over 50%, it's dominant. However, since all lines are requirements, it's definitely dominant.\n\nIn the rationale, I should note that all lines are requirements with no implementation details, and the body is complete with all requirements having scenarios and bodies.\n",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 3314,
+  "eval_count": 547,
+  "total_duration": 22845860971,
+  "load_duration": 1194495,
+  "prompt_eval_duration": 587738000,
+  "eval_duration": 22233278000
+ },
+ "called_utc": "2026-11-23T22:15:27+00:00",
+ "error": null,
+ "raw": {
+  "model": "qwen3:14b",
+  "created_at": "2026-11-23T22:15:27.13090904Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 22845860971,
+  "load_duration": 1194495,
+  "prompt_eval_count": 3314,
+  "prompt_eval_cached_count": 2465,
+  "prompt_eval_duration": 587738000,
+  "eval_count": 547,
+  "eval_duration": 22233278000
+ },
+ "item_id": "P27",
+ "model_version": "qwen3:14b@bdbd181c33f2"
+}

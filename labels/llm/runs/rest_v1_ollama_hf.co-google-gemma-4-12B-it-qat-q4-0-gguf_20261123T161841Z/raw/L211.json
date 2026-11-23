@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 180,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"incidental\",\n  \"implementation_lines_estimate\": 10,\n  \"is_spec\": true,\n  \"rationale\": \"The spec is almost entirely composed of requirements (SHALL/MUST statements) and scenarios. Implementation details are minimal, limited to a few mentions of specific file paths or environment variables.\",\n  \"requirement_lines_estimate\": 160,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 4738,
+  "eval_count": 145,
+  "total_duration": 12735046536,
+  "load_duration": 2058143,
+  "prompt_eval_duration": 4704425000,
+  "eval_duration": 7948986000
+ },
+ "called_utc": "2026-11-23T17:28:57+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T17:28:57.517904977Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 12735046536,
+  "load_duration": 2058143,
+  "prompt_eval_count": 4738,
+  "prompt_eval_cached_count": 2009,
+  "prompt_eval_duration": 4704425000,
+  "eval_count": 145,
+  "eval_duration": 7948986000
+ },
+ "item_id": "L211",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

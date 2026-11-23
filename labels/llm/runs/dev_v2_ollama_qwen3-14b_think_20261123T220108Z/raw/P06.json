@@ -1,0 +1,31 @@
+{
+ "status": "ok",
+ "text": "{\"is_spec\":true,\"implementation_lines\":[],\"body_lines_estimate\":54,\"implementation_lines_estimate\":0,\"requirement_lines_estimate\":54,\"implementation_share_percent\":0,\"requirement_share_percent\":100,\"implementation_dedicated_section\":false,\"requirements_extent\":\"dominant\",\"implementation_extent\":\"none\",\"body_completeness\":\"complete\",\"rationale\":\"All lines are requirements (SHALL statements, scenarios, and constraints on output). No implementation lines are present. The body is complete with multiple scenarios and detailed requirements.\"}",
+ "thinking": "Okay, let's start by checking if this is a spec. The file has a title and sections like \"Requirements\" and \"Scenario\", so yes, is_spec is true.\n\nNext, I need to go through each line in the body and classify them as either implementation or requirement. The body starts with the \"## Requirements\" section. Each \"### Requirement:\" and \"#### Scenario:\" heading is part of the standard structure, so their content needs to be checked individually.\n\nLooking at the first requirement: \"The fix prompt SHALL instruct a minimal, finding-scoped diff\". This is a requirement because it's a SHALL statement about behavior. The scenarios under it also use WHEN/THEN, which are part of scenarios, so they are requirements.\n\nThen there's a mention of \"buildFixPrompt\" in the requirement. According to Rule 4a, even if a line names an internal function, if a tester can check it without reading the code, it's a requirement. For example, \"buildFixPrompt output SHALL instruct...\" is a requirement because the output is observable.\n\nIn the second requirement, there's a mention of \"git worktree remove --force\" and \"git push --force\". These are specific commands, which are part of the requirements as they describe what the system should do.\n\nThe third requirement talks about a pre-commit self-check. Again, this is a behavior that can be tested externally, so it's a requirement.\n\nThe fourth requirement mentions the test suite including golden-prompt/drift assertions. This seems like an implementation detail because it's about the test suite's structure. However, the line says \"The test suite SHALL include...\", which is a requirement. But wait, the test suite's inclusion of assertions is a requirement, but the actual implementation of the tests would be implementation. However, the line here is stating what the test suite must do, which is a requirement.\n\nThe fifth requirement refers to documenting in \"CLAUDE.md\". This is a requirement because it's about documentation that can be checked externally.\n\nNow, looking for implementation lines. The only possible implementation lines might be those that mention internal functions or files. For example, \"buildFixPrompt\" is a function, but as per Rule 4a, if the line can be checked without code, it's a requirement. The line \"The test suite SHALL include golden-prompt/drift assertions\" is a requirement, but the actual implementation of the test suite would be implementation. However, the line itself is a requirement statement.\n\nWait, the line \"The test suite SHALL include...\" is a requirement because it's a SHALL statement about the test suite's content. The actual code of the test suite would be implementation, but the line here is a requirement. So, in this case, there are no lines that are clearly implementation. All lines are either requirements or scenarios.\n\nSo, implementation_lines would be empty. Therefore, implementation_share_percent is 0, and implementation_extent is none. Requirement_share_percent is 100%, so requirements_extent is dominant.\n\nFor body_completeness, each requirement has a body with SHALL statements and scenarios. There are multiple scenarios, so it's complete.\n\nThere's no dedicated implementation section, as all content is under the standard requirement and scenario headings. So, the dedicated-section rule doesn't apply here.\n\nIn the rationale, the key points are that all lines are requirements, no implementation lines, and the body is complete.\n",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 3737,
+  "eval_count": 808,
+  "total_duration": 33994542201,
+  "load_duration": 1167554,
+  "prompt_eval_duration": 880965000,
+  "eval_duration": 33084570000
+ },
+ "called_utc": "2026-11-23T22:04:38+00:00",
+ "error": null,
+ "raw": {
+  "model": "qwen3:14b",
+  "created_at": "2026-11-23T22:04:38.684055106Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 33994542201,
+  "load_duration": 1167554,
+  "prompt_eval_count": 3737,
+  "prompt_eval_cached_count": 2465,
+  "prompt_eval_duration": 880965000,
+  "eval_count": 808,
+  "eval_duration": 33084570000
+ },
+ "item_id": "P06",
+ "model_version": "qwen3:14b@bdbd181c33f2"
+}

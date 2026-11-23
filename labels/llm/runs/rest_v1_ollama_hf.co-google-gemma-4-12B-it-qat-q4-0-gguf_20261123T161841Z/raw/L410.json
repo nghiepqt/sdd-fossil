@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 120,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"substantial\",\n  \"implementation_lines_estimate\": 30,\n  \"is_spec\": true,\n  \"rationale\": \"The spec is complete as every requirement has a body and at least one scenario (using Given/When/Then or numbered steps). Implementation extent is substantial because several requirements name internal functions (e.g., `load_and_merge_xmls()`, `prepare_tag()`) and specific file paths/libraries (Jinja2, shutil, ElementTree) which are observable only via the code.\",\n  \"requirement_lines_estimate\": 80,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 4609,
+  "eval_count": 190,
+  "total_duration": 14465938403,
+  "load_duration": 1556986,
+  "prompt_eval_duration": 4435132000,
+  "eval_duration": 9983416000
+ },
+ "called_utc": "2026-11-23T17:57:37+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T17:57:37.451202022Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 14465938403,
+  "load_duration": 1556986,
+  "prompt_eval_count": 4609,
+  "prompt_eval_cached_count": 2006,
+  "prompt_eval_duration": 4435132000,
+  "eval_count": 190,
+  "eval_duration": 9983416000
+ },
+ "item_id": "L410",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

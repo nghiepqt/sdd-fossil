@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 250,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"incidental\",\n  \"implementation_lines_estimate\": 15,\n  \"is_spec\": true,\n  \"rationale\": \"The spec is complete as every requirement has a body and at least one scenario. Implementation extent is incidental because the vast majority of the content describes observable behaviors (requirements), with only a few lines mentioning specific storage technologies like Redis or internal table names.\",\n  \"requirement_lines_estimate\": 235,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 5830,
+  "eval_count": 159,
+  "total_duration": 14904392742,
+  "load_duration": 3728337,
+  "prompt_eval_duration": 6350721000,
+  "eval_duration": 8509418000
+ },
+ "called_utc": "2026-11-23T16:49:53+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T16:49:53.007705813Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 14904392742,
+  "load_duration": 3728337,
+  "prompt_eval_count": 5830,
+  "prompt_eval_cached_count": 2008,
+  "prompt_eval_duration": 6350721000,
+  "eval_count": 159,
+  "eval_duration": 8509418000
+ },
+ "item_id": "D165",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

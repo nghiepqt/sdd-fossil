@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 65,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"incidental\",\n  \"implementation_lines_estimate\": 3,\n  \"is_spec\": true,\n  \"rationale\": \"The spec consists almost entirely of requirements (SHALL statements, UI descriptions, and scenarios). The few implementation details (naming specific memcache keys or the `logfridge.py` script) are incidental to the functional description.\",\n  \"requirement_lines_estimate\": 62,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 3102,
+  "eval_count": 152,
+  "total_duration": 10360349402,
+  "load_duration": 1481210,
+  "prompt_eval_duration": 2238136000,
+  "eval_duration": 8071335000
+ },
+ "called_utc": "2026-11-23T17:54:17+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T17:54:17.114448412Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 10360349402,
+  "load_duration": 1481210,
+  "prompt_eval_count": 3102,
+  "prompt_eval_cached_count": 2007,
+  "prompt_eval_duration": 2238136000,
+  "eval_count": 152,
+  "eval_duration": 8071335000
+ },
+ "item_id": "L387",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

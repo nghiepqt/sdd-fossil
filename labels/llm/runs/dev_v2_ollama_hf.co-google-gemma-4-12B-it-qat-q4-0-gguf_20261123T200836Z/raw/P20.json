@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 85,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"substantial\",\n  \"implementation_lines\": [\n    \"The Pebble layer in `PebbleService` SHALL set\",\n    \"The `plan()` method is responsible for starting the service.\",\n    \"WHEN `PebbleService.plan(layer)` is called\",\n    \"THEN the layer has `startup: disabled` and the service is started explicitly by `plan()`\",\n    \"WHEN `PebbleService.render_pebble_layer()` is called\",\n    \"THEN the returned layer contains a check named \\\"ready\\\" with `level: alive` and `http.url: http://localhost:9000/-/health/live/`\",\n    \"The `plan()` method SHALL call `self._container.start(SERVICE_NAME)` if the service is not currently running, and `self._container.replan()` if it is already running.\",\n    \"WHEN `plan()` is called and the service is not running\",\n    \"THEN `self._container.start(SERVICE_NAME)` is called\",\n    \"WHEN `plan()` is called and the service is running\",\n    \"THEN `self._container.replan()` is called\",\n    \"THEN a `PebbleError` is raised with a descriptive message\",\n    \"The charm SHALL observe the `authentik_pebble_ready` event and handle it in a dedicated `_on_pebble_ready` method that: (1) calls `WorkloadService.open_port()`, (2) calls `_on_holistic_handler(event)`, (3) calls `WorkloadService.set_version()`.\",\n    \"WHEN the `pebble_ready` event fires for the authentik container\",\n    \"THEN the TCP port is opened, the holistic handler runs, and the workload version is set\",\n    \"The charm SHALL observe `authentik_pebble_check_failed` and log a WARNING if the failed check name matches `PEBBLE_READY_CHECK_NAME`.\",\n    \"WHEN the `pebble_check_failed` event fires with check name \\\"ready\\\"\",\n    \"THEN a WARNING is logged indicating the readiness check failed\",\n    \"WHEN the `pebble_check_failed` event fires with a different check name\",\n    \"THEN no action is taken\",\n    \"The charm SHALL observe `authentik_pebble_check_recovered` and log an INFO message if the recovered check name matches `PEBBLE_READY_CHECK_NAME`.\",\n    \"WHEN the `pebble_check_recovered` event fires with check name \\\"ready\\\"\",\n    \"THEN an INFO is logged indicating the readiness check recovered\",\n    \"The charm SHALL observe `relation_broken` on the `DATABASE_RELATION` endpoint and stop the workload service if the container is reachable.\",\n    \"WHEN the `pg-database` `relation_broken` event fires and the container can connect\",\n    \"THEN `self._container.stop(SERVICE_NAME)` is called\",\n    \"WHEN the `pg-database` `relation_broken` event fires and the container cannot connect\",\n    \"THEN no stop action is attempted\",\n    \"The `_on_collect_status` handler SHALL add `BlockedStatus(\\\"failed to start service, check container logs\\\")` if the container is reachable and `WorkloadService.is_failing()` is `True`, and `WaitingStatus(\\\"waiting for service to start\\\")` if the container is reachable and `WorkloadService.is_running()` is `False` (and the service is not failing).\",\n    \"WHEN container is reachable and `WorkloadService.is_failing()` returns `True`\",\n    \"THEN `BlockedStatus(\\\"failed to start service, check container logs\\\")` is added\",\n    \"WHEN container is reachable and `WorkloadService.is_running()` returns `False` and `is_failing()` returns `False`\",\n    \"THEN `WaitingStatus(\\\"waiting for service to start\\\")` is added\",\n    \"WHEN container is reachable and `WorkloadService.is_running()` returns `True`\",\n    \"THEN no waiting/blocked status is added for the service\",\n    \"The `_holistic_handler()` method SHALL return early without taking any action if any condition in `NOOP_CONDITIONS` returns `False`.\",\n    \"WHEN all conditions in `NOOP_CONDITIONS` return `True`\",\n    \"THEN the handler proceeds to apply the Pebble layer\",\n    \"WHEN at least one condition in `NOOP_CONDITIONS` returns `False`\",\n    \"THEN the handler returns immediately without calling `PebbleService.plan()`\"\n  ],\n  \"implementation_lines_estimate\": 40,\n  \"implementation_share_percent\": 47,\n  \"is_spec\": true,\n  \"rationale\": \"The spec contains many lines naming internal methods (e.g., `plan()`, `_on_pebble_ready`), internal variables (`SERVICE_NAME`), and internal logic flow (calling specific internal methods in sequence) which are observable only by reading the code, making them implementation details.\",\n  \"requirement_lines_estimate\": 45,\n  \"requirement_share_percent\": 53,\n  \"requirements_extent\": \"substantial\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 3897,
+  "eval_count": 1217,
+  "total_duration": 67359574487,
+  "load_duration": 1828383,
+  "prompt_eval_duration": 2567273000,
+  "eval_duration": 64747460000
+ },
+ "called_utc": "2026-11-23T20:14:28+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T20:14:28.362579421Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 67359574487,
+  "load_duration": 1828383,
+  "prompt_eval_count": 3897,
+  "prompt_eval_cached_count": 2563,
+  "prompt_eval_duration": 2567273000,
+  "eval_count": 1217,
+  "eval_duration": 64747460000
+ },
+ "item_id": "P20",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

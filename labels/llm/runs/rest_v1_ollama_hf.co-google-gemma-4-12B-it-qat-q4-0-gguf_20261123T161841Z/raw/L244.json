@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 120,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"incidental\",\n  \"implementation_lines_estimate\": 5,\n  \"is_spec\": true,\n  \"rationale\": \"The spec consists almost entirely of requirements (SHALL/MUST statements) and scenarios. Implementation details are minimal, limited to a few file paths and specific library names (Tailwind, lucide-react) which are used to define requirements rather than internal architecture.\",\n  \"requirement_lines_estimate\": 115,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 3708,
+  "eval_count": 160,
+  "total_duration": 12019017769,
+  "load_duration": 1617785,
+  "prompt_eval_duration": 3120662000,
+  "eval_duration": 8863651000
+ },
+ "called_utc": "2026-11-23T17:34:10+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T17:34:10.86823875Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 12019017769,
+  "load_duration": 1617785,
+  "prompt_eval_count": 3708,
+  "prompt_eval_cached_count": 2009,
+  "prompt_eval_duration": 3120662000,
+  "eval_count": 160,
+  "eval_duration": 8863651000
+ },
+ "item_id": "L244",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 35,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"substantial\",\n  \"implementation_lines_estimate\": 12,\n  \"is_spec\": true,\n  \"rationale\": \"The spec is complete as every requirement has a body and at least one scenario. Implementation extent is substantial because several THEN lines name internal components like 'Celery task', 'IngestionJob row', and specific collection naming patterns.\",\n  \"requirement_lines_estimate\": 23,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 2643,
+  "eval_count": 152,
+  "total_duration": 9487322721,
+  "load_duration": 1372355,
+  "prompt_eval_duration": 1317703000,
+  "eval_duration": 8133759000
+ },
+ "called_utc": "2026-11-23T16:40:14+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T16:40:14.883865144Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 9487322721,
+  "load_duration": 1372355,
+  "prompt_eval_count": 2643,
+  "prompt_eval_cached_count": 2009,
+  "prompt_eval_duration": 1317703000,
+  "eval_count": 152,
+  "eval_duration": 8133759000
+ },
+ "item_id": "D100",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

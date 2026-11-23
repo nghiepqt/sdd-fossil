@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 65,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"none\",\n  \"implementation_lines_estimate\": 0,\n  \"is_spec\": true,\n  \"rationale\": \"The entire body consists of requirements (SHALL statements and scenarios) describing the schema and template structure. There are no implementation details like internal classes, database schemas, or architecture plans.\",\n  \"requirement_lines_estimate\": 65,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 3060,
+  "eval_count": 141,
+  "total_duration": 9711403061,
+  "load_duration": 1697404,
+  "prompt_eval_duration": 2006455000,
+  "eval_duration": 7668486000
+ },
+ "called_utc": "2026-11-23T16:46:15+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T16:46:15.179399199Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 9711403061,
+  "load_duration": 1697404,
+  "prompt_eval_count": 3060,
+  "prompt_eval_cached_count": 2008,
+  "prompt_eval_duration": 2006455000,
+  "eval_count": 141,
+  "eval_duration": 7668486000
+ },
+ "item_id": "D140",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

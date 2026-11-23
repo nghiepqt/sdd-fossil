@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 14,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"substantial\",\n  \"implementation_lines_estimate\": 4,\n  \"is_spec\": true,\n  \"rationale\": \"The spec contains one requirement with a body and three scenarios, satisfying the completeness rule. The implementation extent is substantial because the requirement description specifies internal file paths and internal package names (e.g., `cmd/lango/main.go`, `internal/cli/bg.NewBgCmd`), which are observable as implementation details.\",\n  \"requirement_lines_estimate\": 10,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 2277,
+  "eval_count": 173,
+  "total_duration": 10214999848,
+  "load_duration": 1778364,
+  "prompt_eval_duration": 885847000,
+  "eval_duration": 9021044000
+ },
+ "called_utc": "2026-11-23T17:40:32+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T17:40:32.797594139Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 10214999848,
+  "load_duration": 1778364,
+  "prompt_eval_count": 2277,
+  "prompt_eval_cached_count": 2007,
+  "prompt_eval_duration": 885847000,
+  "eval_count": 173,
+  "eval_duration": 9021044000
+ },
+ "item_id": "L291",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 1000,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"none\",\n  \"implementation_lines_estimate\": 0,\n  \"is_spec\": true,\n  \"rationale\": \"The specification is entirely composed of requirements (SHALL/MUST statements) and corresponding scenarios. There are no dedicated implementation sections, and no lines describe internal logic, file paths, or database schemas that aren't observable as requirements.\",\n  \"requirement_lines_estimate\": 1000,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 23376,
+  "eval_count": 155,
+  "total_duration": 51687945963,
+  "load_duration": 4371379,
+  "prompt_eval_duration": 42170437000,
+  "eval_duration": 8856022000
+ },
+ "called_utc": "2026-11-23T18:34:39+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T18:34:39.747417187Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 51687945963,
+  "load_duration": 4371379,
+  "prompt_eval_count": 23376,
+  "prompt_eval_cached_count": 1995,
+  "prompt_eval_duration": 42170437000,
+  "eval_count": 155,
+  "eval_duration": 8856022000
+ },
+ "item_id": "L262",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

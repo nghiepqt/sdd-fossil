@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 450,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"incidental\",\n  \"implementation_lines_estimate\": 15,\n  \"is_spec\": true,\n  \"rationale\": \"The spec is almost entirely composed of requirements (SHALL statements) and scenarios (WHEN/THEN). Implementation details are minimal, appearing only as specific class/method names within the requirements (e.g., 'TranscriptionService.transcribe').\",\n  \"requirement_lines_estimate\": 380,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 9578,
+  "eval_count": 159,
+  "total_duration": 63835283848,
+  "load_duration": 38269649712,
+  "prompt_eval_duration": 15851449000,
+  "eval_duration": 9540440000
+ },
+ "called_utc": "2026-11-23T18:13:46+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T18:13:46.616573924Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 63835283848,
+  "load_duration": 38269649712,
+  "prompt_eval_count": 9578,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 15851449000,
+  "eval_count": 159,
+  "eval_duration": 9540440000
+ },
+ "item_id": "P19",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

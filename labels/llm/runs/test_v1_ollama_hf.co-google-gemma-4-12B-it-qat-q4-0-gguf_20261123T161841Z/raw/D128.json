@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 45,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"incidental\",\n  \"implementation_lines_estimate\": 3,\n  \"is_spec\": true,\n  \"rationale\": \"The spec consists almost entirely of requirements (SHALL statements and scenarios). There are only a few lines of implementation detail (naming specific internal functions like `CollectSemanticBoardNarrativeInputs` and `matchPreviousSemanticBoard` within a NOTE), which constitutes a very small fraction of the body.\",\n  \"requirement_lines_estimate\": 42,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 2883,
+  "eval_count": 167,
+  "total_duration": 10647934033,
+  "load_duration": 1553771,
+  "prompt_eval_duration": 1858348000,
+  "eval_duration": 8755617000
+ },
+ "called_utc": "2026-11-23T16:44:15+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T16:44:15.571887594Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 10647934033,
+  "load_duration": 1553771,
+  "prompt_eval_count": 2883,
+  "prompt_eval_cached_count": 2008,
+  "prompt_eval_duration": 1858348000,
+  "eval_count": 167,
+  "eval_duration": 8755617000
+ },
+ "item_id": "D128",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

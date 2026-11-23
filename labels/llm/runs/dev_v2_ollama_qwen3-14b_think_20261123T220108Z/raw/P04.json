@@ -1,0 +1,31 @@
+{
+ "status": "ok",
+ "text": "{\"is_spec\":true,\"implementation_lines\":[],\"body_lines_estimate\":15,\"implementation_lines_estimate\":0,\"requirement_lines_estimate\":15,\"implementation_share_percent\":0,\"requirement_share_percent\":100,\"implementation_dedicated_section\":false,\"requirements_extent\":\"dominant\",\"implementation_extent\":\"none\",\"body_completeness\":\"complete\",\"rationale\":\"All lines describe observable behaviors (redirects, file returns, route handling) without mentioning internal implementation. No implementation section exists.\"}",
+ "thinking": "Okay, let's start by checking if this is a spec. The file has a title \"# backend-serving Specification\" and sections like \"Requirements\" with scenarios, so yes, is_spec is true.\n\nNext, the body_completeness. The spec has multiple requirements under \"Serve Frontend SPA\" with several scenarios. Each scenario has WHEN and THEN lines. According to Rule 2, since every requirement has a body and scenarios, body_completeness is \"complete\".\n\nNow, for implementation_lines. Looking through the body, the lines are all about what the server should do, like redirecting, returning files, handling routes, and returning 404. These are observable behaviors, so they are requirements. There's no mention of internal classes, functions, or implementation details. So implementation_lines is empty. \n\nCounting the lines with content: there are several scenarios, each with a few lines. Let's say around 15 lines. All are requirements. So implementation_share_percent is 0%, and requirement_share_percent is 100%. \n\nSince there's no dedicated implementation section (like a \"## Architecture\" or \"## File Structure\"), the implementation_extent is \"none\" and requirements_extent is \"dominant\" because it's over 50%.\n\nNo HTML comments mentioned, so note is empty. The rationale would mention that all lines are requirements with no implementation details.\n",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 2699,
+  "eval_count": 387,
+  "total_duration": 16281652409,
+  "load_duration": 1453923,
+  "prompt_eval_duration": 181390000,
+  "eval_duration": 15645096000
+ },
+ "called_utc": "2026-11-23T22:04:04+00:00",
+ "error": null,
+ "raw": {
+  "model": "qwen3:14b",
+  "created_at": "2026-11-23T22:04:04.684099239Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 16281652409,
+  "load_duration": 1453923,
+  "prompt_eval_count": 2699,
+  "prompt_eval_cached_count": 2465,
+  "prompt_eval_duration": 181390000,
+  "eval_count": 387,
+  "eval_duration": 15645096000
+ },
+ "item_id": "P04",
+ "model_version": "qwen3:14b@bdbd181c33f2"
+}

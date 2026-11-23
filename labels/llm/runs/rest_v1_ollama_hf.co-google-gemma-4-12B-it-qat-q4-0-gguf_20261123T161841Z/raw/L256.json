@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 45,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"none\",\n  \"implementation_lines_estimate\": 0,\n  \"is_spec\": true,\n  \"rationale\": \"The spec consists entirely of requirements (SHALL/MUST statements, scenarios, and observable behaviors like log formats and environment checks). There are no implementation details like file paths, internal class names, or database schemas.\",\n  \"requirement_lines_estimate\": 45,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 3079,
+  "eval_count": 147,
+  "total_duration": 10090393079,
+  "load_duration": 1246167,
+  "prompt_eval_duration": 2125547999,
+  "eval_duration": 7916513000
+ },
+ "called_utc": "2026-11-23T17:35:56+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T17:35:56.033876633Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 10090393079,
+  "load_duration": 1246167,
+  "prompt_eval_count": 3079,
+  "prompt_eval_cached_count": 2009,
+  "prompt_eval_duration": 2125547999,
+  "eval_count": 147,
+  "eval_duration": 7916513000
+ },
+ "item_id": "L256",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

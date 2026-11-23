@@ -1,0 +1,48 @@
+{
+ "run_id": "dev_v2_ollama_gpt-oss-20b_think-medium_20261123T210644Z",
+ "split": "dev",
+ "prompt": "v2",
+ "prompt_sha256": "240807f35c0ca35fdbd47bd4a139257c3fc3c9693387595b224cea10d726bbdd",
+ "provider": "ollama",
+ "model": "gpt-oss:20b",
+ "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+ "started_utc": "2026-11-23T21:06:44+00:00",
+ "n_items": 20,
+ "items": [
+  "P01",
+  "P03",
+  "P04",
+  "P06",
+  "P09",
+  "P10",
+  "P11",
+  "P12",
+  "P14",
+  "P15",
+  "P17",
+  "P18",
+  "P19",
+  "P20",
+  "P22",
+  "P23",
+  "P27",
+  "P28",
+  "P29",
+  "P30"
+ ],
+ "settings": {
+  "temperature": 0,
+  "seed": 20261123,
+  "num_predict": 16000,
+  "num_ctx": [
+   8192,
+   16384,
+   40960
+  ],
+  "think": "medium"
+ },
+ "sdk": "ollama 0.40.17",
+ "hardware": "NVIDIA L4",
+ "imported_from": "outputs_v2_gpt-oss-20b_think-medium.jsonl",
+ "sessions": 1
+}

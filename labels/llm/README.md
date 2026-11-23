@@ -27,6 +27,25 @@ double coding did not reach the planned κ ≥ 0.6, and use coder **tran (T)** a
   3. Download `outputs_<model>.jsonl` into `colab/` (committed: it holds every raw response) and run `python src/s11_llm_label.py import --file labels/llm/colab/outputs_<model>.jsonl`, which creates one run folder per split.
   4. `python src/s11_llm_label.py evaluate --run <dev or test run_id>`.
 - A blocked item (safety filter, max tokens) is stored as missing; there is no fallback to another model.
+
+## Prompt versions
+
+| Version | Task text and schema | Status |
+|---|---|---|
+| v1 | `TASK_V1`, `SCHEMA` in `s11` | Gemma 4 12B run on all 737 items (`colab/outputs_gemma-4-12B-it-qat-q4-0-gguf.jsonl`). Dev against T: requirements_extent κ 0.00 (75% agreement), implementation_extent κ 0.04 (25%). The model rated 580 of 717 test+rest items implementation `none`, with the rationale "the body consists of SHALL statements and scenarios": it classified lines by form, not by Rule 4 / 4a. The test split has **not** been evaluated. |
+| v2 | `TASK_V2`, `SCHEMA_V2` | Same frozen codebook v1. The task text restates Rules 4 and 4a (a SHALL or THEN line is classified by content; reminders of what the codebook already counts as implementation; no new rules). The schema makes the model quote the implementation lines (`implementation_lines`) and compute both shares before rating, and the ratings must agree with the counts. To be run on dev first. |
+
+Tuning stays on dev. The test split is evaluated once, with the prompt that is frozen after dev. The recheck labels (`pilot/recheck`, `pilot/recheck2`) were made only to check the codebook (team, 2026-11-23). They serve here as a tuning signal and are never reported as human coding. The human labels of the study are the double-coding sheets (`double/`), so only the test evaluation (`numbers.json`, `llm_test`) is reported; `llm_dev` is internal. Known noise in the dev labels: the 10 recheck-1 items were coded before Rules 4a and 4b existed (e.g. P12 counts `@trace` comments that the model never sees).
+
+**Reasoning models on Colab (2026-11-23).** Gemma ran with reasoning off. Gemini 4 Hydrogen, which used about 3,600 reasoning tokens per item, reached 67% agreement with T on implementation_extent (κ 0.57) on the 15 dev items it labelled with v1, against 33% (κ 0.17) for Gemma with v2 and 47% (κ 0.30) for N–T. The paid API is the fallback; the next candidates are open-weight reasoning models that fit a Colab T4 (16 GB, High-RAM on): `gpt-oss:20b` with reasoning `medium`, then `qwen3:14b` with thinking on. The notebook selects one with `CHOICE`; the reasoning setting is part of the outputs file name and of the run_id (`_think-<level>`), and the reasoning trace is stored with every output (`thinking` in `raw/<item>.json`). Each candidate is run on dev first and compared with the numbers above.
+
+Dev results with prompt v2 (implementation_extent against T, on the 14 dev items that every model labelled): `gpt-oss:20b` (reasoning medium) 36%, κ 0.17; `qwen3:14b` (thinking) 36%, κ 0.15; Gemma 4 12B 36%, κ 0.18; Gemini 4 Hydrogen (v1) 64%, κ 0.53. All three open-weight models rate about two thirds of the dev items `none`; their reasoning traces read SHALL lines that name internal parts as requirements (Rule 4a). Reasoning did not change this, and gpt-oss took 1-5 minutes per item on a T4 (P17 ran out of its 16k-token budget while reasoning). Conclusion: open-weight models of this size are not used for the main labelling; the report mentions this model selection on dev.
+
+Run v2 on dev:
+1. `python src/s11_llm_label.py export --prompt v2 --splits dev` → `colab/inputs_v2.jsonl`; upload it to `MyDrive/sdd-fossil-llm/`.
+2. In `colab/label_ollama.ipynb`, keep `PROMPT = "v2"`, set `CHOICE`, Run all. Output: `outputs_v2_<model>[_think-<level>].jsonl` (one outputs file per prompt version, model and reasoning setting).
+3. `python src/s11_llm_label.py import --file labels/llm/colab/outputs_v2_<model>.jsonl`, then `evaluate --run dev_v2_...`.
+4. If v2 is frozen: re-export with `--splits dev test rest` and run all items. Temperature 0 and a fixed seed should reproduce the dev labels, but GPU runs are not guaranteed to be bit-identical, so the dev run that is reported is the one from the final full run.
 - `s11` also keeps an Anthropic backend (`--provider anthropic`), not used for now.
 
 ## Files

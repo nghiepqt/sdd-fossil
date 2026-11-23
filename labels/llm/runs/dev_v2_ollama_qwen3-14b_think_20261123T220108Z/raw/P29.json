@@ -1,0 +1,31 @@
+{
+ "status": "ok",
+ "text": "{\"is_spec\":true,\"implementation_lines\":[],\"body_lines_estimate\":120,\"implementation_lines_estimate\":0,\"requirement_lines_estimate\":120,\"implementation_share_percent\":0,\"requirement_share_percent\":100,\"implementation_dedicated_section\":false,\"requirements_extent\":\"dominant\",\"implementation_extent\":\"none\",\"body_completeness\":\"complete\",\"rationale\":\"All lines are requirement (SHALL statements and scenarios with observable behavior). No implementation lines (no internal classes, files, or steps). Body is complete with scenarios for each requirement.\"}",
+ "thinking": "Okay, let's start by checking if this is a spec. The file has a title and sections like \"Requirements\" with various scenarios, so yes, is_spec is true.\n\nNext, I need to go through each line in the body and classify them as either requirement or implementation. According to Rule 4, SHALL statements and scenarios (WHEN/THEN) are requirements. Looking at the content, most lines are SHALL statements or scenarios. For example, \"The system SHALL allow users to create a new session...\" is a requirement. The scenarios under each requirement also have WHEN and THEN lines, which are requirements.\n\nI don't see any lines that describe internal implementation details like classes, functions, or file structures. The mentions of SessionManager and SessionMetadata are part of the API, which are requirements because they're observable from outside. Even though SessionManager is a class, the test can check the behavior without looking at the code, so they're requirements.\n\nLooking for implementation lines: there are none. All lines are either SHALL statements or scenarios. So implementation_lines is empty. The body_completeness is complete because each requirement has scenarios and the body is filled out.\n\nFor the extents, since there are no implementation lines, implementation_share is 0%, so implementation_extent is none. Requirements take up 100%, so requirements_extent is dominant. There's no dedicated implementation section, so that doesn't affect anything. The note should mention that all lines are requirements and no implementation details are present.\n",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 3600,
+  "eval_count": 421,
+  "total_duration": 18029999403,
+  "load_duration": 1451206,
+  "prompt_eval_duration": 782220000,
+  "eval_duration": 17217884000
+ },
+ "called_utc": "2026-11-23T22:16:25+00:00",
+ "error": null,
+ "raw": {
+  "model": "qwen3:14b",
+  "created_at": "2026-11-23T22:16:25.968467056Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 18029999403,
+  "load_duration": 1451206,
+  "prompt_eval_count": 3600,
+  "prompt_eval_cached_count": 2465,
+  "prompt_eval_duration": 782220000,
+  "eval_count": 421,
+  "eval_duration": 17217884000
+ },
+ "item_id": "P29",
+ "model_version": "qwen3:14b@bdbd181c33f2"
+}

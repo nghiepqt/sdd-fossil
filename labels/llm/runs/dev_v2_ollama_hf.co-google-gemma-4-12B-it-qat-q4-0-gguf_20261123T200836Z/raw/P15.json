@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 135,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"substantial\",\n  \"implementation_lines\": [\n    \"The CreateUserCommandHandler SHALL process the CreateUserCommand\",\n    \"password generation via IRandomPasswordGenerator\",\n    \"password hashing via IPasswordHasherService\",\n    \"user entity creation via User.Create(...)\",\n    \"persist via IUnitOfWork\",\n    \"UpdateUserCommandHandler SHALL update an existing user's profile\",\n    \"handler MUST call user.UpdateProfile(firstName, lastName)\",\n    \"persist via IUnitOfWork.SaveChangesAsync\",\n    \"DeleteUserCommandHandler SHALL perform a soft delete\",\n    \"handler MUST call user.SoftDelete()\",\n    \"persist via IUnitOfWork.SaveChangesAsync\",\n    \"ToggleActiveCommandHandler SHALL toggle the IsActive state\",\n    \"handler MUST call user.SetActive(!user.IsActive)\",\n    \"persist via IUnitOfWork.SaveChangesAsync\",\n    \"AdminResetPasswordCommandHandler SHALL generate a temporary password\",\n    \"handler MUST generate a temporary password via IRandomPasswordGenerator\",\n    \"hash it via IPasswordHasherService\",\n    \"call user.ConfirmEmail()\",\n    \"persist via IUnitOfWork.SaveChangesAsync\",\n    \"publish a PasswordResetByAdminNotification\",\n    \"RevokeUserTokensCommandHandler SHALL revoke all refresh tokens\",\n    \"handler MUST call IRefreshTokenRepository.RevokeAllForUserAsync(userId)\",\n    \"persist via IUnitOfWork.SaveChangesAsync\",\n    \"publish a TokensRevokedNotification\",\n    \"UploadAvatarCommandHandler SHALL validate the uploaded file\",\n    \"save it via IFileStorageService\",\n    \"update the user's AvatarPath\",\n    \"handler MUST validate the file\",\n    \"save it via IFileStorageService.SaveFileAsync\",\n    \"set user.AvatarPath\",\n    \"persist via IUnitOfWork.SaveChangesAsync\",\n    \"GetAvatarQueryHandler SHALL retrieve the avatar file path\",\n    \"handler MUST return GetAvatarOutcome.Success(filePath, contentType)\",\n    \"define notification records in Application/Features/Users/Notifications/UsersNotifications.cs\",\n    \"implement INotificationHandler<T> for each Users notification\",\n    \"calling IAuditService.LogAsync with appropriate action\",\n    \"handler MUST call IAuditService.LogAsync with action \\\"UserCreated\\\"\",\n    \"registered in the DI container via AddMediatR(cfg => cfg.RegisterServicesFromAssembly(...))\"\n  ],\n  \"implementation_lines_estimate\": 39,\n  \"implementation_share_percent\": 29,\n  \"is_spec\": true,\n  \"rationale\": \"The spec contains a high number of implementation details, specifically naming internal classes (e.g., CreateUserCommandHandler), internal methods (e.g., user.UpdateProfile), and specific persistence/DI mechanisms (IUnitOfWork, AddMediatR) which are not observable by a black-box tester.\",\n  \"requirement_lines_estimate\": 96,\n  \"requirement_share_percent\": 71,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 4957,
+  "eval_count": 713,
+  "total_duration": 53058677347,
+  "load_duration": 6501117892,
+  "prompt_eval_duration": 7805219000,
+  "eval_duration": 38694942000
+ },
+ "called_utc": "2026-11-23T20:16:29+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T20:16:29.534522239Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 53058677347,
+  "load_duration": 6501117892,
+  "prompt_eval_count": 4957,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 7805219000,
+  "eval_count": 713,
+  "eval_duration": 38694942000
+ },
+ "item_id": "P15",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

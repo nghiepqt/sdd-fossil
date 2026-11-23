@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 55,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"substantial\",\n  \"implementation_lines_estimate\": 15,\n  \"is_spec\": true,\n  \"rationale\": \"The spec contains three requirements, each with a body and at least one scenario, satisfying Rule 2. The implementation extent is substantial because several lines describe internal function calls (e.g., `invoke()`, `runCapped`) and specific internal flags (`killProcessGroup: true`) which are observable by developers but not by end-users.\",\n  \"requirement_lines_estimate\": 25,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 2943,
+  "eval_count": 177,
+  "total_duration": 11383287560,
+  "load_duration": 2824759,
+  "prompt_eval_duration": 1886808000,
+  "eval_duration": 9456611000
+ },
+ "called_utc": "2026-11-23T17:49:30+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T17:49:30.705543791Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 11383287560,
+  "load_duration": 2824759,
+  "prompt_eval_count": 2943,
+  "prompt_eval_cached_count": 2009,
+  "prompt_eval_duration": 1886808000,
+  "eval_count": 177,
+  "eval_duration": 9456611000
+ },
+ "item_id": "L356",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 650,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"incidental\",\n  \"implementation_lines_estimate\": 15,\n  \"is_spec\": true,\n  \"rationale\": \"The spec is composed almost entirely of requirements (SHALL/MUST statements) and corresponding scenarios. Implementation details like specific file paths or shell commands are treated as requirements because they define the observable behavior and structure of the system.\",\n  \"requirement_lines_estimate\": 450,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 15260,
+  "eval_count": 153,
+  "total_duration": 33700281399,
+  "load_duration": 5407922,
+  "prompt_eval_duration": 24675550000,
+  "eval_duration": 8640052000
+ },
+ "called_utc": "2026-11-23T18:36:29+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T18:36:29.129541566Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 33700281399,
+  "load_duration": 5407922,
+  "prompt_eval_count": 15260,
+  "prompt_eval_cached_count": 1995,
+  "prompt_eval_duration": 24675550000,
+  "eval_count": 153,
+  "eval_duration": 8640052000
+ },
+ "item_id": "L331",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

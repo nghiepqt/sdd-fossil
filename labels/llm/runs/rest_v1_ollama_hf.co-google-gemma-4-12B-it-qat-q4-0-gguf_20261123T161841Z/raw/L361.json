@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 45,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"substantial\",\n  \"implementation_lines_estimate\": 12,\n  \"is_spec\": true,\n  \"rationale\": \"The spec is complete as every requirement has a body and at least one scenario. Implementation extent is substantial because several lines describe internal components like `WSRouter.publish()`, `asyncio.Future`, and `pending_requests`.\",\n  \"requirement_lines_estimate\": 33,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 2736,
+  "eval_count": 155,
+  "total_duration": 9718183591,
+  "load_duration": 1413456,
+  "prompt_eval_duration": 1496489000,
+  "eval_duration": 8188158000
+ },
+ "called_utc": "2026-11-23T17:50:27+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T17:50:27.167806672Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 9718183591,
+  "load_duration": 1413456,
+  "prompt_eval_count": 2736,
+  "prompt_eval_cached_count": 2009,
+  "prompt_eval_duration": 1496489000,
+  "eval_count": 155,
+  "eval_duration": 8188158000
+ },
+ "item_id": "L361",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

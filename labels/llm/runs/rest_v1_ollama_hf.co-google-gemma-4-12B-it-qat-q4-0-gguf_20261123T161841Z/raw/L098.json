@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 35,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"none\",\n  \"implementation_lines_estimate\": 0,\n  \"is_spec\": true,\n  \"rationale\": \"The spec consists entirely of requirements (SHALL statements and scenarios) describing the behavior of the Repository facade. There are no implementation details like data models, file paths, or internal class names.\",\n  \"requirement_lines_estimate\": 35,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 2559,
+  "eval_count": 143,
+  "total_duration": 8871125244,
+  "load_duration": 1591725,
+  "prompt_eval_duration": 1194428000,
+  "eval_duration": 7643122000
+ },
+ "called_utc": "2026-11-23T17:11:07+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T17:11:07.652482621Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 8871125244,
+  "load_duration": 1591725,
+  "prompt_eval_count": 2559,
+  "prompt_eval_cached_count": 2009,
+  "prompt_eval_duration": 1194428000,
+  "eval_count": 143,
+  "eval_duration": 7643122000
+ },
+ "item_id": "L098",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

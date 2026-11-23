@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 85,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"substantial\",\n  \"implementation_lines\": [\n    \"store it in `email_otp_codes` with 10-minute expiry\",\n    \"system creates user with `email_verified = null`\",\n    \"system generates 6-digit OTP, hashes it, stores with 10-minute expiry\",\n    \"marks `is_used = true`\",\n    \"sets `email_verified` to current timestamp\",\n    \"system increments `failed_count`\",\n    \"system sets `locked_until` to current time + 15 minutes\",\n    \"system marks previous OTP as used\",\n    \"resets `failed_count`\",\n    \"system creates Auth.js session cookie\",\n    \"Auth.js `signIn` callback SHALL reject credentials login\",\n    \"system marks `email_verified` to current timestamp\",\n    \"system invalidates corresponding OTP\"\n  ],\n  \"implementation_lines_estimate\": 13,\n  \"implementation_share_percent\": 15,\n  \"is_spec\": true,\n  \"rationale\": \"The spec contains several lines describing internal state changes (e.g., setting `failed_count`, `locked_until`, and `is_used` flags) and naming specific internal database-like fields or library callbacks (Auth.js), which are implementation details. However, the majority of the content describes observable behaviors like API endpoints, request/response formats, and user flows.\",\n  \"requirement_lines_estimate\": 72,\n  \"requirement_share_percent\": 85,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 3875,
+  "eval_count": 406,
+  "total_duration": 23154641144,
+  "load_duration": 1691472,
+  "prompt_eval_duration": 2339243000,
+  "eval_duration": 20773209000
+ },
+ "called_utc": "2026-11-23T20:11:41+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T20:11:41.272260348Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 23154641144,
+  "load_duration": 1691472,
+  "prompt_eval_count": 3875,
+  "prompt_eval_cached_count": 2565,
+  "prompt_eval_duration": 2339243000,
+  "eval_count": 406,
+  "eval_duration": 20773209000
+ },
+ "item_id": "P03",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

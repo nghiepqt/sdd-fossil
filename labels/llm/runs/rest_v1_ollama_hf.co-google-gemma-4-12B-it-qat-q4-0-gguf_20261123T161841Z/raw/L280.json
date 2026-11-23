@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 115,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"substantial\",\n  \"implementation_lines_estimate\": 35,\n  \"is_spec\": true,\n  \"rationale\": \"The spec is complete as every requirement has a body and at least one scenario. The implementation extent is substantial because the 'Contracts table schema' requirement contains significant database-level details (SQL types, FKs, triggers, indexes) which are classified as implementation.\",\n  \"requirement_lines_estimate\": 45,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 3505,
+  "eval_count": 160,
+  "total_duration": 11634618073,
+  "load_duration": 1698629,
+  "prompt_eval_duration": 2815885000,
+  "eval_duration": 8424964000
+ },
+ "called_utc": "2026-11-23T17:39:02+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T17:39:02.664022952Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 11634618073,
+  "load_duration": 1698629,
+  "prompt_eval_count": 3505,
+  "prompt_eval_cached_count": 2007,
+  "prompt_eval_duration": 2815885000,
+  "eval_count": 160,
+  "eval_duration": 8424964000
+ },
+ "item_id": "L280",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

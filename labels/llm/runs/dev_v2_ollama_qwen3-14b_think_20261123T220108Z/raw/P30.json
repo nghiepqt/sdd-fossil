@@ -1,0 +1,31 @@
+{
+ "status": "ok",
+ "text": "{\"is_spec\": true, \"implementation_lines\": [], \"body_lines_estimate\": 60, \"implementation_lines_estimate\": 0, \"requirement_lines_estimate\": 60, \"implementation_share_percent\": 0, \"requirement_share_percent\": 100, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"complete\", \"rationale\": \"All lines are requirements (SHALL statements, scenarios, constraints). No implementation lines (no internal classes, files, or architecture). No dedicated implementation section. Body is complete with multiple scenarios and requirement bodies.\"}",
+ "thinking": "Okay, let's start by checking if this is a spec. The file has a title \"# category-core Specification\" and sections like \"Requirements\" and \"Scenario\", so yes, it's a spec. So is_spec is true.\n\nNext, I need to go through each line of the body and classify them as either implementation or requirement. Let's look at the content.\n\nThe first line under \"Requirements\" is \"The category module SHALL define a `CategoryStorage` interface...\". This is a requirement because it's a SHALL statement about defining an interface, which is a behavior that can be tested externally. The methods listed are backend-agnostic, so they're part of the public API, which is a requirement.\n\nThen there are scenarios under \"Scenario: Port interface definition\". The WHEN and THEN lines describe what happens when the module is initialized, which are observable behaviors. These are requirements.\n\nLooking at \"Index read/write operations are NOT part of `CategoryStorage`...\". This is a requirement because it's a constraint on what the interface should not do, which can be checked externally.\n\nIn the \"Create category operation\" section, the SHALL statement about providing a `createCategory` operation is a requirement. The scenarios describe the behavior when creating a category, which are testable from outside.\n\nThe \"Set description operation\" section has SHALL statements and scenarios that outline how the system should handle setting descriptions, which are requirements.\n\nThe \"Delete category operation\" section similarly has SHALL statements and scenarios that describe the expected behavior, which are requirements.\n\nThe \"Description persistence\" and \"Description storage location\" sections have SHALL statements that specify how descriptions should be stored, which are requirements.\n\nNow, looking for any implementation lines. The only line that might be implementation is \"Methods SHALL use backend-agnostic names: `exists(path)`, `ensure(path)`, `delete(path)`, `updateSubcategoryDescription(parentPath, subcategoryPath, description)`, `removeSubcategoryEntry(parentPath, subcategoryPath)`.\" Wait, no, that's part of the requirement for the interface methods. The method names are part of the public API, so they're requirements. Even though they mention method names, they are part of the interface definition, which is a requirement.\n\nAnother line: \"Index read/write operations are NOT part of `CategoryStorage` \u2014 they belong to `IndexStorage`.\" This is a requirement because it's a constraint on the interface.\n\nI don't see any lines that describe internal classes, functions, or modules. All the lines are about what the system should do, not how it's implemented. So there are no implementation lines here.\n\nNow, checking for a dedicated implementation section. The spec has sections like \"Requirements\" and \"Scenario\", but no sections that are explicitly about implementation details like architecture or technical design. So there's no dedicated implementation section.\n\nBody completeness: Each requirement has a body with SHALL statements and scenarios. There are multiple scenarios under each requirement, so it's complete.\n\nImplementation lines: None. So implementation_share_percent is 0%, which is 'none'. Requirement_share_percent is 100%, which is 'dominant'.\n\nBody_completeness is 'complete' because all requirements have bodies and scenarios.\n\nRationale: All lines are requirements, no implementation lines. No dedicated section for implementation. The body is complete with multiple scenarios and SHALL statements.\n",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 3435,
+  "eval_count": 823,
+  "total_duration": 34235685011,
+  "load_duration": 1191113,
+  "prompt_eval_duration": 693540000,
+  "eval_duration": 33516553999
+ },
+ "called_utc": "2026-11-23T22:17:00+00:00",
+ "error": null,
+ "raw": {
+  "model": "qwen3:14b",
+  "created_at": "2026-11-23T22:17:00.209104556Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 34235685011,
+  "load_duration": 1191113,
+  "prompt_eval_count": 3435,
+  "prompt_eval_cached_count": 2465,
+  "prompt_eval_duration": 693540000,
+  "eval_count": 823,
+  "eval_duration": 33516553999
+ },
+ "item_id": "P30",
+ "model_version": "qwen3:14b@bdbd181c33f2"
+}

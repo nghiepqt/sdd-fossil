@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 15,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"none\",\n  \"implementation_lines_estimate\": 0,\n  \"is_spec\": true,\n  \"rationale\": \"The spec contains a single requirement with a body and a corresponding scenario. All content describes behavioral constraints and migration rules (requirements) rather than internal implementation details.\",\n  \"requirement_lines_estimate\": 15,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 2298,
+  "eval_count": 137,
+  "total_duration": 8108364718,
+  "load_duration": 1722975,
+  "prompt_eval_duration": 956130000,
+  "eval_duration": 7106227000
+ },
+ "called_utc": "2026-11-23T17:44:49+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T17:44:49.388312914Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 8108364718,
+  "load_duration": 1722975,
+  "prompt_eval_count": 2298,
+  "prompt_eval_cached_count": 2009,
+  "prompt_eval_duration": 956130000,
+  "eval_count": 137,
+  "eval_duration": 7106227000
+ },
+ "item_id": "L319",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

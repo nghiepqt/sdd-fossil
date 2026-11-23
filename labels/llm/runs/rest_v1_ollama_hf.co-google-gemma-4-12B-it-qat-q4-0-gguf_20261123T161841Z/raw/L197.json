@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 35,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"none\",\n  \"implementation_lines_estimate\": 0,\n  \"is_spec\": true,\n  \"rationale\": \"The spec consists entirely of requirements (SHALL statements and WHEN/THEN scenarios) with no implementation details like data models, architecture, or internal code logic. Every requirement has a corresponding scenario with a body, satisfying the completeness rule.\",\n  \"requirement_lines_estimate\": 35,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 2538,
+  "eval_count": 152,
+  "total_duration": 9399454710,
+  "load_duration": 1739677,
+  "prompt_eval_duration": 1301975000,
+  "eval_duration": 8048383000
+ },
+ "called_utc": "2026-11-23T17:26:42+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T17:26:42.421288689Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 9399454710,
+  "load_duration": 1739677,
+  "prompt_eval_count": 2538,
+  "prompt_eval_cached_count": 2009,
+  "prompt_eval_duration": 1301975000,
+  "eval_count": 152,
+  "eval_duration": 8048383000
+ },
+ "item_id": "L197",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

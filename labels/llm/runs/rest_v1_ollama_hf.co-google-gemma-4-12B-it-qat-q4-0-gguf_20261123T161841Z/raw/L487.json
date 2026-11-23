@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 130,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"none\",\n  \"implementation_lines_estimate\": 0,\n  \"is_spec\": true,\n  \"rationale\": \"The entire body consists of requirements (SHALL statements, scenarios, and message formats) with no implementation details like internal class structures or database schemas. Every requirement has a corresponding scenario with WHEN/THEN steps.\",\n  \"requirement_lines_estimate\": 130,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 3656,
+  "eval_count": 153,
+  "total_duration": 11362346644,
+  "load_duration": 1679401,
+  "prompt_eval_duration": 2980368000,
+  "eval_duration": 8348008000
+ },
+ "called_utc": "2026-11-23T18:08:56+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T18:08:56.287608219Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 11362346644,
+  "load_duration": 1679401,
+  "prompt_eval_count": 3656,
+  "prompt_eval_cached_count": 2005,
+  "prompt_eval_duration": 2980368000,
+  "eval_count": 153,
+  "eval_duration": 8348008000
+ },
+ "item_id": "L487",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

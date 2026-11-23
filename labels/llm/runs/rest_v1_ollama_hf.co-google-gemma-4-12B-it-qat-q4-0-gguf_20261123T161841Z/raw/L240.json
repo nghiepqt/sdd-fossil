@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 11,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"none\",\n  \"implementation_lines_estimate\": 0,\n  \"is_spec\": true,\n  \"rationale\": \"The spec contains three requirements, each with a body (MUST statement) and at least one scenario. There are no implementation details or dedicated implementation sections.\",\n  \"requirement_lines_estimate\": 11,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 2184,
+  "eval_count": 139,
+  "total_duration": 8136795776,
+  "load_duration": 1147960,
+  "prompt_eval_duration": 804531000,
+  "eval_duration": 7292801000
+ },
+ "called_utc": "2026-11-23T17:33:28+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T17:33:28.799357432Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 8136795776,
+  "load_duration": 1147960,
+  "prompt_eval_count": 2184,
+  "prompt_eval_cached_count": 2009,
+  "prompt_eval_duration": 804531000,
+  "eval_count": 139,
+  "eval_duration": 7292801000
+ },
+ "item_id": "L240",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

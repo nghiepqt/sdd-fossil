@@ -1,0 +1,31 @@
+{
+ "status": "ok",
+ "text": "{\"is_spec\":true,\"implementation_lines\":[],\"body_lines_estimate\":34,\"implementation_lines_estimate\":0,\"requirement_lines_estimate\":34,\"implementation_share_percent\":0,\"requirement_share_percent\":100,\"implementation_dedicated_section\":false,\"requirements_extent\":\"dominant\",\"implementation_extent\":\"none\",\"body_completeness\":\"complete\",\"rationale\":\"All lines are requirements (SHALL/MUST statements, scenarios, and constraints). No implementation lines were found. The body is complete with multiple scenarios and detailed requirements.\"}",
+ "thinking": "Okay, let's start by checking if this is a spec. The file has a title and sections like \"Requirements\" and \"Scenarios,\" so yes, is_spec is true.\n\nNext, I need to go through each line in the body and classify them as either requirement or implementation. The body starts under \"## Requirements\" and has several \"### Requirement:\" sections with scenarios.\n\nLooking at the lines, most of them are SHALL/MUST statements, scenarios with WHEN/THEN, and constraints. For example, \"The backend MUST enforce a server-side rate limit...\" is a requirement. The scenarios describe conditions and outcomes, which are also requirements. \n\nI don't see any lines that mention internal classes, functions, or files. The mention of \"client IP\" and \"forwarded headers\" are about observable behavior, not internal implementation. Even though there's a mention of \"rate-limit partition key,\" that's part of the requirement for how the system should behave, not how it's implemented. \n\nThere's no code blocks or sections that talk about architecture, internal steps, or technologies without an outside reason. All the lines are about what the system must do from an external perspective. \n\nSo, all lines in the body are requirements. There are no implementation lines. \n\nNow, checking for body completeness: each requirement has a body with SHALL/MUST statements and scenarios. There are multiple scenarios, so it meets the \"complete\" criteria.\n\nFor the extents, since there are no implementation lines, implementation_share is 0%, so implementation_extent is none. Requirements take up 100%, so requirements_extent is dominant. \n\nThere's no dedicated implementation section, so the floor rule doesn't apply here. The counts are clear: all lines are requirements. \n\nThe note should mention that all lines are requirements and no implementation lines were found.\n",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 2920,
+  "eval_count": 485,
+  "total_duration": 20359283830,
+  "load_duration": 1440153,
+  "prompt_eval_duration": 338059000,
+  "eval_duration": 19612944000
+ },
+ "called_utc": "2026-11-23T22:06:54+00:00",
+ "error": null,
+ "raw": {
+  "model": "qwen3:14b",
+  "created_at": "2026-11-23T22:06:54.876642778Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 20359283830,
+  "load_duration": 1440153,
+  "prompt_eval_count": 2920,
+  "prompt_eval_cached_count": 2465,
+  "prompt_eval_duration": 338059000,
+  "eval_count": 485,
+  "eval_duration": 19612944000
+ },
+ "item_id": "P11",
+ "model_version": "qwen3:14b@bdbd181c33f2"
+}

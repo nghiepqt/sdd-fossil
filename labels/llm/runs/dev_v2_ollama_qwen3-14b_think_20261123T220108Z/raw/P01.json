@@ -1,0 +1,31 @@
+{
+ "status": "ok",
+ "text": "{\"is_spec\":true,\"implementation_lines\":[],\"body_lines_estimate\":24,\"implementation_lines_estimate\":0,\"requirement_lines_estimate\":24,\"implementation_share_percent\":0,\"requirement_share_percent\":100,\"implementation_dedicated_section\":false,\"requirements_extent\":\"dominant\",\"implementation_extent\":\"none\",\"body_completeness\":\"complete\",\"rationale\":\"All lines are requirements (SHALL/MUST statements and scenarios with observable outcomes). No implementation details (no internal classes, files, or code structure). Body is complete with multiple scenarios per requirement.\"}",
+ "thinking": "Okay, let's start by checking if this is a spec. The file has a title and sections like \"Requirements\" with scenarios, so yes, is_spec is true.\n\nNext, I need to go through each line in the body and classify them as either requirement or implementation. The body starts under \"## Requirements\" and includes several scenarios. \n\nLooking at the lines, most of them are SHALL/MUST statements and scenarios with WHEN/THEN/AND. For example, \"The system SHALL allow...\" is a requirement. The scenarios describe user interactions and expected outcomes, which are also requirements. \n\nI don't see any lines that mention internal classes, functions, or files. There's no reference to code structure, databases, or technologies without an outside reason. The scenarios talk about UI elements like input fields and plan cards, which are observable from the user's perspective. \n\nSo, all the lines in the body are requirements. There are no implementation lines. The implementation_extent would be none, and requirements_extent is dominant since all lines are requirements. \n\nBody completeness: Each requirement has a body with SHALL statements and multiple scenarios. Every scenario has WHEN and THEN/AND lines. So, it's complete.\n\nNo dedicated implementation section. The note should mention that all lines are requirements and no implementation details are present.\n",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 3025,
+  "eval_count": 383,
+  "total_duration": 55908709989,
+  "load_duration": 13635642660,
+  "prompt_eval_duration": 26612158000,
+  "eval_duration": 15636242000
+ },
+ "called_utc": "2026-11-23T22:02:04+00:00",
+ "error": null,
+ "raw": {
+  "model": "qwen3:14b",
+  "created_at": "2026-11-23T22:02:04.749375203Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 55908709989,
+  "load_duration": 13635642660,
+  "prompt_eval_count": 3025,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 26612158000,
+  "eval_count": 383,
+  "eval_duration": 15636242000
+ },
+ "item_id": "P01",
+ "model_version": "qwen3:14b@bdbd181c33f2"
+}

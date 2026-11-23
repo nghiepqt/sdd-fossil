@@ -1,0 +1,31 @@
+{
+ "status": "ok",
+ "text": "{\"is_spec\":true,\"implementation_lines\":[],\"body_lines_estimate\":15,\"implementation_lines_estimate\":0,\"requirement_lines_estimate\":15,\"implementation_share_percent\":0,\"requirement_share_percent\":100,\"implementation_dedicated_section\":false,\"requirements_extent\":\"dominant\",\"implementation_extent\":\"none\",\"body_completeness\":\"complete\",\"rationale\":\"All lines are requirements (SHALL statements and scenarios with observable outcomes). No implementation lines or dedicated sections. Body is complete with requirements and scenarios.\"}",
+ "thinking": "Okay, let's start by checking if this is a spec. The file has a title and sections like \"Requirements\" and \"Holiday Definition,\" so I think it's a spec. So is_spec is true.\n\nNext, I need to go through each line in the body and classify them as either implementation or requirement. Let's look at the content.\n\nThe first line under \"Holiday Definition\" says the system SHALL allow users to define holidays with specific types. That's a requirement because it's a SHALL statement about user behavior. The scenario under it has WHEN and THEN lines. The THEN part mentions blocking training sessions, which is observable, so that's a requirement.\n\nNext, \"Holiday Conflict Interception\" has a SHALL statement preventing creation of sessions on active holidays. The scenario again uses WHEN and THEN, with the THEN part about blocking and returning an error. Those are requirements.\n\nThen, \"Holiday Impact on Existing Schedules\" has a SHALL statement about flagging existing sessions. The scenario mentions updating sessions to Conflict status and recording in AuditLog. The AuditLog part might be an implementation detail, but the action of flagging and updating status is observable, so maybe still a requirement. Wait, but \"record the change in the AuditLog\" could be an implementation if the AuditLog is an internal system. Hmm, but the requirement is about the outcome (recording the change), which a tester could check by looking at the AuditLog entries. So that's a requirement.\n\nLooking for implementation lines: Are there any lines that talk about internal classes, functions, or files? The examples here don't mention any. All the lines are about what the system does from an external perspective\u2014blocking sessions, returning errors, updating statuses. So there are no implementation lines here.\n\nNow, checking for dedicated implementation sections. The spec has sections under \"Requirements\" and scenarios, but no headings like \"Implementation Notes\" or \"Architecture.\" So no dedicated implementation section.\n\nBody completeness: Each requirement has a body with SHALL statements and scenarios. Each scenario has WHEN and THEN lines. So body_completeness is complete.\n\nFor the extents: Since there are no implementation lines, implementation_share_percent is 0, so implementation_extent is none. Requirement lines make up 100%, so requirements_extent is dominant (over 50%).\n\nWait, but according to Rule 3, if there's no implementation lines, then implementation_extent is none. And since all lines are requirements, requirements_extent is dominant. That seems right.\n\nSo the final JSON should reflect that. Also, note that there are no implementation lines, and the body is complete.\n",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 2760,
+  "eval_count": 639,
+  "total_duration": 26534725370,
+  "load_duration": 1154960,
+  "prompt_eval_duration": 232997000,
+  "eval_duration": 25760620000
+ },
+ "called_utc": "2026-11-23T22:14:32+00:00",
+ "error": null,
+ "raw": {
+  "model": "qwen3:14b",
+  "created_at": "2026-11-23T22:14:32.255701132Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 26534725370,
+  "load_duration": 1154960,
+  "prompt_eval_count": 2760,
+  "prompt_eval_cached_count": 2465,
+  "prompt_eval_duration": 232997000,
+  "eval_count": 639,
+  "eval_duration": 25760620000
+ },
+ "item_id": "P22",
+ "model_version": "qwen3:14b@bdbd181c33f2"
+}

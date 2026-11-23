@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 35,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"substantial\",\n  \"implementation_lines_estimate\": 14,\n  \"is_spec\": true,\n  \"rationale\": \"The spec contains three requirements, each with a body and at least one scenario, satisfying Rule 2. The implementation extent is substantial because several THEN/WHEN lines name specific internal classes and functions (e.g., RequestsBackend, NormalizedResponse) which, while observable in some contexts, lean towards internal API definitions.\",\n  \"requirement_lines_estimate\": 21,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 2471,
+  "eval_count": 170,
+  "total_duration": 9997192181,
+  "load_duration": 1311988,
+  "prompt_eval_duration": 1143329000,
+  "eval_duration": 8819735000
+ },
+ "called_utc": "2026-11-23T17:05:00+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T17:05:00.681628775Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 9997192181,
+  "load_duration": 1311988,
+  "prompt_eval_count": 2471,
+  "prompt_eval_cached_count": 2008,
+  "prompt_eval_duration": 1143329000,
+  "eval_count": 170,
+  "eval_duration": 8819735000
+ },
+ "item_id": "L059",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

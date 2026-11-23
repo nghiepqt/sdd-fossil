@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 54,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"none\",\n  \"implementation_lines\": [],\n  \"implementation_lines_estimate\": 0,\n  \"implementation_share_percent\": 0,\n  \"is_spec\": true,\n  \"rationale\": \"The entire body consists of requirements and scenarios describing observable behavior (UI elements, API calls, and test expectations). No internal implementation details like file paths, database schemas, or private class methods are described.\",\n  \"requirement_lines_estimate\": 54,\n  \"requirement_share_percent\": 100,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 3627,
+  "eval_count": 181,
+  "total_duration": 11926783391,
+  "load_duration": 1688402,
+  "prompt_eval_duration": 2030063000,
+  "eval_duration": 9853596000
+ },
+ "called_utc": "2026-11-23T20:14:50+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T20:14:50.006357177Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 11926783391,
+  "load_duration": 1688402,
+  "prompt_eval_count": 3627,
+  "prompt_eval_cached_count": 2565,
+  "prompt_eval_duration": 2030063000,
+  "eval_count": 181,
+  "eval_duration": 9853596000
+ },
+ "item_id": "P23",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

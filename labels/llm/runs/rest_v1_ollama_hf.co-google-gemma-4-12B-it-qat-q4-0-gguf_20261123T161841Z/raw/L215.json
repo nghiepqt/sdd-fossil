@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 150,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"substantial\",\n  \"implementation_lines_estimate\": 40,\n  \"is_spec\": true,\n  \"rationale\": \"The spec is complete as every requirement has a body and at least one scenario. Implementation extent is substantial because several requirements specify internal file paths, specific database schemas, and internal library names (Drizzle, SQLite) as constraints.\",\n  \"requirement_lines_estimate\": 80,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 4592,
+  "eval_count": 153,
+  "total_duration": 12682132295,
+  "load_duration": 1847512,
+  "prompt_eval_duration": 4344323000,
+  "eval_duration": 8284651000
+ },
+ "called_utc": "2026-11-23T17:29:35+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T17:29:35.739668888Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 12682132295,
+  "load_duration": 1847512,
+  "prompt_eval_count": 4592,
+  "prompt_eval_cached_count": 2009,
+  "prompt_eval_duration": 4344323000,
+  "eval_count": 153,
+  "eval_duration": 8284651000
+ },
+ "item_id": "L215",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

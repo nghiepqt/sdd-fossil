@@ -1,0 +1,31 @@
+{
+ "status": "ok",
+ "text": "{\"is_spec\":true,\"implementation_lines\":[],\"body_lines_estimate\":15,\"implementation_lines_estimate\":0,\"requirement_lines_estimate\":15,\"implementation_share_percent\":0,\"requirement_share_percent\":100,\"implementation_dedicated_section\":false,\"requirements_extent\":\"dominant\",\"implementation_extent\":\"none\",\"body_completeness\":\"complete\",\"rationale\":\"All lines describe observable behavior (fetching files, caching, merging edits) without internal implementation details. No dedicated implementation section. Every requirement has a body and scenarios.\"}",
+ "thinking": "Okay, let's start by checking if this is a spec. The file has a title \"# concept-lazy-loading Specification\" and sections like \"Requirements\" and \"Scenario\", so yes, is_spec is true.\n\nNext, I need to go through each line of the body and classify them as either requirement or implementation. Let's look at the first requirement: \"The concept list view SHALL be populated by fetching data/concepts-index.json once...\" This line talks about fetching a JSON file, which is an action that can be observed from outside, so it's a requirement. The scenario lines under it also describe user actions and outcomes, which are requirements.\n\nLooking at the second requirement: \"When the user opens a specific concept, the app SHALL fetch that concept's data/concepts/<slug>.json...\" Again, this is about fetching data on demand, which is observable. The scenarios here also describe user interactions and caching behavior, which are requirements.\n\nNow, checking for implementation lines. The line \"data/concepts-index.json\" is a file path, which would typically be implementation. But according to Rule 4a, if a tester can check it without reading the code, it's a requirement. Since the spec is about fetching this file, the existence of the file is part of the requirement. Similarly, \"data/concepts/<slug>.json\" is a file path, but again, the requirement is about fetching it, not the internal structure. So these might still be requirements.\n\nWait, but Rule 4 says that file names, paths, etc., are implementation. However, Rule 4a says if a tester can check it without code, it's a requirement. For example, if the spec says \"fetch data/concepts-index.json\", the tester can check that the app actually fetches that file, so it's a requirement. So even though it's a file path, it's a requirement here.\n\nLooking for any lines that might be implementation. The line \"User edits stored in localStorage SHALL continue to be merged onto the loaded concept object.\" This is about how the app handles localStorage, which is internal. But the outcome (edits being merged) is observable. So this might still be a requirement. Hmm, tricky. The action of merging is internal, but the result (the rendered concept reflects the edits) is observable. So the line is a requirement.\n\nAnother line: \"the app SHALL fetch that concept's data/concepts/<slug>.json on demand...\" Again, fetching a file is an observable action, so requirement.\n\nI don't see any lines that describe internal classes, functions, or modules. The file paths are part of the requirements. The caching behavior is about how the app works, but the outcome (not refetching) is observable. So all lines seem to be requirements.\n\nNow, checking for a dedicated implementation section. The spec has sections under \"Requirements\" and \"Scenario\", but no headings like \"Implementation Notes\" or \"Architecture\". So no dedicated implementation section.\n\nBody completeness: Each requirement has a body with SHALL statements and scenarios. There are scenarios under each requirement, so body_completeness is complete.\n\nImplementation lines: I don't see any lines that are implementation. All lines are about observable behavior, even though they mention file paths. So implementation_lines is empty. Therefore, implementation_share_percent is 0, which is 'none'. Requirement_share_percent is 100%, so 'dominant'.\n\nWait, but according to Rule 3, if there's a dedicated section, but there isn't one here. So the implementation extent is none, and requirement is dominant.\n\nSo the final ratings would be requirements_extent: dominant, implementation_extent: none, body_completeness: complete.\n",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 2937,
+  "eval_count": 869,
+  "total_duration": 35462729920,
+  "load_duration": 1050486,
+  "prompt_eval_duration": 343300000,
+  "eval_duration": 35096749000
+ },
+ "called_utc": "2026-11-23T22:07:30+00:00",
+ "error": null,
+ "raw": {
+  "model": "qwen3:14b",
+  "created_at": "2026-11-23T22:07:30.34453974Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 35462729920,
+  "load_duration": 1050486,
+  "prompt_eval_count": 2937,
+  "prompt_eval_cached_count": 2465,
+  "prompt_eval_duration": 343300000,
+  "eval_count": 869,
+  "eval_duration": 35096749000
+ },
+ "item_id": "P12",
+ "model_version": "qwen3:14b@bdbd181c33f2"
+}

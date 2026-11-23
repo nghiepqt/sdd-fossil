@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 250,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"incidental\",\n  \"implementation_lines_estimate\": 10,\n  \"is_spec\": true,\n  \"rationale\": \"The spec is highly complete as every requirement has a body and at least one scenario. Requirements are dominant as the vast majority of the content describes behaviors, constraints, and scenarios, while implementation details (like specific libraries) are mentioned only incidentally within those requirements.\",\n  \"requirement_lines_estimate\": 240,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 5439,
+  "eval_count": 161,
+  "total_duration": 14798257444,
+  "load_duration": 3195284,
+  "prompt_eval_duration": 5993390000,
+  "eval_duration": 8529130999
+ },
+ "called_utc": "2026-11-23T18:29:44+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T18:29:44.931308386Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 14798257444,
+  "load_duration": 3195284,
+  "prompt_eval_count": 5439,
+  "prompt_eval_cached_count": 1995,
+  "prompt_eval_duration": 5993390000,
+  "eval_count": 161,
+  "eval_duration": 8529130999
+ },
+ "item_id": "L461",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

@@ -1,0 +1,48 @@
+{
+ "run_id": "dev_v2_ollama_hf.co-google-gemma-4-12B-it-qat-q4-0-gguf_20261123T200836Z",
+ "split": "dev",
+ "prompt": "v2",
+ "prompt_sha256": "240807f35c0ca35fdbd47bd4a139257c3fc3c9693387595b224cea10d726bbdd",
+ "provider": "ollama",
+ "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+ "model_digest": "f6dc48d5e89ec18e6548bde828fd302490752b49797f1af6bbdbcae7581ab49b",
+ "started_utc": "2026-11-23T20:08:36+00:00",
+ "n_items": 20,
+ "items": [
+  "P01",
+  "P03",
+  "P04",
+  "P06",
+  "P09",
+  "P10",
+  "P11",
+  "P12",
+  "P14",
+  "P15",
+  "P17",
+  "P18",
+  "P19",
+  "P20",
+  "P22",
+  "P23",
+  "P27",
+  "P28",
+  "P29",
+  "P30"
+ ],
+ "settings": {
+  "temperature": 0,
+  "seed": 20261123,
+  "num_predict": 16000,
+  "num_ctx": [
+   8192,
+   16384,
+   40960
+  ],
+  "think": false
+ },
+ "sdk": "ollama 0.40.17",
+ "hardware": "Tesla T4",
+ "imported_from": "outputs_v2_gemma-4-12B-it-qat-q4-0-gguf.jsonl",
+ "sessions": 1
+}

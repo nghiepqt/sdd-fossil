@@ -1,5 +1,8 @@
 """LLM labelling of the coding samples with codebook v1 (team decisions 2026-11-23).
 
+Prompt versions: v1 = first task text; v2 = same frozen codebook, task text that restates Rules 4/4a and a schema
+that makes the model quote the implementation lines and compute the shares before rating (see TASK_V2).
+
 Design (see labels/llm/README.md):
 - Reference labels: coder "tran" (T), chosen by the team after double coding showed low inter-coder agreement
   on the extents (results/numbers.json, section "double"). This choice is reported.
@@ -24,6 +27,8 @@ Usage:
   python s11_llm_label.py run --split dev --model <gemini-model> [--rpm 5] [--dry-run]
   python s11_llm_label.py run --resume <run_id>                    # continue an interrupted run
   python s11_llm_label.py evaluate --run <run_id>                  # agreement with the human labels
+  python s11_llm_label.py export --prompt v2 --splits dev          # inputs for the Colab notebook
+  python s11_llm_label.py import --file labels/llm/colab/<outputs>.jsonl
 Outputs: labels/llm/prompts/<prompt>.txt, labels/llm/runs/<run_id>/{manifest.json, raw/*.json, labels.csv}.
 """
 import argparse
@@ -89,6 +94,91 @@ Return only the JSON object described by the output schema.
 === CODEBOOK V1 (frozen 2026-11-20) ===
 """
 
+# v2 (2026-11-23): same frozen codebook, new task text and schema. On the dev set, v1 with Gemma 4 12B rated almost
+# every spec implementation_extent = none, with the rationale "the body consists of SHALL statements and scenarios":
+# the model classified lines by their form, not with Rule 4 / 4a. v2 restates those rules (no new rules) and makes
+# the model quote the implementation lines and compute the shares before it rates the extents.
+SCHEMA_V2 = {
+    "type": "object",
+    "properties": {
+        "is_spec": {"type": "boolean"},
+        "implementation_lines": {"type": "array", "items": {"type": "string"}},
+        "body_lines_estimate": {"type": "integer"},
+        "implementation_lines_estimate": {"type": "integer"},
+        "requirement_lines_estimate": {"type": "integer"},
+        "implementation_share_percent": {"type": "integer"},
+        "requirement_share_percent": {"type": "integer"},
+        "implementation_dedicated_section": {"type": "boolean"},
+        "requirements_extent": {"type": "string", "enum": EXTENT},
+        "implementation_extent": {"type": "string", "enum": EXTENT},
+        "body_completeness": {"type": "string", "enum": COMPLETENESS},
+        "rationale": {"type": "string"},
+    },
+    "required": ["is_spec", "implementation_lines", "body_lines_estimate", "implementation_lines_estimate",
+                 "requirement_lines_estimate", "implementation_share_percent", "requirement_share_percent",
+                 "implementation_dedicated_section", "requirements_extent", "implementation_extent",
+                 "body_completeness", "rationale"],
+    "additionalProperties": False,
+}
+
+TASK_V2 = """You are a careful annotator for an empirical software engineering study. You will label one OpenSpec
+specification file at a time, following the codebook below exactly. The codebook is the only source of rules:
+do not add rules of your own. Apply Rule 1 (ignore Purpose): the Purpose section has already been removed from
+the text you see. HTML comments have been replaced by a marker line (Rule 4b): do not count them.
+
+Classify every line by what it says, never by its form. A line is not a requirement because it uses SHALL or
+MUST, because it is a WHEN, THEN or AND line of a scenario, or because it sits under a "### Requirement:" or
+"#### Scenario:" heading. Almost every OpenSpec spec is written as SHALL statements and scenarios, so "the body
+consists of SHALL statements and scenarios" is never, on its own, a reason to rate implementation_extent = none.
+Each line, including SHALL and THEN lines, gets the Rule 4 table and the Rule 4a black-box test: could a tester
+check this line without reading the code?
+
+Reminders of what the codebook already says (Rule 4 and Rule 4a; these are not new rules). A line is usually
+implementation when it:
+- says what the code does with an internal class, function, method, hook, module, interface or service (calls
+  it, registers it, injects it, stores something in its fields), rather than what a user or another system can
+  observe;
+- names source files, paths or directories, including test files;
+- names database tables or columns, internal fields, or describes how or where data is stored;
+- names a technology or library with no outside reason for it;
+- belongs to a code block that is not example input or output;
+- describes architecture, internal steps, wiring between components, plans, or coding conventions.
+A line stays a requirement when a tester could check it from outside, even if it names a class (Rule 4a).
+Endpoints, routes, CLI commands and flags, event names, UI text, request and response formats, and the public API
+that a library offers to its users are requirements.
+
+Procedure for each spec:
+1. Decide is_spec.
+2. Read the body line by line. In implementation_lines, quote every implementation line, shortened to at most
+   12 words. If there are more than 40, quote 40 representative ones. Leave the list empty only if no line of
+   the body is implementation.
+3. Count (or estimate, for long specs) the body lines with content, as defined in Rule 3. Then count the
+   implementation lines and the requirement lines. implementation_lines_estimate is at least the number of lines
+   you quoted, and a quoted code block counts with all its lines.
+4. implementation_share_percent = implementation lines / body lines x 100, rounded; the same for
+   requirement_share_percent.
+5. Note whether there is a dedicated implementation section (Rule 3).
+6. Rate requirements_extent and implementation_extent from the shares with the Rule 3 thresholds, then apply the
+   dedicated-section rule and the floor rule. The ratings must agree with your counts: none only if the count is
+   0; incidental if the share is under 10% (or there is a single line) and there is no dedicated section;
+   substantial if the share is 10-50% or there is a dedicated section; dominant if the share is over 50%.
+7. Rate body_completeness with Rule 2.
+8. In rationale, give 1-3 sentences naming the lines or sections that decided the two extents.
+
+Return only the JSON object described by the output schema.
+
+=== CODEBOOK V1 (frozen 2026-11-20) ===
+"""
+
+TASKS = {"v1": TASK_V1, "v2": TASK_V2}
+SCHEMAS = {"v1": SCHEMA, "v2": SCHEMA_V2}
+
+
+def schema_for(version):
+    if version not in SCHEMAS:
+        raise SystemExit(f"unknown prompt version {version}")
+    return SCHEMAS[version]
+
 
 # ----------------------------------------------------------------------------------------------- inputs
 
@@ -100,10 +190,9 @@ def codebook_text():
 
 
 def system_prompt(version):
-    tasks = {"v1": TASK_V1}
-    if version not in tasks:
+    if version not in TASKS:
         raise SystemExit(f"unknown prompt version {version}")
-    prompt = tasks[version] + codebook_text() + "\n"
+    prompt = TASKS[version] + codebook_text() + "\n"
     out = LLM / "prompts" / f"{version}.txt"
     out.parent.mkdir(parents=True, exist_ok=True)
     if out.exists() and out.read_text(encoding="utf-8") != prompt:
@@ -168,11 +257,11 @@ class Gemini:
                 "response_mime_type": "application/json", "response_json_schema": "SCHEMA (see s11)",
                 "thinking": "model default"}
 
-    def call(self, system, text):
+    def call(self, system, text, schema):
         """Normalized record, or raises RateLimited / TransientError."""
         cfg = self.types.GenerateContentConfig(
             system_instruction=system, temperature=0, seed=SEED, max_output_tokens=MAX_OUTPUT_TOKENS,
-            response_mime_type="application/json", response_json_schema=SCHEMA)
+            response_mime_type="application/json", response_json_schema=schema)
         try:
             resp = self.client.models.generate_content(model=self.model, contents=user_message(text), config=cfg)
         except self.errors.ClientError as e:
@@ -219,12 +308,12 @@ class Anthropic:
         return {"effort": self.effort, "thinking": "adaptive (model default)", "max_tokens": MAX_OUTPUT_TOKENS,
                 "temperature": "not settable", "fallbacks": "none"}
 
-    def call(self, system, text):
+    def call(self, system, text, schema):
         try:
             msg = self.client.messages.create(
                 model=self.model, max_tokens=MAX_OUTPUT_TOKENS,
                 system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
-                output_config={"effort": self.effort, "format": {"type": "json_schema", "schema": SCHEMA}},
+                output_config={"effort": self.effort, "format": {"type": "json_schema", "schema": schema}},
                 messages=[{"role": "user", "content": user_message(text)}])
         except self.anthropic.RateLimitError as e:
             raise RateLimited(str(e))
@@ -290,7 +379,8 @@ def write_labels(run_dir):
     for p in sorted((run_dir / "raw").glob("*.json")):
         rec = json.loads(p.read_text())
         lab, status = parse(rec)
-        rows.append({"item_id": p.stem, "status": status, "model_version": rec.get("model_version"), **(lab or {})})
+        lab = {k: json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else v for k, v in (lab or {}).items()}
+        rows.append({"item_id": p.stem, "status": status, "model_version": rec.get("model_version"), **lab})
     df = pd.DataFrame(rows)
     df.to_csv(run_dir / "labels.csv", index=False)
     return df
@@ -339,14 +429,18 @@ def run(args):
             time.sleep(max(0.0, last + gap - time.time()))
             last = time.time()
             try:
-                rec = prov.call(system, texts[item])
+                rec = prov.call(system, texts[item], schema_for(args.prompt))
                 break
             except FatalError as e:
                 write_labels(run_dir)
                 raise SystemExit(f"\nstopped at {item}: {str(e)[:400]}")
             except (RateLimited, TransientError) as e:
+                if isinstance(e, RateLimited) and "PerDay" in str(e):   # daily quota: no point waiting
+                    write_labels(run_dir)
+                    raise SystemExit(f"\nstopped at {item}: daily quota exhausted ({str(e)[:600]}). "
+                                     f"Continue later with: python s11_llm_label.py run --resume {run_dir.name}")
                 wait = min(60 * 2 ** attempt, 900)
-                print(f"\n{item}: {type(e).__name__}, waiting {wait}s ({e.__str__()[:160]})", file=sys.stderr)
+                print(f"\n{item}: {type(e).__name__}, waiting {wait}s ({e.__str__()[:400]})", file=sys.stderr)
                 time.sleep(wait)
         else:
             write_labels(run_dir)
@@ -376,7 +470,7 @@ def export(args):
     with out.open("w", encoding="utf-8") as f:
         f.write(json.dumps({"kind": "header", "prompt": args.prompt,
                             "prompt_sha256": hashlib.sha256(system.encode()).hexdigest(), "system": system,
-                            "schema": SCHEMA, "seed": SEED, "max_output_tokens": MAX_OUTPUT_TOKENS,
+                            "schema": schema_for(args.prompt), "seed": SEED, "max_output_tokens": MAX_OUTPUT_TOKENS,
                             "exported_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}) + "\n")
         for split in args.splits:
             for item, text in sorted(items(split).items()):
@@ -409,12 +503,14 @@ def import_outputs(args):
     if hashlib.sha256(system.encode()).hexdigest() != h["prompt_sha256"]:
         raise SystemExit("prompt in the outputs differs from the local prompt file: re-export and re-run")
     model = h["model"]
+    think = (h.get("options") or {}).get("think", False)
+    think_tag = "" if think is False else ("_think" if think is True else f"_think-{think}")
     stamp = h["started_utc"].replace("-", "").replace(":", "").split("+")[0].split(".")[0] + "Z"
     for split in SPLIT_ORDER:
         recs = {i: r for i, r in outs.items() if r["split"] == split}
         if not recs:
             continue
-        run_id = f"{split}_{h['prompt']}_{h['runtime']}_{re.sub(r'[^A-Za-z0-9.-]', '-', model)}_{stamp}"
+        run_id = f"{split}_{h['prompt']}_{h['runtime']}_{re.sub(r'[^A-Za-z0-9.-]', '-', model)}{think_tag}_{stamp}"
         run_dir = LLM / "runs" / run_id
         (run_dir / "raw").mkdir(parents=True, exist_ok=True)
         expected = sorted(items(split)) if split != "rest" or args.check_rest else sorted(recs)
@@ -425,7 +521,8 @@ def import_outputs(args):
                     "imported_from": path.name, "sessions": len(headers)}
         (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=1))
         for i, r in recs.items():
-            rec = {k: r.get(k) for k in ("status", "text", "finish_reason", "usage", "called_utc", "error", "raw")}
+            rec = {k: r.get(k) for k in ("status", "text", "thinking", "finish_reason", "usage", "called_utc",
+                                         "error", "raw")}
             rec.update({"item_id": i, "model_version": f"{model}@{(h.get('model_digest') or '')[:12]}"})
             (run_dir / "raw" / f"{i}.json").write_text(json.dumps(rec, indent=1))
         df = write_labels(run_dir)

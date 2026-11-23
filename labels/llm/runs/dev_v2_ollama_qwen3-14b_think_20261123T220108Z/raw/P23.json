@@ -1,0 +1,31 @@
+{
+ "status": "ok",
+ "text": "{\"is_spec\": true, \"implementation_lines\": [], \"body_lines_estimate\": 54, \"implementation_lines_estimate\": 0, \"requirement_lines_estimate\": 54, \"implementation_share_percent\": 0, \"requirement_share_percent\": 100, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"complete\", \"rationale\": \"All lines are requirements (SHALL statements, scenarios, and test suite descriptions). No implementation lines (no internal classes, files, or architecture). Body is complete with all requirements having bodies and scenarios.\"}",
+ "thinking": "Okay, let's start by checking if this is a spec. The file has a title and sections like \"Requirements\" with various requirement and scenario headings. So, is_spec is definitely true.\n\nNext, I need to go through each line in the body and classify them as either implementation or requirement. Let's look at the first requirement: \"mock-data.ts defaults reflect new disabled-by-default semantics\". The line says that the test fixture helpers should use a specific default. The actual line is a SHALL statement, which is a requirement. The scenarios under it have WHEN and THEN clauses, which are also requirements. So those lines are requirements.\n\nLooking at the next requirement about updating Playwright tests. The line mentions specific test files (V-12, V-24, V-25 in mcp-tools.spec.ts). But the content here is about what the tests should do, like updating to reflect null semantics. The scenarios here also describe expected behaviors, like checkboxes being unchecked. These are requirements because they describe observable outcomes.\n\nThen there's the requirement about a new Playwright suite (B). The scenarios here are about verifying the default state of checkboxes. Again, these are requirements as they describe what should be tested and the expected outcomes.\n\nThe next requirement about two edit buttons in task chat context. The scenarios mention buttons being visible and specific RPC calls when buttons are clicked. The RPC calls like mcp.getConfig are part of the API, which is a requirement because they are observable from outside.\n\nThe requirement about session chat hiding the project edit button. The scenarios here check the presence or absence of buttons and the behavior when clicked. These are also requirements.\n\nNow, looking for any implementation lines. The only possible candidate might be mentions of files like \"mock-data.ts\" or specific test files. However, according to Rule 4a, even if a line names a file, if a tester can check it without reading the code, it's a requirement. For example, \"Tests V-12, V-24, and V-25 in mcp-tools.spec.ts\" refers to specific tests, but the requirement is about their behavior, not the internal structure of the files. So these are still requirements.\n\nI don't see any lines that describe internal classes, functions, or modules. All the lines are about observable behaviors, endpoints, or scenarios. Therefore, there are no implementation lines in this spec.\n\nNow, checking for a dedicated implementation section. The spec doesn't have any sections outside the standard OpenSpec structure (like ## Data Model or ## Architecture). All content is under the Requirements and Scenarios headings. So, no dedicated implementation section exists.\n\nFor body completeness, every requirement has a body with SHALL statements and scenarios. Each requirement has at least one scenario. So body_completeness is complete.\n\nCalculating the shares: since there are no implementation lines, implementation_share_percent is 0%, so implementation_extent is none. Requirement_share_percent is 100%, so requirements_extent is dominant.\n\nThe note should mention that there are no implementation lines and that all content is requirements.\n",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 3474,
+  "eval_count": 767,
+  "total_duration": 32017593984,
+  "load_duration": 1158443,
+  "prompt_eval_duration": 697861000,
+  "eval_duration": 31294300000
+ },
+ "called_utc": "2026-11-23T22:15:04+00:00",
+ "error": null,
+ "raw": {
+  "model": "qwen3:14b",
+  "created_at": "2026-11-23T22:15:04.279551317Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 32017593984,
+  "load_duration": 1158443,
+  "prompt_eval_count": 3474,
+  "prompt_eval_cached_count": 2465,
+  "prompt_eval_duration": 697861000,
+  "eval_count": 767,
+  "eval_duration": 31294300000
+ },
+ "item_id": "P23",
+ "model_version": "qwen3:14b@bdbd181c33f2"
+}

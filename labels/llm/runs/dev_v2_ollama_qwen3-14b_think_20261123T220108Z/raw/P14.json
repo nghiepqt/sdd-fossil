@@ -1,0 +1,31 @@
+{
+ "status": "ok",
+ "text": "{\"is_spec\": true, \"implementation_lines\": [], \"body_lines_estimate\": 40, \"implementation_lines_estimate\": 0, \"requirement_lines_estimate\": 40, \"implementation_share_percent\": 0, \"requirement_share_percent\": 100, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"complete\", \"rationale\": \"All lines describe observable behavior (e.g., 'display real-time execution progress', 'show checkmark for pass') and UI elements (e.g., 'collapsible <details> section') that testers could verify without code inspection. No implementation details (internal classes, code structure) are mentioned.\"}",
+ "thinking": "Okay, let's start by checking if this is a spec. The file has a title and sections like \"MODIFIED Requirements\" and \"Requirements\" with scenarios, so yes, it's a spec. So is_spec is true.\n\nNext, I need to go through each line in the body and classify them as either requirement or implementation. Let's look at the content.\n\nThe first part under \"MODIFIED Requirements\" has a requirement about the execution section displaying real-time progress. The scenarios here mention things like displaying execution data, matrix columns, smoke column with links, etc. These seem like requirements because they describe what the report should display, which is observable from outside. For example, \"display each change with: name, status (color-coded), elapsed time...\" \u2013 these are user-facing features.\n\nLooking at the scenarios, they use WHEN and THEN, which are typical in requirements. The THEN parts talk about displaying specific data, which a tester could check without looking at the code. Even though some lines mention files like `orchestration-state.json` or `loop-state.json`, those are inputs to the system, not internal implementation details. The links to directories are part of the output structure, so they're requirements.\n\nIn the \"Requirements\" section, the screenshot gallery is another requirement. The scenarios here describe how the gallery should be rendered, group by change name, display images, etc. Again, these are observable outcomes. The mention of `<details>` sections and image thumbnails are part of the UI, which is a requirement.\n\nNow, checking for implementation lines. Are there any lines that describe internal classes, functions, or code structure? The text doesn't mention any internal code, modules, or specific technologies. It talks about files like `orchestration-state.json` but those are data sources, not implementation details. The use of HTML elements like `<details>` is part of the UI specification, which is a requirement.\n\nSo, all the lines here are requirements. There are no implementation lines. The body consists of SHALL statements and scenarios, which are all requirements. The sections don't have any dedicated implementation sections as per Rule 3. The only sections are the requirements and scenarios.\n\nNow, body completeness: each requirement has a body with scenarios. There are multiple scenarios under each requirement, so it's complete. No requirement is title-only. So body_completeness is complete.\n\nFor the extents: since there are no implementation lines, implementation_share_percent is 0, so implementation_extent is none. All lines are requirements, so requirements_share_percent is 100%, making requirements_extent dominant.\n\nNo dedicated implementation sections, so the floor rule doesn't apply here. The rationale would note that all lines are requirements with no implementation details mentioned.\n",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 3325,
+  "eval_count": 714,
+  "total_duration": 29633979409,
+  "load_duration": 1174720,
+  "prompt_eval_duration": 595679000,
+  "eval_duration": 29013775000
+ },
+ "called_utc": "2026-11-23T22:07:59+00:00",
+ "error": null,
+ "raw": {
+  "model": "qwen3:14b",
+  "created_at": "2026-11-23T22:07:59.985404776Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 29633979409,
+  "load_duration": 1174720,
+  "prompt_eval_count": 3325,
+  "prompt_eval_cached_count": 2465,
+  "prompt_eval_duration": 595679000,
+  "eval_count": 714,
+  "eval_duration": 29013775000
+ },
+ "item_id": "P14",
+ "model_version": "qwen3:14b@bdbd181c33f2"
+}

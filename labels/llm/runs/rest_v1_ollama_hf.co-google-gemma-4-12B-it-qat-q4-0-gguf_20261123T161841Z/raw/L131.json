@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 115,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"none\",\n  \"implementation_lines_estimate\": 0,\n  \"is_spec\": true,\n  \"rationale\": \"The entire body consists of requirements (SHALL/MUST statements, scenarios, and examples of expected behavior). There are no implementation details like data models, architecture, or internal code logic.\",\n  \"requirement_lines_estimate\": 115,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 4154,
+  "eval_count": 144,
+  "total_duration": 11655032732,
+  "load_duration": 1573054,
+  "prompt_eval_duration": 3876992000,
+  "eval_duration": 7726349000
+ },
+ "called_utc": "2026-11-23T17:16:31+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T17:16:31.693193994Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 11655032732,
+  "load_duration": 1573054,
+  "prompt_eval_count": 4154,
+  "prompt_eval_cached_count": 2008,
+  "prompt_eval_duration": 3876992000,
+  "eval_count": 144,
+  "eval_duration": 7726349000
+ },
+ "item_id": "L131",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 180,\n  \"implementation_dedicated_section\": true,\n  \"implementation_extent\": \"substantial\",\n  \"implementation_lines_estimate\": 100,\n  \"is_spec\": true,\n  \"rationale\": \"The spec contains a significant amount of implementation detail including a full directory tree, build commands, and technical stack choices. The 'Structure des Dossiers' and 'Syst\u00e8me de Build' sections qualify as dedicated implementation sections.\",\n  \"requirement_lines_estimate\": 40,\n  \"requirements_extent\": \"substantial\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 4717,
+  "eval_count": 153,
+  "total_duration": 13260132760,
+  "load_duration": 1832434,
+  "prompt_eval_duration": 4702147000,
+  "eval_duration": 8486682000
+ },
+ "called_utc": "2026-11-23T17:49:43+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T17:49:43.972835939Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 13260132760,
+  "load_duration": 1832434,
+  "prompt_eval_count": 4717,
+  "prompt_eval_cached_count": 2008,
+  "prompt_eval_duration": 4702147000,
+  "eval_count": 153,
+  "eval_duration": 8486682000
+ },
+ "item_id": "L357",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

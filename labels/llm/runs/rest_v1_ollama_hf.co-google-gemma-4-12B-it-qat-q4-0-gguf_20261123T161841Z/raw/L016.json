@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 45,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"incidental\",\n  \"implementation_lines_estimate\": 3,\n  \"is_spec\": true,\n  \"rationale\": \"The spec consists almost entirely of requirements (SHALL statements and scenarios). The few implementation details (naming a specific service method and an exception type) represent a very small fraction of the total body.\",\n  \"requirement_lines_estimate\": 42,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 2719,
+  "eval_count": 145,
+  "total_duration": 9257969446,
+  "load_duration": 1434451,
+  "prompt_eval_duration": 1625181000,
+  "eval_duration": 7573270000
+ },
+ "called_utc": "2026-11-23T16:58:11+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T16:58:11.25748423Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 9257969446,
+  "load_duration": 1434451,
+  "prompt_eval_count": 2719,
+  "prompt_eval_cached_count": 2009,
+  "prompt_eval_duration": 1625181000,
+  "eval_count": 145,
+  "eval_duration": 7573270000
+ },
+ "item_id": "L016",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

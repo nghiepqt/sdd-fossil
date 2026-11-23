@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 350,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"substantial\",\n  \"implementation_lines_estimate\": 140,\n  \"is_spec\": true,\n  \"rationale\": \"The spec is complete as every requirement has a body and at least one scenario. Implementation extent is substantial because the 'Architecture Patterns' section describes internal classes, interfaces, and factory patterns which are non-observable internal designs.\",\n  \"requirement_lines_estimate\": 180,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 6535,
+  "eval_count": 154,
+  "total_duration": 16390773807,
+  "load_duration": 2959442,
+  "prompt_eval_duration": 7669024000,
+  "eval_duration": 8199231000
+ },
+ "called_utc": "2026-11-23T18:30:22+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T18:30:22.213357585Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 16390773807,
+  "load_duration": 2959442,
+  "prompt_eval_count": 6535,
+  "prompt_eval_cached_count": 1995,
+  "prompt_eval_duration": 7669024000,
+  "eval_count": 154,
+  "eval_duration": 8199231000
+ },
+ "item_id": "L470",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

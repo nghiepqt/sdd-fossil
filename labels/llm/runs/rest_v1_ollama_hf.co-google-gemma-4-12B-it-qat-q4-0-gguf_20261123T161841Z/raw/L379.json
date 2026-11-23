@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 45,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"none\",\n  \"implementation_lines_estimate\": 0,\n  \"is_spec\": true,\n  \"rationale\": \"The spec consists entirely of requirements (SHALL statements and scenarios) and a migration note. There are no implementation details like database schemas or architecture diagrams.\",\n  \"requirement_lines_estimate\": 45,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 2823,
+  "eval_count": 135,
+  "total_duration": 9119234725,
+  "load_duration": 1567390,
+  "prompt_eval_duration": 1820300000,
+  "eval_duration": 7251461000
+ },
+ "called_utc": "2026-11-23T17:53:00+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T17:53:00.656798431Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 9119234725,
+  "load_duration": 1567390,
+  "prompt_eval_count": 2823,
+  "prompt_eval_cached_count": 2008,
+  "prompt_eval_duration": 1820300000,
+  "eval_count": 135,
+  "eval_duration": 7251461000
+ },
+ "item_id": "L379",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}

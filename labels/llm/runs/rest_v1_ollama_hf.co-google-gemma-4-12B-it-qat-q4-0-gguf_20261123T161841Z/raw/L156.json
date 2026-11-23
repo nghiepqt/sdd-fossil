@@ -1,0 +1,30 @@
+{
+ "status": "ok",
+ "text": "{\n  \"body_completeness\": \"complete\",\n  \"body_lines_estimate\": 115,\n  \"implementation_dedicated_section\": false,\n  \"implementation_extent\": \"none\",\n  \"implementation_lines_estimate\": 0,\n  \"is_spec\": true,\n  \"rationale\": \"The entire body consists of requirements (SHALL/MUST statements) and scenarios (WHEN/THEN). There are no implementation details like file paths, database schemas, or internal logic descriptions that aren't part of the observable contract.\",\n  \"requirement_lines_estimate\": 115,\n  \"requirements_extent\": \"dominant\"\n}",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_eval_count": 4035,
+  "eval_count": 154,
+  "total_duration": 12164719380,
+  "load_duration": 1842124,
+  "prompt_eval_duration": 3713349000,
+  "eval_duration": 8407654000
+ },
+ "called_utc": "2026-11-23T17:20:24+00:00",
+ "error": null,
+ "raw": {
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "created_at": "2026-11-23T17:20:24.252682516Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 12164719380,
+  "load_duration": 1842124,
+  "prompt_eval_count": 4035,
+  "prompt_eval_cached_count": 2006,
+  "prompt_eval_duration": 3713349000,
+  "eval_count": 154,
+  "eval_duration": 8407654000
+ },
+ "item_id": "L156",
+ "model_version": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf@f6dc48d5e89e"
+}
