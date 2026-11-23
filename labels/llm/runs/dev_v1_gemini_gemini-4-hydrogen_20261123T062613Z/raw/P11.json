@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 16,\n  \"requirement_lines_estimate\": 16,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 16 non-heading body lines across the five requirements and their WHEN/THEN scenarios specify externally observable API rate-limiting behavior (HTTP 429, Retry-After header, client IP partitioning, forwarded headers, and operator configuration), making requirements dominant. No lines mention internal code, files, libraries, or architecture, so implementation extent is none.\"\n}",
+       "thought_signature": "Eo8eCoweAWkUfRM-M6wiNxl52_IFK44RcfRWx4xoiwxWTIvNzM6c_MtoFi2qHuU_cEZz3GXnB8-1ujpMY952UmsJ79w7xBcAG3jV6nrlxGAW-v7MjMQNSYZ-GCHl8jQ4aSNxLr6a0T6yxryYCKXgqf6Vfttq-YCt9wkCsXdwkphlF22hZsy5NEyzViwVscUteuzKbyquuNL4BErU6FFstmI9G1K0m-Pez9ATM8xsfmlN0hCzVfqMlzh2YRBKg38ZWDhSmG3up_9VPveKN1UBqgmp5VtAvfHLx9Ncu9puKRWJlVBKHeY9dkgXdiznscdcR2_WsVRyseVKnZOfsifn7p0o91HZfAljQdJliLtnwZx3thBlZhgS6M0LJ3fssKQ2oHFXR0m56TN97Mp3gFjMvF9GyIGFqMB5OCeeJXcB3_rD1V7s8OZY6wwi-HibnFd0bYU5Qi5sfXkT7KX4PqO4I-Lf1FBBfa_mB4s65JU_1dVEHuo9cB_OzYAIXSukGSzmUWpui1_XRv3Z9K0W7OSxizM7niZcVhEi0amJtA_qAr7zACs-ZUrO7w1Zak3nV9fwkuqaArg5xQnxSRQmaq417Wjj0qGHpL7tjB6DZn52o-qRc83lo3zRWxyuBy9C1eswxkoC2AsKozn9JtK3aICssMJV1_eTkK8exTlRF_ljxk38GFE2ZWjU62pGBBkgU1J6xD9TN-5Kv_ko7k8Byp0Q2Uiw9eE-E_rg2L5jug_cgJAQYzi41N0LEY2L31DumRbA8jSwu81dtnveolpDnRJwVQQZqe0G8Dsy1DLHbVc6WeTxkUL6oyip5-8vzLi1_MU7n_AtboJjdOHKAjsYBWHnBe-KiwuE6bl4aNKe3kQDS6u6vNZzAc_ixihkZzv4uzxw0gODfhvQyPKkgpFx8IvpqmOJvfn0AQJZZ5UkDaZITLieaNnbCXci6y0wQX8PmupFSFTZFljOYhSfjHf7ETs_zpIUgMWD1XwnCmtwf_upeJZmo6ndSYhGtO4YmEs1-_PsW4P8q-K5VasEqPzgIesQqVaeFq9A6RPbMHdMT9x4RpG-CfrKlEScA8FtpyH7NldsL0KRnnAXwtoQ0Zo8NBhlptsyMDFzwSnGaZA4O-EcoJ4BO9wSwVjNw1FUOCmQsTS51cEw1Yky-P-RvpsqWYaqBfU-eO0itVxOXRL5cCoakxDc6vqFBNITtbaVoF3euuiFf6ujptbo8fFggM7_ED5kEwHnWkOjDKnBW66PBZmwP_ySNnfincrziJdF0OR24YU2Wr0NY8ALBuxVg3zIrisGIgOj49AaEI7dDMgDuGDDXfPAfdumYg_MCmDFzr-d5GuowW-BpueKpUiCWciRfwIIBQma8xFgF9GIAc2h55m0RYyGrtKuqTRvQ-ExHD6tjZlXR6iIzV8H9lvSk7rH76YHLL_YimXm5NUzn5gElYdJ1lPCvyOUokpTch7gKW57OFd84I8Q1KyIts0Y_Ay-FohVw4S0r1OlxSl7DlsZZJKAb28ImvGIg-1Qtvn6d7OA2joU6UVOWlpkS8uxjsGTrLBVtJWvxm97UcPZlzSME0NkykWrS_C4iqntS19mMv6qN3L26ni6_b3QylVU814Wh6GP0Q2UJDeF7zhdVF4WJvdyY1L3L3-Rdbk4ox4hTF7ozFSl7gIcns-b42gLkvmvnuqzfjXN7QJwLnOP8c7J-TjLG1eKuWad9su1sdYkWEp5y7Pg_XxIrDQ_HFDzlXOSI6GrVD5CkTG1fpTHed9VeWhx8dM7_2znDbPNQ1p4lNfXS1x1hzIQ_EqI5OV0WvykV6L6NfEa0sKMvRuhL9a9qpe1Hels3cAoQXwycZKxsLY-65zJbcM691oNclyUbJkYseWTtRtI3RlVa2aVnCLKAnyse36NiU08btDiykGtnsis23-BrPkVRULy3Lt7_nNuKS2kwB66uvlsIvIJM8die0bmNynPONXVsbOujfDsyFNtloQJD1dbB-BUfWzB_lZ8CiKEqoZCOaMLvxiIIpLCUTJ1SWIvbOGleDJtYgYo_L3YzUzXuiIqAynuHo8ll6ioQBQh7v8EEGM9TkemUxDhxyjG-NvwwOctCEK0wOybKXP81O_Ta4pp_-qIFu0cwZPNYgudzSKFMzmLiogQQbKrh-7IHyB8JvWuJeom_VpPKQKrw_uGPYg1fn8_bxB7TAL5ERZ4r5UWPnL923un3SdmurshExaVA369RSUMTHwiJH2_HKemPwxCjC5xgeTvkYjN5_RAx-lKG_CrtIodeqXgxva_kXlkJnhDcZ1fDhCT59xoPGkQwPL3KSp4CK4oC_tGcVgLJZTeSE1LW0stexpf5Qn6QUaVGs0riz8915ihF55wpFIktW7wHPQSRDk1B7BOVevJvN7tQfEcx2l01cgNALyatNWtekinYVikKRpdhu6PWYgj2QscyzYtbqTlA5YxI_b1wqngd5j3tKIDIvcKEH5-RKPr-8LF_MORqfIRN0UcSbJDtzbtd_juwk7FNn2OYzZi-FotennLwvQiuPsvSPTb9KIy2MN_61XmsptPVy0-h2mt96KVMtOTCN65kvnCOXXkmtWdB9ijyzAU-N3FsHBtbgSKtgqzABiG9LkWBQ7PwU7Dtmiavi2G_FUYClZKaZ-Kynqi2bjLhLLTB4oYMF3meBb3VDH4wbzSm7gYwBgte02x9BFrsLgosfQVV8drD7YU1bYbaRP9EnR8nLaBDR8jVjezNXPdRhqLZ4gRDjOKWievWhtFDzyAtj10nd_ShLbcBxyxzV0-wlILKHBhxbbBNZwrzdFu7r22CDFfmsOHi-QSI3w-SdvRoCYhlELybFk9bVgZYxnVZ_l4OC7WtSssjIN605cmF6O2BNfTT8eN25Q3BfOeI58lH8Wd_mVIyfXJUiPyF0eNAnXM7dY8a7ZFpf85UIqK5AdbW1DMxp0NIKHKiZc1uNrZAKr72wh7xjsoQ9uWMx9xkNTebsbSZH7K7L-Y7JjxD-s3HF1AC3xEbMpx3AsHyswrY84UhJQEunV3Aq3EhI-B2ccYmPRJZS9R3Ky29CnkQBlToR8KKNe02OzsdrLtnYZe-jX_I7-SvycLd0Z2XuSefq7bhBZC4NJykM0EDudSci-cMIHOg_WHNbsyaouXZt2kbctLhZV7b2hjWnmPLknbWlhotXzIwV1668X6J31GjxI7dRPk5Ca35nE3H98cbBxZViWMvl-plx13dBVS2d6ViJBWVa0rAEz755Ie8rD3odS65Nd0l6_c5HfviBTA2KeWrx3k8WuzrQU5FNBZ3Kuu-_-I_Q7dkEoOTqaqtkTHz7z3E4XBeFRZfqHS3u4EHcOX0DSNVzLvKkg4pZhDkSPNYGH0lswNbgqhskTuCgHJmkU8aeCpK57wXqvOMDcn5VHc_zLg4v_xqSzI1o4F8aJCDsw1Sh4aRzp1WYhbnYAfWmgyEDhW-LiBRa6XsFMunBFaLSYS-nQwLx3F5a1bujbsRDdcxzW19V8CjYJRLdr8Gj68yk5Fx-1rMfO9q9tCT-q2SzZexBkvwBbsqbV7To7RrAf6ehfLrPgwWUODL_MKPT2l9kIgf0-NywR-AESI6bcz_3Y32Wk_05u_kkMK4Mm-8Ii7gjjjcqsri8eAc4R9WT4s1xtXM0niNwIZfw86RyYE_zFPabgSBWNV5-Is3xSWDVzRpDaC703bH7I7Yi9Tp8vP0Yip9iVoEm5WyZKSsql4OXOQpULTuvoK-dP8ZL7qAl7ygGZ9XUTLQbzzvnrYjbwxCqKEjMS7F0iN7KDyszO5OvIh9yt0l20yynaZ4m2xyxE6Hp8SWS99KtfKWgdRBcmPfN04h7q3OlwM7U8jVUjXtdoPTUFl7aLUDtPYrMuXDYsIHW9KA-RpYIQhkql70Wb_dkJGbsUzFSJelaat8Mg1OnN2TSi0W0wtQTvXKS-GDmmuQ9G762dp28jpXHqTOmjII4NcQr0o9qwRZhdsB4B1BgADZrOs5kAY2SEXT21v_nY8bRp84jb--De_ugqxcWrKnx-zpdl0QTnavxgQqcZGjjX32D0Ju8PU6_D9BMkhrbhyg-l3hqq15moL6_5EZ3hTH2aPgGaDa2qcSNWRCZc7i9pmH-nmI5W8o8At6KeLPzSlIoNlC0ZrllcyZcCW_o-4GO7V-YXa5klCGVo108zJz3HrbXkEpmPte1k8PBCccdG4fEyVoPiuf9-RZn-bP3BvXCZ0AKm-suUhqWujiikTUNm5X9RHUvo5dbxBoXyj3huxqO53cj9lbkbFrBB3PQAg3mX610u6z6E6D9EFG56IixjgaapBkSu1cEXbVCJJpxWEQ4xBh5SN0TuGRAx5NXMfOI-zvoj8Ks-3X-fL9lm0PBB9j7tTVPchrUIvQess8_cG6qo615uzaTagSZvCNiya91ksnn4vQd6KoyJkFQmSK-IjHezITJ8zFxs3Eg2bNnej-i8xUiFKihUlqgW0j1uXx3VbrS1WVMrS_toQml90lewFVM8G8UdMOn_KQ5Xajyi4_5AMX1TXKK_YNwfB6W_IwShTu1FFlNWWsfTnfIqs-SUapmo0FHNILiilqUcPqHEY2Q-VYjjM-AwYDM1D1phHkEpq0BaqM_hnj1dZawFLoiy98ZGJlYpIBfZgypZpBZra6vzb7v-m67q6io7rvjMpMaV3-wlPRM4s6GjZQyDBnIUv9Uf1mltU3I-X4TALXLf12ACgeGv-gQutUvvZOt7YFi4sW5cy6QlCJBuQYdezQ92Ms5j9ogOQJi74LDh-NJ-KJMVqDk517G0BLwHE60VqwpnH0hCwTmcCz5mPVoZAaqSCJdsARYSrrjiLQ8aNwzziRj3pyNzQZXHtqerDbyUWIJNMuf09gH6V2j2yBiQKmSk6a5cNuJRb33NzxkaZrlBaH03LAd46Mg9BH7yt3SRg_T51IAEpqzqjBjaWCeoFiMpmGV9SfhC4gviyr_NBeZ2otqrv0aUOuf8iy7xlNkWc8Z6MxSxADg1zeZxhVYoEw8_qVu35_YNxJyOLorp97MtvKHJLmn6NRh_XJYyicPwFLNWDv3J3oeqG1amndHUmjUfziY09mdjv1pJyqZUwmuB6N6twp184H-w8zzvC9Fgi3rBvPT_oGEIEjy_lWB2HKZc29KS1LG1c-r_v"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "X90Da5LGN7WwytMPnd3nwQM",
+  "usage_metadata": {
+   "candidates_token_count": 187,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 187
+    }
+   ],
+   "prompt_token_count": 2905,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 2905
+    }
+   ],
+   "thoughts_token_count": 897,
+   "total_token_count": 3989
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 16,
+   "requirement_lines_estimate": 16,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 16 non-heading body lines across the five requirements and their WHEN/THEN scenarios specify externally observable API rate-limiting behavior (HTTP 429, Retry-After header, client IP partitioning, forwarded headers, and operator configuration), making requirements dominant. No lines mention internal code, files, libraries, or architecture, so implementation extent is none."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 187,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 187
+   }
+  ],
+  "prompt_token_count": 2905,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2905
+   }
+  ],
+  "thoughts_token_count": 897,
+  "total_token_count": 3989
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 16,\n  \"requirement_lines_estimate\": 16,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 16 non-heading body lines across the five requirements and their WHEN/THEN scenarios specify externally observable API rate-limiting behavior (HTTP 429, Retry-After header, client IP partitioning, forwarded headers, and operator configuration), making requirements dominant. No lines mention internal code, files, libraries, or architecture, so implementation extent is none.\"\n}",
+ "status": "ok",
+ "item_id": "P11",
+ "called_utc": "2026-11-23T06:29:56+00:00"
+}

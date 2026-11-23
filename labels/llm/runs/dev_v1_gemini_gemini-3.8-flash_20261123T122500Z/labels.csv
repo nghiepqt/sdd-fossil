@@ -1,0 +1,2 @@
+item_id,status,model_version,is_spec,body_lines_estimate,requirement_lines_estimate,implementation_lines_estimate,implementation_dedicated_section,requirements_extent,implementation_extent,body_completeness,rationale
+P01,ok,gemini-3.8-flash,True,20,20,0,False,dominant,none,complete,The body consists entirely of black-box UI interaction and user workflow requirements with no internal implementation details or dedicated implementation sections.

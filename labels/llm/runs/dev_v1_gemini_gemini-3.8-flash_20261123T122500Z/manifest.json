@@ -1,0 +1,42 @@
+{
+ "run_id": "dev_v1_gemini_gemini-3.8-flash_20261123T122500Z",
+ "split": "dev",
+ "prompt": "v1",
+ "prompt_sha256": "e620299412ebd80b2145c2ec56fb445b91ded0ba0383eed951ca67b01060389e",
+ "provider": "gemini",
+ "model": "gemini-3.8-flash",
+ "started_utc": "20261123T122500Z",
+ "n_items": 20,
+ "items": [
+  "P01",
+  "P03",
+  "P04",
+  "P06",
+  "P09",
+  "P10",
+  "P11",
+  "P12",
+  "P14",
+  "P15",
+  "P17",
+  "P18",
+  "P19",
+  "P20",
+  "P22",
+  "P23",
+  "P27",
+  "P28",
+  "P29",
+  "P30"
+ ],
+ "approx_input_tokens": 78189,
+ "settings": {
+  "temperature": 0,
+  "seed": 20261123,
+  "max_output_tokens": 16000,
+  "response_mime_type": "application/json",
+  "response_json_schema": "SCHEMA (see s11)",
+  "thinking": "model default"
+ },
+ "sdk": "google-genai 3.6.1"
+}

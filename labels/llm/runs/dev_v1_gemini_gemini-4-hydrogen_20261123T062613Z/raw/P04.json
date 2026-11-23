@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\"is_spec\": true, \"body_lines_estimate\": 15, \"requirement_lines_estimate\": 15, \"implementation_lines_estimate\": 0, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"complete\", \"rationale\": \"All 15 content lines under Requirement: Serve Frontend SPA and its four Scenarios specify externally observable HTTP routes, redirects, status codes, and response behaviors, making requirements dominant and implementation none. There are no dedicated implementation sections.\"}",
+       "thought_signature": "EsguCsUuAWkUfRN859b8RCGsikc3SGBv54lrFytmNypdwIrW7Suk3F_l6f_mOecpdCl4K6UC5UjONgQ-VhUfn-Q8weZEa-OJpDBTCI02oskRWYdnJz4QKgjVE19-Mo3fF_Qh_BR7JDxmidbuzgHiSl0i6bO6_CghXGpDoGJUlfAFLFpHZ_Fpig5hzNJp3qTo-2UaZL8jXLniK6MUaGi8b54zjjZl57PXmDk3MM6MuQ5p4ZmN4IhmUXl0zm_zIamY-jPtNpZJIlB9lDJnyeLPtsHPstQNLr5RFYO2uxrD9o5pVEZho2Lc2-4mTQ4YLgSyYxS5AQps7V0UYUU_g4DBNbFmfFE87iXOdegsLHEg8jfZLTI3VrRKFn5E_Hqgd9ketXc3wZ_iUASq8JCVHGLcbZdpNFDiegptr2q9h2ZD1zlmaMGspMz1kEgd1PhnwuXvS54gt0UQKIruNQ1FoT3WzIIDmxZA3mV1vfyII0pR1RBpp7XWO717YqIFofVbd1t1LuZw2Q0bHh5jHzbnC_fPUMv9qMpPgMGfuXh6JbeH6xwLNxmV9fE6AEOP58j908naFrTspEvw7jzZ11TJC9sWQfkxh3R7GCM11s5vZtafoRCURbbP8A4T_iTX-YUy8XyBE7cyaSAak6V6sgpV8XeCbLAH9_FhG7Pfo6yZUWyFzGFxS1JYMT-ualg9uljFXG4THtwU-WHDTC48X8dx4VBltMeH_epNIZ7sPu5Z9eIAfcnZt_sX_xkNt2jg_8ZWJG7l2481Vz1tC8C6L7Ow6iW1vVKlJKYeGGZLmkqWO-CiPxG669jBhTqT7d_ZVHgsj4Jw05iXdVGGVVm4bcXQH9uIPoe_OqY5gq7M3I9FX6uY5VyMYnMQl8hXMX1TZET2xcZIx4OPAzDKhP4yAK6me9rqiCuGmvFYfbA9DgfaIQ6tmA-OE_JlmsLvv9yNdQycTMRVg5e3d9Aqo6-B4iWMm_I4ibdVQh5L-cIReBgXID8ihR7mi2abXw-0TIvpW5h7cagk4zh4inGzoJ40fDr6RB4iptjQ8Bq7ka1VcCouqyTjQYiz20WKVdke1zxFdxVRNF23AdrNQDsDeAdHJRnR9xwL1cDtCfz8EDeNbihCGGh6f4xeLHJCqByMxganwWFWj0-soqNKAQ3EB7ZtWWYrPR432MsVk5kfbezCxOjCvsAfAtAUAkQICTBi_H0PwLuW6g-S-wlJ4a22bvdh0I0nEb2DH5KDOVZwYp3bkpPg-x-WG_Bm01sxa81qig-xgha8GSUIfGz1zROYgqN8EsjRaCJXcUpdLle6DgetqEcyn-tHJugMhFpudI0mfMoFVARSbCfTcEe_w899eefEMgb68N0A4e4kE3oXZhF0XZgRAWQleGNzUX5MXX00tDdiLKWAbxjItUnpzYMZlstEgbvsiCNIHw2oBHZG06QQMz19x1xG7xsnRlwb0MA65gMrm5Of18HfQTdSkDH3jtvAT9vdAev9U79pg-b1cldxNdz8SpkSotjcks6QUqcOZOVMrFklNrCFZMTJXW75i4UtYvfGnhQcTLFOU0wehyXN4VOwtcwyPODkcIMIwCcMYvJf0QjopSFiHbM_AKKxnrJyQ7580h2YrZshAb_YH5QtK6ZVx3CwVM9BGyq1DYX-ewRMU2y8AIQCHP7anwT7gqSm54AdUZZXS6AAKuvBK0nUAPbSQQd6Me6Z0t0zut2fNectRur0SmqZjbpYKmdK0wxbS8jw91uO-7iu4sp7oZjtVHwCGAU8o7Mj0v2f_B_2PkLCBTpvXxEQ6jg5rQTbekIFJHXG8MBAijlQN9XVALRawI5a7yTkqjG6OnUm7imszvkF19bZQtEEd0E8a_otDuwnRYQfjq6w2qTkcVCAaa3VbfWj_k4c10nyg4QCUQMh2s9pWGWP3H2mwx_9-iPP-Og3mdnGnci63iSWEaSrnPl3rWCA5XviUMG3bAFiA_3XjtBlLkabZP9To9SYhNqhgturJCeHDqxVXi0I1pA3FBPHHDaKWoVIY-dMmWsKFZ--f7po_FhV4KXcGfVtPrtDmR1rrmTKtlWFMCpcYSO11Ziz2LfRvki8eJBmGegNbOFnP1A9BiDJ-LWavMXIlZDbYfHCmJnpPmC_Xz1Va_8BVoYxxfJoI2-VG0B4CnLqD9tVsA-AqXu1QzuDZn5Flry_9thd_uT0jEbEayTtxEFqeT5nS7PKguWxby-Rxop-bLX2sE6MzP48zzGkuoKiaUTceVVJxxnWhWEGUDrWdqtsbs2cJr-pijvm3jwZ2F0xtPVQ4mh_PGsRIeTOfWzBBmaxJmIhn1d0ZrHfTxrc1_qxPTBFhwHflZiQ7JHCXQu-ielC9MmYuXc-lxAbchk-C2k-COGmFbIRV0deM-m4hGH8krAJw3vjeXJQW7YG52JVpQjj85bQz8FiX_agFdjIvDqFbjCGq-nBu2xiewgbqW8RbWlp7YWNRAi5MOLbLleSDdRwrIHgV8mafd8lqgsXJ6qXyhKV2oYNJ6bccHRocjkenGB1fo6Nu82iG0ItKJ6DqjSXcmtsLIA9y9EyKiP49El95Yk2AF1ENaieW5zDx42tGr6mZODXYVh1QA0nneVDwMuHJFlBKtCJX8Ou8N6i1BVDhQ5e8E6CMumab2bIOxud6V5SKwKGcWmdM1zq4GxmhcvMFiUq4-Wuux2ptoWCraVB43dNO8Nb6eNi5PeB-RGnC_YC9EwwZXyqL6r7vLJU1-4T0NYBRI2ZsF-BeYFpUw9krGlEPI26_MenYETwuB2c6z0IfGOMWPgSFrPwfkU4xzHzB3TIxMnBHG-mnpVn8B2Oo6SRauu196jSN4MvpvIOiLTBU8YvazRWuJyxrSaUO9yVocpd0gbKgXfHgso4dpQQzM9vmUbmXQlbLe1AiIM13wZGI18hV99yi0KpyQcAM3b2l-li9u2cZLPHP_sK1S1f_C15hEblX4eVncIU_pQ2D9gCDD55pzd1tRWzQbsOh1XN0KUYAprTPodOx2lKqxovYlzBdklgEFIeO4eo0JFYcU_PTj5kEhLlWF7oZKGeJ0BrGwTqudoW6kUmJjz6GlqKeRz-Ul7Q4hNLuMboXcRAzR5CHuO_4cbvkA2W8WdSXePA2E5JcLLv1xdOFIH6LX4yZFZml5zdNdpkNZZp5syoVLLTtEndEmoUYwBxSergeN5iIJhEIew2BR9-jgqR5MDEwMjcDiiWPAKYSWE3zWyyUe-tR1MK7_-IVoG9n2zrYfSgLm2LAqksO8dUZeWvx_jKUC--WSS6wZigFh39fOxdDCu5wVM3gpHUymZenFQoyZ1uxMSWsp2tkzRSrNtR37itDfyWqfVEv61k5EDY98ePZuAbh4o6IaUHSC3_bOtAXH3i7bBNuPf43VxNJ7nY7yRT2_MAH9UJa1RLVLEhrViv-zb_aj9f4-xluLWBkACs4GkzcAZAW2ARBP0I27krmMHj51MVGyNfetglSt8m-h0YBaBsspfiF5kXB1J44WaWe9Ie5HZ8OSMSMSpFkr0dMyNfUANnQ0tCD4Vcvz0z9qo8ooi09BLfU2F6bn_7J-QQgt57RlvhTF2iuBq308a3zwT-6bxLN1XYamP9dElrrDrPHU_R6ZioAy3DmeqXry9A6B19cwSYZlHO_wHlp9KQrf2baSz56pfvLBeNdsWfir4pfQgh9Kv-i1NPRXw3Bl6iJxgX4cMVt-z_Lkf369XiSNBb4q6eytnmp184wK5bvdHlTbH44ofVPuJhMiiGXtlRixBmAk6LXU5EiPijMt4EFMUpCcBZ5ycehTwNSAcaNtDZq-_lv1RNZnECiCeJwZdxYIvdQIEREeyjJhlK1uZ5ckHSxPH_NdIyYdABl9RBIiXJnBIfPJgIhG3tXjuPSdyAJdhyXdlKzkOuMgxoXmm4CGXzWFQ0MtWad-uQ0APIBWDs-mQSTRXpfmh4XKEKcSzJDTwuZNOHuYglHy1O8GfSfIg4DcHhNWP9poWZ-UcfiGO_E0p2__4ftR3JpMTOwHVTgJRVlxZOURs_7Cm856Mfgt86TUiJoGJffrP0CaB-5h8SR4eDZM5jfRjzhyhjIg29J8FRcT2ZUUQ0aweSAjdH1pxP5zI39m1nzXDha2bf14_gqpzj37NnEyG_g6WCUljT6ldFX9uWnv2m5Mh3OJzuz8J5b3_ZNjXui7e9Neu-8ffTYXzXSdwLovYgEcHAExCdPgp3S9kr0LOMw3C2MzHBi07BdfZnM_OJ0YyF9jkX07ZDRObgRRYXwIVOhZaGxkCl1BlDjfPgCHU0sFAhlLk7rcEhKH_4jIrwhZG11PfVJb9u8fzFxE6ZSIU2tl8l304kGlr0fPeRfsc75PYwqRBf8hBk928YvS-CjoaVOjvHgzn6RpE6rqW1WBeGAQiZVXJ0NfhzpVE4fWUdfRMdMhb56Yo_6k2s5N27QHP9P5qlbw1oTHhcd7lz2ODJa1SYQ6zcvkM3rA3QPabEKXCCm9fg8ctKN9fXC_F5dp6bBxUOuk83XYkexO8RkkXFsMS96zx53I-FL8Rd-vrBEnQhEfSVG3kVA7zGBEyhkg31Wi2Z0sbxZDql-AURamx5bZkNmOBnWGp17QsQ0hPdnajHEbikPOzNKftETbVXyxXivk5dQDXSxwK8AEnbxmKEvSjkbU2Gipq_oboR7WuaNCG3UN2Qqt32DsOAOELWx7sWJghnej5II5MfEfYLhqbrWhNm3Mq0hi1cU9z5q4TK7sWaDxVxItLbidPGm6MSoqCQNY-58n_usPcAm-DSdPKtWOlyQzSVs4SnUMP8yBrx4GrBuAJGGC_45m96VcF9EZCKNj8_DBltY5fgpNtTTD2YRZTbxAfeRn7ujC0r-fXsgbqcYXEE5yPMpNLc1NZaEGT-LPMYCnp6XmayWzFxTc7p3Lo0gE-I_-TgST0o5B8nzLza33yAZ1hEimi9lA9EvM_pk2OzeyEmUwV8eoGsUsSQ86pYToKexLflP81Z-NUDxQ2w9m_o9TQmFnjulfejlulFnTiu_E5h5ctGHbaOdE2puGlFj-MVSO8thZiTZSWNnYiOxcU8JLogoaLFP1wO3lv-33CtV9oGaQWi0y3pPSYHg9ducqCapmftuYSHfdwROD9fw4ddJa7BkvLUNIF6-oz9yS-ErOyYgf27XB_e34ujJtBIC8VfSbOhhVbBKtCepc6mGBypMPK-X7sYR1_7lXZXhhCic7rQeJNU0fbXUi5DCYyXzrHVid6y9yat3Z7vdDMVkFIRFXgybbS-QD3BJOFBiO9uMkmWPGaBfLGTGb07L3o_suFy7CQJArSrZUSRGMxpsmJKMbKdrzpIxw5hG3O-9GmBTQ-JIn755Jl6ptSOjygnijnaYh1vUrLNbyIgRGdMAvjxf736v8qCYQh4o_zrY2zw2QAwJFnbbnZ5J4PWeYXcPu71-ICzLTqWM4-NmcbYfQHy43d6E-ZtZM4gH1sHdkDm_3WpIsiqRXQXiR2-DbmWJ0g88rF0-t5QrDbslW0Ef6C4MMVo5OmwN8vjzFA3Hwiy_lrFU_qXou2WLaeM3Q0JReFYtJHZDPv5YhvPCi6s8gO6FUo7quoSVIC6htl5tZ-TkQ7n5pIf-Ui1lEfdohHBuZHMmsv0P90y6BlfpnonLeCaGqFl8OlfsP9qdRxSvwZF9tI1ZaqS74SG_V5xI9T1xSyrcSTQ2c48KORKCnaKymMPIDUDlnFnF2CWjPRcWj-shrbDd6-VTACR4XbYXWdelH0PsX1jczJ_OBDVhHa1T4eCQ6xVbjgAuHW51Y1HBA690lPAuFE9QFyV5WWGErSQwEzN-90znAABympM12r0m_LqYBsfrXOWChmU1w0FdiNY0Q35EqFVl-fHK3eJc-Dmvpxc0VyE0dYb5UyxdZ3BILyqHqsVQeig4HxU5VBIoeBiNsvQIBr6OnM2r9wLbRE98FCsH_FHqCn-QLv-roYgWG7mK--6Fd5Ho_RSnAWH7w0Oga-SdS3pAHWwZgG-WLgSc6D7GT0MlbsN8g167hXOMq1yn1x07Q3Sq5mMrEcJLgrPBi1HMoWNvxnR-0d79neul0v_YdVtIryRNyha30e9_4fMb1YVyr0E9yj7RmvobTc-dzUr0CFeyqDDtppS7yqWiKpcNKFcvkQ7UQq42moekoASeV28g3H3BC9SY7iNkKIkmqnZ1LAO8QWMTKH_hogBXS7pETX305sSkKcImPTnIGa111UrSslGY62MGaQAamINqECuEIck02T0qioc075-33fHHovYm9j2L46UisZpkJiIwaYpEdCe42GPChd9yZqU34q58NGIlQldZJVkcwEtJGw7mwPFIp-4M0icjcHAwYlifATC8vu_2teZ6k5xn4U42lcAOwA9Rv6d3802JnY7tPD_wA-jn69dwS_z-lsvX9_CNkDhLkvv2k4EckXfiqJ3e1sXldHXeyFj7KgFWQTQuLE3yGmx1PxmkkCak3ddAVMVByUqVKr__GWqhXVe_MK1tRnGoWOEzwHSPpp970533qp3kboHLf3-QPY9KQWhJqeMnemtG0KAQ1dI0USXpbzL6XV2tr1FfKXniwT6YV8jBqbY2U1BwcMFbH_z8D_iS_iB8uJ5IUZ6Olj8v5bY0wl3cT4Nxmqu4EjQxlDJ31lwyngvD3NTohbgKPazfA_4OMi220ab_UxuWAH94H_F7Iklqg5x_9THyuRR02Hg-W7W_GwOMqQtWk9_O9NcNX9LltQ8A3aMI-xDY1blwC41w8O1XsLkDxVPBhz7xi8xi9CiZ7mwRF42gWe1s4tuOF2n2dynSZHtbdVU1SUWDSV9G1f2xQaI1UGvVo_crIPFD6nEy_coKATwGewdefATZQEHYQZEUPvDWPanVSHxG9bP0iat7EkOKM_toq_1jy-l7aW6ux4sWLZB8GFAsm3gpMdPfvqmkZ9hUC_5N2tdoeE0MXrpFCh5RavENh2XmFw_GFy3q0PdDs5Ob1ZlnqZu_2GMrICjsZKU7-HyE5zVK8cmPBQPhOC9ro-ucN1PJfqX2QQlbdZNeGmAYKugB9VDviq8cRhJ15aQVCx6OSq0UWfuNgK781UAzs4PQYOq7MiwwxBtr6bUp-m-NRZ2rKneW38h_PhIQsDEK3rfIJKC-3k7-Oymhj6vo7-_IM0VWekm6Oyt8efx0c5PFdGajJLITBkiX4T9OBMo4eJbRsHEv9P-LY1qqyEHnEezSLv6D4nD6PXEb0MtkRQ9WH6U3zsc7oiKxOk3hvkpBrU7gfnDCmsI48wCE77rh47UxHGvW7avyNsQRspXTM5y7ZTlY3Z7cR5xFyFNbY0aubKVLjfGIPtXBXD5oJhoPBoVuRQ-4WFIK1zmX92RHF71VRmCCAt4wZf4amyD0PmFDsovYxoL932lsgX2lgI4t1ohwY1c7E-jANmQRH981kAjDiW-jLOT6NVbAppZfuy6Bp_84pJPFyxsLjEeM_DFqdzyMvylG_BD65DHntVLSQnb86Xw5u7ipFdnX6J-7lu29FmbEZErSUrUs3j1NnkaUVVpygYTOpWSFDIadQAYbiWMX7sPVJCi0B9dhMbN2RsrRzb4V1hPGfBd82UJ2nYkR6r7WW883i39Ej4NT7o3S-u_VWLC17RzI7FLOpf5lQRhOZPlYlS5_VEeSUPSikH1VcXzqWpB7Ev0QqMpO_Mk4qO0xdKUu-bWm0yy1eNVuYjMoUVxhVeWzi0gmOZrPXwmqIYfEk9RWOf84al4xI_mWN-rEMs7wWIEvHqhLODoNNPTOTo3x31w0TV_0zrekpS29F-JayoQtAK88PbZybkdKUbzigwpG0vsuMteB0JdRSX_a4oyH37RgzpmYY0kerZutZlMaNOlZlzUqoXuQh3jgA3SeMS65H26r20_FEGjRAWgbMeTvlkLA5gaKBVJK1jrPpabd47_0hm-t3IfPCY92WmET6cPtuJnNFPg0Qp1JMpZtLPXgD0="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "It0Da4jcHIzfytMP7-HS6QQ",
+  "usage_metadata": {
+   "candidates_token_count": 138,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 138
+    }
+   ],
+   "prompt_token_count": 2692,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 2692
+    }
+   ],
+   "thoughts_token_count": 1517,
+   "total_token_count": 4347
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 15,
+   "requirement_lines_estimate": 15,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 15 content lines under Requirement: Serve Frontend SPA and its four Scenarios specify externally observable HTTP routes, redirects, status codes, and response behaviors, making requirements dominant and implementation none. There are no dedicated implementation sections."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 138,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 138
+   }
+  ],
+  "prompt_token_count": 2692,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2692
+   }
+  ],
+  "thoughts_token_count": 1517,
+  "total_token_count": 4347
+ },
+ "text": "{\"is_spec\": true, \"body_lines_estimate\": 15, \"requirement_lines_estimate\": 15, \"implementation_lines_estimate\": 0, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"complete\", \"rationale\": \"All 15 content lines under Requirement: Serve Frontend SPA and its four Scenarios specify externally observable HTTP routes, redirects, status codes, and response behaviors, making requirements dominant and implementation none. There are no dedicated implementation sections.\"}",
+ "status": "ok",
+ "item_id": "P04",
+ "called_utc": "2026-11-23T06:28:57+00:00"
+}

@@ -7,3 +7,5 @@ statsmodels==0.15.0
 scipy==1.18.1
 lifelines==0.30.0
 matplotlib==3.11.2
+anthropic==2.12.0   # s11 LLM labelling (provider anthropic)
+google-genai==3.6.1   # s11 LLM labelling (provider gemini, default)

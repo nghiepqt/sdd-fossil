@@ -110,6 +110,23 @@ def build(n):
                   "kappaRecheckTwoImplLin": kap(r2["implementation_extent"]["kappa_linear"]),
                   "pctRecheckTwoAgreeImpl": pct(r2["implementation_extent"]["agreement"], 0),
                   "pctRecheckTwoAgreeReq": pct(r2["requirements_extent"]["agreement"], 0)}
+    if "double" in n:   # s10_double_agreement.py
+        dd = n["double"]["fields"]
+        kap2 = lambda x: r"\textbf{n/a}" if x is None else f"{x:.2f}"
+        m |= {"numDoubleCoded": i(n["double"]["items_coded"]),
+              "numDoubleDisagree": i(n["double"]["items_with_disagreement"]),
+              "pctDoubleAgreeReq": pct(dd["requirements_extent"]["all"]["agreement"], 0),
+              "kappaDoubleReq": kap2(dd["requirements_extent"]["all"]["kappa"]),
+              "kappaDoubleReqLin": kap2(dd["requirements_extent"]["all"]["kappa_linear"]),
+              "acDoubleReq": kap2(dd["requirements_extent"]["all"]["ac1"]),
+              "pctDoubleAgreeImpl": pct(dd["implementation_extent"]["all"]["agreement"], 0),
+              "kappaDoubleImpl": kap2(dd["implementation_extent"]["all"]["kappa"]),
+              "kappaDoubleImplLin": kap2(dd["implementation_extent"]["all"]["kappa_linear"]),
+              "acDoubleImpl": kap2(dd["implementation_extent"]["all"]["ac1"]),
+              "numDoubleImplOffTwo": i(dd["implementation_extent"]["all"]["off_by_two_or_more"]),
+              "pctDoubleAgreeCompleteness": pct(dd["body_completeness"]["all"]["agreement"], 0),
+              "kappaDoubleCompleteness": kap2(dd["body_completeness"]["all"]["kappa"]),
+              "acDoubleCompleteness": kap2(dd["body_completeness"]["all"]["ac1"])}
     if "renames" in n:
         rn = n["renames"]
         m |= {"numRenameChecked": i(rn["checked"]),

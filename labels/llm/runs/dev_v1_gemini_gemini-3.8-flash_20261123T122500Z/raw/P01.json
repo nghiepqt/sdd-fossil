@@ -1,0 +1,63 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 20,\n  \"requirement_lines_estimate\": 20,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"The body consists entirely of black-box UI interaction and user workflow requirements with no internal implementation details or dedicated implementation sections.\"\n}",
+       "thought_signature": "EvUWCvIWAWkUfRNAjDbDm7EIK6DcF0fK9oOCB-CI21upwUrZlmoHhMY-r-sDOiOCwBTJCNH9C9bqfz2phC_ZtJ2JBrZ5gnt5ST_eIBe7OejNUsMqdZ91wP9oEap4RaG-k_ZfR-oeJBjmRESb2wdP8xfd2nkoJ-Phi0ru_-YhTxhi4O9QuuI_dftEADPDWYFFDEWUzXbvJHTUQ50iUuq_-_tRdrb_SFXgFMq58pxjcIhI4UFBU99T-zTr7CnMn2xOcz05yjtKHOcerraAcw8Ws25xuvobKcMWrNmQdmm75sVKcfXeywHrTQqnrTIJ_LrUZyQXDqFNr7070LZdm1jeDkYf2WuxdY8cZvrvlksZkLsmH1WfhRLZ_VI-9IcJ8C9Iz0pXDkapRNlUcEQ-z8ug5kWZ6MKPjJD1LAhdxfaZzvQy3_zEUxdaWHGJdEIUlxDKju3OnomLY5vVmNJ_vMqt-lSMNI9GoT3ogWFkIfZY6N8A8_eDEnzM1RY4K5_tFiKyCh2SnaBXFpudXa8q3Ar3T7mLJycRTYNX5-rDGi3kBb75HPqsuaO8-gGciuvRuUcfGPLcCH_uSc3Irh2mh972kSgIBI9VzWKhmfptrjDPZkPg3_j0v7gpXPiewY7XLqSlEkq_IDystoWvHkjWaeeYjPL18PlTXCg56MNvq4-vn4uEsRznyCueMIWmXEzDbellY4qdyVSzqb1Po36tp1l7bF_Ex5V5G5XRqA0JNVLFUwA5wnI0uRq5mIFJRuQaU_y3X5AiOi5bfzXuoBuMYa5fVM8kj3GjowyyAE6gNcrbDLSU_jLcx-OXqlOI1b3C2cJx0p3CdyShWWzZUpU0nYesAs6RoNuJ_HPttV2vSeRNOyA30lOeKPWosu5BOQu1I3ZKUefa30sH8uiaqNq-BsUGuXeO5s5y75-6pBNZdVJ1pvwd2WOXbEmh6g26RZfc35ZgJdK0fWWcX0LQOhaUsW8tbBaCDQEiwrFK84GgmbnlVoXow8NaGK-d23S6xz7jf5VCEqXMNbJWT9DwfiC4AVaLcGMMk2gDlJMDLi_VbvIc56EJf4E_pjPfXbSw_POrM7En3V_envL-u36VkGjHZIkcW3-uTGdB7d50slqvuK0-c5ZcNDI8zd27sc2H4m8CH_heeRz9Pq2s2VnTOs5dEHMcZ4v2t21Lo5M_90ZKfYgoiBcvSIJf4sVaCvRrelxuK2TYLb4uqW-oEYGpRrHfWPwQbhdsn4FxXvBegWO9K-WNOP00QziD2Q1gGkWYnNL2tTwe03KUr7Bz922BanhbVW0bIf05PHOwoveXdh4NJyy1CdZI8deO_WyREtN241_GRgT-43H2jxVpiAwIQcfH32HhW3dOA79al1ErfDqRgcPkwo9VxquIy835fO6zLgg70gVlmu-klZKc5FaG_uYH_kzOMBok2Md3VUdfmNca3GwhqZXM43nb0ghMGQdtAUhZdKUK3Y14a7RXura5GmqV98dQfJRmkmugsHDW8v12VD4dvDVGNPTIxU4RakZwz6xzK9UqjGBTO13zwhkrwowLc2oGgvplztAJPsOQk10V5Z3ZmvRBbaWN1Agtoya6wxWDlH_qdbygNDDcZzpxlzF8-DBKNanDEnkxkoshLhwuXMuRvGDtR-2V_4FafcVOGwwthfTdNmNMmiKyjapD5JnW45WKXCDu0Zpc0QngTgSREWyWKh7mn2UEIV-8mfK8B5C1N3tYJHglURKk1UMTUkfIZWYtW_37LjSsoZnS5b8UBkwYxGG9qrtATaczTyZLEk2DCKXzebKmf0wb7wejkKkwFHtSl7fqvjBIyY75ycSjHn1m6Cxou45Bxa7U1X--ngeuzHcgYax9iz1yG38rsabk-3ozGy8JKmMjnY7LUXQyS2a0FjEEmuesR8sxrpyE8-XqbIVQTzSAbzphCHbEHOlO435D0gpEXY-lKwCDD6wJk_MFeoBqau8TYNCrwxKi2z0PQptt9cRL_QKNjMkrKQkO_RE3JzUVg36GYUAg98fgXW92x8hs-Lcw1h49wojnjDiGBBaj4x0vdpZrqdSw6aDw3dvRjcsq-qRjxgXGOBJAgEKn-CbPLKfNmmAirQ2f3JoiXiogqdeLPeReuGasb_j68089enp06OceSU8AoNfMPzalE1g-20lqldS8pICq7iEzu3GK9c-tJL9Ds3jIS77TKWNQ9xeiK-VDS9d9FfEEnbyeEzjrII0lO5fUf1HeWdiKn_Nz7gQCT_5oboMe4pJLTlcdThuyRV3aBM1yy00MRQlyOJEX4iv_YN49UBABSvxJcOShmDOj8J2quNGn8hQ48B_WFiQdMKQa9XOrxSBIJFR3DyQtd_i30OOp_hUOGsYGNkibhMLXC1DtqbBwno6Zz4RCzCXOjqj73rGdFPPcRQVrk2UwKqbzTphrt8l13wqgi5xIbqsr4aNb7AoysLXaISAN2wjpUlb6GXf7E-5Jb5YcJ5EqZdInD55k6TQ3uk1ThJHxZzbmjJtXMZJLLnC-8jGyc0Tx2yqPmofUhdLs3qoJB-Ts_FkJu2qxIGZrkEGu9CbUhrLEhmpGRUY0d6ZtrAckbmmfLktdtPgIALxe1Dhbt6OyGvtQgsOFEv2M6mnMz-0huXXPvnnUvlZhZvBXSZ2cAFownXXotKiAqbmDHCwMLjo0HKEyuMy6xf93DT2RM_kdoowIWJyJ6gvvuM2suEDUqIUoYWAq30omlzVpFMSqvqApRwOF2_dtHcFFeXfcFNhK81on4IqTLEnXrzy2OP3ySQRX4STBMJ8K_kNxL53VOimjXULcNp1FHpOvz4u_X7TvPvl-J8XlmZzjrHoUt138R2lPUT8COc8MjonvwLpj4HZp-EkSml0OM6YOVjjxtDzMzfcGSa2QJTKbCTRGHl5g27PEt_OfXX46tExP77mk3IqJtyZyvUkdKEp8RbV3IcG07zzb2JbJeJRKktZgxiaY16vVUFZmkawBJ43Z6O3ZJnfy5oKHZf6n1f8WGP5VMAOvOaUEqhL-xzBlw1ss53cMWvKGOua0PxN-x9gWvGHwMJp9i-UUn5TeKB_MRG_0cDk0gQZpJu9OTGKp1locXsoXiW2eTa8Id0oTSfVhvFTqB4lHoYdtiiJqS7ZLqYfDIhR5kXuyRJBmRrO8GioKLs15DYutVHSkiKgy71OcjBAo4YojCPleOoL-_c5piaE2drSEb3XK6Qy2KBefPLgOuj4X0C7t5t6EIPdoZPGSp-kJLZZ_N1sTdNSnWEiGjuU74U00xd_jVuSuw2C0BAC4pEMoyzBNwgOTErlradxx6Ymx6WtJXEgDFlUQ8N7zESacgXmWIZWJp_ZQPI-TexS7mG1ksrDIWxtBvtDbDk80reSOj2bgDWXzKT39Kc6-kHfzZz-02v67SqAreXpOZdRgeA0Q0J4zzGSY484pXVP-5q5DulxR6xhej9x3ZaQkQtx05SJLTd9MFPyPbOLOBB01q3NIn4ZKTbLXWHZP2vJcAOAqHQN9WDCl9fuG_QJl3508sXlpap2VMjxwxch7vx_iNSgLcqB5JqwwmMADbwyuuGvlRKmbSjTp2LJBS08gHZqTJ_HJfQAfCccyTxeBbbxL38lzsgZuUTEtdNXB8-gPM6rt9XBHVdHMIfrkjskbWHY8PhbVfYlKQsSrVGr3bUJxICXwbr3MKeoIeSsNcp3kxR3cLXX3UqBm6Jrqw_UKmwt5xRh52l2LHw1TuaurlMq-dHvYcaIdeyzeIMd4lZ44tAq3kbBspta7xhfHGlysLIAK4K72fs8lcIXTuyk0jctMkHoou-Kq5DbXKIRX4rYbUdos7rM16cfzD98T-TncllZqtHc5xc2D4vexuZUG5jLwoGu9kvGNASuGbktmBhj87XbP6XZ7_KMh3QCkHVyufxRypkOadNoWqOvxVqc="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.8-flash",
+  "response_id": "2jAEa6j9MMyOytMPsK39sAU",
+  "usage_metadata": {
+   "candidates_token_count": 123,
+   "prompt_token_count": 2555,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 2555
+    }
+   ],
+   "thoughts_token_count": 716,
+   "total_token_count": 3394
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 20,
+   "requirement_lines_estimate": 20,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "The body consists entirely of black-box UI interaction and user workflow requirements with no internal implementation details or dedicated implementation sections."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 123,
+  "prompt_token_count": 2555,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2555
+   }
+  ],
+  "thoughts_token_count": 716,
+  "total_token_count": 3394
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 20,\n  \"requirement_lines_estimate\": 20,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"The body consists entirely of black-box UI interaction and user workflow requirements with no internal implementation details or dedicated implementation sections.\"\n}",
+ "status": "ok",
+ "item_id": "P01",
+ "called_utc": "2026-11-23T12:34:21+00:00"
+}

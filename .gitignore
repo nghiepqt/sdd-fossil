@@ -29,3 +29,10 @@ proposal/proposal.pdf
 # Local virtual environment
 .venv/
 Claude_outputs/
+
+# Local secrets (API keys for s11); never commit
+.env
+
+# LLM inputs for the Colab notebook; re-created by `s11_llm_label.py export`
+labels/llm/colab/inputs_*.jsonl
+

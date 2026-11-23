@@ -178,6 +178,281 @@
     "spec_files_rows": 470795,
     "sum_file_total_commits_in_cohort": 735667
   },
+  "double": {
+    "codebook": "v1 (frozen 2026-11-20)",
+    "coders": [
+      "nghiep",
+      "tran"
+    ],
+    "fields": {
+      "body_completeness": {
+        "all": {
+          "ac1": 0.9694002447980415,
+          "agreement": 0.97,
+          "kappa": 0.2433795712484237,
+          "n": 200
+        },
+        "batch1": {
+          "ac1": 0.9592003263973888,
+          "agreement": 0.96,
+          "kappa": 0.0,
+          "n": 100
+        },
+        "by_group": {
+          "edited": {
+            "ac1": 0.958801112369966,
+            "agreement": 0.96,
+            "kappa": 0.3220338983050848,
+            "n": 100
+          },
+          "fossil": {
+            "ac1": 0.9798000201999798,
+            "agreement": 0.98,
+            "kappa": 0.0,
+            "n": 100
+          }
+        },
+        "confusion": {
+          "nghiep=complete": {
+            "tran=complete": 193,
+            "tran=near_empty": 0,
+            "tran=skeletal": 6
+          },
+          "nghiep=near_empty": {
+            "tran=complete": 0,
+            "tran=near_empty": 0,
+            "tran=skeletal": 0
+          },
+          "nghiep=skeletal": {
+            "tran=complete": 0,
+            "tran=near_empty": 0,
+            "tran=skeletal": 1
+          }
+        },
+        "marginals": {
+          "nghiep": {
+            "complete": 199,
+            "skeletal": 1
+          },
+          "tran": {
+            "complete": 193,
+            "skeletal": 7
+          }
+        }
+      },
+      "implementation_extent": {
+        "all": {
+          "ac1": 0.13496037965627786,
+          "agreement": 0.34,
+          "kappa": 0.08757862722057108,
+          "kappa_linear": 0.2158462514731213,
+          "n": 200,
+          "off_by_one": 96,
+          "off_by_two_or_more": 36
+        },
+        "batch1": {
+          "ac1": 0.07925024662939822,
+          "agreement": 0.3,
+          "kappa": 0.05161902181276257,
+          "kappa_linear": 0.20125021705157142,
+          "n": 100,
+          "off_by_one": 50,
+          "off_by_two_or_more": 20
+        },
+        "by_group": {
+          "edited": {
+            "ac1": 0.14420936615304825,
+            "agreement": 0.34,
+            "kappa": 0.05376344086021523,
+            "kappa_linear": 0.1714913156318627,
+            "n": 100,
+            "off_by_one": 51,
+            "off_by_two_or_more": 15
+          },
+          "fossil": {
+            "ac1": 0.13262512320665865,
+            "agreement": 0.34,
+            "kappa": 0.10167415271539393,
+            "kappa_linear": 0.22971585073604928,
+            "n": 100,
+            "off_by_one": 45,
+            "off_by_two_or_more": 21
+          }
+        },
+        "confusion": {
+          "nghiep=dominant": {
+            "tran=dominant": 5,
+            "tran=incidental": 2,
+            "tran=none": 0,
+            "tran=substantial": 2
+          },
+          "nghiep=incidental": {
+            "tran=dominant": 6,
+            "tran=incidental": 11,
+            "tran=none": 14,
+            "tran=substantial": 31
+          },
+          "nghiep=none": {
+            "tran=dominant": 5,
+            "tran=incidental": 13,
+            "tran=none": 19,
+            "tran=substantial": 20
+          },
+          "nghiep=substantial": {
+            "tran=dominant": 22,
+            "tran=incidental": 14,
+            "tran=none": 3,
+            "tran=substantial": 33
+          }
+        },
+        "marginals": {
+          "nghiep": {
+            "dominant": 9,
+            "incidental": 62,
+            "none": 57,
+            "substantial": 72
+          },
+          "tran": {
+            "dominant": 38,
+            "incidental": 40,
+            "none": 36,
+            "substantial": 86
+          }
+        }
+      },
+      "is_spec": {
+        "all": {
+          "ac1": 1.0,
+          "agreement": 1.0,
+          "kappa": null,
+          "n": 200
+        },
+        "batch1": {
+          "ac1": 1.0,
+          "agreement": 1.0,
+          "kappa": null,
+          "n": 100
+        },
+        "by_group": {
+          "edited": {
+            "ac1": 1.0,
+            "agreement": 1.0,
+            "kappa": null,
+            "n": 100
+          },
+          "fossil": {
+            "ac1": 1.0,
+            "agreement": 1.0,
+            "kappa": null,
+            "n": 100
+          }
+        },
+        "confusion": {
+          "nghiep=false": {
+            "tran=false": 0,
+            "tran=true": 0
+          },
+          "nghiep=true": {
+            "tran=false": 0,
+            "tran=true": 200
+          }
+        },
+        "marginals": {
+          "nghiep": {
+            "true": 200
+          },
+          "tran": {
+            "true": 200
+          }
+        }
+      },
+      "requirements_extent": {
+        "all": {
+          "ac1": 0.5368538304826393,
+          "agreement": 0.605,
+          "kappa": 0.13811913593715908,
+          "kappa_linear": 0.1824005394470668,
+          "n": 200,
+          "off_by_one": 63,
+          "off_by_two_or_more": 16
+        },
+        "batch1": {
+          "ac1": 0.6201803184346826,
+          "agreement": 0.67,
+          "kappa": 0.17992047713717685,
+          "kappa_linear": 0.23017705927636656,
+          "n": 100,
+          "off_by_one": 26,
+          "off_by_two_or_more": 7
+        },
+        "by_group": {
+          "edited": {
+            "ac1": 0.4888862474741471,
+            "agreement": 0.57,
+            "kappa": 0.14986160537761972,
+            "kappa_linear": 0.19717405266538224,
+            "n": 100,
+            "off_by_one": 36,
+            "off_by_two_or_more": 7
+          },
+          "fossil": {
+            "ac1": 0.58443157550455,
+            "agreement": 0.64,
+            "kappa": 0.12044954800879548,
+            "kappa_linear": 0.16399857701885445,
+            "n": 100,
+            "off_by_one": 27,
+            "off_by_two_or_more": 9
+          }
+        },
+        "confusion": {
+          "nghiep=dominant": {
+            "tran=dominant": 111,
+            "tran=incidental": 5,
+            "tran=none": 2,
+            "tran=substantial": 10
+          },
+          "nghiep=incidental": {
+            "tran=dominant": 2,
+            "tran=incidental": 1,
+            "tran=none": 0,
+            "tran=substantial": 4
+          },
+          "nghiep=none": {
+            "tran=dominant": 0,
+            "tran=incidental": 0,
+            "tran=none": 0,
+            "tran=substantial": 0
+          },
+          "nghiep=substantial": {
+            "tran=dominant": 44,
+            "tran=incidental": 5,
+            "tran=none": 7,
+            "tran=substantial": 9
+          }
+        },
+        "marginals": {
+          "nghiep": {
+            "dominant": 128,
+            "incidental": 7,
+            "substantial": 65
+          },
+          "tran": {
+            "dominant": 157,
+            "incidental": 11,
+            "none": 9,
+            "substantial": 23
+          }
+        }
+      }
+    },
+    "items_by_group": {
+      "edited": 100,
+      "fossil": 100
+    },
+    "items_coded": 200,
+    "items_with_disagreement": 166
+  },
   "headline": {
     "cohort_commits": 735667,
     "cohort_specs": 468163,
@@ -272,6 +547,139 @@
     "top_fossil_repo": "opencue/gitguardex",
     "top_fossil_repo_n": 134,
     "top_fossil_repo_share": 0.00937456275360291
+  },
+  "llm_dev": {
+    "model": "gemini-4-hydrogen",
+    "n_items": 20,
+    "n_ok": 15,
+    "pairs": {
+      "llm_vs_nghiep": {
+        "body_completeness": {
+          "ac1": 1.0,
+          "agreement": 1.0,
+          "kappa": null
+        },
+        "implementation_extent": {
+          "ac1": 0.47725072604065827,
+          "agreement": 0.6,
+          "kappa": 0.4375,
+          "kappa_linear": 0.6153846153846154
+        },
+        "n": 15,
+        "requirements_extent": {
+          "ac1": 0.6243739565943238,
+          "agreement": 0.6666666666666666,
+          "kappa": 0.03846153846153855,
+          "kappa_linear": 0.11764705882352966
+        }
+      },
+      "llm_vs_tran": {
+        "body_completeness": {
+          "ac1": 1.0,
+          "agreement": 1.0,
+          "kappa": null,
+          "per_class": {
+            "complete": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "support_reference": 15
+            },
+            "near_empty": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "support_reference": 0
+            },
+            "skeletal": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "support_reference": 0
+            }
+          }
+        },
+        "implementation_extent": {
+          "ac1": 0.5575221238938053,
+          "agreement": 0.6666666666666666,
+          "kappa": 0.5689655172413792,
+          "kappa_linear": 0.6416382252559727,
+          "per_class": {
+            "dominant": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "support_reference": 4
+            },
+            "incidental": {
+              "precision": 1.0,
+              "recall": 0.4,
+              "support_reference": 5
+            },
+            "none": {
+              "precision": 0.42857142857142855,
+              "recall": 1.0,
+              "support_reference": 3
+            },
+            "substantial": {
+              "precision": 0.75,
+              "recall": 1.0,
+              "support_reference": 3
+            }
+          }
+        },
+        "n": 15,
+        "requirements_extent": {
+          "ac1": 0.849624060150376,
+          "agreement": 0.8666666666666667,
+          "kappa": 0.6153846153846154,
+          "kappa_linear": 0.6086956521739131,
+          "per_class": {
+            "dominant": {
+              "precision": 0.8461538461538461,
+              "recall": 1.0,
+              "support_reference": 11
+            },
+            "incidental": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "support_reference": 2
+            },
+            "none": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "support_reference": 0
+            },
+            "substantial": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "support_reference": 2
+            }
+          }
+        }
+      },
+      "nghiep_vs_tran": {
+        "body_completeness": {
+          "ac1": 1.0,
+          "agreement": 1.0,
+          "kappa": null
+        },
+        "implementation_extent": {
+          "ac1": 0.27071823204419887,
+          "agreement": 0.45,
+          "kappa": 0.2666666666666666,
+          "kappa_linear": 0.3913043478260869
+        },
+        "n": 20,
+        "requirements_extent": {
+          "ac1": 0.7113997113997114,
+          "agreement": 0.75,
+          "kappa": 0.3788819875776399,
+          "kappa_linear": 0.5145631067961165
+        }
+      }
+    },
+    "prompt": "v1",
+    "provider": "gemini",
+    "reference_coder": "tran",
+    "run": "dev_v1_gemini_gemini-4-hydrogen_20261123T062613Z",
+    "split": "dev"
   },
   "pilot": {
     "body_lines_by_group": {
