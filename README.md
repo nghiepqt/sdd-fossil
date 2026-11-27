@@ -145,6 +145,7 @@ bash src/run_all.sh ~/specmine_clones     # the argument is where s03 clones rep
 | `s13_living_features.py` | One row of automatic features per living spec for RQ2–RQ4: group, who created and who edited (human / agent / bot), bulk creation, repository activity, time to first edit, spec and repository size. Needs `s06`. | `features`; `data/derived/living_features.parquet`, `data/derived/commit_actor_examples.csv` |
 | `s14_rq2_maintenance.py` | RQ2: Kaplan–Meier time to the first other edit (baseline: any revision), censored at the snapshot, overall and by creator, bulk class and archive-commit creation; who makes the other edits (human / agent / bot). Needs `s13`. | `rq2`; `results/figures/rq2_time_to_first_edit.pdf` |
 | `s15_rq3_fossils.py` | RQ3: fossils vs never-revised living specs without a placeholder (baseline) on repository activity, creator, bulk and archive-commit creation (Wilson CIs, χ², Cramér's V), size and structure (medians, rank-biserial), fossils in active vs inactive repositories; body completeness and length on the double-coded sample (labels read only). Needs `s13`, `s09`. | `rq3`; `results/figures/rq3_fossil_traits.pdf` |
+| `s16_rq4_compare.py` | RQ4: edited vs fossil specs on seven automatic features (shares, χ², Cramér's V); merge-only specs as shares; naive baseline (never revised vs revised); robustness: specs ≥ 90 days old, at most 3 specs per repository (20 seeded draws), top 10 repositories left out. Needs `s13`. | `rq4`; `results/tables/rq4.csv`, `results/figures/rq4_effect_sizes.pdf` |
 | `label_ui.py` | Local web UI for coding a sheet (v0 or v1). Not part of `run_all.sh`. | coder sheets |
 | `s11_llm_label.py` | LLM labelling (export/import for Colab, run, evaluate). Not part of `run_all.sh`; see [`labels/llm/README.md`](labels/llm/README.md). | `llm_dev`, `llm_test`; `labels/llm/` |
 | `make_macros.py` | Turns `numbers.json` into LaTeX macros. | `proposal/numbers.tex`, `report/numbers.tex` |
@@ -174,7 +175,7 @@ pdflatex proposal_v2 && bibtex proposal_v2 && pdflatex proposal_v2 && pdflatex p
 | `src/` | The pipeline: `run_all.sh`, `fetch_data.sh`, `s00`–`s13`, `make_macros.py`, shared helpers in `common.py`. |
 | `data/raw/` | SpecMine tables and the spec text. Not in git; fetched; read-only. |
 | `data/derived/` | Tables derived by the pipeline. The `.parquet` files are not in git (regenerate them with `run_all.sh`); small text outputs are. |
-| `results/` | `numbers.json` (every number we use), `figures/` and the example spec excerpt. |
+| `results/` | `numbers.json` (every number we use), `figures/`, `tables/` and the example spec excerpt. |
 | `proposal/` | `proposal_v2.tex/.pdf` (the current direction document), `response_to_comments.md`, `open_issues.md`, `instructor_comments.pdf` (the submitted proposal with the instructor's comments), and the older `proposal.tex`. |
 | `report/` | The course report (IEEE template, not started). |
 | `labels/` | Sample IDs, codebook, human labels and LLM outputs (empty until sampling). |

@@ -16,6 +16,7 @@ $PY src/s12_rq1_figures.py    # needs s00 and s06; reads numbers.json only
 $PY src/s13_living_features.py   # needs s06 (living_revisions.parquet)
 $PY src/s14_rq2_maintenance.py   # needs s13
 $PY src/s15_rq3_fossils.py       # needs s13; reads the double-coding sheets
+$PY src/s16_rq4_compare.py       # needs s13
 $PY src/s04_sample_sizes.py    # needs s02 and s06
 $PY src/s07_bootstrap.py
 $PY src/s08_draw_samples.py
