@@ -230,10 +230,16 @@ def build(n):
               "pctFixedAmongFirstPh": pw(q["fixed_among_first_placeholder"]),
               "pctFilledByAgent": pw(q["filled_actor"]["agent"]), "pctFilledByHuman": pw(q["filled_actor"]["human"]),
               "pctFilledInArchiveCommit": pw(q["filled_in_archive_commit"]),
-              "pctDriftFossil": pw(q["drift_min_age_30d"]["fossil"]),
-              "ciDriftFossil": ci(q["drift_min_age_30d"]["fossil"]),
-              "pctDriftEdited": pw(q["drift_min_age_30d"]["edited"]),
-              "vDrift": v2(q["drift_test_min_age_30d"]["cramers_v"])}
+              "pctDriftFossil": pw(q["drift"]["fossil"]), "ciDriftFossil": ci(q["drift"]["fossil"]),
+              "pctDriftEdited": pw(q["drift"]["edited"]), "ciDriftEdited": ci(q["drift"]["edited"]),
+              "numDriftFossil": i(q["drift"]["fossil"]["n"]), "numDriftEdited": i(q["drift"]["edited"]["n"]),
+              "vDrift": v2(q["drift_test"]["cramers_v"]),
+              "numDriftLagDays": i(q["drift_definition"]["lag_days"]),
+              "numDriftMinAgeDays": i(q["drift_definition"]["min_age_days"]),
+              "pctAnyCodeAfterFossil": pw(q["any_code_after_creation"]["fossil"]),
+              "pctAnyCodeAfterEdited": pw(q["any_code_after_creation"]["edited"]),
+              "numMedCodeAfterLagFossil": i(q["code_commits_after_lag_median"]["fossil"]),
+              "numMedCodeAfterLagEdited": i(q["code_commits_after_lag_median"]["edited"])}
     if "placeholder_flag" in n:
         p = n["placeholder_flag"]
         m |= {"pctFlagPrecision": pct(p["flag_vs_archive_any"]["precision"]),

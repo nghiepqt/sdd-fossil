@@ -92,12 +92,13 @@ def capped(df, rng):
 
 
 def main():
-    raw = pd.read_parquet(DERIVED / "living_features.parquet")
+    raw = pd.read_parquet(DERIVED / "living_features.parquet").sort_values("file_url_sha16", ignore_index=True)
     df, levels = prepare(raw)
     two = df[df["group"].isin(["edited", "fossil"])]
     df["naive"] = np.where(df.revisions > 0, "revised", "never_revised")
     old = df[df.age_days >= OLD_DAYS]
-    top = two.repo_name.value_counts().head(TOP_REPOS).index
+    vc = two.repo_name.value_counts()
+    top = sorted(vc.index, key=lambda r: (-vc[r], r))[:TOP_REPOS]   # ties broken by name
     rng = np.random.default_rng(SEED)
     draws = [capped(two, rng) for _ in range(N_DRAWS)]
 
@@ -171,7 +172,7 @@ def figure(res):
                fontsize=6.5, frameon=False, handletextpad=0.3, columnspacing=1.2)
     fig.tight_layout(pad=0.3, rect=(0, 0, 1, 0.87))
     FIGURES.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIGURES / "rq4_effect_sizes.pdf")
+    fig.savefig(FIGURES / "rq4_effect_sizes.pdf", metadata={"CreationDate": None})
     fig.savefig(FIGURES / "rq4_effect_sizes.png", dpi=200)
 
 

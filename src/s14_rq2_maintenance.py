@@ -122,7 +122,7 @@ def main():
     ax.text(X_MAX * 0.98, 1, f"at risk at {X_MAX} d: {at_risk:,}", ha="right", va="bottom", fontsize=6, color=INK2)
     fig.tight_layout(pad=0.3)
     FIGURES.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIGURES / "rq2_time_to_first_edit.pdf")
+    fig.savefig(FIGURES / "rq2_time_to_first_edit.pdf", metadata={"CreationDate": None})
     fig.savefig(FIGURES / "rq2_time_to_first_edit.png", dpi=200)
 
     # ---- console ----------------------------------------------------------------------------------

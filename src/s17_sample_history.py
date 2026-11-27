@@ -15,8 +15,10 @@ repository in <clone_dir>/_results/, so a stopped run resumes. Per spec, from th
 - for fixed specs: the first commit whose version no longer has it; its actor (the s13 rule: a Co-authored-by
   trailer, author name or e-mail naming a known AI agent, or a name with the word "agent" = agent; "[bot]" =
   bot; else human) and whether that commit adds files under changes/archive/ (an archive merge);
-- code drift: commits after the spec's creation that touch any path outside an openspec/ folder, up to the
-  snapshot (count, days to the first one, and count within 30 days).
+- code drift: commits that touch any path outside an openspec/ folder, by author date, up to the snapshot.
+  Main measure: at least one such commit more than LAG_DAYS days after the spec's creation, for specs at least
+  MIN_AGE_DAYS old (commits in the first days are mostly the implementation of the archived change itself).
+  The naive measure (any code commit after creation) is kept for comparison.
 Writes data/derived/sample_history.csv (one row per item; no author names or e-mails).
 
 summarize: section "sample_history" of results/numbers.json.
@@ -41,6 +43,8 @@ from s13_living_features import AGENT_NAME_RE, AGENT_RE
 FRAME = ROOT / "labels" / "sample_frame.csv"
 OUT = DERIVED / "sample_history.csv"
 CODE_PATHSPEC = [".", ":(glob,exclude)**/openspec/**"]
+LAG_DAYS = 30        # code commits in the first LAG_DAYS days are the implementation of the change, not drift
+MIN_AGE_DAYS = 60    # drift is judged only for specs with at least MIN_AGE_DAYS - LAG_DAYS days to show it
 PH = re.compile(PLACEHOLDER_LOOSE_REGEX)
 AGENT = re.compile(AGENT_RE.removeprefix("(?i)"), re.I)
 AGENT_NAME = re.compile(AGENT_NAME_RE.removeprefix("(?i)"), re.I)
@@ -95,22 +99,28 @@ def spec(cwd, row):
                         "filled_in_archive_commit": "changes/archive/" in added,
                         "filled_commit_index": commits.index([sha, _, name, email, msg])}
                 break
+    # Code commits by AUTHOR date (as the spec's creation date). --since (a committer-date filter) only
+    # narrows the log, with a 7-day margin for rebased commits; the author dates decide.
     since = dt.datetime.fromisoformat(created)
-    rng = lambda *a: git("rev-list", "--count", *a, snap, "--", *CODE_PATHSPEC, cwd=cwd).stdout.strip()
-    n_after = rng(f"--since={(since + dt.timedelta(seconds=1)).isoformat()}")
-    n_30 = rng(f"--since={(since + dt.timedelta(seconds=1)).isoformat()}",
-               f"--until={(since + dt.timedelta(days=30)).isoformat()}")
-    firstc = git("log", "--reverse", "--format=%aI", f"--since={(since + dt.timedelta(seconds=1)).isoformat()}",
-                 snap, "--", *CODE_PATHSPEC, cwd=cwd).stdout.split("\n", 1)[0].strip()
-    out |= {"code_commits_after": int(n_after or 0), "code_commits_30d": int(n_30 or 0),
-            "days_to_first_code_commit": (dt.datetime.fromisoformat(firstc) - since).days if firstc else None}
+    dates = git("log", "--format=%aI", f"--since={(since - dt.timedelta(days=7)).isoformat()}", snap, "--",
+                *CODE_PATHSPEC, cwd=cwd).stdout.split()
+    days = sorted((dt.datetime.fromisoformat(d) - since).total_seconds() / 86400 for d in dates)
+    after = [x for x in days if x > 0]
+    out |= {"code_commits_after": len(after),
+            "code_commits_30d": sum(x <= LAG_DAYS for x in after),
+            "code_commits_after_lag": sum(x > LAG_DAYS for x in after),
+            "days_to_first_code_commit": round(after[0], 2) if after else None,
+            "days_to_first_code_commit_after_lag": round(next((x for x in after if x > LAG_DAYS), float("nan")), 2)
+            if any(x > LAG_DAYS for x in after) else None}
     return out
 
 
-def repo(clone_dir, name, rows):
+def repo(clone_dir, name, rows, recompute=False):
     cache = clone_dir / "_results" / f"{name.replace('/', '__')}.json"
     if cache.exists():
-        return json.loads(cache.read_text())
+        res = json.loads(cache.read_text())
+        if not recompute or all(r["status"] == "clone_failed" for r in res):
+            return res
     d = clone_dir / name.replace("/", "__")
     if not d.exists():
         url = f"https://github.com/{name}.git"
@@ -137,7 +147,7 @@ def collect(args):
     print(f"{len(repos)} repositories, {frame.repo_name.isin(repos).sum()} specs -> {clone_dir}", file=sys.stderr)
     results, t0 = [], dt.datetime.now()
     with ThreadPoolExecutor(args.workers) as ex:
-        futs = {ex.submit(repo, clone_dir, r, frame[frame.repo_name == r]): r for r in repos}
+        futs = {ex.submit(repo, clone_dir, r, frame[frame.repo_name == r], args.recompute): r for r in repos}
         for n, f in enumerate(as_completed(futs), 1):
             results += f.result()
             if n % 10 == 0 or n == len(repos):
@@ -161,13 +171,18 @@ def summarize(_args):
     for c in ("first_has_placeholder", "snapshot_has_placeholder", "fixed", "filled_in_archive_commit"):
         if c in ok:
             ok[c] = ok[c].map({True: True, False: False, "True": True, "False": False})
-    ok["drift"] = ok.code_commits_after > 0
+    ok["drift"] = ok.code_commits_after_lag > 0          # main measure: code moved on after the first LAG_DAYS
+    ok["any_after"] = ok.code_commits_after > 0          # old, naive measure: any code commit after creation
     ed, fo = ok[ok.group == "edited"], ok[ok.group == "fossil"]
     fixed = ed[ed.fixed == True]   # noqa: E712
     first_ph = ed[ed.first_has_placeholder == True]   # noqa: E712
-    old = ok[ok.age_days.astype(int) >= 30]
-    t = pd.crosstab(old.group, old.drift)
-    chi2, p, _, _ = chi2_contingency(t, correction=False)
+    old = ok[ok.age_days.astype(int) >= MIN_AGE_DAYS]
+
+    def test(d, col):
+        t = pd.crosstab(d.group, d[col])
+        chi2, p, _, _ = chi2_contingency(t, correction=False)
+        return {"chi2": float(chi2), "p_value": float(p), "cramers_v": float(np.sqrt(chi2 / t.to_numpy().sum()))}
+    share = lambda d, col: {g: wilson(int(v[col].sum()), len(v)) for g, v in d.groupby("group")}
     res = {
         "items": int(len(df)), "status": df.status.value_counts().to_dict(),
         "repos_ok": int(ok.repo_name.nunique()), "repos": int(df.repo_name.nunique()),
@@ -181,11 +196,14 @@ def summarize(_args):
                          for a in ("human", "agent", "bot")},
         "filled_in_archive_commit": wilson(int((fixed.filled_in_archive_commit == True).sum()),   # noqa: E712
                                            int(fixed.filled_in_archive_commit.notna().sum())),
-        "drift_min_age_30d": {g: wilson(int(v.drift.sum()), len(v)) for g, v in old.groupby("group")},
-        "drift_all": {g: wilson(int(v.drift.sum()), len(v)) for g, v in ok.groupby("group")},
-        "drift_test_min_age_30d": {"chi2": float(chi2), "p_value": float(p),
-                                   "cramers_v": float(np.sqrt(chi2 / t.to_numpy().sum()))},
-        "code_commits_after_median": {g: float(v.code_commits_after.median()) for g, v in ok.groupby("group")},
+        "drift_definition": {"lag_days": LAG_DAYS, "min_age_days": MIN_AGE_DAYS,
+                             "rule": "a code commit (outside openspec/) more than lag_days after the spec's creation, "
+                                     "author dates; specs at least min_age_days old"},
+        "drift": share(old, "drift"), "drift_test": test(old, "drift"),
+        "any_code_after_creation": share(old, "any_after"), "any_code_after_creation_test": test(old, "any_after"),
+        "code_commits_first_30d_share_of_after": {
+            g: float(v.code_commits_30d.sum() / max(v.code_commits_after.sum(), 1)) for g, v in old.groupby("group")},
+        "code_commits_after_lag_median": {g: float(v.code_commits_after_lag.median()) for g, v in old.groupby("group")},
         "days_to_first_code_commit_median": {g: float(v.days_to_first_code_commit.median())
                                              for g, v in ok.groupby("group")},
     }
@@ -198,10 +216,14 @@ def summarize(_args):
           "| fixed", pct(res["edited_fixed"]), "| fixed among those", pct(res["fixed_among_first_placeholder"]))
     print("filled by:", {a: pct(r) for a, r in res["filled_actor"].items()},
           "| in archive commit:", pct(res["filled_in_archive_commit"]))
-    print("code drift (>= 30 d):", {g: pct(r) for g, r in res["drift_min_age_30d"].items()},
-          "| V", round(res["drift_test_min_age_30d"]["cramers_v"], 3))
-    print("median code commits after:", res["code_commits_after_median"],
-          "| median days to first:", res["days_to_first_code_commit_median"])
+    print(f"code drift (commit > {LAG_DAYS} d after creation; specs >= {MIN_AGE_DAYS} d):",
+          {g: pct(r) for g, r in res["drift"].items()}, "| V", round(res["drift_test"]["cramers_v"], 3))
+    print("naive (any code commit after creation):", {g: pct(r) for g, r in res["any_code_after_creation"].items()},
+          "| V", round(res["any_code_after_creation_test"]["cramers_v"], 3))
+    print("share of post-creation code commits in the first 30 d:",
+          {g: round(v, 3) for g, v in res["code_commits_first_30d_share_of_after"].items()})
+    print("median code commits after the lag:", res["code_commits_after_lag_median"],
+          "| median days to first code commit:", res["days_to_first_code_commit_median"])
 
 
 def main():
@@ -211,6 +233,7 @@ def main():
     c.add_argument("clone_dir")
     c.add_argument("--limit", type=int)
     c.add_argument("--workers", type=int, default=8)
+    c.add_argument("--recompute", action="store_true", help="re-read every cloned repository (no new clones)")
     sub.add_parser("summarize")
     args = ap.parse_args()
     collect(args) if args.cmd == "collect" else summarize(args)

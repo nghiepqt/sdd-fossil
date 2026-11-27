@@ -134,8 +134,9 @@ def main():
         LEFT JOIN arch a ON a.repo_name = l.repo_name AND a.sha = l.file_first_commit_sha
         JOIN repo rp ON rp.repo_name = l.repo_name
         JOIN spec_content_features cf USING (file_url_sha16)""")
-    con.sql(f"COPY feat TO '{DERIVED / 'living_features.parquet'}' (FORMAT parquet)")
-    df = con.sql("SELECT * FROM feat").df()
+    # Fixed row order: later steps draw random samples by row position (s16).
+    con.sql(f"COPY (SELECT * FROM feat ORDER BY file_url_sha16) TO '{DERIVED / 'living_features.parquet'}' (FORMAT parquet)")
+    df = con.sql("SELECT * FROM feat ORDER BY file_url_sha16").df()
 
     # ---- checks against s06 (numbers.json revision_split) --------------------------------------
     assert len(df) == con.sql("SELECT count(*) FROM living").fetchone()[0]
@@ -149,14 +150,15 @@ def main():
         GROUP BY 1""").fetchall()
     con.sql(f"""COPY (
         SELECT actor, author_login, author_name, author_type, n_commits, trailers
-        FROM (SELECT *, row_number() OVER (PARTITION BY actor ORDER BY n_commits DESC, author_name) AS rk
+        FROM (SELECT *, row_number() OVER (PARTITION BY actor ORDER BY n_commits DESC, author_name, author_login,
+                                                   author_type, trailers) AS rk
               FROM (SELECT x.actor, c.author_login, c.author_name, c.author_type,
                            array_to_string(regexp_extract_all(c.message, '(?i)co-authored-by:[^\\n<]*'), ' | ')
                                AS trailers,
                            count(DISTINCT c.commit_sha) AS n_commits
                     FROM spec_file_commits c JOIN commits x USING (file_url_sha16, seq_from_oldest)
                     GROUP BY ALL))
-        WHERE rk <= 40 ORDER BY actor, n_commits DESC)
+        WHERE rk <= 40 ORDER BY actor, rk)
         TO '{DERIVED / 'commit_actor_examples.csv'}' (HEADER)""")
 
     num = lambda s: {g: {"median": float(v.median()), "p25": float(v.quantile(.25)), "p75": float(v.quantile(.75))}

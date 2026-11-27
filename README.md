@@ -146,7 +146,7 @@ bash src/run_all.sh ~/specmine_clones     # the argument is where s03 clones rep
 | `s14_rq2_maintenance.py` | RQ2: Kaplan–Meier time to the first other edit (baseline: any revision), censored at the snapshot, overall and by creator, bulk class and archive-commit creation; who makes the other edits (human / agent / bot). Needs `s13`. | `rq2`; `results/figures/rq2_time_to_first_edit.pdf` |
 | `s15_rq3_fossils.py` | RQ3: fossils vs never-revised living specs without a placeholder (baseline) on repository activity, creator, bulk and archive-commit creation (Wilson CIs, χ², Cramér's V), size and structure (medians, rank-biserial), fossils in active vs inactive repositories; body completeness and length on the double-coded sample (labels read only). Needs `s13`, `s09`. | `rq3`; `results/figures/rq3_fossil_traits.pdf` |
 | `s16_rq4_compare.py` | RQ4: edited vs fossil specs on seven automatic features (shares, χ², Cramér's V); merge-only specs as shares; naive baseline (never revised vs revised); robustness: specs ≥ 90 days old, at most 3 specs per repository (20 seeded draws), top 10 repositories left out. Needs `s13`. | `rq4`; `results/tables/rq4.csv`, `results/figures/rq4_effect_sizes.pdf` |
-| `s17_sample_history.py` | RQ2/RQ3 on the coding sample, from git history. `collect <clone_dir>` **clones the 561 sample repositories** (blobless, network, resumable; not in `run_all.sh`) and writes `data/derived/sample_history.csv`: fixed specs (placeholder in the first version, gone at the snapshot), who filled it, and code drift (commits outside `openspec/` after the spec's creation). `summarize` (in `run_all.sh`) turns the CSV into numbers. | `sample_history`; `data/derived/sample_history.csv` |
+| `s17_sample_history.py` | RQ2/RQ3 on the coding sample, from git history. `collect <clone_dir>` **clones the 561 sample repositories** (blobless, network, resumable; not in `run_all.sh`) and writes `data/derived/sample_history.csv`: fixed specs (placeholder in the first version, gone at the snapshot), who filled it, and code drift (a commit outside `openspec/` more than 30 days after the spec's creation, for specs ≥ 60 days old). `summarize` (in `run_all.sh`) turns the CSV into numbers. | `sample_history`; `data/derived/sample_history.csv` |
 | `label_ui.py` | Local web UI for coding a sheet (v0 or v1). Not part of `run_all.sh`. | coder sheets |
 | `s11_llm_label.py` | LLM labelling (export/import for Colab, run, evaluate). Not part of `run_all.sh`; see [`labels/llm/README.md`](labels/llm/README.md). | `llm_dev`, `llm_test`; `labels/llm/` |
 | `make_macros.py` | Turns `numbers.json` into LaTeX macros. | `proposal/numbers.tex`, `report/numbers.tex` |
@@ -155,10 +155,11 @@ A full run took **about 3 minutes** (wall clock, on 2026-11-15) on the machine i
 
 After the run, `git diff results/numbers.json` should show only the known differences below. Anything else: tell the team before using any number.
 
-Known differences between runs (none of them reaches a paper or `numbers.tex`):
+Known differences between runs (only the `renames` one can reach `numbers.tex`):
 - `placeholder_flag.flag_only_examples`: the list shows the 15 most frequent flagged Purpose texts. Texts with the same count (the last ones have 6) can swap in or out from one run to the next.
 - `repo_fossil.k*.mean` (seen for k = 1, 3, 5 and 10) can differ in the 16th to 17th digit (floating-point summation order).
-- `results/figures/repo_fossil_rate.pdf` differs only in its creation date.
+- `renames` (s03) clones about 30 GitHub repositories at run time. A repository deleted or made private since the last run drops out of the check (seen on 2026-11-26: 28 of 30 cloned), which changes the rename counts and their macros. Keep the committed values unless the change is understood.
+- The figure PDFs carry no creation date (`metadata={"CreationDate": None}`), so a re-run leaves them byte-identical.
 
 If a new experiment adds numbers that must be exactly reproducible, make the script deterministic (add a tie-breaker to every sort, round stored values) and update this list.
 

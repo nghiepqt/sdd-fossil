@@ -42,16 +42,16 @@ agent,ardsn,Antonio Rodrigues,User,41,Co-Authored-By: Claude Opus 4.6 (1M contex
 bot,github-actions[bot],github-actions[bot],Bot,12,""
 bot,github-actions[bot],github-actions[bot],Bot,11,Co-authored-by: github-actions[bot] 
 bot,quantex-cli-release-bot[bot],quantex-cli-release-bot[bot],Bot,8,Co-authored-by: quantex-release[bot] 
-bot,elastic-renovate-prod[bot],elastic-renovate-prod[bot],Bot,2,Co-authored-by: elastic-renovate-prod[bot]  | Co-authored-by: Toby Brain 
 bot,dependabot[bot],dependabot[bot],Bot,2,Co-authored-by: dependabot[bot]  | Co-authored-by: aserowy 
-bot,openspec-flow-dev[bot],openspec-flow-dev[bot],Bot,1,Co-authored-by: Dave Kerr 
-bot,github-actions[bot],github-actions[bot],Bot,1,Co-authored-by: Thales Raymond 
+bot,elastic-renovate-prod[bot],elastic-renovate-prod[bot],Bot,2,Co-authored-by: elastic-renovate-prod[bot]  | Co-authored-by: Toby Brain 
 bot,dependabot[bot],dependabot[bot],Bot,1,Co-authored-by: dependabot[bot]  | Co-authored-by: Tiago Furtado 
+bot,github-actions[bot],github-actions[bot],Bot,1,Co-authored-by: Thales Raymond 
+bot,openspec-flow-dev[bot],openspec-flow-dev[bot],Bot,1,Co-authored-by: Dave Kerr 
 human,tumf,tumf,User,1019,""
 human,langowarny,langowarny,User,509,""
 human,pannpers,pannpers,User,365,""
-human,brittonr,brittonr,User,322,""
 human,robertcsakany,Robert Csakany,User,322,""
+human,brittonr,brittonr,User,322,""
 human,leonardoaraujosantos,Leonardo Araujo dos Santos,User,282,""
 human,dmitryame,dmitryame,User,261,""
 human,astorise,Sébastien ASTORI,User,229,""
@@ -81,8 +81,8 @@ human,TimLai666,TimLai666,User,108,""
 human,cp-yu,yunxin,User,106,""
 human,danhaywood,Dan Haywood,User,105,""
 human,dzervas,Dimitris Zervas,User,101,""
-human,kuchida1981,Kosuke Uchida,User,98,""
 human,gahjelle,Geir Arne Hjelle,User,98,""
+human,kuchida1981,Kosuke Uchida,User,98,""
 human,chenwei791129,Chen-Wei Sun,User,96,""
 human,Max-Loo,Max Loo,User,96,""
 human,ergetie,ergetie,User,95,""

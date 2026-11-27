@@ -33,7 +33,7 @@ def finish(fig, ax, name):
     ax.tick_params(axis="y", length=0)
     fig.tight_layout(pad=0.3)
     FIGURES.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIGURES / f"{name}.pdf")
+    fig.savefig(FIGURES / f"{name}.pdf", metadata={"CreationDate": None})
     fig.savefig(FIGURES / f"{name}.png", dpi=200)
     plt.close(fig)
 

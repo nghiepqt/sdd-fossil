@@ -112,7 +112,7 @@ def figure(res):
               borderaxespad=0.1, columnspacing=1.2)
     fig.tight_layout(pad=0.3)
     FIGURES.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIGURES / "rq3_fossil_traits.pdf")
+    fig.savefig(FIGURES / "rq3_fossil_traits.pdf", metadata={"CreationDate": None})
     fig.savefig(FIGURES / "rq3_fossil_traits.png", dpi=200)
 
 

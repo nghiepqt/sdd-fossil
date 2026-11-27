@@ -67,7 +67,7 @@ def main():
                 textcoords="offset points", fontsize=7, color=INK, ha="right")
     fig.tight_layout(pad=0.3)
     FIGURES.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIGURES / "repo_fossil_rate.pdf")
+    fig.savefig(FIGURES / "repo_fossil_rate.pdf", metadata={"CreationDate": None})
     fig.savefig(FIGURES / "repo_fossil_rate.png", dpi=200)
     print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in s.items()})
 
