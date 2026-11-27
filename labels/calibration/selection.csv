@@ -1,0 +1,11 @@
+item_id,why,group,impl_T,impl_N,body_lines
+D013,T higher by >= 2,fossil,dominant,incidental,53
+D024,T higher by >= 2,fossil,substantial,none,19
+D042,T higher by >= 2,edited,substantial,none,21
+D048,T higher by >= 2,edited,substantial,none,44
+D062,T higher by >= 2,fossil,substantial,none,57
+D088,T higher by >= 2,fossil,dominant,none,18
+D140,T higher by >= 2,edited,dominant,none,32
+D176,T higher by >= 2,fossil,substantial,none,24
+D147,N higher by >= 2,fossil,none,substantial,10
+D156,N higher by >= 2,fossil,none,substantial,21
