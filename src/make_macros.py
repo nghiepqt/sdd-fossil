@@ -154,6 +154,86 @@ def build(n):
               "numPNinetyOtherEdits": i(rs["other_edits_per_edited_spec"]["p90"]),
               "pctMsgArchiveMerge": pct(v["msg_archive"]["merge"]["p"]),
               "pctMsgArchiveOther": pct(v["msg_archive"]["other"]["p"])}
+    v2 = lambda x: f"{x:.2f}"   # an effect size (Cramer's V, rank-biserial)
+    if "features" in n:   # s13_living_features.py
+        fe = n["features"]
+        rows = fe["commit_rows_by_actor"]
+        m |= {"pctAgentCommitRows": pct(rows["agent"] / sum(rows.values())),
+              "numAgentCommits": i(fe["commits_by_actor"]["agent"]),
+              "numAgentCommitsClaude": i(fe["agent_commits_by_tool"]["claude"]),
+              "numActiveDays": i(fe["definitions"]["active_days"]),
+              "pctCreatorUnlinked": pct(fe["creator_unlinked_share"])}
+    if "rq2" in n:   # s14_rq2_maintenance.py
+        q = n["rq2"]
+        ke, kr, by, w = q["km_first_edit"], q["km_first_revision"], q["km_first_edit_by"], q["who_edits"]
+        for h, word in ((7, "Seven"), (30, "Thirty"), (90, "Ninety"), (180, "OneEighty")):
+            m |= {f"pctEditBy{word}": pct(ke[f"d{h}"]["p"]), f"ciEditBy{word}": ci(ke[f"d{h}"]),
+                  f"pctRevBy{word}": pct(kr[f"d{h}"]["p"]), f"numAtRiskEdit{word}": i(ke[f"d{h}"]["at_risk"])}
+        m |= {"pctEditNinetyHumanCreated": pct(by["creator"]["human"]["d90"]["p"]),
+              "pctEditNinetyAgentCreated": pct(by["creator"]["agent"]["d90"]["p"]),
+              "pctEditNinetyBulkOne": pct(by["bulk_class"]["1"]["d90"]["p"]),
+              "pctEditNinetyBulkTen": pct(by["bulk_class"]["10+"]["d90"]["p"]),
+              "pctEditNinetyArchive": pct(by["created_in_archive_commit"]["true"]["d90"]["p"]),
+              "pctEditNinetyNotArchive": pct(by["created_in_archive_commit"]["false"]["d90"]["p"]),
+              "pctEditsByAgent": pct(w["other_edits_by_actor"]["agent"]["p"]),
+              "ciEditsByAgent": ci(w["other_edits_by_actor"]["agent"]),
+              "pctFirstEditAgent": pct(w["first_edit_actor"]["agent"]["p"]),
+              "pctAgentFirstEditAgentCreator": pct(w["agent_first_edit_by_creator"]["agent"]["p"]),
+              "pctAgentFirstEditHumanCreator": pct(w["agent_first_edit_by_creator"]["human"]["p"])}
+    if "rq3" in n:   # s15_rq3_fossils.py
+        q = n["rq3"]
+        old = [k for k in q if k.startswith("repo_active_min_age_")][0]
+        for key, word in (("repo_active", "Active"), (old, "ActiveOld"), ("created_by_agent", "Agent"),
+                          ("bulk_10plus", "BulkTen"), ("created_in_archive_commit", "ArchiveCommit")):
+            m |= {f"pctFossil{word}": pct(q[key]["fossil"]["p"]),
+                  f"pctNeverNoPh{word}": pct(q[key]["never_no_placeholder"]["p"]),
+                  f"vThree{word}": v2(q[key]["cramers_v"])}
+        nu, s = q["numeric"], q["sample"]
+        m |= {"numMedLinesFossil": i(nu["n_lines"]["fossil"]["median"]),
+              "numMedLinesNeverNoPh": i(nu["n_lines"]["never_no_placeholder"]["median"]),
+              "vMaxRankBiserial": v2(max(abs(r["rank_biserial"]) for r in nu.values())),
+              "numNeverNoPh": i(q["n"]["never_no_placeholder"]),
+              "numFossilActivityUndefined": i(q["fossil_by_activity"]["undefined_younger_than_30d"]),
+              "pctCompleteFossilT": pct(s["complete"]["tran"]["fossil"]["p"], 0),
+              "pctCompleteFossilN": pct(s["complete"]["nghiep"]["fossil"]["p"], 0),
+              "pctCompleteEditedT": pct(s["complete"]["tran"]["edited"]["p"], 0),
+              "pctCompleteEditedN": pct(s["complete"]["nghiep"]["edited"]["p"], 0),
+              "numBodyLinesFossil": i(s["body_lines"]["fossil"]["median"]),
+              "numBodyLinesEdited": i(s["body_lines"]["edited"]["median"])}
+    if "rq4" in n:   # s16_rq4_compare.py
+        q = n["rq4"]
+        names = {"size_class": "Size", "created_in_archive_commit": "ArchiveCommit", "repo_active": "Active",
+                 "repo_size_class": "RepoSize", "bulk_class": "Bulk", "repo_authors": "Authors",
+                 "creator": "Agent"}
+        for f, word in names.items():
+            r = q["features"][f]
+            vs = [r["test"]["cramers_v"], r["robust_old"]["cramers_v"], r["robust_cap"]["median"],
+                  r["robust_drop_top"]["cramers_v"]]
+            m |= {f"vFour{word}": v2(r["test"]["cramers_v"]), f"vFour{word}Min": v2(min(vs)),
+                  f"vFour{word}Max": v2(max(vs)), f"vNaive{word}": v2(r["naive_baseline"]["cramers_v"])}
+        sh = q["features"]
+        top_size = q["definitions"]["levels"]["size_class"][-1]
+        m |= {"pctEditedActive": pct(sh["repo_active"]["shares"]["edited"]["yes"], 0),
+              "pctFossilActiveFour": pct(sh["repo_active"]["shares"]["fossil"]["yes"], 0),
+              "pctEditedLong": pct(sh["size_class"]["shares"]["edited"][top_size], 0),
+              "pctFossilLong": pct(sh["size_class"]["shares"]["fossil"][top_size], 0),
+              "numLongLines": top_size.replace("≥ ", ""),
+              "numCapDraws": i(q["definitions"]["draws"]), "numTopReposOut": i(q["definitions"]["top_repos_left_out"])}
+    if "sample_history" in n:   # s17_sample_history.py
+        q = n["sample_history"]
+        pw = lambda r, d=1: r"\textbf{n/a}" if r is None else pct(r["p"], d)
+        m |= {"numHistItems": i(q["items"]), "numHistItemsOk": i(q["status"].get("ok", 0)),
+              "numHistRepos": i(q["repos"]), "numHistReposOk": i(q["repos_ok"]),
+              "pctHistMatchSpecMine": pw(q["spec_commits_match_specmine"]),
+              "pctFirstPlaceholderEdited": pw(q["edited_first_has_placeholder"]),
+              "pctFixedEdited": pw(q["edited_fixed"]), "numFixed": i(q["edited_fixed"]["k"]),
+              "pctFixedAmongFirstPh": pw(q["fixed_among_first_placeholder"]),
+              "pctFilledByAgent": pw(q["filled_actor"]["agent"]), "pctFilledByHuman": pw(q["filled_actor"]["human"]),
+              "pctFilledInArchiveCommit": pw(q["filled_in_archive_commit"]),
+              "pctDriftFossil": pw(q["drift_min_age_30d"]["fossil"]),
+              "ciDriftFossil": ci(q["drift_min_age_30d"]["fossil"]),
+              "pctDriftEdited": pw(q["drift_min_age_30d"]["edited"]),
+              "vDrift": v2(q["drift_test_min_age_30d"]["cramers_v"])}
     if "placeholder_flag" in n:
         p = n["placeholder_flag"]
         m |= {"pctFlagPrecision": pct(p["flag_vs_archive_any"]["precision"]),

@@ -11,6 +11,12 @@
 \newcommand{\bciTypeEdited}{[15.7, 18.5]\%\xspace}
 \newcommand{\bciTypeMergeOnly}{[19.1, 21.0]\%\xspace}
 \newcommand{\ciArchiveMerges}{[67.7, 68.3]\%\xspace}
+\newcommand{\ciDriftFossil}{[89.3, 95.7]\%\xspace}
+\newcommand{\ciEditByNinety}{[18.2, 18.8]\%\xspace}
+\newcommand{\ciEditByOneEighty}{[20.7, 21.6]\%\xspace}
+\newcommand{\ciEditBySeven}{[9.8, 10.2]\%\xspace}
+\newcommand{\ciEditByThirty}{[14.7, 15.2]\%\xspace}
+\newcommand{\ciEditsByAgent}{[33.3, 34.5]\%\xspace}
 \newcommand{\ciFossil}{[19.3, 19.9]\%\xspace}
 \newcommand{\ciNeverRevised}{[62.4, 63.1]\%\xspace}
 \newcommand{\ciPhMergeOnly}{[6.1, 6.5]\%\xspace}
@@ -30,11 +36,21 @@
 \newcommand{\kappaRecheckReqLin}{0.61\xspace}
 \newcommand{\kappaRecheckTwoImpl}{0.38\xspace}
 \newcommand{\kappaRecheckTwoImplLin}{0.55\xspace}
+\newcommand{\numActiveDays}{30\xspace}
+\newcommand{\numAgentCommits}{14{,}960\xspace}
+\newcommand{\numAgentCommitsClaude}{12{,}904\xspace}
 \newcommand{\numArchiveMerges}{48{,}557\xspace}
 \newcommand{\numArchivePlaceholder}{19{,}651\xspace}
 \newcommand{\numArchived}{156{,}372\xspace}
+\newcommand{\numAtRiskEditNinety}{22{,}179\xspace}
+\newcommand{\numAtRiskEditOneEighty}{2{,}565\xspace}
+\newcommand{\numAtRiskEditSeven}{64{,}125\xspace}
+\newcommand{\numAtRiskEditThirty}{49{,}334\xspace}
+\newcommand{\numBodyLinesEdited}{49\xspace}
+\newcommand{\numBodyLinesFossil}{24\xspace}
 \newcommand{\numBootB}{1{,}000\xspace}
 \newcommand{\numBootRepos}{6{,}085\xspace}
+\newcommand{\numCapDraws}{20\xspace}
 \newcommand{\numCohortCommits}{735{,}667\xspace}
 \newcommand{\numCohortSpecs}{468{,}163\xspace}
 \newcommand{\numCommitTable}{780{,}335\xspace}
@@ -46,16 +62,26 @@
 \newcommand{\numDoublePerGroup}{100\xspace}
 \newcommand{\numDroppedSpecs}{2{,}632\xspace}
 \newcommand{\numFallbackPerGroup}{50\xspace}
+\newcommand{\numFixed}{36\xspace}
 \newcommand{\numFlagOnly}{1{,}674\xspace}
+\newcommand{\numFossilActivityUndefined}{3{,}973\xspace}
 \newcommand{\numFossilRepos}{2{,}488\xspace}
 \newcommand{\numFossils}{14{,}294\xspace}
 \newcommand{\numFossilsArchiveText}{13{,}426\xspace}
 \newcommand{\numFossilsCodedPop}{13{,}426\xspace}
+\newcommand{\numHistItems}{747\xspace}
+\newcommand{\numHistItemsOk}{680\xspace}
+\newcommand{\numHistRepos}{561\xspace}
+\newcommand{\numHistReposOk}{515\xspace}
 \newcommand{\numLiving}{72{,}971\xspace}
 \newcommand{\numLivingOldNinety}{26{,}887\xspace}
 \newcommand{\numLivingRepos}{6{,}085\xspace}
 \newcommand{\numLivingYoungThirty}{16{,}099\xspace}
+\newcommand{\numLongLines}{119\xspace}
+\newcommand{\numMedLinesFossil}{58\xspace}
+\newcommand{\numMedLinesNeverNoPh}{59\xspace}
 \newcommand{\numMedianOtherEdits}{1\xspace}
+\newcommand{\numNeverNoPh}{31{,}493\xspace}
 \newcommand{\numNoBoth}{1{,}329\xspace}
 \newcommand{\numNoContent}{2{,}488\xspace}
 \newcommand{\numNoHistory}{1{,}473\xspace}
@@ -88,24 +114,68 @@
 \newcommand{\numSampleRevised}{379\xspace}
 \newcommand{\numSampleRevisedTen}{96\xspace}
 \newcommand{\numSpecFiles}{470{,}795\xspace}
+\newcommand{\numTopReposOut}{10\xspace}
 \newcommand{\numTypeEdited}{12{,}487\xspace}
 \newcommand{\numTypeMergeOnly}{14{,}697\xspace}
+\newcommand{\pctAgentCommitRows}{27.8\%\xspace}
+\newcommand{\pctAgentFirstEditAgentCreator}{82.9\%\xspace}
+\newcommand{\pctAgentFirstEditHumanCreator}{9.7\%\xspace}
 \newcommand{\pctArchiveMerges}{68.0\%\xspace}
 \newcommand{\pctArchivedNeverRevised}{96.7\%\xspace}
+\newcommand{\pctCompleteEditedN}{99\%\xspace}
+\newcommand{\pctCompleteEditedT}{95\%\xspace}
+\newcommand{\pctCompleteFossilN}{100\%\xspace}
+\newcommand{\pctCompleteFossilT}{98\%\xspace}
 \newcommand{\pctConfSample}{95\%\xspace}
+\newcommand{\pctCreatorUnlinked}{9.4\%\xspace}
 \newcommand{\pctDeltaNeverRevised}{89.7\%\xspace}
 \newcommand{\pctDoubleAgreeCompleteness}{97\%\xspace}
 \newcommand{\pctDoubleAgreeImpl}{34\%\xspace}
 \newcommand{\pctDoubleAgreeReq}{60\%\xspace}
+\newcommand{\pctDriftEdited}{100.0\%\xspace}
+\newcommand{\pctDriftFossil}{93.2\%\xspace}
+\newcommand{\pctEditByNinety}{18.5\%\xspace}
+\newcommand{\pctEditByOneEighty}{21.2\%\xspace}
+\newcommand{\pctEditBySeven}{10.0\%\xspace}
+\newcommand{\pctEditByThirty}{15.0\%\xspace}
+\newcommand{\pctEditNinetyAgentCreated}{21.5\%\xspace}
+\newcommand{\pctEditNinetyArchive}{16.3\%\xspace}
+\newcommand{\pctEditNinetyBulkOne}{21.5\%\xspace}
+\newcommand{\pctEditNinetyBulkTen}{15.6\%\xspace}
+\newcommand{\pctEditNinetyHumanCreated}{17.5\%\xspace}
+\newcommand{\pctEditNinetyNotArchive}{30.0\%\xspace}
+\newcommand{\pctEditedActive}{75\%\xspace}
+\newcommand{\pctEditedLong}{44\%\xspace}
+\newcommand{\pctEditsByAgent}{33.9\%\xspace}
+\newcommand{\pctFilledByAgent}{30.6\%\xspace}
+\newcommand{\pctFilledByHuman}{69.4\%\xspace}
+\newcommand{\pctFilledInArchiveCommit}{8.3\%\xspace}
+\newcommand{\pctFirstEditAgent}{31.7\%\xspace}
+\newcommand{\pctFirstPlaceholderEdited}{25.1\%\xspace}
+\newcommand{\pctFixedAmongFirstPh}{42.4\%\xspace}
+\newcommand{\pctFixedEdited}{10.6\%\xspace}
 \newcommand{\pctFlagPrecision}{92.2\%\xspace}
 \newcommand{\pctFlagPurposeTbd}{98.7\%\xspace}
 \newcommand{\pctFlagRecall}{100.0\%\xspace}
 \newcommand{\pctFossil}{19.6\%\xspace}
+\newcommand{\pctFossilActive}{52.6\%\xspace}
+\newcommand{\pctFossilActiveFour}{53\%\xspace}
+\newcommand{\pctFossilActiveOld}{56.0\%\xspace}
+\newcommand{\pctFossilAgent}{24.8\%\xspace}
+\newcommand{\pctFossilArchiveCommit}{94.6\%\xspace}
+\newcommand{\pctFossilBulkTen}{26.1\%\xspace}
+\newcommand{\pctFossilLong}{18\%\xspace}
 \newcommand{\pctFossilOldNinety}{16.8\%\xspace}
+\newcommand{\pctHistMatchSpecMine}{94.4\%\xspace}
 \newcommand{\pctLivingYoungNinety}{63\%\xspace}
 \newcommand{\pctLivingYoungThirty}{22\%\xspace}
 \newcommand{\pctMsgArchiveMerge}{53.2\%\xspace}
 \newcommand{\pctMsgArchiveOther}{18.1\%\xspace}
+\newcommand{\pctNeverNoPhActive}{47.6\%\xspace}
+\newcommand{\pctNeverNoPhActiveOld}{54.2\%\xspace}
+\newcommand{\pctNeverNoPhAgent}{23.3\%\xspace}
+\newcommand{\pctNeverNoPhArchiveCommit}{80.3\%\xspace}
+\newcommand{\pctNeverNoPhBulkTen}{23.1\%\xspace}
 \newcommand{\pctNeverRevised}{62.7\%\xspace}
 \newcommand{\pctNeverRevisedOldNinety}{58.0\%\xspace}
 \newcommand{\pctNoPlaceholder}{70.8\%\xspace}
@@ -123,7 +193,46 @@
 \newcommand{\pctReposAllFossil}{7\%\xspace}
 \newcommand{\pctReposExtreme}{70\%\xspace}
 \newcommand{\pctReposZeroFossil}{56\%\xspace}
+\newcommand{\pctRevByNinety}{39.7\%\xspace}
+\newcommand{\pctRevByOneEighty}{42.0\%\xspace}
+\newcommand{\pctRevBySeven}{26.0\%\xspace}
+\newcommand{\pctRevByThirty}{34.5\%\xspace}
 \newcommand{\pctTopFossilRepo}{0.94\%\xspace}
 \newcommand{\pctTypeEdited}{17.1\%\xspace}
 \newcommand{\pctTypeEditedOldNinety}{20.7\%\xspace}
 \newcommand{\pctTypeMergeOnly}{20.1\%\xspace}
+\newcommand{\vDrift}{0.19\xspace}
+\newcommand{\vFourActive}{0.23\xspace}
+\newcommand{\vFourActiveMax}{0.29\xspace}
+\newcommand{\vFourActiveMin}{0.17\xspace}
+\newcommand{\vFourAgent}{0.06\xspace}
+\newcommand{\vFourAgentMax}{0.13\xspace}
+\newcommand{\vFourAgentMin}{0.03\xspace}
+\newcommand{\vFourArchiveCommit}{0.29\xspace}
+\newcommand{\vFourArchiveCommitMax}{0.30\xspace}
+\newcommand{\vFourArchiveCommitMin}{0.27\xspace}
+\newcommand{\vFourAuthors}{0.08\xspace}
+\newcommand{\vFourAuthorsMax}{0.13\xspace}
+\newcommand{\vFourAuthorsMin}{0.08\xspace}
+\newcommand{\vFourBulk}{0.11\xspace}
+\newcommand{\vFourBulkMax}{0.11\xspace}
+\newcommand{\vFourBulkMin}{0.05\xspace}
+\newcommand{\vFourRepoSize}{0.11\xspace}
+\newcommand{\vFourRepoSizeMax}{0.32\xspace}
+\newcommand{\vFourRepoSizeMin}{0.08\xspace}
+\newcommand{\vFourSize}{0.32\xspace}
+\newcommand{\vFourSizeMax}{0.33\xspace}
+\newcommand{\vFourSizeMin}{0.29\xspace}
+\newcommand{\vMaxRankBiserial}{0.05\xspace}
+\newcommand{\vNaiveActive}{0.18\xspace}
+\newcommand{\vNaiveAgent}{0.05\xspace}
+\newcommand{\vNaiveArchiveCommit}{0.03\xspace}
+\newcommand{\vNaiveAuthors}{0.08\xspace}
+\newcommand{\vNaiveBulk}{0.10\xspace}
+\newcommand{\vNaiveRepoSize}{0.14\xspace}
+\newcommand{\vNaiveSize}{0.31\xspace}
+\newcommand{\vThreeActive}{0.05\xspace}
+\newcommand{\vThreeActiveOld}{0.02\xspace}
+\newcommand{\vThreeAgent}{0.02\xspace}
+\newcommand{\vThreeArchiveCommit}{0.18\xspace}
+\newcommand{\vThreeBulkTen}{0.03\xspace}
