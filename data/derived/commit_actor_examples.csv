@@ -1,0 +1,89 @@
+actor,author_login,author_name,author_type,n_commits,trailers
+agent,jim60105,Jim Chen,User,199,Co-authored-by: Copilot 
+agent,fireman333,康瑋麟,User,143,Co-Authored-By: Claude Opus 4.7 (1M context) 
+agent,matto00,Matt,User,140,Co-Authored-By: Claude Sonnet 4.6 
+agent,HerbertGao,HerbertGao,User,128,Co-Authored-By: Claude Opus 4.8 (1M context) 
+agent,fireman333,康瑋麟,User,106,Co-Authored-By: Claude Opus 4.8 (1M context) 
+agent,kewang,kewang,User,100,Co-Authored-By: Claude Opus 4.6 
+agent,theoden8,Kirill Rd,User,95,Co-authored-by: Claude 
+agent,stefanhoelzl,Stefan Hoelzl,User,92,Co-Authored-By: Claude Opus 4.7 (1M context) 
+agent,memset0,memset0,User,86,Co-Authored-By: Claude Opus 4.7 (1M context) 
+agent,clay-good,Clay Good,User,85,Co-Authored-By: Claude Opus 4.8 (1M context) 
+agent,,Codex Acceptance Bot,,82,""
+agent,kuchida1981,Kosuke Uchida,User,79,Co-Authored-By: Claude Sonnet 4.6 
+agent,robcoward,Rob Coward,User,78,Co-Authored-By: Claude Opus 4.6 
+agent,tatargabor,tg,User,78,Co-Authored-By: Claude Opus 4.6 
+agent,tobio,Toby Brain,User,73,Co-Authored-By: Claude Opus 4.6  | Co-authored-by: github-actions[bot]  | Co-authored-by: Claude Opus 4.6  | Co-authored-by: github-actions[bot] 
+agent,mistersilver-uk,Matthew Silver,User,72,Co-authored-by: Claude Opus 4.8 (1M context) 
+agent,yortyrh,Yorty Ruiz,User,66,Co-authored-by: Cursor 
+agent,fireman333,康瑋麟,User,65,Co-Authored-By: Claude Opus 4.8 
+agent,stefanhoelzl,Stefan Hoelzl,User,64,Co-Authored-By: Claude Opus 4.8 (1M context) 
+agent,kalbasit,Wael Nasreddine,User,63,Co-authored-by: Claude Opus 4.8 
+agent,dougis,Doug Hubbard,User,59,Co-Authored-By: Claude Sonnet 4.6 
+agent,emilhornlund,Emil Hörnlund,User,59,Co-authored-by: Copilot 
+agent,claude,Claude,User,58,""
+agent,,Filipe Esch,,58,Co-authored-by: Copilot 
+agent,Aliendreamer,Aliendreamer,User,57,Co-Authored-By: Claude Opus 4.8 
+agent,,Tlatoani,,56,Co-Authored-By: Claude Haiku 4.5 
+agent,kirineko,kirineko,User,54,Co-authored-by: Cursor 
+agent,stefanhoelzl,Stefan Hoelzl,User,53,Co-Authored-By: Claude Opus 4.6 (1M context) 
+agent,ccradle,Corey Cradle,User,51,Co-Authored-By: Claude Opus 4.6 (1M context) 
+agent,gsulloa,Gabriel Ulloa,User,50,Co-authored-by: Claude Opus 4.8 
+agent,jankneumann,Jan Neumann,User,48,Co-Authored-By: Claude Opus 4.6 
+agent,brotherclone,Gabriel Walsh,User,47,Co-Authored-By: Claude Sonnet 4.6 
+agent,yoniLavi,Yoni Lavi,User,47,Co-Authored-By: Claude Opus 4.8 (1M context) 
+agent,bengreff,Ben,User,46,Co-Authored-By: Claude Opus 4.6 
+agent,neosam,Simon Goller,User,46,Co-Authored-By: Claude 
+agent,CodingCodingK,codingcodingk,User,45,Co-Authored-By: Claude Opus 4.6 
+agent,jcwilk,user.email,User,44,Co-authored-by: Cursor 
+agent,jankneumann,Jan Neumann,User,42,Co-Authored-By: Claude Opus 4.6 (1M context) 
+agent,Tzeusy,Tzeusy,User,42,Co-authored-by: Claude Opus 4.8 
+agent,ardsn,Antonio Rodrigues,User,41,Co-Authored-By: Claude Opus 4.6 (1M context) 
+bot,github-actions[bot],github-actions[bot],Bot,12,""
+bot,github-actions[bot],github-actions[bot],Bot,11,Co-authored-by: github-actions[bot] 
+bot,quantex-cli-release-bot[bot],quantex-cli-release-bot[bot],Bot,8,Co-authored-by: quantex-release[bot] 
+bot,elastic-renovate-prod[bot],elastic-renovate-prod[bot],Bot,2,Co-authored-by: elastic-renovate-prod[bot]  | Co-authored-by: Toby Brain 
+bot,dependabot[bot],dependabot[bot],Bot,2,Co-authored-by: dependabot[bot]  | Co-authored-by: aserowy 
+bot,openspec-flow-dev[bot],openspec-flow-dev[bot],Bot,1,Co-authored-by: Dave Kerr 
+bot,github-actions[bot],github-actions[bot],Bot,1,Co-authored-by: Thales Raymond 
+bot,dependabot[bot],dependabot[bot],Bot,1,Co-authored-by: dependabot[bot]  | Co-authored-by: Tiago Furtado 
+human,tumf,tumf,User,1019,""
+human,langowarny,langowarny,User,509,""
+human,pannpers,pannpers,User,365,""
+human,brittonr,brittonr,User,322,""
+human,robertcsakany,Robert Csakany,User,322,""
+human,leonardoaraujosantos,Leonardo Araujo dos Santos,User,282,""
+human,dmitryame,dmitryame,User,261,""
+human,astorise,Sébastien ASTORI,User,229,""
+human,darideveloper,daridev,User,218,""
+human,francoislg,francoislg,User,210,""
+human,defin85,вуdefin85,User,200,""
+human,,igamenovoer,,199,""
+human,BrianWong05,BrianWong05,User,182,""
+human,chenxiangning,chenxiangning,User,176,""
+human,rjb4200,Rodney Brown,User,172,""
+human,0serna,Oscar Serna,User,163,""
+human,dougis,Doug Hubbard,User,161,""
+human,yacosta738,Yuniel Acosta Pérez,User,157,""
+human,CXPhoenix,CXPhoenix,User,154,""
+human,DeviMaya23,Devi,User,154,""
+human,dpeek,David Peek,User,147,""
+human,rab-autocode,rab-autocode,User,144,""
+human,beycom,Gavin Las,User,141,""
+human,leonardoacosta,Leonardo Acosta,User,140,""
+human,psic4t,psic4t,User,124,""
+human,dizzrt,Dizzrt,User,122,""
+human,harry18456,harry18456,User,114,""
+human,mipmip,Pim Snel,User,113,""
+human,molnar-botond,molnar-botond,User,112,""
+human,emil-jacero,Emil Larsson,User,110,""
+human,TimLai666,TimLai666,User,108,""
+human,cp-yu,yunxin,User,106,""
+human,danhaywood,Dan Haywood,User,105,""
+human,dzervas,Dimitris Zervas,User,101,""
+human,kuchida1981,Kosuke Uchida,User,98,""
+human,gahjelle,Geir Arne Hjelle,User,98,""
+human,chenwei791129,Chen-Wei Sun,User,96,""
+human,Max-Loo,Max Loo,User,96,""
+human,ergetie,ergetie,User,95,""
+human,patrickbvargas,Patrick Vargas,User,90,""

@@ -140,7 +140,12 @@ bash src/run_all.sh ~/specmine_clones     # the argument is where s03 clones rep
 | `s07_bootstrap.py` | Computes 95% CIs from a bootstrap over repositories (B = 1,000, fixed seed) for the RQ1 shares, next to the Wilson CIs. | `bootstrap` |
 | `s08_draw_samples.py` | Draws the coding samples (fossils vs maintained specs, at most 3 per repository, fixed seed) and writes blind coding sheets. | `samples`; `labels/` |
 | `s09_pilot_codebook.py` | Computes `purpose_status` and structural counts for every sampled spec, the pilot coders' agreement (codebook v0) and the taxonomy-B stop rule, and writes the codebook-v1 recheck sheet. | `pilot`; `labels/auto_features.csv`, `labels/pilot/recheck/` |
+| `s10_double_agreement.py` | Agreement of the two coders on the 200 double-coded specs (raw agreement, Cohen's κ, weighted κ, Gwet's AC1). | `double` |
+| `s12_rq1_figures.py` | Draws the two RQ1 figures (never revised by role; living specs by revision type and placeholder) from `numbers.json`. Runs right after `s06`. | `results/figures/rq1_*.pdf` |
+| `s13_living_features.py` | One row of automatic features per living spec for RQ2–RQ4: group, who created and who edited (human / agent / bot), bulk creation, repository activity, time to first edit, spec and repository size. Needs `s06`. | `features`; `data/derived/living_features.parquet`, `data/derived/commit_actor_examples.csv` |
+| `s14_rq2_maintenance.py` | RQ2: Kaplan–Meier time to the first other edit (baseline: any revision), censored at the snapshot, overall and by creator, bulk class and archive-commit creation; who makes the other edits (human / agent / bot). Needs `s13`. | `rq2`; `results/figures/rq2_time_to_first_edit.pdf` |
 | `label_ui.py` | Local web UI for coding a sheet (v0 or v1). Not part of `run_all.sh`. | coder sheets |
+| `s11_llm_label.py` | LLM labelling (export/import for Colab, run, evaluate). Not part of `run_all.sh`; see [`labels/llm/README.md`](labels/llm/README.md). | `llm_dev`, `llm_test`; `labels/llm/` |
 | `make_macros.py` | Turns `numbers.json` into LaTeX macros. | `proposal/numbers.tex`, `report/numbers.tex` |
 
 A full run took **about 3 minutes** (wall clock, on 2026-11-15) on the machine it was measured on (20 cores, 16 GB RAM, Linux, data already downloaded). This includes the `s03` clones over the network. Downloading the data adds the transfer time for about 2.1 GB.
@@ -165,7 +170,7 @@ pdflatex proposal_v2 && bibtex proposal_v2 && pdflatex proposal_v2 && pdflatex p
 
 | Path | Content |
 |---|---|
-| `src/` | The pipeline: `run_all.sh`, `fetch_data.sh`, `s00`–`s05`, `make_macros.py`, shared helpers in `common.py`. |
+| `src/` | The pipeline: `run_all.sh`, `fetch_data.sh`, `s00`–`s13`, `make_macros.py`, shared helpers in `common.py`. |
 | `data/raw/` | SpecMine tables and the spec text. Not in git; fetched; read-only. |
 | `data/derived/` | Tables derived by the pipeline. The `.parquet` files are not in git (regenerate them with `run_all.sh`); small text outputs are. |
 | `results/` | `numbers.json` (every number we use), `figures/` and the example spec excerpt. |
@@ -192,3 +197,11 @@ Same wording as `proposal/proposal_v2.tex`.
 - **Archive merge:** a revision written by OpenSpec's archive step (a commit that also creates a file under `changes/archive/`). It follows automatically from archiving a change, so it says little about whether anyone chose to maintain the spec; other edits are deliberate.
 - **Placeholder:** the text `TBD - created by archiving change <name>. Update Purpose after archive.` Before v1.7.0, OpenSpec wrote it into the Purpose section of a new capability's spec. In the data, this is SpecMine's `has_unfilled_placeholder` flag at the snapshot.
 - **Fossil:** a living spec whose snapshot content holds an unfilled placeholder and that has zero revisions.
+
+Automatic features (`s13`; team defaults of 2026-11-26):
+
+- **Groups (RQ4):** *fossil*; *never_no_placeholder* (never revised, no placeholder; the RQ3 baseline); *merge_only* (revised only by archive merges); *edited* (at least one other edit; the maintained specs).
+- **Actor of a commit:** *agent* if a `Co-authored-by` trailer, the author login or the author name names a known AI coding agent (Claude, Copilot, Cursor, Codex, Gemini, Devin, Kilo Code, …; `AGENT_RE` in `s13`) or the author name contains the word "agent"; otherwise *bot* if the author type is `Bot` or the login/name ends in `[bot]`; otherwise *human*. An agent that leaves no trace in the commit counts as human, so the agent share is a lower bound.
+- **Bulk creation:** the number of living specs of the repository created in the same commit (classes 1, 2–4, 5–9, 10+).
+- **Active repository:** the repository was pushed at least 30 days after the spec was created (`repo_pushed_at`). Undefined for specs younger than 30 days at the snapshot.
+- **Dates:** author dates. Time to the first other edit is censored at the snapshot (2026-07-11).

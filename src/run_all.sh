@@ -13,6 +13,8 @@ GIT_TERMINAL_PROMPT=0 $PY src/s03_check_renames.py "$SCRATCH"
 $PY src/s05_example_fossil.py
 $PY src/s06_revision_split.py
 $PY src/s12_rq1_figures.py    # needs s00 and s06; reads numbers.json only
+$PY src/s13_living_features.py   # needs s06 (living_revisions.parquet)
+$PY src/s14_rq2_maintenance.py   # needs s13
 $PY src/s04_sample_sizes.py    # needs s02 and s06
 $PY src/s07_bootstrap.py
 $PY src/s08_draw_samples.py
