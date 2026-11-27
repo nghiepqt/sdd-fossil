@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 33,\n  \"requirement_lines_estimate\": 33,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 33 non-heading body lines across the four requirements (Direct Video URL Playback, Video Type Detection, Direct Video Synchronization, and Video Source Switching) and their 12 WHEN/THEN scenarios specify externally observable playback, detection, error-handling, and synchronization behavior, making requirements dominant and implementation none with no dedicated implementation section.\"\n}",
+       "thought_signature": "EtkzCtYzAWkUfRM3CZjvBOnaMyjOB4mmGLun9B9jAJZz-ANXLKySEnGt9Wc_YKRd0hrOhfaeVO-3nVld2Pndj5cqreCMZ5lgLXL3pyUNCTLOlHmaH1ql22R-xWqIdI5S_AYBNLJuzzK3Oe6ly8XLJotkWmrHd_W2TViK1iWKLeifwTPmHFNlD2JbBSaFNlbU5vtqrnfJqAoemkvnRdOszTsrt-ZIcDLlqzfkZhEgn27lPrKI1W-icNCR3rrvvQ29WhXmmkod2iOksd6aZ7t4uHVgGCCDbUju8oqCX8TDRXXHKV2Vk9n1YWBpROT4KnUHw0O7V4iPkLE3w6qjO9kvn0vd5hMdOWxUuHDkxh4gWwPrNe4COkkTb8Xck5rsgxsGHkLJnDwKQmlP53cImV9IH-MSMDBPaocd1JzNwbsGLi-qVa6DHlwpjjaW6VMSBPm9JhpN6f1W_km6bPf85Hh9o5BkKAkRiAi9i8QpGwbr8C2LxhLcM4waNKBUVm4kjG5yxVPfSmnmk8qvaNYrDt9urv6V1zkOFWVZcFovWK9sFTvUEG_blxu7JRHkIvcpAHDFqBnrGI0eCi0XIBZAkOXZAnfY1VfHcRteJz-nroA_7nmww2WshDCX--CyTXw7N2h3LYcA3PO0X0St86-bEP9MrTLa1oHIh1x_akwZK6SP-Y69gT1StlKY9KpDcDZd6F24N_LCUAN2qP0gv3HkBO9H5Hmj-N60ypFHLVPG00WBF3jXwz5YO-AcCbQ3673xiPr2gHjnLDdjZI1sfjyIpPN9a6BFdPKpzug_lKmlI3qP7-NmmtyMQC5StuF3Rsig111kIqZfYTjVcwSFRanmxYsN6G2bPg1s7yNslSaoUoTC93WcGtqeqKywFHc7CJBWU3kZvNcDvMja20McEcP3TAq9zuVeXCYNXViRMjDi9UTQn4byHdouxJ-usih_bul1db4FoOm9A5u8Ez7CuUeU_MP0IWT0YXvXrPjx9zuSiPqLAEfbfYXm998StELM76usuVTTr64aF7ejfXFxokx5C1TvlaV5BlDf51ECeUIx4wn1abgAs5UkmuNzRV8juizIk7-a01NLB0ERLjDZKfiL8y2d2cLIm-NVl5-BjR9G16GM7gRtRsUZL24BRBjCRrOkxVkmxCeZQxBbo7kI5JjX1ABG88YdyWuiM_jb95PaBgxsVylz3SnDmklzWF-JNW0PY-5J80zCn0QnfPfzeqxs_6ZRqWI-mx7QjYQc6rA1K0zjZ406z0z515he8CxD2CEo5_xclo_H0wt8N7Ca1TGL_SRSaOP_rqa48gO7c-7SMaQJfpU2TW-5GreFnGZWsqbXZNaTlTeJEgDnhqvCEDlMiFrQGP82vTLQJ801xJycx3FacUmlVhDTie1kJ5Y_Wblx3ZJhqbDy9CnUdAj1yHPdXY8hGbfW9Qr1s-EBZB3fw1D87EpxlQqdwjCyMvDdN9IVtqi87LuVvrD80tvkLuQlFN0CpnBl2TgoS9plMg_IK6zJHunCoDUiGAka-bWOpEOJnXXO7gwSWtOXm8SRECrs-3jQYFT02ubGwwPBIkCMXXYptrbkf4njfjaXMZkCpOgMnkwZpaD2kDF21DAQufqS369AiAA2W7b7IqXv-B8np-VpTr3VHA0QEOzNh483cGz1CUE5NK4l9XlQQge7dxNk7gSjiLl8PxeY7rmbZudPYTqvtsbwn86UHuyXLyXdgpRBDTdNUHRdlG5fzb68LyVL1zWARN4cd2XQLtm4pAplxfIIJ7nnB-WV1jFp0J2o_llDTXfF3erkQlm2MjQr0iXaM8TNhpB5qhFkOri4t9jo19UcQ3noaeaaWO1U43EyBoEPl19IbAEhz007aco-7pJyeliw4N74GCgF5LVQ903Hs-yMAs2ZNbAelNDwnAE-r4qrEudYRv_X0kwEPgzrEYf2UDCOTk3sFG_YvxHZgKqexoW9PZA-ALzRMVJ8HuhsCBqR3EVUEEV2Yq5sxJ_ccxC_T9AWLYlLK-NDYB9z1O-HBAM46pSL_KRVcJHxa_vDhQfMaIYI7melwuudZXHYvJEjaXHAuq5ZtP6kDU2nZKi9hn1dh-OeY_hvDj-rT0pXLHBz1ntqQyASHxVMTG1ExdDxUYlOBL2PqiiJnd7i1I1VmLc653WC7fuAq4rstIPBcjCCgCgBsLI9X3nWLlgIsPacndclt_TxyqYfHPQoeWadpj9L0XF4iWwVZwHLYyX417ScOIpPzvLEG5O2YotbxCWEoXsseQvp9UHamNS0n8hc5h6MG-73hDPhZ9TTtvWDMVtcV9EHnVYHRRlPSP-gtm-p5H_d3jz43E1Yg0gL6Na92iCh18FYJAulmYxIauCGoFjy2K9Plxu5WvciJmMJ0i9B8XKAjOPUU7G9l2Ptdl2wNyVVudA4b4CPjeBeg0tTj2b_i1FjNftI_xGjtLrcVSW1RTBbnqls0wvl6zcvnXZTKSBjT4iY_kEhNI3PsF6pHFmj6xZRrGSw9z-ZpdoeU6nkukx0zMky7ZpojpaTFEddTLwG0u31QI7YWfm3kuQGnrVABXAhQO5_jEFv1LwCQIxlAWk7vohYhUax1AwYxH6wv4wcT5j3IvnFe8JRriEfLq_ky8vQr2C3BbWIy2REG_7uhQqdZHTa435C3ti2mJhlthg56E5b8Q5lSBKYUK1vuye7UYim26T7oo-_hgt0Nfuntbs4LEZz9K5bynHQYqXf07E6ZTzkCZeZI_sMrZOauOPlu8_sj9lQSgapvrm4Qo7ONuwhH7uzXQ_dAbhXu3Cm5WjGwaBtC2Y6w8cGL-lNnfDZkh2o9YEhntq-y7fjXxQfIfvsNK1KIBlX1VCJq5o3LNjjHBospzU89OT5DPUPIIjjRWRXNJfXGdK0EefVXbQ-pnOh2nzlnBUuqbRlrsyxIucvE0PPTVrvn2bmWZ1OdNLa7AKiGvlj2DtQcQ0vumr8mcQv71ko_m9Ui0YB2s1CB1WshSkjx7XzPaGLkU4COXBZeg0ItjljBOZuBzV4wrFIDLOxbQ-QVuhP-hcckU3qQRj1o7S-ixBh_U-U1nAW6_kbmZJ59IKKsM1jRxAR9yjvr3liPUa58DFeb9bxgjKUzFquP6SB6pVK5u3PI8Xd9CkwqJjI3U402NkzJw1RPbYIYdvJFQ-KIj52aUu9y8IERqxe960FZTYWvgV6fVFZKLpAuzD2IZulNo88cSTBZWOcj-ywf42l_KVBU9X3Bx0qDAr2yK3vFEymYPVfiEyca6BK2zzX7lk5jEKIGF60VHk1y9RaEVk8TwcK-7xlFzDQrvhkxmVzJ0wj5g19sb_GostdXjfStIYkEJE_9t5qSu9rV-C0IcuQOg6fwzzwqY7ETzJHlpa52qQmcRAj6vPcWDIdqiW4A94AfwZ3FWUIAmboPUkzc8jRz0vS_-TmbQc_4CSXnFJAmqEkibsVjGVHyJTWCKuMKcLZ0klB-G_miZjNUITJWkfZG9dfmAIECuK9ndW3TjDMIA2kMzrWQhvV9CcWlRm4AZjD0ZimyYuE-_veaW91nzkgmCXsfMP-DhYh4gMe7QNoaZYny3x3b5AlPKDi6BTgK7sVxNSA-FSsv5BdcrRn6b93wJ5iNj0D_Zu4k7HmEXg3h3QhmUi9kNX4rGwtTTcpGSmFZ34sOfayK7vDEB4dg17br85j8BP-QkTzLt3zQUjMAVZ4stQbjd1qfcppdAnRYoQqOuDibqpvF0d1_4ZQm9re1HV5nmOqutjE7_fz1lFked53g1KKxyb4YqEkBXivuEptXHLQS2DfbdKmj2pZHxS9rNf1RGPmLq-rScNhlkS0qBCrUthq0lId-6RchhAikZMjm1Nf624TLRdyCwzO10r--oaz82079RXb69TUdsuzDDNc60ExbmOP96SaTqbl0-klBe0pNiC7TCSFDN7LYnFUNkkBtBsKjknUOJhNs7GMELKHml_7ySN02h7lqr02TbGhvIeMoed4FoL3TXMVrCRmoNtNnGw5x1cY1-RSfr17hGVGKJe69c6ATplQOMXwdtiAHShMa6Uj4EiIFfKivAYoXGk-N9B6Zm7tf-hGJI3Lk9YhwnwZWod-WWffm3V4xaQIU6_uSO6ByrGz5GlIF-ozQL8h7uedXfBu7PGWy5Bt406IsaGcYvg73eXNM3CDmsmW5bYiA1PsinJyUeLn-1w31twqjh_wqpwqEOlRFHt-8sb3qFr5ZjlTyD7XUptJopIjsSYvlpfjTXM_N_w30TNlEctbWswHAT7QnaKJjwde-luulsIE9Zq_ZrHyexMCs-Lh5jP9tQUVfG41EIl9v0PbN8hUfIEVDK1lIgfRz_e9gYtYyQ4_4NeD8K72FEa_ft3cEh0W4147iJJyuiCQL4kB94k4-IfzxhAsBdVTxs6SCPKF2XG9eXw5ARw1UkZO9jh3tLtyGPhx8OYtqvXgpHzSgV55neiAM7vxtdHtR1-wPkuTK_fe_8W3adjaapZHYgXrztwksnYwqyDN23h9_6KK5LN8nwu65pVsWuuxLFWPf8luHDr6vRpdTMdVorhAExwPPFFURLmPtRUDh1MMcQttQ01BawvxdpK_lqsbg-rEcpANux4e5SGh5Vclf8PR5c36pdw4FxI4cnxTttwmFqiETexIBibxc8SXFcYC_3rUZWQLsPkZ88q9W7j1JkMsGen-_xMHdBfYWu7KnrVWXc9M2EiHSrIiA098E-iYMLGePa47gSbGsIO0zbRR0qj-6tNGJgfoIpoqInjKdywWxiQjMVZCVvStZysuidwBaOja2HNHsvFjW9IUGEyTTnogdLI_UC-iv0Y3AfO0tDLfgNIgI0ldGsJfSacGqdAqn7DQIh0i3XumFa29d3l1BQroTMzb4VGK7fhgsYOOcyhFKSNm5RZ_fYF7Qp-Hl_Ggum2gw6lCgC75SlBN0ptdefnNBNZb4uPnRX4cRCZpFuDDSolSJeCgOyAMsH3a5McGRJEWP--BrC5FeJAay8CZ2Vr7u-__p0uZbLyE8F69arqBW30FifFmvuUuK-bPy3XywpBulVwlRtPiuhcyuQE3wfK1WGAJslw5qLj7d8Hvqz-PRvL0M8T3T5K4fEjRJ9WiCLyQjLRckuaePRuqYNUP2BhNQAV6fIc7YX--u3wqpjB0pDPxPxnBGM_963L1jBZAt_79w5-KbEIuu3H-bptbOt5v_Ro0CxPmCi4VOw6J_8ahi7yfw3gjv8pmofgtu-h1OAt-RZi1eEnyz9YBxoms9ujry0rsdSczGugSkl7XnPSzLgKhDoX_a2MohdVwCAZiHF_fvI6QfBwn3jISMzkQSgdeA7RmPqdxCOdOV-SuaIeEO1OUyC6Ei75tmx7wfvSFo5AOPz9luFbf5FtbSKkF1zOZ7Tjb_cHpfRHJ6UWA6sA2xDJaIkZKwkOUOWHraPBLjtlHCZ4W0JO8IbFf_PLseG5Dr1RMoNpCyRD-YFmdWvuevGenhWv51kClUufuOo5iQwaaWRRMZBanns2hjSznTUNjTWMkDiSoSl2_-3fk28reZ72ZxcFmuGAhzMP0kzZzLKegq7plv2xWOvWuQeI0v9MzvWgOFJ0QiDUd5UJBQRU566s_X9GbL77yGT8oKnqb6N2hyvNWSVQcGYmgo5rbm9_BzV67lbgzrNnOjnlubMaZIZcGfCL3eVixx3oxTikVKVE2XUC9hBA3b4pfgOuMdnrCa5yJENCim0NbjphmX3GMs831beSx_GLsJCW3-V4tXNcaEu-17SNG7G0HL04HkEu7LZzof52VcdQWl0bkPVRXJSiAIr3tUwmzrKhGbghYwMMlM65Pu4OA7V5F76VmWj6ZteYw0xi5Rd7XwNVYywF1_nxCNbvFVOCFONo_FbjRVLVKsah6qRVvq9_-bDr7SCFPcHk77XSs4Lce7PpLhQF6MfSLKBVPHM7SW31ENUVaCg5a3SGpfBItsyUyMTp3ezH1U3grY0F05SJ6dv3jO0N6hNIDA84uRNWX6GCj7v8CUL_0H4FdY5D8XAWSMdgy_EkLlYnRn9cg8LqGyFR0zGQEtI7xCaNXKE8EEwAk5ALTYfeed15JgnBli2e9HRpyTaK6XxWRSm50YoZ5adIKDGM_toEqh1a6rQ4xOcLzrWXnJsNVpxCWwJSEqIOZU3_lve8ZCczx_HbUQ6bW-Wai_BBmSqx1MzwM_Lakj_vEqrKOopKGAjDcEnlIMAZkgZ3bHO0m8GSKK6przjYaFijssQ0kjWJZ-PNFyxWLUIX4NacUORlHR5qSuX9hItF5TmDUAecDu0W9i8C4lG-ezbnI9qeEsop1pLkMZJkbksm1Sy85F0o2GodKylHnKLhhmI3vn_hlAkj9DJ64S4i_XjPPGTjqSpouTv-l757UU_A4225iERFVpqULU4Rlbb-OJgw2gX4NT4UvLxohLQrFoZf5pgbQ7_l7LeRROuz8d8TwsFfvuJEpZNUfG8mT_hf9e3N46W4HdhireshDYN1XhNEIVcyuYA4nX0mA7P4RWN_yvlt9Q4jwpibxJEvgC0AcAA34rqvip8C6skGn_RH81cZk3W8oXvibKPiJAxVUF4S5RCP28ZglCfifkoe4zgur16OyBTWKbLWZUSixuCbELspIolrBbeMVt_M_gBikYccTUkfqoQZca2rLA_B2o4bBodiBXogRQW2rjkur3RbFAt70ScZcR1fcrjBW5r3puuDXF0C4Y5OGFS5OwLAo1oDEIxJdMv0rI4oEnCymzOJNUcLdHRIsKHbpNuTa0h3omOIDqyUccTSKVwWv8QnQ_LskT7DCCb-tMQiSzr-VTJ-M2BnD7QGSwLo9UuluHpdK-zAi9ONxfaZO-5dj3b1uHJ6CnrrkSjH1NRoYT7oeHMgrpBx5GKEIBfQWFGSuTYXddXfeLIrMKVS9IP2YynK-cWX3nRoaNr9zQoAgcetsQiPisTfdiIquTJuUod3qfbNJZQQbNUoBImzWSE6M7VQeRcGurmcanUrAAf8Ja0AXtcXtIfPhSVWllKxtCvyeAoDWksuR75bszzzbODWiHpwkEpvvPygUjOLT2NKhlssFzM4g6squK_l_IQcc9v8VWAJ3_m0kUUTpsvFJZTrayxpl6s_-oZ81z9jdeUmSNHfUeePZpPF_K8fP1FzEvdXWOGPwsxs_j-K_PCmwo8FmUjq0xO5TrW2onZshy06dQLd1_n_Np0DYdvQsTmPaGLalR9y2kc5DL07w0DLsAgPHSGyEHX2-MZu03t5XQ9bE29-k3MZvZLhV5PhXUA6WQ6UUpbMSVTvrIFA-KC27uGAl_Ub4rbyHglwERuxHMyH7htQWGJTY-Pjc3saHAf4PbCT0uoGQy7kSxZQaVbxgVPZ1ACz9fd2jJMx0RF0ydRv1VRT8gRqtnbUonKDu5-7BtPorYXsxXxpAfrXUk5GxMh_FhR_fD-j6GFpO5tnCMo7ZCYIOUq0fDJQczAKjn_qr8VV2elo5pYOuY3M1m8bsOdXlihvu-8rn8Fn39Buzq_T2i5gxe8mrYkp8_dQK3f-iM27yNWiwdgeFhT8a7rI-P6pArpEpGixNEbcr97RZFYGq5wus9RzzQhw2jwAiFjxeRpMfBYcCh_GoQlTA7fE6wNkn7DzyxCShzm9NQU2_aREGoYRBHfH_aj8n7GneUFKsRLvZts0o__UckmbyOCTpW0N0QuhRGAhrmzSqFFwXd38OY_Q0j2l7S27lUC4a0oEP8BYmFpCEt4nc6aRmAYYZ2OBjbF6HYlOdo5Zv0CObfWck9oVtRVmFtpwy64DEGk1Yc47KuG37-wbO2nHN1X--cPfP51lmE-g3D87RTqnbcq36MqOmaEmUkx5zdB-YEq9v94eD-sHDjhmAZt7SOxmqsDbn_5MTjfIgMiXKn7-GRLioVDt2Xfs3dAekDR9Nd5Rl5KGlaz_Ivaomq7glnORiNjMSAIXn_j1KnbqhQvg6RW2JfonDGyfdrcX4kC09nev07fj1jKwZPTCatf_k6fpp8hxhiIOscHXxfujevMaLHwRp1nBKcAuuctaWvBkDtM0q-_rdl-Xtptp492Ckh9nSFbYVHgk_S5geyG6PyD6AiuErevdmnjzM44jjgiRwTFet07IS77-GRjhNdNp0Uqygl6-4sM83QZQqroiVYDzxVfpMLFBg8wj2hAtA3JXSjDMeHOAKRbiMRZ_QtM1FAfwL9kJM7jS5fxKeirszlsd5UYyLBsruN8K0HKt4z3CKvSwHhDAl3ZyWodLu8f2cLW6w96uWNNX3xJlf9e6znXQMwlxw_iIqajGJ-LcVvQbjVNwIogaHCbwEcLzkrbXSajWV6-cfLxvgiGIFCCsFxX5kznr7acwIA5vY5POSyb_m0VB6Y__3XcqHTllNRFdPJUOzV4MjNmQykKosBLoWsIG8KLioanHKaw6S0AmuL8ARSyYNXU5UB_3j42-ZGLOe-FijBAjXYYIGhaVfqmWHjukIs66CF1u67hoWlQpzAKN07cjYGRxDr43qAwByVbHwxSBs2WHe3MpmMTKbh7F6wtzJp4KDMgo_LaTmJ5ZqA29WUK5Af1rBHeyFSHVlCtSYcpf4TmydXIFuFpMRbD6D001_4-e1l18DsHafbjPyGHWSjAgeM3FH1HflaoQqkRv-WLCAiEWfX2l-eGoZYI8sZIn-WHyObg2yUrnCNBSw_Nf_WVLqcZHzdJrLIT-Ter0a73P-Zxx0RiJnBtTLqk0IOikWOW7A5c3mQ01-n9ogoeLXT3xeuDjq_jIbQRXEbu_Rfln7sbb-u5IClR6hxW103FuFqaPFDjgl1FlYiTjJgQGONYHdk4-tlteTjxs29lrAoI1RZhLXVgaoFgBh_qo="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "zv4Fa8KPNJSjo_UP8dDUyA8",
+  "usage_metadata": {
+   "candidates_token_count": 182,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 182
+    }
+   ],
+   "prompt_token_count": 3185,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 3185
+    }
+   ],
+   "thoughts_token_count": 1670,
+   "total_token_count": 5037
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 33,
+   "requirement_lines_estimate": 33,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 33 non-heading body lines across the four requirements (Direct Video URL Playback, Video Type Detection, Direct Video Synchronization, and Video Source Switching) and their 12 WHEN/THEN scenarios specify externally observable playback, detection, error-handling, and synchronization behavior, making requirements dominant and implementation none with no dedicated implementation section."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 182,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 182
+   }
+  ],
+  "prompt_token_count": 3185,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 3185
+   }
+  ],
+  "thoughts_token_count": 1670,
+  "total_token_count": 5037
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 33,\n  \"requirement_lines_estimate\": 33,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 33 non-heading body lines across the four requirements (Direct Video URL Playback, Video Type Detection, Direct Video Synchronization, and Video Source Switching) and their 12 WHEN/THEN scenarios specify externally observable playback, detection, error-handling, and synchronization behavior, making requirements dominant and implementation none with no dedicated implementation section.\"\n}",
+ "status": "ok",
+ "item_id": "D021",
+ "called_utc": "2026-11-24T21:17:10+00:00"
+}

@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\"is_spec\": true, \"body_lines_estimate\": 23, \"requirement_lines_estimate\": 23, \"implementation_lines_estimate\": 0, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"complete\", \"rationale\": \"All 23 content lines under the three Requirement sections and their 10 Scenarios specify externally observable YAML configuration validation rules, profile resolution behavior, and error reporting, with no dedicated implementation section or internal code details.\"}",
+       "thought_signature": "Ep4dCpsdAWkUfRPrRW3GOYHxMjN0BU05KrihqZnUxGL6yQPffBKz0oyqw-biq_G5MohmgEzCY5x-0qdCTH5y7g9KaZayGe7M1KU1EoFjOuivb9rGyxMBueTObZfaEZp9da9dx-Qn_JIKldHfZUXDK7KMEPJmhFMfLy3xwGOBUcwcDKWu8qDcFLiOy6ycs0dCTBQ23VPviX30P66p1n3us74BqwBmKD9Q9DGIFWY7z5jTLTm-6V5rB4neYwcqOexI1gQqIxL2mfgqqX0SnHeMK4Xx6X1uZHUgTNwUS_OKvAn8DOU3KslQWUpZpdyCEStbJ5quuo9Gtg_r-zX2BmM-cWRqGFyd2IF-szCpk4YSFjOdKaW6FSbHcgsVldM-Asxrk5VIJ1NIBwYEF8WAY64vpkhajE64qh0__ZYekv8CfS2Zhw6ACmJQJxlkiKNxaxOBG7EslXjwUvQGqEzyQOu_1-wn09RTFXxV6ZjmjmiMKgCCZ56DWnfMk5myvS4MDcvH7bjk1dOoNNEVIZHGBTSe310zei0BUrKoNQwRanbfEUqDlusd_NGIZeGb5ms0UyYfuC1cD-nEZjL_ziJREyXmPloQO9TcXEyO-Vn6G86vBL2GyjpH_3AkY0oa9YfrBJ1Kt82wEktyU_KtDPQWPycQOb-RLAckUscYeWuqch3UEjVRH4xumV6Z4quh4ImCkXvuJmlOGuwlQpWc64SYCvRH430eKhu4NkQMUZAOwhol4XjBuVeEdZinBwcHselFZV-vqKDT19-aXClhiAQF82y2hojT5spRE2oxfkyLXYyUtEQeJC0I5wBokj9bq9ft23MmBpdeVaS2H0v2_5snY7Dg6JWKY41EHwFm9dsCXJTLpvSGrcjIldXbbZj2D79FGb588p27MIeAiW7an3A5tCrcS35MGcF0P0drINKy0EH2oYtvCDRRC8LDKpeltp71gQ4YWw55xCqYChWiTArE5-lcVHxa_dkadSuyXHV_yfaMmHF89LesycwqgooVIalgSE1Jiczc89T5Z0n8vT4gZtbrFeFFBf4MDjA-LcR_Varwsx2_V1OYkmZsct4KFYSu9pIC3MOq97vWbQbfbZ5AeWgVxEqF60inUSecSV4ds6RS0M8KHuCYoBiv67fVweuuHlWPUFhyntj-a79ZJ7UH-HJzfzeHCrUHfgGVXqSDQCWNpTR8HKHzVOia0c7Y_ThyAdUntqKprUCe_HQCWDOBdLuJtth2bAwRMH4SGoTQc0mCiFlNwh3qFtVW0FzZMwrF2wz6RaWMi_VCwGGUXEUvpxdaBMXJU0d3NzImRXvFmuV-tNYgJtGlxtttBxnRiELqo5FCA-uHTRxWdKqwqbzUq90Gy8_RHJgp9_uUshf1r-V5l1jhjwNxni515ChLSWP7wDY5M6hQERq880u81axn45-jkC3kqX4XPP9z4dHTxFb0yt45vqRc57dhiAZ_UGR-IEVp2L9seCl3SqyhcFlxMJRzKtPNQKr6gncclog26FGmssckKkLAaOoVrqo9jCquV-TX3CzsxztBwAmCdXFODm8f4V4r_VfeARhMY6GVHvb0YAgwXYNMVBTWXr_RHyorlERcTBPkdaJ08LXhjspAWxzkhe67d7MPaIkfpUtjjWUR-NB92a2r_mZoUig2rvVJGYqfu6rtvOEBV4whdT6c04I6tarpaZeWpgPj6Nk7qE70qqGDLT7q04IFp8xWVzyogOvI6WT3saDPxPMXT9kzLKWYu-qBIr6K5IACRgf343mCP61UrQGvw6bs7eAR9YYM_1W5u1tR06ppYuiY7mF_kjlURCR6AcRO98hGQ3vG6in5jU_oBf53pd5O84sKK38QMDLyIOwvy_p-crahoHtPJluRjaSdzjjXw6YYPbObBGGvtbVP0DD69pVXz8Sl6bOf80GR1IFRsO9sOQm8PzZZ863omwDE7-NW-3O7F1vzFnc3aShR1pRFUFouWOqOOp17fAgdYSwt5yrx39n6F9tdQr6QyDWBIqs1x5bs2fQpcTyPX65-9jfgyZTQI7DUi7uzCKMtDU1JKTkvtUyci5pvN3Qzx5Cganflm8X-QNTlo5eVfNHYdFWzJ3FUXBky7Tfedm2EdEFAOYPih-Zcf7fBRULWvBqopEZlLLQU_WiVbEcGwZfSOGxpvMJat29-GEfN1HSDYvZkYP23NRrzkt6soYiu2D-zWlgH8iRqHQnpmAm8Au0ZH86i-WLsBwg2JAiw2PTnEwdl8jVockQrvIWPhriu8t-0FiujZEJ1yboy5jCCN5RoYpEXQSeiyGg9xnXRgQJ4lclVpgArjnzcTzCbHqtxjmOFtt1XRftVKQwm0KyGJex053dkFIz2rxwDFkt8nAlBKHfw3q2nh8ak3sYZRQnUuQ-tqAcsq3rFk8WEtgia2XHLODOG1A1IbPRvZoc5E9Khv-DpbBPD1RwkCMgH8SztD1N4f_VUAOisXtid6usEx2yLmZBeE3DWBSDBVSV5pR1m8IUNFpd6NMbho1kH69laKPz1QHKm07GvrorNxZDpicAvCIFGUzR3_wtC9WV6EpbsEceahoJaxIY3QH0xbnvfDm3d6WJgllAinYATy3gGFQXgKxrsnjJrKMz5zO-PIgihfnLeRjmtL-EQCjJHIwvgqalzZgvAd_oOZZwOL66P3soQbwT6VpkrNe-ThcEOPdrNc1_gOMyjGrXEHcC8FkABFRgTEhA5ATQrsKXwxjcOKn4vzCKp_o93MTQsB87NJPbTTyi70A-3im3Q83WuxAExk2QzJ6mF67GALAnYewoKclWtBTaW1FzF53SqXaAK0LIYvjJYFUpsPm-Sk9ZufSTo--AVUArx0bATWR2TMG9H0yVX0A8hnUJRNaXW8h2WuGScgCaqhnD9bzUPOV4MG4r9jidGUA8v1fx96FNN06LLbPcyOdCBHVaFpysRoWavEDCalHt-FShzYU7a_45w4CGOLW_XRrTlmRIrjmcIsU-trabR-pRGpGyVrfuUUMpSFKAOns9a8H-DqV4o1BZO6yZAW35fQNvSfxyRB8zXnb2MCdmBlvCKAc9YEOfBNre_KKvuaefZTxK5WikKkbJC4b8BVTSTsIV8jdYWz4Jui4aZHHkS-TV45tDQHkwIZrqJ8jgjr63cgwNWwiEb_AxdTMyaOe9QXnSrCk2t8UBMXYmOn7BJ4Os6vPmDLFv4Q8n3jGD1Bg90Y5KJCShy-Cz80N3GWRZplbrfrtp5zkuEan5bcDtN4Hjl9LX8J2z83j7dx5ersSM2267DIjPJ761I4BAk1GptBDIa50TZeeorhMWP3QBjeeVrdOY9yh1esbhAI5smA55TwpOES8vzt4wsddmFWu-8JSHZm0psdJc5mG1gCkF3tiQ0gQYXnZI7X68D5rkCcneX6_WuHgk6ZlCGo7cCjRNmqlhl_PO5j6JiXOCbO7B7idgJquPhQY68h5x7dA7QQ_TaEXImaf53hqNL-j8D8oGtEClCvLYlA3Av9RxMbw1ZBXURDWMnnRPegDvdT9PCUr5YoAtLN1eeEiIqYHJkPoGBBwHz34ajyEYbNKODOVLshA4MMiSHZBFg2YHXkGeN0VPgaLcpAntpvIHH1Fdx0b6uW7YjLD63pB8z-OSSs_dcwWHOCC5xSivoo2HmKxf-K74ZC-kIlrD4mvTfnIfW5a5vyKc6x7ZzdEUcN0QFleB-kKE_XSUELm6TendbqsxNl8wkJnOwfaGEgzevAuFoPFa6KWxex2S-mClYtIsp0wQSb_kP7T9ZBoaa9sjkkHBGa69asrc_N7TD9-7SRS2-FJPLc2rFO6WH4W65c2euiBSlSP12kTtvHz9hemzvQqpZwcZaUrIoQH4FwViQxA40nO9Xryx2DHzTXlj1WQgkWTEby_ElzrNT78Ogij8XzRS5Vi-5QrNuhZrSjfiDP6x7jwWabrp5KeEfrOn_bgt4Ze9FP8JV2JqZ_wHf5U23Es-nh7LwNXUmqcqAuSF69sGdUaBjbpqz8VzknhploiqqF-Wu7qChlQ7aXxdOpugYSIdBNtQwYsCs8qfaCKM3p46Q_k-WX60mHtJxEHQzriYi3ODdnSDg_V96xH6pshh4z2zuKY38LWkeJYbsRx4p1oUq-SrfQfd9oS8nYBQbZe1ETzTyMHTKRBkURtzAgrY4KSBYT5RPmtK1Q7yAhG9R1NqQOX29_S863itKw1DFLEv4y1AIKUgmhFcQd7LtkE1DUvqZT4Y0R5FejHHkxRkMOyCwZxCnoTP8sapF9_WNwXK6kcKlZUYY2DmcZw41CxEWtqzDGo9hHLS_dqHdFBhawgzteZtxRaF96jh5-7FCigq_hek_Nz0-Oz5fGJ5IadmH5058sWAN0RxjJQo7HV6mpJy32ZE0nYnThC-ophE38rBLg8PVK9JXmuAy3FjORBC3O_UDXP7YVQJPaQMtC3A-8SC-sHLdPUCxLPITO1mipVDlhSWNCk5x7MXhSc9Zk7d8WCUUXjYOXfsT1H1IHI5txl05NvoEr_7rveftogQdHC0Cd4UcTgef64j4nlekolEBhyBBrUePQ2nOvMkTu1-JicZv_BnVsFi8WUZFV7GiJtnL6MzE_2aRvD6gvFZnOdRKf6oqb9V1wUc3hnSwEVnD9hOEGiaFKRehNr1paUSfj5j8hPLCUFeBiq8jxrgXeECiq3FNaZoze1PJPqllNBzNcjkTxxknUj4X5iFKrXbw3P86dx5eJdcGOckr2c9SJk2CEz7Sr-AXagQAvdzfMC3atQPW0y1Vheydr-XXWEYbzRlzSsWtorbc0b14j5r24G2jqT1yQHgn54DE3ZYTyz9nF5-luGpZiBQMrl9T-M4Ec4hzOzyxLXRwq8FEg3KxSXe6yZKgUL90j7f1bnf0ahxWbP9Fg-bvLF24vRbvd6vwZBI9kFnQnvAdFk9MmVUdviveSZH5fBCiIccl443lGzbov90P5LnCAe2a82fsPTOoU7ptCcHBUNO2HZMIRDK7U_mSBuC1Mg=="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "ZksFa8y-IbmxuMYPx5HRmAU",
+  "usage_metadata": {
+   "candidates_token_count": 136,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 136
+    }
+   ],
+   "prompt_token_count": 3294,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 3294
+    }
+   ],
+   "thoughts_token_count": 950,
+   "total_token_count": 4380
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 23,
+   "requirement_lines_estimate": 23,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 23 content lines under the three Requirement sections and their 10 Scenarios specify externally observable YAML configuration validation rules, profile resolution behavior, and error reporting, with no dedicated implementation section or internal code details."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 136,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 136
+   }
+  ],
+  "prompt_token_count": 3294,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 3294
+   }
+  ],
+  "thoughts_token_count": 950,
+  "total_token_count": 4380
+ },
+ "text": "{\"is_spec\": true, \"body_lines_estimate\": 23, \"requirement_lines_estimate\": 23, \"implementation_lines_estimate\": 0, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"complete\", \"rationale\": \"All 23 content lines under the three Requirement sections and their 10 Scenarios specify externally observable YAML configuration validation rules, profile resolution behavior, and error reporting, with no dedicated implementation section or internal code details.\"}",
+ "status": "ok",
+ "item_id": "D015",
+ "called_utc": "2026-11-24T08:31:46+00:00"
+}

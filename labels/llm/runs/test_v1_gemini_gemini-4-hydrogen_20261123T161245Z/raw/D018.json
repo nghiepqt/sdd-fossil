@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 21,\n  \"requirement_lines_estimate\": 21,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 21 body lines across the three requirements and six scenarios under Requirements specify externally observable behavior, workflows, and visibility rules using SHALL/WHEN/THEN statements, making requirements dominant and implementation none. Every requirement has both a descriptive SHALL statement and two complete scenarios.\"\n}",
+       "thought_signature": "ErcgCrQgAWkUfRNJQFj1Y-Y0UD0K60iG9dBlXTvl-6L2mKcX0REBzJe69JNcQGoQtY0W7xMSsAdjEUW6CHJEGP9VvDStbBdAr_Xx3JYgpZ9vTiO_ay4q0v-DU9N_CKYYX-zT0DRi4uQrRQor1A-otzkhQ4zDEpiC6fny34THSrIEGrbYobdGWWVTouGX7usVp7OvZYeW-l8jf7NRi53nBUW8ndaM1yx7ooYJG5_QxYU4F7KiGq6kdqDQsU6ELqcE_Xk8Kz2oJr7U1a07uk15AhmUQT2coe7Ss28TutyB-Fnfpewi7kXa9_wTNGDI-q7F5ox3utpn52SKRzc4NXIPQtgsotmeO1BXv---aGrEaj_Bz8ux2TB_3uFbDI6hSuUL0axqDEgcwf4RdFlZ5-cKUZ3YlaExiS52gpzwgFFScqqk3YKad1tS21WvMGFXNNnHtprJlX66uQWLlZy1O5tWscJRQnHyOI0xyPaHg_FPYBfI2YKPG61tTnTSES0N5DEnNO6dR5B_8XiInHIOOgo2o8et9k5JQM5th4Os_76fVZywq0ofWUsEXTKox1PYnd7nWVY1iP7KxmdsXtzoH_UksvCSZZzaluKEnlBHPkeJgCAKEWpYoSDBwW2AqpuzmvYP712rbSj7ytqDhDuCogU0-tr95Dt5vgNwROgCAwfQdU1m_11XkgoY9xzNxYpED5JEsM9lXgsMHHQ3AsOj7NYKI-XoM-5cyiiQFZxn1N4YtESU21WPH3_PDgNlJWP9qfWj_V9E5ukouzp51o96WURjiMNSiQ9yAIj40HPvL9Zo1gMH5Uzr7zOrt5EnFx2muTraLVK4DOUVMi_HaB6WN7Dp0w7RO0QzMDX3qw4nU8X3NUKkIfy5k_2-ME4qftJTUNWM6ZARKTn4BU1BZWhquGemfuEz-L1UahweVPvDQqG4x9CayAlFHDJjfyek2UJGQ-Z3eHK8ogBunj3Oj90xX0RTFJ9WtZpl-sMOGv4qSsa0rg9Q4g4tTAOxV3tmKXSjGrcbK7AWGVc4eGmbshnr7dIl0kzdxM-Rp2og7J9If4RGXD3flwdklljPmSa_v3IO3Hc8anLYihb3CloSYUf0NH1g3Xr5aoJG2pAliBsQeArOail7pgOnZLQMAVEVlinL2zneoM70cEgYYuLaZQ2iuaymDHn7ySHQMPMS7goiRYmEJqQSEj8acWXbVomghsiME6zJ5qB4OxSfOEeYCo7WZnSg52ilutmXEfY6kWMhGNWnXB54XUO-ZSgq7d6gkm-lvGr9vu8cFKBfYQrEPFVjvPjR4ZTee2U8RvkPeaq4DQLuwcAW-2FfecMfo4nwzlG1fK5ae0jhBVEUItSCa3xKpk1S5bjR4Ai8z62cWyXyOVvobxHDbhrC-eBEq7moZEoFWjiOcIzauKSPwl730poYQJWDw0k7r6pUrobVgv0PVIQbgNTqjEzppmapT1YhmTh-xGUEj-LAWZg814kLFTEpQY3aPVBq_g7GfV3jv30Q5fLNDo8XvorUJRf8Me4Kcw5sB1lai5iJe2T-GCxHE5bG-WUb-FD1rINCPejvAWrIyVE6sDV159xUZJTEhToPw1Yoo4-8RnKqrj04CrrteM0qGcvRkFeaWAAO8bqw1oMMvZbtn82ZMfW-70Act12euTXSf6qfA02CP8xiqw_83Pg2L6MALHq4iqBbUTBc4g2AFFPopoyOeM2R1ZaSzaRlCo--RzUe-IgX89baLxkNPDUdEF7Ju6Fd7fgD7wHdWCVMInNiQQ0te5QxksQ38BH8xGsRZGjdaLLAP8kKtCDhrNMFGeu1shd4dNP_FBUaFnv03znsA6yIrWGt962ykt-kE_D-9usUHEHD6zmtzJIH7aGi6yKWHB8J2oJr4PfDpjli9EY2ch1sy8pnJP2-90Evd3zFEJqivdqxhOf2jkPsROHzfQMGVPybKddEISZXj2OnrOt7gKpCWXPwyiP3xFXKJiemT0o_5ecmTCsgew_5vUoi3XzvUexeoTOKgL8RuA3jtCVG728kbuzJ6jJn3caiHym_llX9XX7ryn3PJhaXWt_1nOv-zOrAV1v4qPSeEvGr1nKPT1B_7p0AVPF-fa_uX5l7PZqDqbf15Yrmc-1hZbvjzuxHCrlW7LURiA0Kta3GmL3x_Cu8C9fbJaLyhUr32oaEzazfcZHQ_9V0NDi0m5RC613MeN4yvoOEXOIVxxdjviIgAqlLKx-j1yzqDqumbiE3d6OVvdN2KmFDWzgH5kJfaLN85mPwPKCHk361CeEDAoSFWmJX36Sv9EGUe9X9Aldg2PSDWT5PFXh1NR3mhx06vgNvMCmRA4CmMOcphDT_LXndKjN58GZdsAEEIWwDrVP959AmSGYu4YJwpzgYyHrAI0I5j4qhfajAV5ANTeQAikSWnWzzZfgv7W3lGZEH7k9xdew0uzpSomB3JkZplVGAr2sWgFQE_4r4oDcE_XplD_3NL72whQU6xUczYGUanqb16IbPj6T1KqSo6XwrJDgzm0ah87UOFKOQlnEsP-XYKEUlWII4vLofyQJmsGqwZk4fttz9XrQp4y2_jmJN6NheAEYFMP41PEcd8BfT4gIzi8D4noUtNgHbSLUwKQdhjdOcg8USR9KbLF5MnRHQv1_lNf8MkoiIEVRkq4sHVyccPpvvuOkR0b7wxSZLe6Ob-GZvTmKILRqjDEt2Ye7kPiC9CUrT7y7k8Z7aIRqhazCECYQ6_2Nn7fjxjKHIyTaAsCSXwKDusEx13VHHKLsBm6K2l7ErHnW_1E7xWycAGgLeTM7MpcMsGOzsR9uooo_wk4RdeHPYtCEEpf9ji2glfVefWlIEU9iwCJlDTDXyzfp3IhQpuaPTl1d1MtFoplHezGIXxJ_SazuJTkPavU6gd_BfukfHvl_4zbSRZqoBJrca7zttNTtWNZZsCUfsuGVAWeWIypj-OvtR32Kp8iOfZy1tImU70RM5plWUwr5mOns4i1e67hfO4PfKCYrMw31C3uLfMM9qtjb3X8J2_WSP1e0cP-6SHmRLRoeKXaZYQV8L0EVRF0nEDw6F_e6YH1X7uuRQLy3V4OBxbIsZ17ulgg2dVclONuETBgE7qU9HBWtCPm-Kgk3lhKAklZFbpFVGWXXJoDvjI4etzVJrIXYLx9_P9VgvAWf_ds6cxjsaWcnFlBnXRNf_eX68NOYau45X-8t0V-xkCZVx0c-PFXsEKefAxq8XbGyi2gx9lHIc5zCAwYIXrwRgXd7jxpitgC7ffMTrSEUicEEes49c0nLQ1nfnvveWV5YXlnW6DXP5IGzEpiK_hE7E_68B-vvk0B4edkge8e-6BIIamp-JJSnPb3yIF-DvK0EaVRfUlhwGkvv4rimBB3EsyGSNwU9z9XKuas85ZvIuBojl5Je_ktfU_EMJ0LFkk9lWTBBbMnvuahPOvoNzviEnpA55wrtqBsrYMX2vJ7WQeShyqLgcdTIrt3q7Vea6tSVcAeiJL6kgyVYxEoaW4dweRuSIyVZC31Z_Hc6zXRomCL1UIe8JnBUb2DBtjnvgj8MX9Wow2yLc19N7-GPQZscxSf_X2311fKOqO3NI2KENe_nwt0aPN8cQWMnUyXyYfui7Hp3T4v_v3STUvoIanB8C2R6D0IcVy_108yIomqQkMpCERzOA3Mo-xfqMxK_cy3CSUlyT3-Je8q2ep1W79Ja4gEEU0bDfIpuF1Xw9g5sOvotUlY7jmSztapNFVEixcgjPwrcYwjebiQ2hqEsXjVdcBSYQBHmYbFuc1BtoSds-5vZN2OnmI7Ozn3CYTRmI1_rWmMpF1yiuSTU7V8Cvlzr7wqrSAlGkW6GgMUS4vqiabXjkIM0k12LDzBq71QGl7g_W_mqqWLA-KKW6z1IjFFrotEXannqa1CMidUQbi5aFwgUwrALjxhi5bhoii67mXoc66W-UxMHl66FmJlAlPKNZmgqvURu6_Mr1CbJystrzmh9zxiugAM1-be2D0NJiIDtItCX1PJQJsE0YVmh2AHf_s9ZMHJ_H1SFG-0H6-5gbMoUsLm1oYmcm-WW2kDxRS7EYJzNWM6XxxeXUTDWhpNcgSAhP1mQ61bkzzy76i0h6Hq8XY1T9peXZ3Wj0GRw3LEJW8ece0wh4yhKNpU14RQ0vrHIwCtR5XInvH_GnLgztRcn_Z_A8SvJz5rgm3kAitNY2EMXWdGeQ_eaoDJm6Xwc7hYs9lK7FmcdjltwfAm1sarxkyVpp0uc5Yq5UfJvwvRmD_V8xPebkx5uJNokh08YX4zQRjaDNxniwpOR4EVq4lMcGDt865whC1f8OilawxIYBojBL2j9D19T4H2IdxWBHFO4-lIvs-Jn1uWpA4iS3vXONocpiqBflj-_IMSXKj9GteFyivLop1Cqk4iJQDvj06iGphH9nsBeiM9rujKC-dCkI50YUZqpxrSRYTOi-dsnOhmciPsFzXOloUgvbeOgAi34dH8gr6W4FwYz7Ffj_crso8R9wpkcN_8iVunCVSSWM6-XKGlMpM23YYzG00zd7LvRjau4y5vqx6bL21tDddb7REGb-Fp2AlNKM3QQw_ejBU8Mrazk7HXvzGGjw6b3gTuHfyNW0E6E9hbjseIXS5xdRv1Y1rjkT5RmmovpfUQNnsYhqtKap30PnsdqvWA5kq0WBxy1w6G5HjIxcEXfryrSGZpH30AROe1TfxLgNe5hsZ_ffBUd_1-hqr9WhWKFR0DEK_RMggXRvB9aGD_Hs5lleJK4D3pZZKrjhl2COJ7PYdWOWqvgwWSWH4nYiI8TiuMH45qB1BuqMRMDa85E1RRxxkd0WswHMRxU_FNNbSXwZ1tvoqP9jDpQ1EOh1lo5ajFT3MKRZ541x3Hw6KA1KlcHMxZJ202p2irk97opO0DlK3OBd4560boW0C4XF-iwc20GzuJdy-TvCcSdp7-8rkkEWFSqeZBlWwQScPUu5PmDu5IGAf07Kv4umm641ohCqkFh_LudZ4SMadUKddBN07ziElos7WiPDuU-Mn9sjHdsIqbLt4alksuhYVyhPh9g3OHp0rdYxnOP-6UCvYXsdJoiENcL6ttd7yJXQ9FR-IvkheXJVchpf49Lz4c4S0kDzZ-AtpB1XVENA_DNR0n940iHl-0YZCw1_H5Dcnt3VysV85GDiasF1ohl9zIHNtf1U1Ap7xNBEEu3FBCV1S7pTjeDprVYGBkcblv_jorPLcuBjVF5jCWvF3xH1lqd-gVfGBEUvQKPhavNduyqB6ReJvLipwsjNiW8jgWON8uGBo_zeHfYZGpBxEwkXUFyT7u9Y0fcLaYHSb6LMdD5pSnSjuLmxQcQDYFG_RJimkxXgheqirpeyumIVgCRQMEupb9QHq9CkES4iYjC-7dTK7wq-V_jn_zDyZfkiLP9e4OHBvSfHvQVNA9sjgpv5NrUwxfbIL40sA5zRWdATDdHHEpNbjeSLpwlR190VfY4fGNw778lPQ_2bspE7VXXLq5tXiuEFv90NIPxWjuY3z3rJauu1iCmCrD5F2JmG7ximSPm7ZzqtyAFT8kNl-8Y="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "lmQFa8zcBZSOytMP3-3U8Aw",
+  "usage_metadata": {
+   "candidates_token_count": 167,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 167
+    }
+   ],
+   "prompt_token_count": 2968,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 2968
+    }
+   ],
+   "thoughts_token_count": 862,
+   "total_token_count": 3997
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 21,
+   "requirement_lines_estimate": 21,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 21 body lines across the three requirements and six scenarios under Requirements specify externally observable behavior, workflows, and visibility rules using SHALL/WHEN/THEN statements, making requirements dominant and implementation none. Every requirement has both a descriptive SHALL statement and two complete scenarios."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 167,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 167
+   }
+  ],
+  "prompt_token_count": 2968,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2968
+   }
+  ],
+  "thoughts_token_count": 862,
+  "total_token_count": 3997
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 21,\n  \"requirement_lines_estimate\": 21,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 21 body lines across the three requirements and six scenarios under Requirements specify externally observable behavior, workflows, and visibility rules using SHALL/WHEN/THEN statements, making requirements dominant and implementation none. Every requirement has both a descriptive SHALL statement and two complete scenarios.\"\n}",
+ "status": "ok",
+ "item_id": "D018",
+ "called_utc": "2026-11-24T10:19:16+00:00"
+}

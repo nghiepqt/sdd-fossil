@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\"is_spec\": true, \"body_lines_estimate\": 20, \"requirement_lines_estimate\": 20, \"implementation_lines_estimate\": 0, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"complete\", \"rationale\": \"All 20 content lines under the four Requirements and their eight WHEN/THEN scenarios specify observable UI and player-interaction behavior, with zero implementation details or dedicated implementation sections.\"}",
+       "thought_signature": "EsYeCsMeAWkUfROOYSzzBb36BJA8ig78O4q5jhKW1u7NEwofkwGcyzt2KnbD4_Med7uAVNxKhZqLCkQT8YF8r2vYkfNnuPbVzEYKua0N6ZaJ986GyoCGjDyeanxKMp5Y3hiwSgO0gODqYexiTzaOjDVy0kSPGY2Qpw1OwcVtLTPIzFBo_5rQaWbmy4Ktd0gRME2trO5zMEjOY4WKa36pWsW6hVtTZ1AgGvjR4ynYmzFjDOVhiX2IVdBawrGfjoJFoKdlH5iVrMmAG6--7rcgIdfdxfJvqwMUW99rsw4yl6n-7F_qni03oqRpsN4efE9Tp3dww7NkRNOU7XtvIOTdIqXlGs_aMxVA0Gaf60V1r_1H8BGF6LjsRtXlFmnTctlupCjmOwiTsOZpfzFqaQUjaeXMAbP7vPQUP2lWBxPrNxG__6PRLhHLbg0O2hU1gHFHTL_Ff174wrFZ6A2u7jhNbS-05MQpJq8E5TjF-s6rJqYHqWY1eFC9ZKcRI4RXVmbCrdTs5hlAMT5EB05f1dYaQ-zQPPL7sf1eSgiL_A8SPwgaCvUu6l_-sd05mTutcOWEyGtbWtYGcvOEDYu5SyIPtlfX0fyR39smVxqlbJU2ch5QSLm0H4IHBraYFcPtEXzG7PY0prHCxDsFodzpF7XWifCe4N_doKYt0jk_08cKxFKNBnwcd870sC-1IPb36FF5nHHrTVBrDFBOBdRrS2ZSJxt21I0RGtR77XrN8J4Yp4K9qQnMNdPnqu3OCag8oz82fkPk04U5K0nDayvIEeecR2AkYgJokocDKExCwQTnIs-j0C-u03Cl-XxI8Lo4rsbm4ewLlfLcQJM7gP23kT0kdb03T0_hFZ7oXJf4bRyrfJUpPas9vt6FTnMm2f-WNeuXFHVXbxqXbeXey8rJq0NaucWLtsr1NSQ5OqI8YN8PXuGPQHTJb6vntyiqSpznWMGSB1VFr-EkXpz2uPV3aqakK5f4GHylwv-0Go-BPZ3OsOkg45J8Vnm9EkJ5Mtssdk4xbTWvy_uM7Gltw1HTNBtQMOekWv88ldA08OsOVvy2WRZXbq5pSxLNkXUFGIV5qA_yq0BXn-lKGzxxj0dpHwzroqv-yCdoIsy4rAKfWd9fQIe_-D2IjsquHGUHT8jZpfU5X2JdI_4Az2r1DMgeIM7_pXvmf_nUBDdRAkJIJmF-ZZhEu2BO512fCfNZoSjHRkibxYnlfR2k0lSHx0thUIoxJVIZ9KekcsyYeHvIoZi5cfb38CCGi3VlE9KPbnQaPqNgY4TOel8sidImHoLFb-p0IYvooJ3jtnv5sVC63Vlnv7Dkl6ujArduPS5RuXwEafSXnySnm3MgXEE7Gp0dxSQIKYKPmHnV6P0WmUFwsV9TFa-6D7qE1Mli_uS5JQ43gYhFh8EzxKgUSy1-Zy8T0WbT8oBkpdzIhrLdWBuaf9z_e-0OFVJ7cuuE35289Y3p1tZW_Iu63ge9YiFF57H3vsIRy2V4P7m60Yc5rNv78xNRClZm4uy5AnkTeokBc8uqeZQAwbRPGbpcuu-Z6Dc4XFBnj9lsFLlmER-tGeItJ2KIB6lTfHuwbePwKAWjjeWt9AfdUn3nvjr-rxEQbks1TXTn0PaTSo4lA-rjQC9CPZyp1CJx7pNOzbbFBktKxzE6EtwahDhJKAiaM59YCTRpTYQImML7CiTGxx0x-YkYSX9q0Bcd7elORXXsLh-q7hrX2Tp2uH38H4cgHTlmpjzu3_8qEu8OL6eNVnjr1B-vBoNvA3GAVSFCtm3TEjo8uHgIBxOyL_jNFeri_JMsL2z0cTYD0EYsl8ME0VC08lPnGMCpIGcL7779ctcB1OCtbMeFNbC8HPNNG604nuWxljl_t1nFvkuBSPSWxM4qQyE03WxnHJS7vORl7y_uq9VL4xRVlqWk2nCdkD5DVR75Z60L7AswCT8DXBBCJZGLh02RrmqXLcrTNB1E67B76YvggFFo18VDhG1Bb3s64rYMii2QaVjs0T1P4EIT_0u26rbw0ANig4Zgla95HXw49WAQMLpaa_BWbIgTf9Y_xWhT3nTf5e4voPH2Ikf3eMIHRng3vZMy99YTB51MiZ9vyvr5mk162-TFkyAsKYwyjGDPCHg1ReCdU9EFyIiN5zxmIM0LjNztqt2TJek28xfKo0QnydzBVTjeQ9F961eIbyRkPt_9JvIhbU4sWM90FjOrLKJZngMivgXspRBVWKlwZjC_oiqQQnfun_GNP-_wkHQKXYEcKsW6ZVFaJh5wM3xXzQwBeI82dsheXzfWlK_MlbeUcdt__Xda20rdrB0IXA_ZvamZFXCk5oJ6nqQ5egh_s2nYt0ajrhI1exKIKG1wMjeNnK-1mKNXDJ8c6acg-103ozeDigRuYswtvOSJRx8z3gdtHGwWZgmwh8XBI5AgoGrrr_X8qwCZ3K30v5NgFNKrw45tEUlP9cQkdx2mcTFzpKazPJEHvvh-B8KlBV_VTdeiJP2nEPPguXbydqE8__zI7n_uTyWGXwk1ODE-Va0sW61RsIT6frX4E9MVN1wzCZOXidGOwY5AhCP9_5xIVE0GhlhslKFZ90pgnSa7zQbhLO7lFWL9AW9R8heEcB3gyGJqNofWi9G6WUOu-aiYAwqDxrIOQx3_jFr_Yl3Gjj69eDYe9vDYumgvPoFFnPJcEhdDTt-zzl3-sDlAGQEVzKytnFC-Hoq7fDNcgycf3n3zBhuWeoJV5qiqQY3HlufbCdNM8iWb4uB2dVjK3_fQIkvk1enYZigiRUTpnqdeFn3nsWO5nOTaN47A7o7My3-xM_HlcILCnfo0g833QA0sdCx5KGiJet5pSx6zvyGoziAPHoxzGIH8rLfE3Fiqf8jlQgBX6uxggIZLsyyc6xonU-jkfoE-k8CphpHbSvGV_lU0z3Utr2BkTx4V6tZ628O7hrbkWmk0TrmUeSBJJU6GDMitGd-GCu_mFBghQsDLWx6fBwZGuNPYR5Zso3otJvAK-V6hpC9tzLBG40eUg2Yddrq5opq7lSCBh_cM3yJwJ52qidlwElV3NgL-XB0doGkJ0NHw_Y260zG0xa6f3LFj7DUAu3-nu3vYVjAhju14cdwJIjTa2BQS2u8IbSxaXjXxSsDX2SO0KdvALzMlZKALxaK5XB9o34Vft_epbwTa47cCNUto4gbp1V8e6vMMY_zV7iNseRt7IqepSuig6PZ6yStWfrtbK0r_SvqD15jFS3Taxpbj9fIJ1Y5YhXVKF7KPSMotbnGFL6HTjnxOKk6PDeTfQya9ClKw-Ba0YBKZVFDNwriKkY8OqRyXBk_mrKyoUCLEhHTvSdSKvqq-3TZpn4hZuDnWXC8V1SyJDdYQAj3_QWdkUIqy5qUitFqrCtL0_m7lESaajWNHNWBX1p3pBqrAg8xAhEb2MSoxKVo60cFjdO3xHPiU4U3HYcFI7T2D7HnzFeVXhEg6XfYrH8cp8QJQa3hHGP_Z_fwSER58X8lPFf6Iy-_dHRa1apOqAQ_fhTQuSOdxRz4Dv12hM97Lfk6roF_FoleKlXGQHu2SrmbqthMo7eYR2k9Po5orTJ1ibV_ZAx0h5e9YuwE9JEGSsAFdpu5IsY7niSqGRmbjN58PAhTE1NuFG3oDs8ORTM1S7jyKfwTH_GMVQDsGfhQnvQ4vxHvjKZf4HT7qjRFI17D_2ECaUCN-Kg-ykqx1CVpM7KdRCD5iUv5uyTkWfNwOpuyvfMKLoyqA9l6v2LM8atlMWWQsO9FAodgv1eRcfHT_K3hDHirxE2sxLFqATD36mwtMAf4CMA6I0lTUF1plBbngFJ4aporB6KcqFuvWXXOIg8U_w5NxjE3VfnCREvmX4WS5SEEDbIbGfmbnIdmZWtXlii62nmRKqe5XvnLoF65jEKbCLI8bQ9sqjpPelKokKaZO6LRpaXCLMVX6hRntf0Clf7giSb6OfUQJsbjPE1bFQLT1BxYrjxP_PrQwbx-GJcsOcl9i9VD2obTN_Q-F8vNDaWw6W_w-Klp0MZbjinUChDN_8TvXlPUJ25emz26MvF7NlO5K7UhKxAbgcKc1FoINt3Zu082WYFQZMdrJbofSwXKMshpfBdEJWxZBFL-2Bqg7Db70fDzzzgdPId5l_duy7JDGJ5keog77Ojhag2w6ef9aDJKxPYh41mxP_cD2Q7U0FIFx4nFAFy7PTeldi-9KspHRPNpVjf9fuKucVi8T8tHfXbbYc6kV98jo1F3OG-UpHkl9G6hzMA128HsThvBKd7HJ0307KeMGbUVktbfbZ-Uglag-QSSLPFXERw-A3Dak3rclFXxGe_43ZwZoswhpK3CYnYHSD6Ld6GFpUUaNoMYyHYukEHShGaSjNHS1SIL1-vL29fqHfJL8oOnVVk4PAvU-jgTBjGi14wZXN5Kv4W_H4Pj7wTtP8lAVI5fQagnMc1Jo1tgNVpmEgCz-I4bKC5o_AJgWYw9kZfzgntIshSalUCfE-TGSYJSnaW8bypwswBHL1-Bjefwb5oooaqmONZ7CNSQw8NnlKxhfvalOoqhmvD1nqwIFzHjQEtTw0Z9FgJuXBvyA_FPZaaE-hLD_Q9LW8J5rM-WYaUiLHsEzGKymkeB80B8ocuuGQGz-ByIyZP-X9QUlqohxPXvjrdTW8NW_Plvsnts6yUHqTzfQvnJnJrjjXQdX4cZh9ebfxj75y64wdPsVnaTdx7SzbEv8AGVr-1Rdyoseb6Czjg5Vmg-Pj1ctPHCYfHKNfbk84KYD7MogvpS2jSpTAWK5yytO4cp14ddCUMy172aziOpQUwJgUSpEYv9nAg8X50NwdrYComLUstRtgqpjjkZpVpN0nXRcNSPbTQhPfd7PH5RhxE7smef-3dPcGGyRLLp4OkCRhMlrkCJm-wVldaLw21GGvcerbXUrBR-K3lAvwE9G6me20c8QD_qFBh1d-UCZrUh4odJxvlwukQ6S2K-jqUNT-fWq8HldamtYJBkxDFVKYLvraZ-b90SqwQD8gEDPQsqmrm1DKiO0T60fDvyr9qpjnSv6SQUjT7J-Um9zjvNjNmuTZXVjnbPrJj512ex5sGjzh6wzDV0QQMqjFChJoUDDySE2188410mlFaosbF1WK5TWpbTx6gX6dSy-9973mPKsr3x8wFwnb2CSC-UkrGiUaTb7cqFohZvT_PkVBUi2XPH7ZiYDxVwgqsyW8Cxhj0x_fx4gb-cy02W1ToU5AFi5fA=="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "W2QFa7-CFoSq5NoPtsfN6QI",
+  "usage_metadata": {
+   "candidates_token_count": 128,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 128
+    }
+   ],
+   "prompt_token_count": 2939,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 2939
+    }
+   ],
+   "thoughts_token_count": 809,
+   "total_token_count": 3876
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 20,
+   "requirement_lines_estimate": 20,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 20 content lines under the four Requirements and their eight WHEN/THEN scenarios specify observable UI and player-interaction behavior, with zero implementation details or dedicated implementation sections."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 128,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 128
+   }
+  ],
+  "prompt_token_count": 2939,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2939
+   }
+  ],
+  "thoughts_token_count": 809,
+  "total_token_count": 3876
+ },
+ "text": "{\"is_spec\": true, \"body_lines_estimate\": 20, \"requirement_lines_estimate\": 20, \"implementation_lines_estimate\": 0, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"complete\", \"rationale\": \"All 20 content lines under the four Requirements and their eight WHEN/THEN scenarios specify observable UI and player-interaction behavior, with zero implementation details or dedicated implementation sections.\"}",
+ "status": "ok",
+ "item_id": "D016",
+ "called_utc": "2026-11-24T10:18:36+00:00"
+}
