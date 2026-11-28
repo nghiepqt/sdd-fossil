@@ -8,8 +8,13 @@ both cover the same items and are complete, and reports per field:
 - the same on batch 1 only (D001-D100, the 50+50 fallback), and per group (fossil / edited, from the key);
 - the confusion matrix.
 
-Writes section "double" of results/numbers.json and labels/double/disagreements.csv (one row per item
-with at least one disagreement, both coders' labels and notes side by side) for the resolution meeting.
+Writes section "double" of results/numbers.json. Disagreements are counted but not resolved: the study
+reports inter-coder agreement only (team decision, 2026-11-28).
+
+Coder N labelled the set twice. The first round (labels/double/round1/coding_sheet_nghiep.csv, as committed
+in 2ea3d0e) had low agreement with T; N then re-coded all 200 items from scratch with the same codebook.
+"double" uses the second round. Agreement of the first round with T is kept, overall only, in section
+"double_round1", for the record.
 Human labels are filled in by the students only; this script never writes into a coder sheet.
 """
 import json
@@ -103,22 +108,20 @@ def main():
         result["fields"][f] = rec
 
     dis = [i for i in coded if any(a.at[i, f] != b.at[i, f] for f in FIELDS)]
-    rows = []
-    for i in dis:
-        row = {"item_id": i, "batch": a.at[i, "batch"],
-               "fields_in_disagreement": ";".join(f for f in FIELDS if a.at[i, f] != b.at[i, f])}
-        for f in FIELDS:
-            row[f"{f}_{na}"], row[f"{f}_{nb}"] = a.at[i, f], b.at[i, f]
-        row[f"note_{na}"], row[f"note_{nb}"] = a.at[i, "note"], b.at[i, "note"]
-        row["resolved_requirements_extent"] = row["resolved_implementation_extent"] = ""
-        row["resolved_body_completeness"] = row["resolution_note"] = ""
-        rows.append(row)
-    pd.DataFrame(rows).to_csv(DOUBLE / "disagreements.csv", index=False)
     result["items_with_disagreement"] = len(dis)
 
     update_numbers("double", result)
+
+    r1 = pd.read_csv(DOUBLE / "round1" / f"coding_sheet_{na}.csv", dtype=str, encoding="utf-8-sig").fillna("")
+    r1 = r1.set_index("item_id").loc[coded]
+    for f in FIELDS:
+        r1[f] = r1[f].str.strip().str.lower()
+    update_numbers("double_round1", {
+        "coder_recoded": na, "source": "labels/double/round1 (commit 2ea3d0e)", "items": len(coded),
+        "fields": {f: stats(r1[f], b[f], f) for f in FIELDS},
+        "labels_changed": {f: int((r1[f] != a[f]).sum()) for f in FIELDS}})
     print(f"coders {na} vs {nb}, {len(coded)} items ({result['items_by_group']}); "
-          f"{len(dis)} items with at least one disagreement -> labels/double/disagreements.csv")
+          f"{len(dis)} items with at least one disagreement")
     print(f"{'field':<23}{'scope':<9}{'agree':>7}{'kappa':>8}{'k_lin':>8}{'AC1':>7}")
     fmt = lambda v: "   n/a" if v is None else f"{v:6.2f}"
     for f, rec in result["fields"].items():

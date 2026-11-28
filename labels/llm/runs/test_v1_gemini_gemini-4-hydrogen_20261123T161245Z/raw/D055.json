@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\"is_spec\": true, \"body_lines_estimate\": 4, \"requirement_lines_estimate\": 4, \"implementation_lines_estimate\": 0, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"complete\", \"rationale\": \"All 4 content lines under '### Requirement: Musical Math' and '#### Scenario: Quarter + quarter = 2' describe observable game behavior via SHALL and WHEN/THEN/AND statements, making requirements dominant (100%) and implementation none (0%).\"}",
+       "thought_signature": "EswOCskOAVjVB3u0c7u-7a7veOv7900-888pJwQFmL-XEu-z8siy-RbZVb21ULUF-8XJhviSE-0Z_arnWVhOCmakJ2ILJXXLIbza9R2-U1yaqHW70n7cJS9K8_5Lv0W5OQi-Pu59mjZxnO0CBQd7B0PPsAlHqd6PhB2BTs4gCWVS9M1I7Qoc4SXjoNuusP1gmYPI5D4c50Kk2H0IDjHMiCWtWk_OWBGU8QlRFB6X2zmqJk7bLH5cnqqNi0R2BeLoi8f2Yb-e7-2o1PEI4m6MgvRp6X8GXJvPMRjUk5nNpQBCeonNUhMcLkop6cKPmBxuBYU6wRH8DQ6LhcrdRWzk6zAdkU0V78GxZcL2Xu9qnH_2MnSJeeif_sMNQSZdVietuxqEDvvL5HHFvwBRyC8n0nDuQ7CJCFdp971FfSYDPhSO5-mh0pR6HHiURGy9zfq41ln8jG2N0esfcUhyEJrSmngfAPJ05wqhwJxs_kBT4Zw0CVjDUNQkQ8itOejmyTbvLTEJiiLVw6FkeMrCjod_tWB4qom5_tdYYAv5u9R0qJ2ON9ldblIrERQV_YMx2iGxvx_waUbyaLILCU7LKD95sbM77IG_wCyA1cSXzJBVH-bGd4RTrrfIcDgjrL9Ry3WcaeniPjhCXiOps7alU12mj8nyBuF1w393E-d3jOMGWmnxnw8z8gtLKUQWjJ2nxTviKA9ORaLciaKXwNQivCIIDyS_Cobp0jkIMwoFkHtiju10WyVE4TsUulewB_5pf15VeuANCt1WLgb1PUzKe5Erzqu8S7JKLHXErq1Z4OymtzEPAVdqHFrSHRNRzQ370w_nCaM8_T1wKdkFcfLIey-gGvumgg9MwlPc0jZyOYZIP5TkjrtzE29nxcgglD-H0DjH0vsp89ZHGFp4Fspi7HN5dITQA2EIM9exMDkonbdN7bbZe2WgxRpCZGmirzdX4M9YNKUJU-ZxW8_YSZOZSNK5V3aTFtmGJmhTH6rQwWZZF_r2LBT9dU8pKwxIcep3Lnw4Mnh8LgCXZKsKPIjMFz35iqZAfb6Pe7NEIT2vnb5DmWQ2Y_G9iqjIPBKZn0c273ZlqgjWyYZ5yNSeiCGewh7X-X0GzzuPa2y66V1emLuvrtVUQ7LFgJGFV9kCYzclXnHiO1YwN9emIfY7481GZwLkOqeLkXTNYxUztOZH1q6UCG3QpNz4TSFQ8__tRxR10HcCGnKqv70rFzrKAlPOn3qqvQ57SZ6UuwaBPLOTgy97BfX0GlqomVGO9RmEHGX4d7zhUnW-QN9OhRh0rD3zhIRt_uIpNj3-ZEnEm5ekcokACXV0GiZSw6eBqXFUaht9XBr7TbKQX_bhjAkrQvNP4IKIY5n4hV3x1NAPSuEuSrgwrIGVa2Or0doozsQB-IQ_kxkbtaNbtjOggunEhcVVwhrfZTnewh4MjchTzyLDICzLeOTBo-AlZ3TB_sGRMrXR2sd2V2ZRd-NpwcvTC0SYXwx48tR_nk30qtgx46pu2N8bIAYlSnjPCyM4dJqBeuoUNLZS8lJmS8cYDaId5VHa_g4hNZ_ZFPIvw43Dk90rpvJ6_pj-2t9CynLbueMR4UUWg3a_QbbhhCq11LLPEyC3kbL-0k8PN-LaLyGENtxn6RIsQgOKOqHyeP1umBkFaUMXMiWoZgjZ6Cgx1qwHA-40sSQ5jmnMtgxfp-B3qtT0KBjZkqRD0YE1cveZkIIrgu9Rko9kYRjcs9DcazTTpnIYr08ivwIU_xP_lQHWlB5MSZLK8EvhDX8Y1qpTrH3jQOLjHlKgS92eS4AT3U83OMhVKlxLzbs_12olMv2LJeK2oRq5FxBhVlUiA8nqEatmc2symVXCuV1dbfQyjBGilB7YrBcvR4qFA0_2do8Sxd00oA_kwYFZ0IVw60wEnQFxI_9-CbQnVdnqCkMMbuNcvOIjkLPVI3L6tWEmvaDmM1xFfJlnDZWRePNiEP6L7ijp1URStR_jlBHyceu3WG-7sXW9q0TZD5j3gy8rXBpoCq993O8OqNQvxENWyF2idKaYIsc0EHjFZED3y_aWHmM2UTPnFrUnMBVvfdKo9DhakAdmOOeLKQKIR-CbiTU3FCU7BMsAP-XpinuvKXG_8lI7NDzE1_cJwfOlxaP5Zh6gLfL52yd0F8StHoqV44lOT4gEyFDQ036ixLXrNzt8DjRd6KJtl3jMPMR__wn5ooqTbjvsO22vwCLrh1_B7tZyH2bpM9ITXU6_gE29qVKoXTZhk9yedR9xn1JeNLsvoRTB0rSXew7dwKcwX9JmklPA10TDxA-2qXYF6VhsjT8QqUDmI_iGV4zkAaCgHFnjtHi_lSBN8THH05powrZ0e9DdKFFgG2XTEJwWAkMqIjfgS-W5uuoqAwXqrS66aVYxKnggb0hn6TUgev-_7DmQi9KzF1VP4zmFQ03sCcWVaXmNU8xHipjrq9S8jrpN0kgQs4OFvz4gjzgeiEzBXr_9kTnJINBHlpoD0z4="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "ddYKa8vEFZngytMP8cyY-Qs",
+  "usage_metadata": {
+   "candidates_token_count": 145,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 145
+    }
+   ],
+   "prompt_token_count": 2561,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 2561
+    }
+   ],
+   "thoughts_token_count": 465,
+   "total_token_count": 3171
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 4,
+   "requirement_lines_estimate": 4,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 4 content lines under '### Requirement: Musical Math' and '#### Scenario: Quarter + quarter = 2' describe observable game behavior via SHALL and WHEN/THEN/AND statements, making requirements dominant (100%) and implementation none (0%)."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 145,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 145
+   }
+  ],
+  "prompt_token_count": 2561,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2561
+   }
+  ],
+  "thoughts_token_count": 465,
+  "total_token_count": 3171
+ },
+ "text": "{\"is_spec\": true, \"body_lines_estimate\": 4, \"requirement_lines_estimate\": 4, \"implementation_lines_estimate\": 0, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"complete\", \"rationale\": \"All 4 content lines under '### Requirement: Musical Math' and '#### Scenario: Quarter + quarter = 2' describe observable game behavior via SHALL and WHEN/THEN/AND statements, making requirements dominant (100%) and implementation none (0%).\"}",
+ "status": "ok",
+ "item_id": "D055",
+ "called_utc": "2026-11-28T13:26:19+00:00"
+}

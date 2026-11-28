@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\"is_spec\": true, \"body_lines_estimate\": 7, \"requirement_lines_estimate\": 7, \"implementation_lines_estimate\": 0, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"complete\", \"rationale\": \"All 7 body lines appear under the single requirement and its three WHEN/THEN scenarios, stating observable backfill and audit behaviors (MUST map, listed in the relationship audit, coverage counts, and entity-type constraints). There are no internal code references or dedicated implementation sections, yielding dominant requirements and none implementation.\"}",
+       "thought_signature": "Eq4dCqsdAVjVB3ub7RVczx_knDF5cBkAJp7hF6fJT27lr5U3sbU5JpRyCXnWpdTXv4N44ixdtr9Luqyu2nY9TgBbV6THOKcG7OGVgclzjQal5cjMg9R6wNmPBRaWdql3y0NtftultXUPWpUNt38F92R3tjqlWavgumBWjEcBm2qGuLLEPyIpiAxqg-oONRs6uZlAgk3wGKbZk7o3wYxg8h42s4fFsNCbocrdjJ3f6mOGpBbgivytrnn7EibBgTHiH4Htaac5y8H3vz0TpmsUbio1KfsxYG-udw7_2vaGZDDI29OPXu9y-Hvy61b0P5FK4fHiEqvirhFwA-MF_iryO77Ti7J3juQTzZ5U6Ea_iBIBiTo3tlKEs5eRpUh9oeSOJAl03Z4vqS5xsBefXxZLHCHmjZEqmxfU7SLxr4GsnyUaOoyby4dC90aVFsEeQ0_dG60L91TaDDY5d2UX1CIVW777shnPATVvFbTF4MLxAsiw9Gl258UGPMT8wjzBCBIpiFKsydEJHdbGZZjfgg_e3nVR63ROWHLUYuERVkSZ7wyeu0eefn9uPv9TIbUwOTA_nuv33T-AGDtQupmUMIjDGEQYuuxSvNDy9tMMXyyskDW6qHRniX2Dy3_v5VMSKCqB4yBmT0Ish_OSqCqPfJg2oYBg4C_1o_1r-MCHtRA2t9suSHgeYZp9sYCYD0zGox8A7hzlGXFphskwanvD2cpjn5qxXArmylivF9MPg8CR1d0fVotdyWsLd0-VuOcJa40Dik4rdmBl_ofbS4GaT1Z1VbJY3vvtjcagljmgLAKjwjUVpw5bSY1pwiStr9grBby4C4zwhwllz0R3o8Y6o_EYI_wUUc5nG0QKP-AcXJLtOFTtdOnb541drnS8K4JHdNICfQqO0YESL3lgeEIhp8F6VanLlNGSwnhlXO4WJMzMwM1mW5bvD_XXzjHtI9-Qr1XX2QUOj0SHFzic_akadbzJDbQ9h8kLdvzxHqyvO2LfkhTykvs5PETt13xQpU5sFKvr85qb-NfgmpZN8dZB1aAQIkCGHSojrj38vXOW0_jxIn1zbuC5mrOkU1fFT67Zz4ytFywe7g31TfmRhSt2d4lWrGvPmMVYrdOV4IPDY9rgfuannjUJg8fFRJFgfUhs1o1xNCs__yTCCu8WXNsU8f4Fv5U7r0A7BAg-S4X2edQjzvzHVZynD0uwOh1Ib6A6KFzSiczLJ2mTmW7eKDFZx3_x6JZUEFz-DIsC1jpiaoeyVMT9iQZuiGeXuNQDtZNWcjesOxSUmFRa5UEeCa6z-tli-7QAvTglVrTXTRHztmpKHnLTcfudMKj5tCbAfVHw6xUh9l3v5gHqRuIk37zs1e_Hdx9dMn9rm0uzJvdW85O_OriArTgKyQ9s4V2nrSAIklQtIsmphXz4keZnMoC7sRzQj0potpezNrQzg7Usw9HYHbIKxPcODctLRv_Cadad81RrmLnDqo3_aIyGVoZfvnUkPW4Ce_ZOizanqV6ZUspEiyt52UcfsEm8XBlWJY1wI8yBCzhGuk9PXFHpf-1SgDu9HthXsxDuAOfgv7GLuvaL4yKvjodVf6uJWEAyTiDELp3N-Pj-TBqLm_PuJUO_IZ758vVneFlmpeQjgiSpMk7IRSHqMDTwkyoysTjjwcJxKBe5tEtxltwvK6W0RNmkhqIsu7xh1EZ7iccC8LwnQZ3XLGuyphri8WNELbDgktGzDAdh7vRts1s4Kb1M6z83qojI1ieGa4caNtgAjUf7SlnMq_j5Q3efRvyP5YMv6I1DO4SeZfEaIE63pgkvUfhNwADX2OwS9jAeBim7R0wy3pNbc8eHWKPLlMb_d29qQFtdxuZYpSiungqQzm1n_OgQDty0SV94FP5feJDUWpC083_k06umnEMSsLieN0VeJT4h86Qjy4m2fs2Ffj5VU6h31BdNiGJdzbM4qrrB_0lNjHoxW1q86nakheFgpbUlapxMChTsqjdpbiIFq9He1pBBfDw-nM1m1tzunknPsKkRJ4bj6melUHDzItJ7SFGw9qAv3am9w_TOUWqywcOcJs-LDwuQ_1V8lt2oElvnKKxaInyYm_qYjC6UQ3FffiofCizi8hyBwqMlXAFqRNOGEm5MePxXBeTHNaaJEqqxZbOOjFxfG9Vc3oBvAwgQxaM5PC8dXKOp6p-sGunskhBKwU-tjNccrMlv5qfHkQlI5-MW2YrlqfL4djjDXVUuZwhRwUk-WxJMCFCeSrKlwzDXfNEMX6qqwK-55KpxApALhLyS6flSKczxMP5lNHUCVNVo2DV0FU23Jf8SwLepcUU-jWoD5g92VeJgp5jZwuRJ80rdvNBLv3YRoZlZVfk19id-iYo4wPA0Xp9LPYAoufdA5EaGuv6Vwfc1npPBTWp9_NCCFifEOxtkP2MpdCYSge7GqwxsbLn7DejYw-8dMgaqxxlpPOGJYYcWHxvpBe332TsgacuMDBZTJUOEJhRwPuEGIgcgn14yjlznCUEZFe3J_NB336mfe2EyCs2ZswgHeW9Vl64VlvKI2EEQqmJRj5rHLxpb2wN5kaToWIVLSPQ-9Q22fyEFTyKHL1vYNGZ10hdnAqbVOH1JaXB9tt4_gU8q-ZBFEOQhZ5T2iBbrsDA-mYRJ4pMLxi_soMXqJTFoiY2V5H9u0oS7Brwp0ZY-lM0gBTnrhi9ecRyyxozp6JARyqx1t9leYzuJC_at6fadxtfKPABGCdgnz8_37EI9rK6iKxWbILuMlLX1VKt8r-GZC0xz4LDOHx0aNIEoqsQcn91j5tNuqVynvIQ96qD1ADJ8k3hZ4iywRNRm1UMKDppghzE7GIM4KYzM96q7vDS3O1zAQN0HokCbJpYU7sQVRaBivPMcCIjN2dQbkoYg1oTiJQIUUCIFj55JZ79nH4Zz0PMDiXZCtHBiDiPLJ9RKhfgWovBPB7qoKaSoY5kP0XmC1MYQ9TEDt6sdA-YnEUlHyPlrScaOg0s2EcN8o3VxeUahDqMv9S1XToo3jmNYYB7KD0giKuIbA186CbJl5D_ByrdA_KjJ8HmG_9GE5rP9vxxBngo3NrZp1keagtElx51ajUVjTzQRBPHz0CWEoey9GDFeot73RrfQLsMV0B2Up518lYDnqgr00b4JsXhU4eeGr0jI1eFe8pJIuIgDVJu4eyB6p_LylOcNXcLwP45Vdn_oc-GhTxcPngJt8DAn0Z6AqOTJuuHwZ-exVEaDQCN5T3u-nxQytcJtMlJMEaKzoPnICvdLGnIp-DbhMUxS-quGlwfu9W2u9RI-Mokt8o0ZE0CEw-CI0rcerkFVYAqQIGKU9Di1_iTEb04J44edETPuP5GPX2n_ApTVhXGUsOF0K2g5aHhGniuyENDahZUeB4siW8yQmFUjJQMvo0gu9U6qskXqWdeexYSzYKLoUqWxMLvyHrpespnbHvhEpJwM8_4upY0DNR3KPpxCKtQHWt3Tf3nM0Y4gTsnHhkAUFBiXrqvNIHYZZWWWPxUEU8FTAKIBGPw_IKGTGttlFS4dufHoy9oTVV1FAlgh_0CXcep1szwXEDx1RvHVENAOeASXUYXa6Vpv0mLmIVmV-U-7tZ0_jEnuEUC0jLlQO8xOTbHr2ovEO6opaFFsZpNe0oNEgvq0O17QVI9QhZP1P0jfSaYCD2mXXMtiQfZ9Zgg_YrWrH-RAnF_iXcuGd8ZgL8zi_8UgzQEgGte0CgAovIBfi3itTpVNEIamYijuKKJE3Hca2eXpyjNjLOquQEYH_S63ZBt38lC-Q6CFqfSyWHG2bu8HqbgzcW3LGyu9lCD9RF3C4FH4Oer-YcAUoIugT2SFEgD0f2byC_0ItpKb3s680kgQEk0Nk1EpYgz4zH0hfi8-KbjdyildlRu9zRfWC1OqSpphLHPcCkjNz76L40gaCnth5HJMvRmwSolkQpFHdft2ihORRJd9DDc6zpeJqpuEnBI0KyHV2pzuN2Vc-MPqcvjgJBXF99tBr-mdky-S9eCpqMI4OznXcYB8fpkXdFwHPXrNKbgBWd3Fr8BIK2nYgONtslDnny7O7pjTSvDEcj1vk5O3CydYBhAYNHKAmjlrcIEt4NCwr2c-aLNA387UDN3yq5MKCzX1EuXE6vFkysGFnaZgZ4boSlGjQZqpxEiUtpZkkppXwYQaUYmWKQsh427HhzzDPjk77uQjfLGO6sZ3-tp7MhQBPPqyiQOg4K5sKwEd5CuOGpMfzeGg9MfshDnCb4cyoqcGVrJwa1bsPMLh9tezVuVcmbuU3ZgNKZ7Aylz1AnYJSS6eOrNpo5dZNV3pqKLFw5es4p_1CVVKdBXWDAPQuBIKWO9Tt4UNszHC-nCCZHUxXPkZw_utS6jc-wodH_b1fv_YA1stUFq3FoucEtS0FZb1usfPl2mHYy-Aivr1MCay9VO4H_cvczbY10VecgeSZQ6wHESkJ3qJ4i_qxnJDXMdfLgkDyNBZl1Bf03KLMWFTjYhYNnMtZOiFfX07eppFbHMrEjUkpjjcmc_-ODA-nhF9nrDS54YIHXdWTq5HMY6PnYZNSxohknLw5mYL0vzFhYxhy8D_vhnntimCECSFjwE1rntV23-VqYpv9iHwDHB05E3VsPCOLav-gO5ApWU9BVeyFYNXHZZkjEiatgu4JjAkPIgh0BD15RZsFxEstUZ3Y93ckH-SBjgGaMtcVhcpKWJtBsArC0UmwkSWcsrkHSaXEuBN70y699X98oGH4QvqV3GthlSzAkrO18IW9Ft4YPON7DdwPu4O0JpC5xr-PEiHoKUv6MH_zFexz2rWmN-FZk9cCoLHpffjc2n43YSaHJVWIzJ68VOlgXX9_GRBBXIyPHf0UahjFAUWuqosYcZ0ontpVOiW0lQh_ZJ0GYsRv78V8JLJAgIz4g83i4bjpssr3NHL55wxtJVgY1E10AghnywfueR8dRNvUPClMhK1pkVRPEg18RrRKyqFawRvmxA8Dvw-lxg4o_4zTG_fYXtl5pkx1pF2VmwXuSHFBOtatilvML8="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "09UKa7vpJ9Kjo_UPvr7CmQ0",
+  "usage_metadata": {
+   "candidates_token_count": 152,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 152
+    }
+   ],
+   "prompt_token_count": 2685,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 2685
+    }
+   ],
+   "thoughts_token_count": 876,
+   "total_token_count": 3713
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 7,
+   "requirement_lines_estimate": 7,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 7 body lines appear under the single requirement and its three WHEN/THEN scenarios, stating observable backfill and audit behaviors (MUST map, listed in the relationship audit, coverage counts, and entity-type constraints). There are no internal code references or dedicated implementation sections, yielding dominant requirements and none implementation."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 152,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 152
+   }
+  ],
+  "prompt_token_count": 2685,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2685
+   }
+  ],
+  "thoughts_token_count": 876,
+  "total_token_count": 3713
+ },
+ "text": "{\"is_spec\": true, \"body_lines_estimate\": 7, \"requirement_lines_estimate\": 7, \"implementation_lines_estimate\": 0, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"complete\", \"rationale\": \"All 7 body lines appear under the single requirement and its three WHEN/THEN scenarios, stating observable backfill and audit behaviors (MUST map, listed in the relationship audit, coverage counts, and entity-type constraints). There are no internal code references or dedicated implementation sections, yielding dominant requirements and none implementation.\"}",
+ "status": "ok",
+ "item_id": "D054",
+ "called_utc": "2026-11-28T13:26:12+00:00"
+}

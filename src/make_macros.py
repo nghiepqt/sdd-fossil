@@ -127,6 +127,11 @@ def build(n):
               "pctDoubleAgreeCompleteness": pct(dd["body_completeness"]["all"]["agreement"], 0),
               "kappaDoubleCompleteness": kap2(dd["body_completeness"]["all"]["kappa"]),
               "acDoubleCompleteness": kap2(dd["body_completeness"]["all"]["ac1"])}
+    if "double_round1" in n:   # s10_double_agreement.py, first round of coder N
+        r1 = n["double_round1"]["fields"]
+        kap = lambda x: r"\textbf{n/a}" if x is None else f"{x:.2f}"
+        m |= {"kappaRoundOneImpl": kap(r1["implementation_extent"]["kappa"]),
+              "kappaRoundOneReq": kap(r1["requirements_extent"]["kappa"])}
     if "renames" in n:
         rn = n["renames"]
         m |= {"numRenameChecked": i(rn["checked"]),

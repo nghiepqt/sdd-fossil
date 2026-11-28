@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 7,\n  \"requirement_lines_estimate\": 7,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 7 body lines across the single requirement and its three scenarios under ADDED Requirements specify observable configuration fields, default values, and proxy service behavior, making requirements dominant (100%) and implementation none (0%).\"\n}",
+       "thought_signature": "EvMTCvATAVjVB3sFqJ1cpXp7i238ntg1TjHEb_gv6imZYWIUMZx3JT4YW0zRA25Sm9u1S5jwlmEZpeJFWbvSTzx-zt_xdXmVWGv0HvOICWA5nBL4sg2pGX4xfb6LrWStgtyh16OuAVz66wrwpl5G3WCcUwzMI51rmofdJUo8CHc-5h_xBavLIFHX_Hjy4EQ4WHtaO2edBkwpzPvVQFtwvf0wXwrG7-DETl-obfRAvj7fddVJko-4IMn_kN9WQbmteEZQSHQ2AoiKAw77AbKp18LxO_uY-NS5tnvhMdMdh_OXc7A16pi5ggpb8qbNi7GAXHHKRz9OJUWI50mh3dUkCddkWcWhl-plkIxN4cL13rhgvcBPLX6G1MXbA9gPuKZPCHNT7nS8_oQtPP9nQh6lI39UCvZaMmIN5mJCf1QdxRea-1aW8t8C9u2qSO3aKB0V4Jdo2GPs-tpGNGA7544xpUtHYJRv8pOss44bUVfJ9papr0SToNY21KP08Fl5IpcTX96ydkEUQ9MSAc6Z9Nds4rSg2Bn-Wd7jwynsMjmPbAYAzCDZ5xaf9M-McuK1bqM_4NtjIvTNESP2bg3y8YqRZJUoNSdR19UyVd_lag1P9pbiFSqd3XI0ZAkYhHtDlxWXpnQ5UbpCWgOEML3k3bI1l_ClLyY0U9-fQzLK0GXV3NzkZZOyByqD7WJ407ufr-8DEsX9D2uiZQMbqdhL9uoRLH6d_CCqMJSfeVgouCddkYKm1aZ3C_1MFRzchSeiCYUEP3GcWF1uB481Yw4PMtfv5hsiMOtwWV-ifrYLT6qn47VOujraVOBmDcHMWqcZ8ITgAYSYjw-IszsavXr02nTD8gTEaTUgjdqgsLtAotSx_1ufwxA9MpQqjb6IUC3t5rbR0Q5AjfMyZsHfm545r-11mWOF5kbxsSKUDR97nMOcshA-PhfiyyI8T0zAJCwYDzQzMzBsciiqilu8FLablPvLY_a2GHe6YMC8GTUQIyfpASKLSpm8VlvsfdVIQf__IAL89tXLCdOzlQOn-eToQYu9dQ-tWei6sEKmjgaEowDIYeLdyAllj6Q_rkauDnKg8EifRQ8reNM_qybeHH9Y-MRLs5QHwNgWHKBMyVwsMSQhjYHXWE-I2b_ErjCC7O8s4_iOpkKfp2boBMwm_4ixRNMIiHvWSEw_MPRvZCoezQ8an1zM77_DVaRTzX4q7Eot2QjSxG7GWrw0Ynf9gmMLObM7SsJBic5_vxwOK2Fld2GiUg6fGtnJr5VlfoqYwBU0PJL9PUAv33w6oLYFe4rTtI7RHy1DGRF8mTYW8GYRBNHDk8QleUAGrFT2PKTPjWyAKRv2-RRF0U4H1dsyQaGnc1kZhhoodlaza7FF10bdQ24uQPhvEDE3IxovsbPfZ48VLSpHCA7X7WKwmtjBsFYGWtJ7mes9EuHottAYCQ5t5a0rFaWiTbpDqeef4KVW-SERy94hFbGtEEvf8uRMudLQ-Vc6C2iKOcBeMaSHHjfKiwg_7Bd48FCkIo-r9KdscjW8jsuzi5-A0rSb9l6zacGQDTQkjofwNXkiZ6omxNmqjd_14Fx2BIwoRqe-3PNKaTASD9g5nVFaUpMS4j8EbzetlL7NxQZUMZGQEy4ho335LRkxOerKFosHGNzgBdECmS7RvOtgm7ds10wCMBiAsIVz4ISKGq_8zje7dXPPRjgsn5eUrrIDKgDUKcjFUEFqpM2fuaXkzjZvhICwi_L2kA9MNojCsGhAsgo1RaMg4dV2os2k-RCBjJ_XjFRkJztBwI2b_Znng_tP7eA4UYzrL_LkTOEzKlSLyjQf6ccozOoSHui8rmiNCCkd9AssFmfbFzrWsbA0_SdeYR2ROuE29SrS7YRVhu7v3ejmvxdClZZgza9h8oSLbH3yQiCe5DGNvRbzmJ9DlAfpO_Qk3_QimeEArbFJ5qQedRaqoyNGloi6aya_hIUP_fTps1jftfVreplc4vPSwjY57YqVzQ1SPl7bMCaNybuYhlvhpoR9CaicGb-9DQCKC4lqgU33CBOgqqYhj0QMyzOfw0pQFWHVVQk7VlusFKcaUrMfW6Z6emFQWuZuhqokpRrVBFQG2VZYJtcsna2zf0dXErLKgaUcrliLTC4V6xYtj1S3tqv1xLZdjPVWu5kNbFgb3BgpHvUMcgV2vBmWlXdGMYaYP7toDjlxd8-HTEo_ij2rFWLf-2PWiH4IThrd36Vk8QT0CHGWj3KUH60DBQM5HEMT0NUbMrV037l9vC1fZresN_f3XIspxCAKR7LBuYkESs8tVoUNMLg4cWt2wNf5B_-_NjjVY3UlJmlzyZVS1bQf5LAHK3-4ASvKNmYyeMtiN-F9rnRHLcUc_tyztOfjnJKjTYIitwPREsBMxmfUV524UpIN56FmJw6usMi5JvZaSHJD3qTSEWU6RaKWQIQdTy2WKaTOUJGYd_RZHyDwqvT7DLJwGYypKydilfhLvnDrKACrX9dbOQ5-DFQV3bgNvMZUUaIoZszpuy_2eQwXNsE8fJGzc4Tjbco-vE95fDT_cGElLbyaapuWmKxj39C-U_nA6rxF6ZgBIELy3G26DC9oiC0lsVWpBCDGUMIbzBZUsAHY6EKqbB6aCEnHTBT1XD-ylrt5EpHHxawLhywi3Z0y_ON2Ufk5Y3AqCH97N4siWAZmmov5WcEAuNyCJylviFEFQxSxtK-0Xx-EFUBQNTOjSFh_HdbPewCo8qnJfceDIDmTYoGSoF4-v_OT1relUcBuwSyY9xoFOXcGo91rUH4BRl86jlieGg3eLnAzSnzxc-g_nFNpZZspkbHRGzheLYXKD74qmKPeQE2_UAFj3K_2Z37fQIpsYKqmMDAmGkpDMBeSmqR-0gyR5euvUE9rQ2XjgGCSBKuKtah8O_WYpsQyRx0XhwnMQR5HyZtX58If-zfMrcuoaOMCt0RC4G-HdSvlWaKbRbRoz7b8SLHKAjDDtim6y0NB-WdI-XlnraRkPFdtOnoZWkvHgA7y9HBtxfbCOcYucybeNlwGJW-COnI1y0FLfR6rnqkGyk92xbGfJ5uB-kBMhiPU5JLn1NtOVl5GPeUr67Ref3cjriSmZeOnLRT4lvDpbcbb_L319gZnSgEcouD3F_thJcIQm6mn-ZKUoAFp4sa0m2S5guxGGvghGOZIZQmA5nzBRyr3wno0rcxL-bBM-9LTk1U6SqUytfIdm5G5MOqxJ6px3OMHcJwXEfhTR93dEoS3bCMgY_csbQ7ZOY5kU2XTLr_gIJzYz14LOWn0nwYggZWJGzHkpZQ_rmjTJt2dUU3xuh9bIgIdQm_7gkfGJDj90Pkcp_i3THKC8GtUOvpqxzwwfgqheGk5Gop-MA_JqqDe2EoJy8aHxLdR_ab3-MVEzsU3jvsPpaKN"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "0HcJa-C2Guaio_UPx_DtyAQ",
+  "usage_metadata": {
+   "candidates_token_count": 156,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 156
+    }
+   ],
+   "prompt_token_count": 2646,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 2646
+    }
+   ],
+   "thoughts_token_count": 648,
+   "total_token_count": 3450
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 7,
+   "requirement_lines_estimate": 7,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 7 body lines across the single requirement and its three scenarios under ADDED Requirements specify observable configuration fields, default values, and proxy service behavior, making requirements dominant (100%) and implementation none (0%)."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 156,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 156
+   }
+  ],
+  "prompt_token_count": 2646,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2646
+   }
+  ],
+  "thoughts_token_count": 648,
+  "total_token_count": 3450
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 7,\n  \"requirement_lines_estimate\": 7,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 7 body lines across the single requirement and its three scenarios under ADDED Requirements specify observable configuration fields, default values, and proxy service behavior, making requirements dominant (100%) and implementation none (0%).\"\n}",
+ "status": "ok",
+ "item_id": "D045",
+ "called_utc": "2026-11-27T12:30:14+00:00"
+}

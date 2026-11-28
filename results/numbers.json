@@ -187,36 +187,36 @@
     "fields": {
       "body_completeness": {
         "all": {
-          "ac1": 0.9694002447980415,
-          "agreement": 0.97,
-          "kappa": 0.2433795712484237,
+          "ac1": 0.9845130316385857,
+          "agreement": 0.985,
+          "kappa": 0.7615262321144673,
           "n": 200
         },
         "batch1": {
-          "ac1": 0.9592003263973888,
-          "agreement": 0.96,
-          "kappa": 0.0,
+          "ac1": 0.9689513312116743,
+          "agreement": 0.97,
+          "kappa": 0.5562130177514792,
           "n": 100
         },
         "by_group": {
           "edited": {
-            "ac1": 0.958801112369966,
-            "agreement": 0.96,
-            "kappa": 0.3220338983050848,
+            "ac1": 0.979002624671916,
+            "agreement": 0.98,
+            "kappa": 0.7894736842105263,
             "n": 100
           },
           "fossil": {
-            "ac1": 0.9798000201999798,
-            "agreement": 0.98,
-            "kappa": 0.0,
+            "ac1": 0.9898500342561344,
+            "agreement": 0.99,
+            "kappa": 0.6621621621621622,
             "n": 100
           }
         },
         "confusion": {
           "nghiep=complete": {
-            "tran=complete": 193,
+            "tran=complete": 192,
             "tran=near_empty": 0,
-            "tran=skeletal": 6
+            "tran=skeletal": 2
           },
           "nghiep=near_empty": {
             "tran=complete": 0,
@@ -224,15 +224,15 @@
             "tran=skeletal": 0
           },
           "nghiep=skeletal": {
-            "tran=complete": 0,
+            "tran=complete": 1,
             "tran=near_empty": 0,
-            "tran=skeletal": 1
+            "tran=skeletal": 5
           }
         },
         "marginals": {
           "nghiep": {
-            "complete": 199,
-            "skeletal": 1
+            "complete": 194,
+            "skeletal": 6
           },
           "tran": {
             "complete": 193,
@@ -242,74 +242,74 @@
       },
       "implementation_extent": {
         "all": {
-          "ac1": 0.13496037965627786,
-          "agreement": 0.34,
-          "kappa": 0.08757862722057108,
-          "kappa_linear": 0.2158462514731213,
+          "ac1": 0.6181803220232054,
+          "agreement": 0.71,
+          "kappa": 0.5995028311006767,
+          "kappa_linear": 0.6960887949260043,
           "n": 200,
-          "off_by_one": 96,
-          "off_by_two_or_more": 36
+          "off_by_one": 50,
+          "off_by_two_or_more": 8
         },
         "batch1": {
-          "ac1": 0.07925024662939822,
-          "agreement": 0.3,
-          "kappa": 0.05161902181276257,
-          "kappa_linear": 0.20125021705157142,
+          "ac1": 0.7104183577210803,
+          "agreement": 0.78,
+          "kappa": 0.6960906202514159,
+          "kappa_linear": 0.7782114975159689,
           "n": 100,
-          "off_by_one": 50,
-          "off_by_two_or_more": 20
+          "off_by_one": 20,
+          "off_by_two_or_more": 2
         },
         "by_group": {
           "edited": {
-            "ac1": 0.14420936615304825,
-            "agreement": 0.34,
-            "kappa": 0.05376344086021523,
-            "kappa_linear": 0.1714913156318627,
+            "ac1": 0.5670238355565275,
+            "agreement": 0.67,
+            "kappa": 0.5407737266907877,
+            "kappa_linear": 0.6750315941505687,
             "n": 100,
-            "off_by_one": 51,
-            "off_by_two_or_more": 15
+            "off_by_one": 31,
+            "off_by_two_or_more": 2
           },
           "fossil": {
-            "ac1": 0.13262512320665865,
-            "agreement": 0.34,
-            "kappa": 0.10167415271539393,
-            "kappa_linear": 0.22971585073604928,
+            "ac1": 0.6702499505374926,
+            "agreement": 0.75,
+            "kappa": 0.6560737377906177,
+            "kappa_linear": 0.7133923918707661,
             "n": 100,
-            "off_by_one": 45,
-            "off_by_two_or_more": 21
+            "off_by_one": 19,
+            "off_by_two_or_more": 6
           }
         },
         "confusion": {
           "nghiep=dominant": {
-            "tran=dominant": 5,
-            "tran=incidental": 2,
-            "tran=none": 0,
-            "tran=substantial": 2
+            "tran=dominant": 28,
+            "tran=incidental": 1,
+            "tran=none": 1,
+            "tran=substantial": 6
           },
           "nghiep=incidental": {
-            "tran=dominant": 6,
-            "tran=incidental": 11,
-            "tran=none": 14,
-            "tran=substantial": 31
+            "tran=dominant": 0,
+            "tran=incidental": 22,
+            "tran=none": 2,
+            "tran=substantial": 17
           },
           "nghiep=none": {
-            "tran=dominant": 5,
-            "tran=incidental": 13,
-            "tran=none": 19,
-            "tran=substantial": 20
+            "tran=dominant": 2,
+            "tran=incidental": 14,
+            "tran=none": 32,
+            "tran=substantial": 3
           },
           "nghiep=substantial": {
-            "tran=dominant": 22,
-            "tran=incidental": 14,
-            "tran=none": 3,
-            "tran=substantial": 33
+            "tran=dominant": 8,
+            "tran=incidental": 3,
+            "tran=none": 1,
+            "tran=substantial": 60
           }
         },
         "marginals": {
           "nghiep": {
-            "dominant": 9,
-            "incidental": 62,
-            "none": 57,
+            "dominant": 36,
+            "incidental": 41,
+            "none": 51,
             "substantial": 72
           },
           "tran": {
@@ -368,74 +368,75 @@
       },
       "requirements_extent": {
         "all": {
-          "ac1": 0.5368538304826393,
-          "agreement": 0.605,
-          "kappa": 0.13811913593715908,
-          "kappa_linear": 0.1824005394470668,
+          "ac1": 0.8416565738441165,
+          "agreement": 0.86,
+          "kappa": 0.5977011494252873,
+          "kappa_linear": 0.7038415975630394,
           "n": 200,
-          "off_by_one": 63,
-          "off_by_two_or_more": 16
+          "off_by_one": 22,
+          "off_by_two_or_more": 6
         },
         "batch1": {
-          "ac1": 0.6201803184346826,
-          "agreement": 0.67,
-          "kappa": 0.17992047713717685,
-          "kappa_linear": 0.23017705927636656,
+          "ac1": 0.8652114495385365,
+          "agreement": 0.88,
+          "kappa": 0.6361431170406308,
+          "kappa_linear": 0.7675250357653791,
           "n": 100,
-          "off_by_one": 26,
-          "off_by_two_or_more": 7
+          "off_by_one": 11,
+          "off_by_two_or_more": 1
         },
         "by_group": {
           "edited": {
-            "ac1": 0.4888862474741471,
-            "agreement": 0.57,
-            "kappa": 0.14986160537761972,
-            "kappa_linear": 0.19717405266538224,
+            "ac1": 0.8520064510008538,
+            "agreement": 0.87,
+            "kappa": 0.643933168994796,
+            "kappa_linear": 0.7272417320150018,
             "n": 100,
-            "off_by_one": 36,
-            "off_by_two_or_more": 7
+            "off_by_one": 10,
+            "off_by_two_or_more": 3
           },
           "fossil": {
-            "ac1": 0.58443157550455,
-            "agreement": 0.64,
-            "kappa": 0.12044954800879548,
-            "kappa_linear": 0.16399857701885445,
+            "ac1": 0.8315206200041183,
+            "agreement": 0.85,
+            "kappa": 0.5451788963007884,
+            "kappa_linear": 0.6802423426455739,
             "n": 100,
-            "off_by_one": 27,
-            "off_by_two_or_more": 9
+            "off_by_one": 12,
+            "off_by_two_or_more": 3
           }
         },
         "confusion": {
           "nghiep=dominant": {
-            "tran=dominant": 111,
-            "tran=incidental": 5,
-            "tran=none": 2,
-            "tran=substantial": 10
+            "tran=dominant": 151,
+            "tran=incidental": 2,
+            "tran=none": 1,
+            "tran=substantial": 8
           },
           "nghiep=incidental": {
-            "tran=dominant": 2,
-            "tran=incidental": 1,
+            "tran=dominant": 0,
+            "tran=incidental": 3,
             "tran=none": 0,
-            "tran=substantial": 4
+            "tran=substantial": 2
           },
           "nghiep=none": {
             "tran=dominant": 0,
-            "tran=incidental": 0,
-            "tran=none": 0,
-            "tran=substantial": 0
+            "tran=incidental": 3,
+            "tran=none": 7,
+            "tran=substantial": 2
           },
           "nghiep=substantial": {
-            "tran=dominant": 44,
-            "tran=incidental": 5,
-            "tran=none": 7,
-            "tran=substantial": 9
+            "tran=dominant": 6,
+            "tran=incidental": 3,
+            "tran=none": 1,
+            "tran=substantial": 11
           }
         },
         "marginals": {
           "nghiep": {
-            "dominant": 128,
-            "incidental": 7,
-            "substantial": 65
+            "dominant": 162,
+            "incidental": 5,
+            "none": 12,
+            "substantial": 21
           },
           "tran": {
             "dominant": 157,
@@ -451,7 +452,50 @@
       "fossil": 100
     },
     "items_coded": 200,
-    "items_with_disagreement": 166
+    "items_with_disagreement": 73
+  },
+  "double_round1": {
+    "coder_recoded": "nghiep",
+    "fields": {
+      "body_completeness": {
+        "ac1": 0.9694002447980415,
+        "agreement": 0.97,
+        "kappa": 0.2433795712484237,
+        "n": 200
+      },
+      "implementation_extent": {
+        "ac1": 0.13496037965627786,
+        "agreement": 0.34,
+        "kappa": 0.08757862722057108,
+        "kappa_linear": 0.2158462514731213,
+        "n": 200,
+        "off_by_one": 96,
+        "off_by_two_or_more": 36
+      },
+      "is_spec": {
+        "ac1": 1.0,
+        "agreement": 1.0,
+        "kappa": null,
+        "n": 200
+      },
+      "requirements_extent": {
+        "ac1": 0.5368538304826393,
+        "agreement": 0.605,
+        "kappa": 0.13811913593715908,
+        "kappa_linear": 0.1824005394470668,
+        "n": 200,
+        "off_by_one": 63,
+        "off_by_two_or_more": 16
+      }
+    },
+    "items": 200,
+    "labels_changed": {
+      "body_completeness": 5,
+      "implementation_extent": 122,
+      "is_spec": 0,
+      "requirements_extent": 74
+    },
+    "source": "labels/double/round1 (commit 2ea3d0e)"
   },
   "features": {
     "age_days": {
@@ -2325,18 +2369,18 @@
       "complete": {
         "nghiep": {
           "edited": {
+            "ci_hi": 0.9784563208456319,
+            "ci_lo": 0.8882495307680808,
+            "k": 95,
+            "n": 100,
+            "p": 0.95
+          },
+          "fossil": {
             "ci_hi": 0.9982325679358593,
             "ci_lo": 0.9455138038212946,
             "k": 99,
             "n": 100,
             "p": 0.99
-          },
-          "fossil": {
-            "ci_hi": 1.0,
-            "ci_lo": 0.9630065017930143,
-            "k": 100,
-            "n": 100,
-            "p": 1.0
           }
         },
         "tran": {

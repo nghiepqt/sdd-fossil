@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 12,\n  \"requirement_lines_estimate\": 12,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 12 body lines across the four Requirement and Scenario blocks under ## Requirements specify externally observable runbook contents and operator workflows (GitHub upload steps, deployment handoff references, and rollback actions). There are no internal code references or dedicated implementation sections.\"\n}",
+       "thought_signature": "EswtCsktAVjVB3ucSfZujzbpAuoXdJpXURetNK90VJaMMk0ddXkbOAGWc6qHnzod3yBD_sIf15KiH2sl_ZGntyTE6ZOZ-7ayOb4UCAlIzjS592qeO51VAh2mGpUVzuuZtzQ7xLGePlYtnnoGAPYC5H837cB2JZ5ykHbAdUww7_At3ZQmHe5tzZbH1DCa7nDsnvDvHW8nlTI8qsoBIzRYB4zbDpRkv2S2JPDpyJ3OElNInCSGeqk76XlBhOj5Bhvg497iiThhp2Ux7j_OeADE_x35NUBMXRWVqqkuPO3BEAsf4Mflx28OkeU67QZxvNDDSWVpz8nXBGftIzrC71vVcpsOJUl8MrzTjRl3TA7lgWpSJadXvqHK6UmmAzHfISLQjbJ1Boqy2xRc3bUeT-Tq55LmZsgPtTGl4DHemXNYxV2Xg1jZkj0bdbTESEQVj5XAaqTEPjr0qOCMob9UqAKOcHWG8xLSAWKM3MvTHs5r3F9jPsK2Qog2PtBkvY0D9-l4R1-vV7gr105BiRdL__XwzzdUY6CATxatHRw0f_8YdCQuM_8ow8Op7swgLbMKpkEdZMw2DTzqfV2d0Fiu04-YYOwa-Lvogbi9O2KAtszNia80zf71lCBZ8jgDTuD_X-JQm-mo7eihh9HjC4j847ZHNw9kp0DSuwjy-V7_Yq_d5Y7k5wHvC4KJajhqZFFdqXkOutamksYk2qOlVxdTYgZrgbTWO4F40j0SMfwYrse_A5Q6q2XJjZ57BEqAo2dB_uFvt9Cynudz7ps0m9oavf2DuY9b32AzfQSw4oLH-MxBAnLV_9tRCUf4gP69OmWpHS9v-Niun6Qqs16A5LkYDgsIUt5tyv38M-2shE1OQOHF65HWAaNqueQDCtdetybuWjr3Ahc9RtIXPPhCNl4Iv5TKl29OafiDA0Bb_ykLIUO2oK-bhAljEBcXOz2-IsaXDCs6swUoF4oW9_FMcmUd13kuinPIRzpFpZuTHu8teGEdXLmGrQ3v25RVFexUSGUDg4F7xGPk-HUXJnZH5ocSNIkrcnsYEHsLmQm0dy847x_3dnv3LbdhACNwFKwa1qIR61Z20QZnb_w_RZ0GVMoi-RgsinODFWz2U0F3b7pIe_mFxk0wkaow-3Vk2Mt66o5rAOD62wh467MN2J697ndXkzQ36TWGSft3D_uAOrkvwN7Y1GiKgQL13V8wWkPbVzf9tkZynxKxqzFEiVi4Z98IW0AEm7vyCf-nRYe3zn7JAJXTm9OiGzeEz-AQuxklc0Cul1U2GECitV9-i0U5hq6mkWaboZTCe55MZo5xSKCkw2iMFvVFKysgwG5_5GMnRqXuDx1NgW1DfN3keE4RI5HoEHZG6pyXnlG2xJPyH7G_rb8VOv-0Rw8513xnfQyOR4csZfoomeKtm82fRN88ci9Qhiij8WB4QQlY3EPdc47Xpkl6lMPHJ17b7Tz_enWDnhV0vDfcRXXeaSDmKy3o2JX1hiplvuKdl6lWO5eHcMqzssqeruEo8EmCknNp2GlrmVJQXEIIozAvIGppDFFHI2y4uBijsqIzMpV75AP5LRHLWPxediw-qS0gXIjWbDp8msQxSVRnpWM6fM9Nit_SgZI-oI8cy3zEdAY7T5cWbhEjRre8JWdL41Wxo14HpTQ44CXT-OsJL89Hj7sDKbT9WfBYzSz6zNBHnNO0WHe81QMMsm04RTvB4Jmlj8w2dLqcTAiutiCqZBBR_UVOJVh2SC4rlPZGMtKlKfybCX_WwJwS1F_v80rkWQ2gmE4CBGrOMSj6DgjIUl-NRMOOMFcK7HphnuxyyvzIRIFMbl8CJ-uyb0_m1zsuioMEaGw8ozJ-WyjUgf4NiG1k3zmvWTbOimeifos7rH42AS0bb0TjAL0tBNd27ZVRB3iZ9x1rvb3j1Hz6GJrsgI0oc2a_jtIupyDULdr1si2o9bR5Yjcn7HMTzDN89avMCoCXxEHja5Hlfbzh11jCbkmNka7RELpUQKE1dBHlTEnOO8_5wUKBdL7Mq9QbRR4JLzAyua3RSZgWOC869cXHKd6-RvTT6C10ES1Lcy9beZ8v0zZHbzknlGVKEFA4p1n2lkxax41JqnvUrKtF6Kl1e-uafgNXWNOCGmFzac16HvypwTHfg57lskxvDOiczmdLHHkuXL4PGe8JfJFXnDnU2x-srawNchA8sBZpDGg7AusGHa9xh1xioqWMRJdBLCiHKpg2ugWbfUcqZpS3AH71RqLyA9jMLaeIjrHfONvEtl46QWZtmSvWl_ggNZylXB5y4LyNoJ0tJVateEVTwtNZMmw0ac4BIFmc0SadhKmG_VE2lWR3Arbn-pdpqll5Sv4br-M90PrXO6G5Xek5DBuI-SKQ78eIl5gbwXkfNUZJdERPRBjygiHMridspZ6YonigU3a_hBmOTnAfTE1TiNiwcK_O6P06F2qZ6XA8F0tuBXHfCvFr_ed9JQEAFjMJHz0WrOtZqlNDQfDB6Gm_ec1tUQjJWrFAymQp3YyJW2Cy97X3sr167lkzsSCnScrFEvhuf_88ZozlCoVP1nRLhcct41fzbHoZiEFzMLSJwGxY9ykq6EAYveOfpVR--8lMnKY7IfVSuftmdGJ2ZJIhq76WKfDKRj1LF8CTMhjAbz47QgQgNcZ9L6Ytu6hpyQ_iG5XhdADx1qPQ7aLwpkJbVDk8UCTjtUmXWctMS76BiF_tYedV4Njzxag_wEurYhnXe8hNsenykfSEb9xTuLTNlhMtwnsVYYAvzoJ1baMKkzcJZvUNnNJSaNRK0aGPlmjzmqN3-K-nWUW-HrdIaZkhHmmIH4Xm_xzlsGGd8aUBFMHPP_-oVm4Qc6E4mT4Xwox7WEPmG89BTwjBIPgsv8ZSPrbklVrsfYX1xMa_VN_aUQ1ZBl7c6cyOfxJmp5QaUmHJHX_A6PllH9uZLwrCz3ANQVIOlSMeVavgTT-B2wWisR_uviiCtWlF42rtzYrb8PsYSCq5wATePgXYYtiEPRAqy7GgFxtg8ZKhIdgYNjNO7BHEwBL9mQk773VotLYxqk5TDgqNV8QnuxSY96gZIYBFJL8ct0B32NspFKO63cXDdB0iPf33jBJs6aq-ATex-JuF4aSeJcu7CbYwZGn4rriM28sklFadsq3KA47nDPbu1VRaWkt9-I7ztBR2cbEtl__sJ_CvFD6B8nyZjDZ18PwXmZ3ypsCdyIZekSoHRWfXyVBO4T8APsoVt9MeargkooBccSH87VkMUJ4gFyawMhRi645GVS7xssL1dzLyJhkzCYRrbF-W_LUuOpJohv3yDGOoWpx5ZCQZy0BDngF7-HIZv3DWhCJB7HC06wwgrKf9DEBMmolh19iI8MypH0jHAg6tCi1Tb78SGnYgOOywpt-yN-r2CrL7AOhZA_FSDPpxpAvxQ78YNyJt4c6EYw_unGYkkxk2MLExgPT7cDqyOhl0iMIAubRJJscm8hp2f4NGLlB_KzO2jXJlnUzvxoW3dCgeVCd4_hCB-DA5HSo20uGXDdnIuGTMYPiqn8AdIi6ErYALwx7qCTHPNUkWD7nEpzZ4J3sCtG8R3DDwPu9wHWOTbrBzlhu0ZVWtCaXuuL-7uJg4FdivXeVPGUtJ6humX1KlEJs98uefGgecAvaod3_fVga-l27cn-emqr1p9eSTFdY84GVzEzut9EEoC_dTTCtaFBoUTw0cBoVKcKgY42Wx56ALyIDtDvJEoRLMLBDYHWcpiLItokups9Zv79_ubhIcnKJ4G3YKK3H53f7wnUpcVR4X1nOE1jHVu_EhytTdPfy4Mw2om9NNJ2NxlzhstYrnaWCEqkXoPdlwf3YLK1CAqtHRn2dSdaQl3GPQX5yXqodu9m40oJaZ1wa6sLgCy7_tRtTZwFAS6x7z9VZQ0kaW0is-lOVWF0PihdzKp0PXyIRD_pL4luJg6L85v2YkCbXF_mT6S20KnM4WZWPJIfZzzZ2gXO4qOxmWl0tHOH1kW5-Ve4dEKcdDTM4rJXrlH0IaLM4Bxn6nvHMQTo-EbR3ZK3_PzGLPQ3OYZ4jQSBUCIKFVUgssKn_h46lOhBZmTikVYVR_0u0g0evpXXtlvYscQN9Vrygjjsppi-HNUkSyD4f9bUcZde6m153mcc4SDfEqEbZUV77mvYRNTVNu0iJVRkLwiXByRlYkOPzy1yKkdQ56OpxWaso-yiqJFgkOdr9d6L300j21BXyFWo9gLXLLW8MS1qpvtOYTqXwx7xpWJvlvn6Watjake8MkBUz_i_MsmkF0zyZc0dWcVBB2l7rJjWxGK0iL2hZny7no5wy4ZrT2QDngbfrWM_cQEUKZ-OMoY3kWLKM4a8mRkIINm8YGTjWYA4ycEdtNxQUAS_HovWxNWhYUxhW9CQwvQ1kutTZ3wPC0jb38gzEOSRNKWVCNKTGnA9CrsqGhdvr1pPGsjwrJIddWhKWh3EIDg64F_NNT4-z6kYXgi4tEm6DUGWTCLxQU4pepRT94xyPBwF3EQ60IpUsSvq0xOSANWII6mrUOvqcvQR3Uw3immdDzeIJLQY1NRsUweRr01S9Q90mOzgzqlK7C29HLGRUlSG6gLODITlv15f8K10N8Xf3xcWMLBM96MD8-qTsnN0jCQUZtD-MN5ykTwP6XyZzZLL42htTk-FqirwTntRvSkRgM8gvb7aVTfwjjwFe7145b0E3BTduPyrG2zUbVbKeSuiAO5Vyza6DnzHDhm20rO0gYsw6juMwzOWATCUApvrG0uWrBjYOl28TFD6HG1Ur2ahswQ-5qGiSbpjanoV-95F7U-rUVpHMBiqVCwv2mcMUf7Jij7njzZmwdq26Cm84TteUs12cq9sBppzA274tgkWOuGppWkr2Pvtv1-HmbguJ2igRUzh5MYyWdnlBCBELh2LPuDL2kOR--o7v1baPu8DElPzCv1ZOk4Ds9VbUQCp7_6S2m0Tm63N39bKqUR7ZYhKFKH1MJyUcdMAOaLaERBfXnXpoTL17rVwl5ecUXdH91dAWyNwbjz8e4v4YIoxhT21re7fOowKUSWtoqIKBfgNYTqU9wbxyJU-_9T3brnHnLqczIqUWQOVC8JOUjfqw1yW_ewcgGnL1_vF20v22mhbXZTM7oeRrn7N-uBF8xCmF30bnBxUajIoQ85qb6HLrB4jSdWpNbBJPtUp2r02vS9ZmP8XFBrgUnIBe9lWjP-eNqrPhCUFYSP9qiAGETjW4-V3QN_AdmNU46Ioql14mRFK8npEK1GEuVNE06LGyJSCV6Y7ILbUKzfnBMkfgtI5uNsHuYTWQhSiIxJ60J5LZLb7NnGxWojYzpw-xQaVxFGwQj2W3LnI7SyDEvKEzLAOQNmxNUi_KNXdqQcldqqzW9rKtr7_pswUZiQcyv0b7gXPOfOZEdALWlhvmYgochyslePSzfOxnNCyQCLnIKHlKZusDunjgh2MGW0U61LElfcMmfYUJJ-KfGi7FRD_3OFeUB_NgWv2iftMaDWb6itLEHwocEQ4l2uXHQqEe6oh3QHiZh7FR8gTt4TjVcfOi9u3C1pCawUoBDOQly8khq-wc7HdQKrFFCJ6jkdGvKD5mXaq1ayHImDCo3IHlV8WnWRNFsWYgmx5t8EnWOaP2kbe9Cs0CLrqNCCZkHNJ51N4k3zabCS_DUOAdh80DevSX6yTuoTY5-zcgVFzJSb6hzSfiDFxoiDI36Wzp7w5HIZvGKYHZ2PfCutqIbQnyOsdng-PoHnciweJYyOSnmuSwwoFfli0xnaDbbEj5edbDkM2xr3zaDsU5Ik4b0UBZ9qTtiHGTEo0ooDFsT-t9npZqePxfUYeGDgN6wQvtyuHJIOFRI--wz0nK1l8qwIOn9NQ96rYfMGQV3Z2xGlsNs2NNAiDHIFkm-vV6FHYyiQbdNaM0T2QmcDcmZROBu2y37TcoZ187ZbR_RevLwaufl7XIKy1URv0SsmnLJbE_prd2KZRjrbqoWymLvomzbVXwj9A1yBFkytgHFQXqf-ZIzwcOPvpd0il78ZIdN-Q6kfUktFc0U9eVPWfa3UI0aIJTaApR0wkRO2E0BYAJUT-UMId6PDr14OQFVqXBWbPh4hNV3kaEll-xwxte8lam9PSHVBl71RfL1h2DJlEYec8BksMSNHv84EFew5QiaMYmlucJyu_zUJkVkYmb07E_r760IyVkgnYlqK0USfo7IluZXbQ_nsfeJe2mNa1h02uUqYh1h5dLWtaV5-Vsm5dHxcYiwJMjWHPilfjsRYtoyHG-cV-cHvvVf0yAIKnJEwXwdKRbVDiAEWqiEvkgkg98ZBWxpmqh04McPPVe3fQnjpkJ6jj0WFp3idFCHWuJvc31lR7sqC4SAwFhe2YxUq_0rB60fArI4L3Qce2zi1IlPFksg91e3jj1syF7Fb4X56XTW9zN4naO1lrueBMN14_aL6PxdS60lY1APT0NIzJi4V0I4izL44loe67xzOo04oCWKjeLPDdfSzPaS3VqNKNSUqCG2OlxbvmuUeo5sLihJwVblrRI-U5m0ZFUaOcHu-Z4X0OKGjcSouGaZqr30qia4lY0iYpp-9uOMTw95fLm-eu9l62j6_YsPPFUHEPD9EDAy1i0pTd-NF25W05fPuR0RPUW-iXRnfherNsHpbO8ZnrjfckHpbxWnMl0h5HenATUVJy8ibWrFgoiwEtSAdaANKqrn10PK5aKI8VF2yrwXIBrlrG51gYR_DSp2HAN55gISFXZaxDNI7zCQopYg8UP8Z7ZfNwT4zCsN_Hw3zBr1dKNGz32dR9j1gSwTozINaZqiXLxeMqSA59KnhYYOGb09KlXs5Jn6uJocu5SVNsDTPBM2faQx0bmbFOn7DlrH2C_OoJIpIOqW-TSbJyPF24AoO00Vr9i4IJDnUa0nN2VwCe9Wf8kslaL6vJ5WH0cnQp8RN9tbh_EJDo0aov9Q02a4GnYf68XFME8Jm14mxS50nZRSz_q07EhkJVI4qZpaeL_gBsRbuSMhWq55f8ym3-kGTkJPImjTzwlxkVEtDBVonoMFOsihrT-ZDmOUZCh5Bb2mt-XcGIBqtiyxFPK7K5wn7ei4Z35GDi_e9c4FJhK8Db4CJgM3t8BY9afoDTk64wA9o2bQTKC188vqYwQ2Qn_-JbnE3xnyxbHvuAQLNDHhdCaoDL_XgyT4M_3Jl1t0nZ5Xghfzzz2tWYwT6orAVuoAqaSGeIXX9TFI_ze-o2qTViN43SAYTPWK24UmGC9FDc-2f7PwLPaFK8IXI_SwjqdrhkJ_tZg9PiYZuKvaWQPciuiCtlJXHWChRaKr3dMuzr4xc1W1Cf84o0kr73-imehPoes09XGZlbK4cpMp5FHGNrNw5AaL0QW5ORcYa6tqV57ZSrsIm91JGMpwjPRY1n0ilhZB5R7dg7GAfzbVLL_JT-aO1xS09boJgXLABZogwGV2e5SqnnvMzGCPpaE1iZiK68lAey4Np26uDHQOejoHEMfnLybBjWlNKePfL6BlAC2aA-XWdjPaBBH5qgWXRIl3849LW3MHwO7OL95glVwd2NStokHo-Ur6T9aSny8ygmwR1DabVYcLEZkdr75HUyYhFW9CNmTXoAszwVps3qMpLXX_EHlc6X6-yZeefVUodx7pleXLXQA0k26FW90usAsntELj6BxwoYFq-OXv9d_7c4OwkLVcTiwV6po_JF6P3lfZtnUhWyRBYzpTgkmCFNyP6ajWU0NHoXHUmOq29W71fpY4neBZdy7IIEwMlNiYO203vclqvVuCKPict8Gqwl5g9MvqLAAvX0Qazk6XzBrhIQ=="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "bvAKa_uyJvjlwbUPnIGHMA",
+  "usage_metadata": {
+   "candidates_token_count": 165,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 165
+    }
+   ],
+   "prompt_token_count": 2791,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 2791
+    }
+   ],
+   "thoughts_token_count": 1378,
+   "total_token_count": 4334
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 12,
+   "requirement_lines_estimate": 12,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 12 body lines across the four Requirement and Scenario blocks under ## Requirements specify externally observable runbook contents and operator workflows (GitHub upload steps, deployment handoff references, and rollback actions). There are no internal code references or dedicated implementation sections."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 165,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 165
+   }
+  ],
+  "prompt_token_count": 2791,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2791
+   }
+  ],
+  "thoughts_token_count": 1378,
+  "total_token_count": 4334
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 12,\n  \"requirement_lines_estimate\": 12,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 12 body lines across the four Requirement and Scenario blocks under ## Requirements specify externally observable runbook contents and operator workflows (GitHub upload steps, deployment handoff references, and rollback actions). There are no internal code references or dedicated implementation sections.\"\n}",
+ "status": "ok",
+ "item_id": "D056",
+ "called_utc": "2026-11-28T15:17:10+00:00"
+}

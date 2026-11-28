@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 132,\n  \"requirement_lines_estimate\": 132,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 11 requirements under ## Requirements consist entirely of observable SHALL statements and GIVEN/WHEN/THEN scenarios describing requirement lifecycle, fields, comments, logs, and list views, with no implementation details or dedicated implementation sections.\"\n}",
+       "thought_signature": "Es8hCswhAVjVB3tcBmlIWs-utGXFZ9xNp4MXUMjknFdnQCOv1I3kBpJZeJ-WczcMpVqRmY5TtWrql2g2PTExL0afvGTJvtiqW_dufLBSz-Sv4cuOFmJoFBwUXuv63pxoe1xyCEv9Pn6IKmz7s4kOC9RKeuAPDBoEZuynEOr5tJMT50ogArzIxTeoqnbVDXoBW4q978LoYCvVKG3DtDh-qL3Ce3EAJzpp5GvUCnAF_Kd0aYiZpgCyUvr3szV5H6PGXLavBBBCBbXwztdgzv8sZZzzYhp38aPgqs5rX06tmk6gF2qSF2obHH7ptR8BdKcRaB86eRfpEy1WuUKyCpTIAjuSoA0vJhbV8jeW-dZcJZIBAAM2YcA0Esz_CrBqbr6m3LO4Z9HvsSQVZdqdVXY4lY5EO89pjjrWdePlkVPpPbwfeNRVF_FEbkTZf8gPGj-jwt8W0__c7KehfSKnGlt9U27ByF5uIpEYjkSIf-Y29HaSv-moxWqjaanpUAOSKTAt69QyW6ALN2yKR4C2w1sLRxsPSg9dUKxjsaGJCaDh6QYRIAGoy-7TugAC1ZXrbpOZgPy_Rs0eVbdDWEmjn9bE3CpxQo7ZLTGtPMN0d24hDgRPFJhd_3h155Kzuz9eljFpAG2Fb7xjKtIocKC7renH2bS-yvW87jxDopwP1azQxqTC09UQTFHW3iNStuIZkde1fKUUBBRyiGxb6ZJ-f97tt6ITSrsPqJpjpJkMUuUXc8Z1OCxd0qGQciBzpzCVveq7I0jQoi-V-NlzZOd07zatb65BO7sTRXdTBV6vFmTPaKfrXqsgzoglQYnwwyFHgFle-Q2xsYlS7dNRzYCNRreDnV_TzIDjSeFF3q_6so8X4AUl8OhNNFr-ErJWxN1gOhTQn8VEpeTB0p3tNZQrvSXwP1EGHcD8JyN3jmrW3223ISkz-3SEIf_VK16PnxhGQ30tQ7CDV_HQUHl-6zO9G_EMlUWkknMm0COk96Mp3CKt9iVCMV0EvqAcOqjHNe32HLSrQk75f77k39lRS5Kv9dA0l7-C5aGNnRb2LKyxAQTE8aA8PFemZCYPt31fHUydyfkItpQCzMvdfbK9-TfjrhZU_VZAXc5UXMgQA3DTcFzR4Hi_UHa_Po85TnzIOEah6QadzKXQnu_n2nwlFEjtA5LN0BWi8XQLeK13K5FJJVodPd4E0umcHSZqFwPv_Zn4XzLki0r9F_5zvEafk_CkOXjorF9dgcxEm_izmgnjLD9F_qGJH27sRnFNks83qQZ9HvYwL1MZqA3WC-8CKB18wkx1KepI2oyJfH-bHa81PtbQ65hdMO9nb3ifG0bpiKg7xaMB25bibP_vckZPgUr8SlMi4IxCKrOYNjBIqIikGScOpWa3yLa921ytAJyculV3Daby9eBxTdkjisugAUAe1HQILfcfijBvrICPbUtFuwLux94924VO4CtgHtbBTwHRitDdGFqfBUxePB3uyFVt6dfKmiRLhRXeeiuDZYjVuLiOLkGJXTnp9lgqAOp6jGPgn2FNuKJQYV2pkZpSaUJxgTzEhHndac6D2pch9XkZjb0jYiwqybsQPvCo7X3OtbCp3Waamb_mYi75La3OceJvaIxe6mSuoQBRfwh4yYYUDwB_yeRQj8005Qx9NBQZK0ln3qMgs0Pg8rQHjVF-NRUvPOYSExCrHHvZ_vaJGFDzKMEFTkWAVenuLQBulpDkN9DP4wUCkIyQZIBkWZm-DVLESpmypMmDz8wt27ljyWJHCx5iiWIwn1Bjtvib1EUNRNqoVKgrXXi1SlBczrvrN0WRSR3zn2mAd3zhRX0X6d-PaUgrlr-nJz8ndflZKGDD9niJgjMYozmJLutnujrB_Wvy3fVcTC6pUT-yLNqL7Z_TTr38DyOp4wcQElJ6UbBXXLhLOJhCFl_gDnmduHk1NIGx5xur0E52_cSJj1CYRNxG0-xd0dhYHrm1qi6hk7jtCE_VJU0vRJud1VcmypC2Sv1DAjLOHjQJkHEM4SFqjBOJpCVbTHlp0TM2CgTlzijTzDk-eVICElR28T3CaHyBAthSFQIJeTtzXIHqL-yr6AjDjJ6DjW-1PvW53DDkT4xCZk5xwe1YoJbA33H4s8WWkbDWuK3h821X-6xPRYo_kq0MG7cB_lanE-uMYZUe2jab13F4XEyPhxEsSE_NOuUrzNfJi_8IchqrgqGTYDMooLhoWxTVI8qtxHV0FdqFpYl36e2dB6aQzohpbrapT-gdWMYf-V_dfTBj0aRhJAoBTOhYd_TC_cmpm8-9JdWIdiTBXnpczdw6vn-nLkIHsL71RD4ywrznOWG6eW7kkUvYHfSxF_I-GmokTG_fElhsGbdonqg9Bn5l5fXDoJPkGLmdZHnZRynS6W0LKM88ziEr4UmpdagbTzaTZEWr5faV3w2QNOICUuc4v3ZLoe62olEWu64gh4tAkisWJ3kYupQDXvuVexd4v039aQGCaFr5Ol-6-VdplVBDkCQE8ipuB7_9XsriQ1ibr-YIrUp8JgZjccLrMh5-BV7EEkZSUHSiWaH8Xn27YqliA9i2yUYv0nxzTLWSEMlz4_0C-bl8aocvinLHRB8ROKTn-Ngbh5t0yX6LtDNcY5SZWlHqBgFyFHxzeuSnWNBh-SZ58j3-A3X9yXQzptfHz-8bzeMF2IF4o1-cbxSl03mOdczUd0l61R08Ph03pAvdbmI3soIxa9UWv_EChz6LVrQdLoyBkV5Y3abayc4vuARL_Ou4UxFPmHwqQDx68cZMNDrY9_5h-XOitqqaV_ZLorzglYoXAmFCCG6THCqYxh2hVVMWtU8nwS3waO3nQYTXUYPQCCNKyy3xMKO3SHLxkLs9eBfqbz90OIQ4mLP8VUuaxRmqpyii7dFcHLBZTbbleHXKeVEMK3na4_CLTfsZc9lRkDLbjPBKu1QQZWl1nLsMmtwIKZoLGjZLaJJ_s1Z31osplakcA4ZlwygS748euhEQMp69PPejGG_RgH-VT1PpaTX5gPNiuBkSC-UXQlN9HYsmIuiuur8Ajoo0UnLy6V7Ay6YwJCuavHPACrs7H8M-y0Zl2i9kjntHjVw5QpQaMhxLBVAWW0I4sEaOQ-ypNgWlnrvR0iWZ0ns8piZ1Mp6A2Hjc0DGGObtq47HL_v2wOVm4Nu0d1pPnIbpu2wIdVyG4wP7uFKzX2sAFzJTJOTc4YH199HsmTgxw1-g352VQth3Sg4a-vHYVC-qSqinYqw65nYrrqU6ockq_l9jXlAeN_eoi6GIi0Gbun9UhZrqOvAseauKygG_WBqN0NHq6P-FGi8AnTsZlYTwkyp0Cb0xN1NKNROm6D-fJi-PodxIwn4UvMX4xyv9_pLxoMEPfyhRVmQiqG2bBbDgGw8Vk8pfDsVJxpzlqg5s6i4ZJf_WuVpMpGbMJEubbmub5XO6UJyW8UX3ypic0uZXKb17q8SZS4Y9xVJCk03oTSVUJXuaQjY1P5UQU0P7_2yYYXbrg5mhxwdh_H8tmQuJd32F77D-SQW6-95KCI5bcIBEK-CmB9LOdFNytCocFUreVTi53BJ1xF8Nyr96xNRGTSitzDsFtDtE5QPFTrW9qRE7zHkvjLsLMM_urs4qjLGbZ5vANdFSiXv3hHVZwi3MQaiUryAD0mWQq0evw5KbxljKKVL4SUwtt-SSkmMUBBI5ile45QVAbvdggHL65CKlKXkKJaxs7kDAqQIT4rqAjg0Zf5BJIpBdlEwbIEJwQU9jvCMbZVPacYfSyAu-NeR3-FUj_N0miisylH7pxdr2PcZw2zrJd-zKSKuMzW4uCVON2GaD47HbacY4MOPZIFC-bCGapciE7KlO4hiw7umzHlZWwP5-saBAkKIxANplMtSVnVpLL80rE28ChbtyZrO43snirc30WuO00uoU1CRFETluxybpXy1ADBMus2uo8z_KkXy4nHagKmr8yZuzZwNIPFBKmdO9KhELmrYl6AV71oNT3m1y6bNhFtvoN8cHd-sI9OVi52OIkniVs-Y5hHBRFRbx2iI7bGojwa31NdGXotoAQ7VIOL8uHNjIZSHxuiPk_-dZjmkp1lWA4uPxdUHP9G5VDBk_S5r04ZkAUUw6mC-cgF48JvXBpRkJ_XY8QYyr7P-69Y9yOdv6MX7AUW-OEQ9QSsJHNPoJRg0ESC8S1865JdukoLZP5W663wWObNucuAYM9kUy3XPRYCK6mWaNiPudQbHVlr6j-ZAxnIKVfsfQZEqyFTcb3tu-mhX4Uo5zDcFaq1jC19-CyvuNJnhiZHn0GXhQYsczcIROKOknrPYSCTteVBMHZ_Gg2IcsYGjJadx6ZcrQbs06KQGUKhocTtozRAHBzir3yHh0gBK6uEyKRxxnGhiUuOySPMEGp-8deC6wSIbMfgYaLvwi7F6bqUkNAY8LCBkCo73Haf3I0MdoAT__uUjsyl5FZuP1ZTDyGHiW91qyxXbDtJBvxGmfeaEbGACIO06x_csKWjpQVDEgpUhUh-L6S4dmXM3WPdF3iB2Kp9TvlN1wKU15QGqqWgJkz_Xy50unaOOVmE9rHtV-d1hI_kgOY2NOa5ugOTQjNzvNaDeR5zbrzo7b4vZe_F5XGLBZR7lA0GgKSKTZ65Cd5Grl7pNhqw9dizIFcPjj8q7KyYrIGxoZb9Du4PkXEJFxirteX50eZ3cDrQKcweRN-OVAAqFWFjZ8zVLFoFJg8BncgK2o2yGoyifdf1ZXr2xZkYN2KNdhyMHxz5tezJebGubO2NLXFqwiE2FCQUY8yCH-hwpyjoF3A_V3Y49oD_m-rZVkKuGuenZI2N7g5O5VTcjM-26cbFW4Wk9lSr7Ykc6-QK4yfr1X7gQw8afTarxkXRMzgybBM5PBulEL4p0PBFlDXQF2UWmcHrta4eoFdFHF5FvPE73LzcHmbMIdpmacSFEdENldkjMT2LNKsSVOjswnrnj7GJTGFaYMzgV-9_H6rtd0NdzPOFYwplBzZ4hgMOCK5Eruv9tYRYMw2H2GhVMMcJNsfrSQNbHcB47UbrThQ2YSX8FZmvLNM8YMOF4CMVyKXDmL0Isp2ImHQrhzowvYNYaCeyMClSXOV2PT_nz1ejbiob1wy-XLs7Itux1PASTAXlfbDrv0ovYrFOity2pjzrfrs3ELH6GR2bhTjI68dqEyIH2zTQ4EmTB-fJjkQu0Ebqq4uF0Lwfss7r5Z2Enef7lYCm_eU3N3AYOmRJJX3krF0hLh1rZTXPcsaHINC5t6vWvQy92PhQ8vWAqHXUgPJSJURxdYZQDEhSFGQvvM65us8VrvfHye_gnKBOBeSkXMxGMe2v3BYueM0Lhw4SrY0jh1xFm73Kkn5zOHh62CvqxFIxOj28-ti0yBujeX-xJ5NNLThQwjeJCyTKTThfqWY0KuES8uLCUEbT25-tz-ys0yHW-EK50oWPYBPnn9RSnghDzPQOvOOZ_nqvH6Dg92hTWk_e6glHHs26KQlIKa_d5S23IOeJOE5_wW6o8N2QOkPoXDslfZWaf6ZkujUzJMXrE0-gr4Xr5GmzHiIs5zjhYr_0vymw48ddJIjlIWyx8IjX7ogTW8EGRul9biWRCNYf8t3Q7QQRO45LChaGw9zqbByNejOJb4lOOORwbUwFgJvlRjiB4xDAcYAwSdZtU4HOmg2K3dnMjKwARIzQV5kIDCOx3uXzhhmc97Ba3NNeY54W4Yo9M1AuFuS3C5xw37q-q8lqq4PwBUKAUGSIxqjCeslXA=="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "63cJa4CZEfe9xdIPwa7ioQ0",
+  "usage_metadata": {
+   "candidates_token_count": 160,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 160
+    }
+   ],
+   "prompt_token_count": 4164,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 4164
+    }
+   ],
+   "thoughts_token_count": 1238,
+   "total_token_count": 5562
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 132,
+   "requirement_lines_estimate": 132,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 11 requirements under ## Requirements consist entirely of observable SHALL statements and GIVEN/WHEN/THEN scenarios describing requirement lifecycle, fields, comments, logs, and list views, with no implementation details or dedicated implementation sections."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 160,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 160
+   }
+  ],
+  "prompt_token_count": 4164,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4164
+   }
+  ],
+  "thoughts_token_count": 1238,
+  "total_token_count": 5562
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 132,\n  \"requirement_lines_estimate\": 132,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 11 requirements under ## Requirements consist entirely of observable SHALL statements and GIVEN/WHEN/THEN scenarios describing requirement lifecycle, fields, comments, logs, and list views, with no implementation details or dedicated implementation sections.\"\n}",
+ "status": "ok",
+ "item_id": "D047",
+ "called_utc": "2026-11-27T12:30:41+00:00"
+}

@@ -1,0 +1,78 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 23,\n  \"requirement_lines_estimate\": 23,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 23 content lines across the three Requirement blocks and their ten Scenarios describe externally"
+      },
+      {
+       "text": " observable routes, access rules, UI activity groups, and navigation flows, making requirements dominant. There are no dedicated implementation sections or lines describing internal code, files, or data structures, so implementation extent is none.\"\n}",
+       "thought_signature": "EqQXCqEXAVjVB3t4TUAqj4LIWnZP02WQ4tLydswGOVui7gNBhpsD94OdhbDhJ1MWfmuY3RGXOxd1yvjtBYzvL2RIEq13IrdwaLAF19s2ZuoBxbYZ0Sr2Pyi524tXVf2_xxpAyOK5LX9OIQGI0IiCK1Fiu96lPqakCYuRGsJHZaHbCtUGUjiev-EIbG61AqjUGeXe5k6PrNn2SClhK3iwH-Zuf-43qhR0LjQjAyOp61453OsTgK2VD4Hfcwx57cYtY9erXAT2wBRUSkk7F8iKmDihy-bon1XVc5fpz6LpGBlzZfuJFj1U_07K2NG_pGh5q_KrnmvS_zzIHbZagw5BYAuIgddNIhN3cTwSWjPMmPh6CEj83Rr7K0DVAYx71A8vRyGPTqd-ZzWgR_alztIYWisrANkdMV3TqdnkIksxNo-TbrLYM0sfizV7UG9QhyG4RSnxnM3Zdwx448R-abdmjNJX0WZFWpoXPwZHzBnBllRWNrZJxrvUJONov29p8MmnS2mjy4v1LwusnFGjunYiECypTPFR_xk10VP_MSCIrHFETaFwb5eFCA9icBEO5Uwgy2Nz3U-OxqQfZEomHuNQPHYfySJvVSI6iyItlbJUKQpW5yUHce8gZM05rf3sf8q4A9tiXlT8V5ouxllCjhWhHxDQxlFlKdgmAC-qPSE25ruiyv4bDLGYOwx3ONL7ZaCkgpuljreQ8CRWbQpcPpxHWf9WSXbX9vlPtJloum2njSQaXeW92JQ23RpHu8Y1oNED3QASWZjDQsuR_LOqpWo4XK2Ubr6el_WMz40NoUAu_R7gvMW8s3D8JB97h07bp0Lxc4LclgMdnBqS7gU1ZCNdvuW9WhjCfz3gzKugbOpT037XjkEfFIt_eqjUxuKw622TBfieV-7pOQYmHC9gGOYDmntVj4iNr_wy4MN0RJIF9Qz_80HVa8v43PsC9N1ZphK4_kac9H2v7cWwk51tNmfY_f3KoQoOB2wpOuL1bgxplcdZsdakw77oJe2bJNHKjg0X79cFmHi_JBi61zQ91Ac0nF1SXXom6za7SPt30MkQ8qgCLkt0YJ5v0icUiCdslBx6mP0V6dlBWrDvRA5LO8bCfYvKnTrJQkytun2hG7Mdgl283TjQ7BKmp8Xap8IhkAwXxSs2txdruh2K-WXdRQIgWuQpkRxfcc7YPPGqYA01WpR5V3WpKoMAzInt3xrjr4hgiJQ44V9w-O6xnKKJmkEQWqMRSD27JRwu7Oa-2MBKt-rqwHWuz3DAkeVr2RhOnC9mvqBYRQAnJRVlgrAwjHwJqooURAmZep-K5SId2LjV6Q0aoDf_YAAL6AQkPbpJOuQC8RH_MyZEn7O6F7wRsoqFkI16sWZBOcoZAvsNHXJ7BRRFojYVC_Mm5lo6EHd9cfUxz3_CGdzaTeZE6Y9-sObEDGP6r1kmJxjcyTsRoBEPkZ-K9tnI4i3IWrhz5Wuc_Xvy4rPorhWu7F48dO1Y01pdyD2GzcGQYSnrqMEDwvSC6Mi9EfjQfVCG8TZlCOw3sK473uxgzntWfekilkNztYdHd4tLQ2p3Z-QW-x4t1Wd4MnOEU1V-b_9cw9NYjv14UXtcXEMvPgTIPMBXtQLhCjFrIbgssihYR13KRtNjU17AdmGRdznZTyoQkS7G_zR_ol3gnXZCzJo9nPMfjT6v3KG3TBWfsKAGcHumardx3bgJTvlxDMbsWsF9s0hrtxukp17VOuhRTDHaP1aSi9IKTstgONvFu4z-IUtytZONOfI7bz3SUms5q695okbo9_OUmAXVdSBLB-GqbPYkywgQmojDiLlZo5qP7ABI-IdKGhnRyls84M34-dEn39h3O4Ste_rGZn4yz_JE0MYMlLTqKPU33s75jbD-p3F4GCQ9i1xwi7igHJvUunQt_mnWTr1oH2b4ugzUKcgZOtlQM6LHkjpIc57XdyErVXP8xgm5gN9NA19jSsgD22J6mai183CgrkAkaY-bMAul3fRNweTAg3PfoEONPUFdcXoifdPZgeCMTCFyY1qi-XK4bpZmvRVO3EP1bmJ5568--N-fergv_88jyt_zLXqUOAb4SM94N-pkn-RrhX8ZffO-4gqrybOyrNWimPSJoTq3AfBq6gRESdSwrHQa847-GAjooeMJbOLnQMPxETT2fCybIAaF2aXEoBXp6QMdjmw8IP7gNPRxsxfucFXOt19W20oNhFfHNiyi5MwQGBQxYD7Z5benCO1eHxpASs4onQnRn7hFUYb1DiA2F4E9_9NcTTtI0_u1wNu2RqIhq98kaT5eKsyFOREhCjixtxqByrB49iMNEuebze3JoIpSEzk4QN-znz8P3-_a_23Bg0vJxPfiHbXrN-cN9j7O9hC02HvZX5ffnjxZVKUHhz76YAh4O28Eo2-BeCVanrqMneji50Bwscxa6gWklgs6DwZfIAoB8Z0Bfe6aYSk3PiYkXKii_R9SwKIBR-fPVHDSdj7Gt_veMJ0SLYJUWgKiB9lf2ATniuOEdoHkNmbUfYNU-OaVKNaJLOfZSwdvn_S2Ez329JYSOogrC-TbKGRs8lnF_WnPgecNHgQSNKtQKC5OQF4fZBfmsCLYa8mnIBBjEclWq8hFBj7B69PGtJf0WGl45Kj6j8UQyeoeS04hg7X0jJHIz-hSPxcuafUAJp7_drQPEt9P9QhSkJ3gCDn-13OpvWAAICn_lgld4L9Wr64K90j9yR7wDsryozph2fkB55p1zGYxc0yNQUA2ElbgbGpwDc9Y3Rpi540V9m11pglQzF7iE3YtggpS_adqN0iv2ZS81B-FlVKIXvAdlY_ONObgzWpO1fZDLFVuVFr3Q381WDNzGHc8QHk4SyaITvnNltdIxs7M7z8hhxuloqrCAMAfMlQ9BxAmKTp88LvuN9R_GYpC9Z_BOu3rQvoGnyv7nRJwr-yfincHwTxh8S4TuckhkZoloBUCgxMqj1LWvPQw2m6la3d1vhcjoOfvdy2Wpt7MjFV-epbWAT8lzK-yZkyZ2LiyniTz6Lf6v8OkXzAzjSys5ehKScmekIw0LoJa1TsUzNyBpiCWKlo6rr22Jxa75hSFfw2EHmEIrpZBAIhA3keocSIXVXszsCdareQZiLAQs0LKoFNXbq2Aj5IHGPy6u6nRYStY-eR3GuS455IxMEb4cpXz43aqAR19KXVrmO8FUO8MlkMWTXiHRrihGkPWzNlrEs0IKFVZKHLPsNN24Uwj6aNK4-lJdW_MtnocMoMw1iPIq6VoCntEE7aL_6DiYUPR8_D5uREMzNM4JTGuzEvlGtznjxF-GfxYwcn8Yu9xyynTj_FhvsrdMqPGwQOyfYdxfbJSZq10xaRCStFVpDcUG7SUrrf6ZgnHxQvO1OkHcd2KK4ezY_CNq7MAZukJI7jB7mGtW76WgtZ3nNTY2zrO8UWNV2wqJFEkdTZLlkBvkEbG-RIh0SP6X_lcz-guqtDvAd7AyG819MyUUDJCXXZyo5B7JVB5RqnwO2fGW1wbJeZ8I2e0qFAeeiOkpSczJCU2JF0FSsyOpc0oAnfdMtY-lrOFX1OrYwoFbovp6Epcivv8UfV36pdACL073B1FfrrCPdS6ruizRi9eZTLd64yz4Qhu7TTmPS8Rw-LBW89uoFGnDdLqtjlKYCIZBOakEnOKWqOt9gCZHMf-jktgK4yecIRxaZb5QX7mvOVaPqhAsWIgzSXVy-KXFgE-kaUJnXGU9rBm6sklB4q7mixAv8rLuapneD0x7HW8VY738vYbB8aKMtUMvn0pTykQuP9ZfwRMtM1733Sv5VA-4EU0HQ-D8iW9RnncUXLKsAaqignRPCjnUngl_chc51AD5q_rB1o5m-hJyi5zl5YUsOhWnbx9pEFKpftFWaQFDyZgAdpAXruL5r3ysXBSenFlvXSsaQkj6mCNt-54yuYwAfadOsdVM0FiV5_HhdyEK0sFM_uk9I_xIrBIpLoy39EuAEDxxVqZSw=="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "TvMJa-mbE8zFxdIP5OTtyAk",
+  "usage_metadata": {
+   "candidates_token_count": 171,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 171
+    }
+   ],
+   "prompt_token_count": 3395,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 3395
+    }
+   ],
+   "thoughts_token_count": 830,
+   "total_token_count": 4396
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 23,
+   "requirement_lines_estimate": 23,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 23 content lines across the three Requirement blocks and their ten Scenarios describe externally observable routes, access rules, UI activity groups, and navigation flows, making requirements dominant. There are no dedicated implementation sections or lines describing internal code, files, or data structures, so implementation extent is none."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 171,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 171
+   }
+  ],
+  "prompt_token_count": 3395,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 3395
+   }
+  ],
+  "thoughts_token_count": 830,
+  "total_token_count": 4396
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 23,\n  \"requirement_lines_estimate\": 23,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 23 content lines across the three Requirement blocks and their ten Scenarios describe externally observable routes, access rules, UI activity groups, and navigation flows, making requirements dominant. There are no dedicated implementation sections or lines describing internal code, files, or data structures, so implementation extent is none.\"\n}",
+ "status": "ok",
+ "item_id": "D051",
+ "called_utc": "2026-11-27T21:17:08+00:00"
+}
