@@ -1,0 +1,21 @@
+item_id,is_spec,requirements_extent,implementation_extent,body_completeness,note
+V01,true,incidental,dominant,complete,"Borderline on graph.enabled config lines (Q1 yes) and propagation rate 0.3 (internal algorithm; if Q1 yes, Q1=13.0% substantial)."
+V02,true,substantial,dominant,complete,Skipped 3 horizontal rules. Q1 near 50% boundary (45.7%-48.6%) depending on WHEN trigger lines.
+V03,true,dominant,incidental,complete,"Q2 near 10% boundary (3/32 = 9.4% from live_manifest.json, live producer, manager; counting manifest/polling lines would reach 12.5% substantial)."
+V04,true,dominant,substantial,complete,Bilingual (Chinese/English); standard OpenSpec structure.
+V05,true,substantial,dominant,complete,Q2 near 50% boundary (51.1%-55.6%) depending on ContractForm and WHEN DB-operation lines; DB constraint rejections could raise Q1 to 42.2% (still substantial).
+V06,true,dominant,none,complete,Borderline on generic backend/frontend mentions without naming internal services; /www/server/keepalived/logs is operational log dir shown to users.
+V07,true,substantial,dominant,complete,Non-standard numbered sections (## 1.-5.) plus Coverage Summary table (metadata only). Q1 (45.1%) near 50% boundary depending on internal GIVEN/WHEN and Micrometer metrics.
+V08,true,dominant,substantial,complete,"Q2 right at 10% boundary (2/20 = 10.0%) triggered by Tailwind CSS class strings (flex-1, gap-3)."
+V09,true,substantial,substantial,complete,18 lines on corpus tests and fixtures/syntax/ test files are neither Q1 nor Q2. Q2 (31/63 = 49.2%) just below 50% dominant threshold.
+V10,true,dominant,none,complete,"Developers/operators are the users; edited config files and host-platform env-var syntaxes treated as Q1 yes, Q2 no."
+V11,true,dominant,substantial,complete,"Borderline on shell commands (ln -s/-sf, mv, readlink) and scripts/install-config.sh as Q2 vs CLI interface; substantial either way."
+V12,true,dominant,substantial,complete,Borderline on RequestsBackend/RequestConfig/NormalizedResponse as public library interface (Q2=31.8% substantial) vs internal (would exceed 50%).
+V13,true,substantial,dominant,complete,"Q1 near 50% boundary (9/19 = 47.4%); sqlite-vec loading and ingestion trigger rated Q1 no, existing SIT non-regression rated Q1 yes."
+V14,true,dominant,none,complete,".cursor-plugin/plugin.json, package.json, and skills/ treated as host-platform (Cursor) interface/packaging requirements (Q1 yes, Q2 no)."
+V15,true,dominant,dominant,complete,"Q2 near 50% boundary (40/71 = 56.3%); infra stack (EC2, Docker, Terraform, PostgreSQL, nginx) sits on boundary of operator requirements vs implementation."
+V16,true,dominant,none,complete,"Error names (DivisionByZero, TypeMismatch, Overflow) treated as user-facing error results (Q1 yes, Q2 no)."
+V17,true,dominant,substantial,complete,"Q2 near 10% boundary (8/73 = 11.0%); TransmuteRegistry, EnchantmentRegistry methods, and .json persistence files counted as Q2; GET /enchantments as Q1 only."
+V18,true,dominant,substantial,complete,Line 5 sits outside ## Purpose so counted as body line (neither Q1 nor Q2). Q2 (45.5%) near 50% depending on WHEN lines referencing $XDG_* or rotational indicator.
+V19,true,dominant,incidental,complete,Excluded 5 horizontal rules. isLocalSubtitleExists() and openlistApiService.getFileContent() counted as Q2; keepSubtitleFiles as Q1 only.
+V20,true,dominant,dominant,complete,Q2 near 50% boundary (10-12/23 = 43.5%-52.2%) depending on whether POST /api/git/worktree/init and WorktreeInitButton are internal wiring/component vs user interface.

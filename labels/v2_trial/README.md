@@ -14,6 +14,22 @@ Created by `src/s20_codebook_v2_trial.py` (seed 20261129).
 2. Optional UI: `python src/label_ui.py labels/v2_trial/coding_sheet_N.csv`. The UI's built-in guide shows codebook v1, so keep `codebook_v2_draft.md` open instead and ignore the GitHub link.
 3. When both sheets are done, agreement is computed and compared with the v1 agreement on the double-coding set.
 
+## Result (2026-12-01)
+
+N–T on 20 items with the v2 draft: requirements_extent 75% agreement, κ 0.48 (bootstrap 95% CI 0.11–0.80, linear κ 0.51, AC1 0.70); implementation_extent 65%, κ 0.49 (0.16–0.77, linear 0.61, AC1 0.55); body_completeness 100% (all `complete`, κ undefined). For reference, codebook v1: double-coding set (200 items, second round) κ 0.598 / 0.60; dev set (20 items) κ 0.38 / 0.27. With 20 items the intervals overlap all of these. 11 of the 12 extent disagreements are adjacent levels, mostly substantial vs dominant near the 50% boundary. The one large gap (V10, implementation none vs dominant) concerns configuration files and project conventions in a developer-tooling spec. Under v2, implementation is rated higher than under v1 (dominant: 35–50% of items vs about 19%), as expected when a line can count for both extents.
+
+## LLM on the trial set (2026-12-01)
+
+GLM-5.3 (z.ai), prompt `cb2` (codebook v2 draft, `s11`), reasoning effort high, run `labels/llm/runs/v2_trial_cb2_zai_glm-5.3_effort-high_20261201T184449Z` (USD 0.40). A first attempt at effort max ran out of the 16k-token budget on V01 while reasoning (run kept as a record). 17/20 ok. V02, V09 and V15 are `schema_invalid` only because they add a `note` key (the codebook's field table lists `note`); their ratings are otherwise complete.
+
+| κ (17 ok items) | requirements_extent | implementation_extent |
+|---|---|---|
+| LLM–N | 0.65 | 0.67 |
+| LLM–T | 0.68 | 0.36 |
+| N–T (20 items) | 0.48 | 0.49 |
+
+With all 20 items (the extra key ignored): LLM–N 0.62 / 0.58, LLM–T 0.55 / 0.27. Under the criterion in `labels/llm/README.md` (mean of the two LLM κ ≥ max(N–T κ, 0.6)), implementation_extent fails either way (mean 0.52 on 17 items, 0.42 on 20). requirements_extent depends on the three items: 0.67 on 17 (pass), 0.58 on 20 (fail). Neither extent is a clear pass. The LLM never rates implementation higher than T and often one level lower (substantial where T rated dominant); it is close to N. It rated 4 of 17 items implementation `none`. With codebook v1 the same model (effort max, partial dev run, other specs) rated 8 of 9 `none`; items and effort differ, so this is only indicative. 20 items give wide intervals.
+
 ## Use of these items later
 
 If v2 is adopted, these 20 items must be left out of the v2 test set: the coders will have seen them and may have discussed them.

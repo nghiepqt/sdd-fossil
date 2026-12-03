@@ -17,7 +17,8 @@ Draft for team review. Codebook v1 in `labels/README.md` stays the codebook in f
 - **Decide from the spec text only.** Do not open the repository, its README or other files. Everything you need is in the spec.
 - **Skip the `## Purpose` section.** Do not count it in any extent and do not judge it for completeness.
 - **Skip HTML comments** (`<!-- … -->`). They are not body lines.
-- The **body** is everything else. A **body line** is a line with content: a sentence line, a list item, a table row, or a line of a code block. Headings and blank lines are not body lines.
+- The **body** is everything else. A **body line** is a line with content: a paragraph line, a list item, a table row, or a line of a code block. A wrapped line belongs to the line before it. Headings, blank lines, horizontal rules (`---`), code fences, and table header and separator rows are not body lines.
+- The number of body lines is given as `n_body_lines` in the sheet. Use it as the denominator of both shares.
 - Specs may be written in any language. Apply the same rules.
 
 ## Rule 2: body completeness
@@ -42,9 +43,13 @@ Ask both questions for every body line. **They are independent.** A line can be 
 Yes if the line states at least one of:
 - a behaviour or result the system must produce ("SHALL display…", "SHALL return an error…");
 - a constraint or quality the system must meet (security, performance, compatibility, a limit);
-- an element of the interface that the spec offers to its users: a UI element or UI text, an endpoint or route, a CLI command or flag, an event name, a request, response or file format, a configuration file or setting that users edit, a file the system produces for users, a function or type that the spec says is exported or public, or the content of a prompt the system sends to an LLM or agent.
+- an element of the interface that the spec offers to its users: a UI element or UI text, an endpoint or route, a CLI command or flag, an event name, a request, response or file format, a configuration file or setting that users edit, a file the system produces for users, a function or type that the spec presents to its users, or the content of a prompt the system sends to an LLM or agent.
 
 **Users** are whoever uses what the spec describes: end users, operators, client programs, or developers who call a library. Do not guess who they are from outside knowledge. Rely on what the spec says.
+
+- **Developer tooling.** If the spec is about the project's own developer tooling, the developers are its users: config files, docs and commands they edit or run are Q1 and not Q2. Conventions about how source code is written (naming, class strings, layout of source files) stay Q2.
+- **Endpoints.** An endpoint or route is Q1 and not Q2, unless the spec itself says it is internal or private.
+- **Libraries.** If a scenario's WHEN line has a caller use a class or function directly ("WHEN `Client().get(url)` is called"), and the spec describes a library, package, SDK or client for callers, that class or function is interface: Q1 and not Q2, even without the word "export". A call made inside the system ("THEN the module SHALL call `f()`") stays Q2.
 
 No if the line only says how the system is built (Q2), or is neither (a reference, a link, a glossary entry, background prose with no obligation, an instruction about tests).
 
@@ -76,7 +81,7 @@ Answer yes to both. Do not choose. A THEN line that states a visible result and 
 
 Both shares use the same denominator: all body lines. A line that is yes to both counts in both extents. The two extents do not add up to 100%.
 
-Decide by **share, not absolute count**, so that short and long specs are rated alike. An estimate is enough ("under a tenth, up to half, or more than half of the body?"). Count only when you are unsure between two levels. For very long specs, estimate per section.
+Decide by **share, not absolute count**, so that short and long specs are rated alike. An estimate is enough ("under a tenth, up to half, or more than half of the body?"). **Count the lines if your estimate is 5–15% or 40–60%.** For very long specs, estimate per section.
 
 | Level | Rule |
 |---|---|
