@@ -1,0 +1,24 @@
+item W051
+
+     | # database Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: Schema PostgreSQL com Prisma
+     |
+   1 | O sistema SHALL definir schema PostgreSQL usando Prisma ORM, incluindo entidades Pedido, Usuario e Anexo.
+     |
+     | #### Scenario: Migrations bem-sucedidas
+   2 | - **WHEN** migrations são executadas
+   3 | - **THEN** tabelas são criadas no PostgreSQL
+   4 | - **AND** relacionamentos são estabelecidos corretamente
+     |
+     | ### Requirement: Persistência de Dados
+     |
+   5 | O sistema SHALL persistir todos os dados no PostgreSQL, garantindo durabilidade e consistência.
+     |
+     | #### Scenario: Dados persistidos
+   6 | - **WHEN** pedido é criado
+   7 | - **THEN** dados são salvos permanentemente
+   8 | - **AND** sobrevivem a restarts da aplicação

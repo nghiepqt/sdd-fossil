@@ -1,0 +1,36 @@
+item W044
+
+     | # domain-authoring-quality-gates Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: Domain authoring examples
+   1 | The system SHALL include canonical examples that show how to add at least one card per supported learning domain.
+     |
+     | #### Scenario: Example exists for every target domain
+   2 | - **WHEN** the client or developer inspects the implementation docs or example resources
+   3 | - **THEN** there is at least one worked authoring example for English vocabulary, English listening, programming, and fundamentals
+     |
+     | ### Requirement: Domain readiness smoke coverage
+   4 | The system SHALL define a minimal smoke matrix that proves each domain can complete the standard review workflow.
+     |
+     | #### Scenario: English vocabulary smoke path
+   5 | - **WHEN** the domain smoke matrix is executed for the English vocabulary pack
+   6 | - **THEN** it proves `pack install -> create draft -> preview -> discard or commit` succeeds for at least one vocabulary card
+     |
+     | #### Scenario: English listening smoke path
+   7 | - **WHEN** the domain smoke matrix is executed for the English listening pack
+   8 | - **THEN** it proves media import and `create draft -> preview -> discard or commit` succeed for at least one listening card
+     |
+     | #### Scenario: Programming and fundamentals smoke paths
+   9 | - **WHEN** the domain smoke matrix is executed for the programming and fundamentals packs
+  10 | - **THEN** each pack proves at least one successful draft review path using its canonical card kits
+     |
+     | ### Requirement: No bypass of the existing draft workflow
+  11 | The system SHALL keep starter-pack readiness aligned with the current review model.
+     |
+     | #### Scenario: Domain packs reuse core draft lifecycle
+  12 | - **WHEN** a canonical domain example adds a card
+  13 | - **THEN** it uses the existing draft lifecycle tools for note creation and review
+  14 | - **AND** does not require a domain-specific commit or preview tool

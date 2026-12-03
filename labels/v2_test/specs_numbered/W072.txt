@@ -1,0 +1,57 @@
+item W072
+
+     | # product-fluentcart-delete-sync Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     |
+     | ### Requirement: Deleting a product in BuyGo moves the FluentCart product post to trash
+     |
+   1 | When a seller deletes a product (or batch-deletes products) via the BuyGo admin backend, the system SHALL move the corresponding WordPress post (`fc_product` post type) to the trash using `wp_trash_post()` after marking the `ProductVariation.item_status` as `inactive`.
+     |
+   2 | For single-variation products, the system SHALL move the post to trash immediately when the variation is set to inactive.
+     |
+   3 | For multi-variation products, the system SHALL only move the post to trash when ALL variations sharing the same `post_id` have `item_status = 'inactive'` (including the variation just deleted). If at least one other variation with the same `post_id` remains `active`, the post SHALL NOT be trashed.
+     |
+   4 | The trash operation SHALL be performed by `ProductService::deleteProductPost(int $variationId): bool`, not directly in the API layer.
+     |
+   5 | If `wp_trash_post()` fails or the post does not exist, the system SHALL NOT fail the variation delete operation — the variation SHALL still be set to inactive and the API response SHALL still return success.
+     |
+     | #### Scenario: Single-variation product deleted from BuyGo admin
+     |
+   6 | - **WHEN** a seller selects a single-variation product and clicks delete in BuyGo admin
+   7 | - **AND** the API `POST /products/batch-delete` is called with that product's ID
+   8 | - **THEN** the `ProductVariation.item_status` SHALL be set to `inactive`
+   9 | - **AND** the corresponding WordPress post SHALL appear in the WordPress/FluentCart trash
+  10 | - **AND** the API response SHALL return `success: true`
+     |
+     | #### Scenario: Multi-variation product — only one variation deleted
+     |
+  11 | - **WHEN** a seller deletes one variation of a multi-variation product
+  12 | - **AND** at least one other variation with the same `post_id` still has `item_status = 'active'`
+  13 | - **THEN** the deleted variation's `item_status` SHALL be set to `inactive`
+  14 | - **AND** the WordPress post SHALL NOT be moved to trash
+  15 | - **AND** the remaining active variations SHALL continue to function normally
+     |
+     | #### Scenario: Multi-variation product — all variations deleted
+     |
+  16 | - **WHEN** a seller deletes the last active variation of a multi-variation product
+  17 | - **AND** no other variation with the same `post_id` has `item_status = 'active'`
+  18 | - **THEN** the last variation's `item_status` SHALL be set to `inactive`
+  19 | - **AND** the WordPress post SHALL be moved to the trash
+     |
+     | #### Scenario: wp_trash_post failure does not block variation delete
+     |
+  20 | - **WHEN** `wp_trash_post()` returns false or throws an exception (e.g., post already deleted)
+  21 | - **THEN** the variation SHALL still be set to `inactive` successfully
+  22 | - **AND** the API response SHALL still return `success: true`
+  23 | - **AND** the error SHALL be silently swallowed (no user-facing error for trash failure)
+     |
+     | #### Scenario: Batch delete multiple products
+     |
+  24 | - **WHEN** a seller selects multiple products and batch-deletes them
+  25 | - **THEN** each variation SHALL be processed independently
+  26 | - **AND** each product's post SHALL be moved to trash if all its variations are inactive after the batch operation
+     |
+     | [HTML comment removed: 12 line(s) (Rule 4b)]

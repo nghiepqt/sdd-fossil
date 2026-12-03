@@ -1,0 +1,132 @@
+item W006
+
+     | # notification-client Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: Thin HTTP Client to IM Notification Service
+     |
+   1 | The system SHALL expose a single notifications client at `@ussp-platform/core/notifications` whose public surface is `send()`, `getPreferences()`, and `setPreferences()`. The client SHALL call IM's HTTP API at `IM_NOTIFICATIONS_API_URL` using `Authorization: Bearer ${IM_NOTIFICATIONS_API_KEY}` and SHALL NOT contain any compliance, preference, audit, or unsubscribe logic of its own. The client SHALL render templates locally before calling IM, sending a pre-rendered `message` plus `template_id` (audit tag) per IM's v0.3.x contract.
+     |
+   2 | The public `SendParams` shape SHALL include: `to`, `channel`, `category`, `templateId`, `vars`. `site_id` is NOT part of the public surface — it is bound to USSP's API key at provisioning time in IM's `notification_api_keys` table (`allowed_sites=["ussp"]`). The client passes `site_id` derived from `process.env.SITE_ID ?? "ussp"` in the request body for audit tagging, but callers MUST NOT see or set it.
+     |
+     | #### Scenario: Successful transactional send
+   3 | - **WHEN** any USSP app calls `notifications.send({ to: "x@y.com", channel: "email", category: "transactional", templateId: "application-receipt", vars: {...} })`
+   4 | - **THEN** the client renders the local `application-receipt` template against `vars` to produce `message` (HTML) and `subject`, then issues `POST /api/notifications/send` with the bearer key and body fields `{ channel, to, message, subject, html, category, template_id, site_id }`, awaits the response, and returns the `notification_send.id` on success
+     |
+     | #### Scenario: Suppressed by IM's preference gate
+   5 | - **WHEN** IM responds with a suppression result (recipient opted out of the category, dedup window, no preference row for a non-transactional send, etc.)
+   6 | - **THEN** the client surfaces a typed `Suppressed` outcome to the caller and does NOT retry; the caller decides what to log
+     |
+     | #### Scenario: Forbidden by per-key allow list
+   7 | - **WHEN** IM responds 403 because USSP's key is not authorised for the requested `category` or `channel` (e.g. USSP attempts a `marketing` send while its key only allows `transactional`)
+   8 | - **THEN** the client surfaces a typed `ForbiddenError` naming the scope mismatch; the caller MUST NOT silently retry — the fix is to request expanded key scope from IM operators
+     |
+     | #### Scenario: Missing env vars
+   9 | - **WHEN** `IM_NOTIFICATIONS_API_URL` or `IM_NOTIFICATIONS_API_KEY` is missing on first `send()` call
+  10 | - **THEN** the client throws a clear, named error (`NotificationsNotConfiguredError`) identifying which variable is missing
+     |
+     | #### Scenario: IM service unreachable
+  11 | - **WHEN** the IM service returns 5xx or is unreachable
+  12 | - **THEN** the client surfaces a typed `NetworkError` / `UpstreamError` — the caller decides whether to retry; the client does NOT auto-retry `POST /send`
+     |
+     | ### Requirement: Caller-Selected Channel
+     |
+  13 | `send()` SHALL require an explicit `channel` parameter. The caller decides where the notification goes; the client does NOT default to a channel silently. Long-term, USSP plans to send across **Email, SMS, WhatsApp, Facebook Messenger, and LinkedIn** for candidate sourcing and operational alerts — channel selection is therefore a load-bearing concept, not an afterthought.
+     |
+  14 | At Phase 1 the `NotificationChannel` type union accepts `"email"` only because that's the only channel IM currently supports. Future phases extend the union as IM adds providers (`"sms"`, `"whatsapp"`, `"facebook"`, `"linkedin"`, `"slack"`). The client forwards `channel` verbatim to IM in the request body — IM is the source of truth for which provider backs which channel (e.g. `"email"` → AgentMail-then-Gmail).
+     |
+     | #### Scenario: Phase-1 channel accepted
+  15 | - **WHEN** a caller passes `channel: "email"`
+  16 | - **THEN** TypeScript accepts the call and the client forwards `"email"` in the request body
+     |
+     | #### Scenario: Future channel rejected at compile time
+  17 | - **WHEN** a caller attempts to pass `channel: "sms"` before the channel union is widened
+  18 | - **THEN** TypeScript rejects the call at compile time; widening requires a USSP spec change AND confirmation that IM supports the new channel
+     |
+     | #### Scenario: Channel omission rejected
+  19 | - **WHEN** a caller invokes `send()` without supplying `channel`
+  20 | - **THEN** TypeScript rejects the call at compile time — there is no client-side default; the caller must state intent explicitly
+     |
+     | ### Requirement: Local Template Rendering
+     |
+  21 | Templates HTML/text content SHALL live in USSP at `packages/platform-core/src/notifications/templates/`. The client SHALL render the selected `templateId` against `vars` to produce `message`, `subject`, and `html` flags BEFORE calling IM. IM receives the rendered body; `template_id` is sent only as an audit tag (recorded in IM's `notification_sends` row but not used to render).
+     |
+  22 | Rationale: each consuming app owns its own templates (USSP renders USSP templates, IM renders IM-internal templates). The notification service is a delivery + compliance layer, not a template registry. This avoids cross-repo coordination for every template tweak and keeps USSP-branded copy with the USSP product.
+     |
+     | #### Scenario: Template renders with variables
+  23 | - **WHEN** the client is invoked with `templateId: "application-receipt"` and `vars: { applicant_name: "Jane", job_title: "Architect", posting_url: "https://..." }`
+  24 | - **THEN** the client substitutes the variables into the local template HTML and subject string, then sends the rendered output as `message` / `subject` to IM
+     |
+     | #### Scenario: Missing required variable for the template
+  25 | - **WHEN** the client is invoked with a `templateId` whose `TEMPLATE_REQUIRED_VARS` lists a key not present in the supplied `vars`
+  26 | - **THEN** the client throws an error before any network call, naming the missing variable
+     |
+     | #### Scenario: Audit tag preserved
+  27 | - **WHEN** any send completes
+  28 | - **THEN** IM's `notification_sends` row records the `template_id` USSP supplied — audit queries can group/filter by template even though IM does not render
+     |
+     | ### Requirement: Typed Template IDs (Phase 1)
+     |
+  29 | The client SHALL expose a `NotificationTemplateId` type union enumerating only the transactional templates IM supports at MVP. The `send()` signature SHALL accept only these IDs at compile time.
+     |
+     | #### Scenario: Phase-1 template ids accepted
+  30 | - **WHEN** a caller passes one of `"application-receipt" | "questionnaire-invitation" | "questionnaire-reminder" | "questionnaire-completion" | "tenant-user-invite" | "tenant-user-resend-invite"`
+  31 | - **THEN** TypeScript accepts the call and the client forwards the id verbatim to IM
+     |
+     | #### Scenario: Phase-2 broadcast template id rejected at compile time
+  32 | - **WHEN** a caller attempts to pass `templateId: "job-alert-broadcast"` before the `add-notification-client-broadcasts` change set lands
+  33 | - **THEN** TypeScript rejects the call at compile time — broadcast templates are NOT in the Phase-1 type union
+     |
+     | #### Scenario: Caller forces an unknown id at runtime
+  34 | - **WHEN** a caller bypasses the type with `as any` and passes an id IM does not recognize
+  35 | - **THEN** IM returns 422 and the client surfaces a typed `UnknownTemplateError`
+     |
+     | ### Requirement: Idempotent Retry Policy
+     |
+  36 | The client SHALL auto-retry idempotent calls (`GET /api/notifications/preferences/{email}`, `PUT /api/notifications/preferences`) up to twice with exponential backoff. The client SHALL NOT auto-retry `POST /api/notifications/send`.
+     |
+     | #### Scenario: Transient GET failure
+  37 | - **WHEN** IM returns 503 on a `GET /preferences` call
+  38 | - **THEN** the client retries up to 2 times with exponential backoff before surfacing the error
+     |
+     | #### Scenario: Transient POST /send failure
+  39 | - **WHEN** IM returns 503 on a `POST /send` call
+  40 | - **THEN** the client surfaces the error immediately; IM's dedup window protects callers who choose to retry manually
+     |
+     | ### Requirement: Migrated AI-Tools Email Functions
+     |
+  41 | The five existing functions in `packages/ai-tools/src/lib/email.ts` (`sendQuestionnaireInvitation`, `sendQuestionnaireReminder`, `sendCompletionConfirmation`, plus the two tenant-invite wrappers) SHALL keep their exported signatures unchanged but SHALL be reimplemented as thin wrappers that call `notifications.send({ channel: "email", category: "transactional", templateId: <matching id>, vars })`. The five callers under `packages/ai-tools/src/app/api/...` MUST require zero source changes.
+     |
+     | #### Scenario: Existing caller is untouched
+  42 | - **WHEN** `packages/ai-tools/src/app/api/readiness/[id]/distribute/route.ts` calls `sendQuestionnaireInvitation({ to, memberName, token, assessmentName })` after the migration
+  43 | - **THEN** the function still accepts the same arguments, still returns `void` on success, and its body resolves the call into a `notifications.send()` against IM with the appropriate template id
+     |
+     | #### Scenario: Template content moves into USSP's templates module
+  44 | - **WHEN** the migrated wrapper invokes the platform-core client
+  45 | - **THEN** USSP passes `channel`, `category`, `templateId`, and `vars`; the HTML body lives in USSP's `packages/platform-core/src/notifications/templates.ts` (rendered locally by the client) — there is no inline HTML left in `packages/ai-tools/src/lib/email.ts` after the migration, and IM does not need to mirror these templates
+     |
+     | ### Requirement: Application Receipt on Submission
+     |
+  46 | When a careers application is created via `createOrUpdateApplication`, the system SHALL fire `notifications.send({ category: "transactional", templateId: "application-receipt", to: <applicant email>, vars: {...} })`. The send MUST be best-effort — its failure MUST NOT block the application-submission flow.
+     |
+     | #### Scenario: Application created, receipt fires
+  47 | - **WHEN** a candidate submits the careers form successfully
+  48 | - **THEN** the platform calls `notifications.send` with the receipt template; on success or failure the result is logged, and the application-submission HTTP response is unchanged regardless
+     |
+     | #### Scenario: IM unreachable during application submission
+  49 | - **WHEN** the IM notification service is down at the moment of submission
+  50 | - **THEN** the application is still created in USSP's `applications` table, the receipt send is logged as errored, and the user sees the standard success page; an operator can manually resend later from the back office
+     |
+     | ### Requirement: Consent Stays in USSP at Phase 1
+     |
+  51 | At Phase 1 the system SHALL continue to capture `job_alerts_opt_in` in USSP's `applications` table (existing behaviour) and SHALL NOT make any `setPreferences` calls to IM. Per IM's default-deny preference model, registering `transactional: true` would be a no-op (transactional bypasses the preference gate entirely) and `job_alerts` is not yet a category IM recognises. The Phase-2 change set drives the captured consents into IM as a one-off backfill once the `job_alerts` category exists in IM.
+     |
+     | #### Scenario: Opt-in captured locally only
+  52 | - **WHEN** a careers application is submitted with `job_alerts_opt_in=true`
+  53 | - **THEN** USSP's `applications` row is created with `job_alerts_opt_in=true` and `job_alerts_timestamp` set; no call is made to IM's `setPreferences` endpoint at Phase 1
+     |
+     | #### Scenario: Opt-in absent
+  54 | - **WHEN** an application is submitted with `job_alerts_opt_in=false` (or absent)
+  55 | - **THEN** the column is set to `false` in USSP and no IM call is made — behaviour is identical to today

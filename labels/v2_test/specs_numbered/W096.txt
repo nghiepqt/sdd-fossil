@@ -1,0 +1,20 @@
+item W096
+
+     | # pericia-point-case-scoped-name-selection Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: Case-scoped pericia-point name selection
+   1 | The system SHALL allow the pericia-point admin workflow to derive the visible
+     | `Name` options from a selected `Pericia case`.
+     |
+     | #### Scenario: Load names from the selected pericia
+   2 | - **WHEN** an operator opens or creates a pericia point with a `Pericia case`
+     |   selected
+   3 | - **THEN** the system shows only name options associated with that pericia
+     |
+     | #### Scenario: Keep fallback when no pericia is selected
+   4 | - **WHEN** the operator uses the pericia-point form without an active pericia
+     |   context
+   5 | - **THEN** the system preserves a valid fallback path for naming the point

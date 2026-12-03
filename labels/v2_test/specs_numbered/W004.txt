@@ -1,0 +1,80 @@
+item W004
+
+     | # ui Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: Data Provenance Indicators
+   1 | The UI SHALL display the data sources used to generate the charity's evaluation to establish immediate transparency, including temporal bounding, strictly limited to formal documentation.
+     |
+     | #### Scenario: Displaying the Financial Year and Attached Reports
+   2 | - **WHEN** rendering a charity's profile page and Impact Pathway
+   3 | - **THEN** the UI MUST explicitly display the `financial_year` associated with the extracted data.
+   4 | - **AND** it MUST ONLY display provenance icons for the "Annual Report" and "Financial Report".
+   5 | - **AND** it MUST NOT render any visual indicators or icons suggesting web searches were performed.
+     |
+     | ### Requirement: Animal Beneficiary Badges
+   6 | The UI SHALL visually categorize the charity's beneficiaries to immediately communicate cause-area neglectedness.
+     |
+     | #### Scenario: Selective Rendering of Unspecified Beneficiaries
+   7 | - **WHEN** rendering the ITN Scorecard or Impact Pathway on an individual organisation's page
+   8 | - **THEN** the system MUST dynamically render the `unspecified` beneficiary type ONLY if its population is strictly greater than `0`.
+   9 | - **AND** the original three types (`companion_animals`, `farmed_animals`, `wild_animals`) MUST continue to display by default (in grayscale if their population is 0).
+     |
+     | #### Scenario: Hiding Unspecified Beneficiaries in Master Directory
+  10 | - **WHEN** rendering the "Target Species (Neglectedness)" column in the Master Directory (`index.html`)
+  11 | - **THEN** the UI MUST strictly evaluate and display only the original three types (`companion_animals`, `farmed_animals`, `wild_animals`).
+  12 | - **AND** the `unspecified` type MUST remain entirely hidden from this view to preserve the column's comparative focus on EA cause areas, regardless of its population value.
+     |
+     | ### Requirement: Overhead vs. Impact Myth-Buster Display
+  13 | The UI SHALL present the estimated cost per outcome alongside a tangible retail donation equivalent, contextualizing administrative overhead with the absolute total financial inputs.
+     |
+     | #### Scenario: Integrating Total Annual Expenditure
+  14 | - **WHEN** rendering the Expense Breakdown column within the Value for Money section
+  15 | - **THEN** the UI MUST dynamically calculate and render the Total Annual Expenditure in USD at the top of the card.
+  16 | - **AND** it MUST include the original local currency and exchange rate as a hover-able tooltip on the total figure.
+     |
+     | ### Requirement: Audit Checklist Presentation
+  17 | The UI SHALL render the deterministic audit results, filtering out noise and providing immediate threshold transparency to the user on a dedicated organisation page.
+     |
+     | #### Scenario: Exposing Audit Evaluation Rules
+  18 | - **WHEN** a user clicks to expand a `<details>` element in the Audit Checklist
+  19 | - **THEN** the expanded area MUST cleanly separate into a top "Evaluation Criteria" block and a bottom "Result" block.
+  20 | - **AND** the top block MUST render the `details.criteria` string provided by the audit engine, styled with a muted background (e.g., `bg-gray-50`) to indicate it is a static rule.
+  21 | - **AND** the bottom block MUST render the charity-specific `details.calculation` and `details.elaboration` (rendered as an italicised blockquote) to show how they performed against the rule.
+  22 | - **AND** all hardcoded threshold tooltips (`$tooltips` dictionary) MUST be removed from the Hugo template.
+     |
+     | ### Requirement: Master Comparative Table (Landing Page)
+  23 | The UI SHALL provide a high-level, sortable directory of all audited charities to facilitate rapid EA-aligned comparative analysis, avoiding over-simplified hierarchical rankings and academic jargon.
+     |
+     | #### Scenario: Comparing ITN and Financial Metrics
+  24 | - **WHEN** a user visits the root `/` directory (Landing Page)
+  25 | - **THEN** the system MUST display a Master Table listing all organisations.
+  26 | - **AND** the column headers MUST use layman terminology, explicitly avoiding jargon such as "(Neglectedness)" and "(Importance)".
+  27 | - **AND** the "Target Species" column MUST visually indicate the proportionate breakdown of beneficiaries using species-specific SVG icons, explicitly including the `unspecified` beneficiary type alongside companion, farmed, and wild animals, mapping the percentage to the visual opacity.
+     |
+     | ### Requirement: Interactive Provenance Badges
+  28 | The UI SHALL render explicit, interactive citation badges for all quantitative figures and claims to facilitate immediate human verification against source documents.
+     |
+     | #### Scenario: Rendering Document Citations
+  29 | - **WHEN** the Hugo template iterates over `beneficiaries`, `metrics`, `significant_events`, or `financials` that contain a populated `source` object
+  30 | - **THEN** it MUST render a small UI badge adjacent to the claim (e.g., an icon with "📄 p. 12" for PDFs).
+  31 | - **AND** it MUST NOT check for or render web search specific formatting or icons.
+     |
+     | ### Requirement: IES Transparent Breakdown Card
+  32 | The UI SHALL render the calculated Impact Equivalency Score (IES) in a dedicated component on the individual charity profile, explicitly framing it as an exploratory, temporally bounded model.
+     |
+     | #### Scenario: Simplifying the Header
+  33 | - **WHEN** rendering the IES Scorecard header
+  34 | - **THEN** the UI MUST NOT display redundant "Annual" tags, streamlining the visual interface.
+     |
+     | ### Requirement: Impact Profile Rendering
+  35 | The static site generator (Hugo) SHALL render the Importance, Tractability, and Neglectedness scorecard for each charity, accurately reflecting cumulative impact and verbatim evidence.
+     |
+     | #### Scenario: Visualising Intervention Tractability Tiers
+  36 | - **WHEN** rendering the Tractability section ("Intervention Portfolio") of the scorecard
+  37 | - **THEN** the UI MUST group and display the verified interventions as badges.
+  38 | - **AND** the UI MUST dynamically apply distinct colour schemes to the badges based on their Leverage Tier (e.g., Tier 1: Purple, Tier 2: Blue, Tier 3: Grey).
+  39 | - **AND** the UI MUST render a contextual key beneath the portfolio explaining the colour mapping to the respective tiers.
+  40 | - **AND** the UI MUST NOT display redundant "Annual" tags on the scorecard headers, assuming the report's temporal bounding is globally understood.

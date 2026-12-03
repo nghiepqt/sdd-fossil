@@ -1,0 +1,23 @@
+item W057
+
+     | # custom-block-renderers Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: Host-overridable block rendering
+   1 | `MarkdownView` SHALL let a host register a custom SwiftUI view for a given block kind via
+     | `.markdownBlockRenderer(_:render:)`. Registered kinds SHALL use the host view; all other
+     | kinds SHALL render with the built-in views.
+     |
+     | #### Scenario: Override a block kind
+   2 | - **WHEN** a host registers a renderer for `.callout`
+   3 | - **THEN** every callout block renders with the host's view, receiving the `BlockNode` and resolved `MarkdownTheme`
+     |
+     | #### Scenario: Unregistered kinds unaffected
+   4 | - **WHEN** a host registers a renderer only for `.codeBlock`
+   5 | - **THEN** headings, lists, and other kinds still render with the built-in views
+     |
+     | #### Scenario: Composing registrations
+   6 | - **WHEN** `.markdownBlockRenderer` is applied more than once for different kinds
+   7 | - **THEN** all registered overrides take effect

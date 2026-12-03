@@ -1,0 +1,115 @@
+item W053
+
+     | # project Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: Android Project Baseline
+   1 | The project SHALL build a greenfield multiplatform KMP app with application id and namespace `net.subsloth` for Android (phone, tablet, TV), desktop (JVM), and web (Wasm JS).
+     |
+     | #### Scenario: Scaffolded modules are present
+   2 | - **WHEN** `./gradlew projects` is executed
+   3 | - **THEN** the listed modules include `:androidApp`, `:desktopApp`, `:webApp`, `:core:model`, `:core:domain`, `:core:network`, `:core:database`, `:core:preferences`, `:core:media`, `:core:ui`, `:feature:auth`, `:feature:catalog`, `:feature:details`, `:feature:player`, `:feature:library`, and `:feature:settings`
+     |
+     | #### Scenario: App identity is locked
+   4 | - **WHEN** the app module is configured
+   5 | - **THEN** its namespace and application id are both `net.subsloth`
+     |
+     | ---
+     |
+     | ### Requirement: Repository Scaffold Layout
+   6 | The project scaffold SHALL use Gradle Kotlin DSL, a shared `build-logic` build, a single version catalog, and an OpenAPI contract source.
+     |
+     | #### Scenario: Scaffold files are created
+   7 | - **WHEN** the initial scaffold is implemented
+   8 | - **THEN** the repo includes `settings.gradle.kts`, `build.gradle.kts`, `gradle.properties`, `gradle/libs.versions.toml`, `build-logic/`, `api/subsloth.openapi.yaml`, and a `build.gradle.kts` for every module listed in the Android Project Baseline
+     |
+     | ---
+     |
+     | ### Requirement: Toolchain Baseline
+   9 | The project SHALL use Gradle 9.5, AGP 9.2, Kotlin 2.3, `minSdk 26`, `targetSdk 36`, and `compileSdk 36`.
+     |
+     | #### Scenario: Build is reproducible from the Nix shell
+  10 | - **WHEN** a developer runs `./gradlew help` from the project directory on a clean machine (with `direnv allow` completed and no system JDK configured)
+  11 | - **THEN** the build succeeds — all required JDK versions are supplied exclusively by the Nix flake
+     |
+     | #### Scenario: Emitted bytecode targets Java 17
+  12 | - **WHEN** any compiled module artifact is inspected
+  13 | - **THEN** its class files are at Java 17 level regardless of the JDK running the Gradle daemon
+     |
+     | ---
+     |
+     | ### Requirement: Convention Plugin Discipline
+  14 | Every module SHALL apply exactly one project-level convention plugin. Raw AGP, Kotlin JVM, Kotlin Wasm, or Kotlin Multiplatform plugin IDs shall not appear directly in module `build.gradle.kts` files.
+     |
+     | #### Scenario: Module applies a convention plugin
+  15 | - **WHEN** a module `build.gradle.kts` is inspected
+  16 | - **THEN** its `plugins {}` block contains exactly one `subsloth.*` plugin id and no raw `com.android.library`, `com.android.application`, or `org.jetbrains.kotlin.jvm` id
+     |
+     | #### Scenario: Shared config lives in build-logic only
+  17 | - **WHEN** any module `build.gradle.kts` is inspected
+  18 | - **THEN** it contains no `compileSdk`, `minSdk`, `compileOptions`, or `jvmToolchain` declarations — those are defined once in the convention plugins
+     |
+     | ---
+     |
+     | ### Requirement: Functional Core Isolation
+  19 | The `:core:model` and `:core:domain` modules SHALL be platform-agnostic. They shall not carry Android runtime dependencies.
+     |
+     | #### Scenario: Model and domain have no Android deps
+  20 | - **WHEN** the dependency graph of `:core:model` or `:core:domain` is resolved
+  21 | - **THEN** no `com.android.*` or `androidx.*` runtime artifact appears in any production configuration
+     |
+     | ---
+     |
+     | ### Requirement: Namespace Convention
+  22 | Every module with an Android target or `androidMain` source set SHALL declare a namespace that matches its Gradle module path under the `net.subsloth` root.
+     |
+     | #### Scenario: Namespace matches module path
+  23 | - **WHEN** an Android module's `android { namespace }` is read
+  24 | - **THEN** it equals `net.subsloth` followed by the module path segments joined with `.` (e.g. `:core:network` → `net.subsloth.core.network`, `:feature:player` → `net.subsloth.feature.player`)
+     |
+     | ---
+     |
+     | ### Requirement: Superseded Libraries Excluded
+  25 | The dependency graph SHALL contain none of the libraries replaced by the current stack choices.
+     |
+     | #### Scenario: Banned artifacts are absent
+  26 | - **WHEN** the full production dependency graph is resolved across all modules
+  27 | - **THEN** no configuration includes any artifact from `io.arrow-kt`, `com.squareup.moshi`, `com.google.dagger:hilt-*`, `androidx.hilt`, `androidx.navigation:navigation-compose`, or `io.kotest`
+     |
+     | ---
+     |
+     | ### Requirement: Dependency Policy
+  28 | The project SHALL prefer stable dependency releases and SHALL document any pre-release exception in `docs/policies/dependency-policy.md` in the same commit that introduces it.
+     |
+     | #### Scenario: No undocumented pre-release runtime deps
+  29 | - **WHEN** a module `build.gradle.kts` is inspected
+  30 | - **THEN** every `implementation` and `api` dependency resolves to a stable artifact version unless an active exception is listed in `docs/policies/dependency-policy.md`
+     |
+     | ---
+     |
+     | ### Requirement: Supply Chain Checks
+  31 | The project SHALL scan for credentials and sensitive artifacts before any fixture or dependency change is treated as release-ready.
+     |
+     | #### Scenario: Sensitive artifacts are scanned
+  32 | - **WHEN** CI or local verification runs
+  33 | - **THEN** credentials, Basic auth headers, signed media URLs, browser traces, HAR files, and authenticated screenshots are rejected as committed artifacts
+     |
+     | ---
+     |
+     | ### Requirement: Internal Sideload Distribution
+  34 | The v1 project SHALL target personal/internal sideload distribution and SHALL not include analytics SDKs, crash-reporting SDKs, telemetry upload, in-app update checks, or remote diagnostics upload.
+     |
+     | #### Scenario: Release channel is internal
+  35 | - **WHEN** a release artifact is produced for v1
+  36 | - **THEN** it is a debug-signed sideload APK intended for internal installation only
+     |
+     | ---
+     |
+     | ### Requirement: V1 Scope Exclusions
+  37 | The v1 project SHALL exclude Chromecast, external player handoff, public-folder downloads, Kodi NFO export, Play Store billing, intro/recap skip, and user-visible multi-profile switching.
+     |
+     | #### Scenario: Out-of-scope feature is deferred
+  38 | - **WHEN** an implementation task encounters any excluded feature
+  39 | - **THEN** it is deferred unless a later explicit OpenSpec change adds it

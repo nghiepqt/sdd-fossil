@@ -7,7 +7,7 @@ the coders and the LLM read the same text and the placeholder does not reveal th
 body_lines() is the denominator of both extents. Not counted: Purpose, HTML comments, headings, blank lines,
 horizontal rules, code fences, table header and separator rows. A wrapped line belongs to the line before it.
 
-Outputs: specs/Wxxx.md, coding_sheet_TEMPLATE.csv (with n_body_lines), selection.csv (coders do not open it);
+Outputs: specs/Wxxx.md, specs_numbered/Wxxx.txt (body lines numbered), coding_sheet_TEMPLATE.csv (with n_body_lines), selection.csv (coders do not open it);
 labels/v2_trial/body_lines.csv (the same count for the trial specs, for reference).
 """
 import re
@@ -20,6 +20,7 @@ from s11_llm_label import prepare
 
 SEED = 20261203
 N_PER_GROUP = 50
+N_CODED = 60   # decided 2026-12-03, before any labelling: code the first 60 of the random order (workload)
 LABELS = ROOT / "labels"
 OUT = LABELS / "v2_test"
 FIELDS = ["is_spec", "requirements_extent", "implementation_extent", "body_completeness", "note"]
@@ -32,26 +33,42 @@ RE_SEP = re.compile(r"^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$")
 MARKERS = ("[Purpose section removed", "[HTML comment removed")
 
 
-def body_lines(text):
-    """Number of body lines in a prepared spec text."""
-    lines, n, in_code, open_text = text.splitlines(), 0, False, False
+def body_flags(text):
+    """For every line of a prepared spec text: does it start a body line?"""
+    lines, flags, in_code, open_text = text.splitlines(), [], False, False
     for i, line in enumerate(lines):
+        n = False
         if RE_FENCE.match(line):
             in_code, open_text = not in_code, False
         elif in_code:
-            n += bool(line.strip())
+            n = bool(line.strip())
         elif not line.strip() or RE_HEADING.match(line) or RE_RULE.match(line) or line.strip().startswith(MARKERS):
             open_text = False
         elif line.lstrip().startswith("|"):
             header = i + 1 < len(lines) and "|" in lines[i + 1] and RE_SEP.match(lines[i + 1])
-            n += not (header or RE_SEP.match(line))
+            n = not (header or RE_SEP.match(line))
             open_text = False
         elif RE_LIST.match(line) or line.lstrip().startswith(">") or not open_text:
-            n += 1
+            n = True
             open_text = not line.endswith("  ")   # two trailing spaces: the author ends the line here
         else:
             open_text = not line.endswith("  ")   # continuation of the line before
-    return n
+        flags.append(n)
+    return flags
+
+
+def body_lines(text):
+    """Number of body lines in a prepared spec text."""
+    return sum(body_flags(text))
+
+
+def numbered(text):
+    """The spec text with a number in front of every body line."""
+    out, k = [], 0
+    for line, flag in zip(text.splitlines(), body_flags(text)):
+        k += flag
+        out.append(f"{k if flag else '':>4} | {line.rstrip()}".rstrip())
+    return "\n".join(out)
 
 
 def main():
@@ -74,10 +91,13 @@ def main():
     texts = [prepare(content[s]) for s in sel.file_url_sha16]
     for i, t in zip(sel.test_id, texts):
         (OUT / "specs" / f"{i}.md").write_text(f"<!-- item {i} -->\n\n{t}\n", encoding="utf-8")
+    (OUT / "specs_numbered").mkdir(exist_ok=True)
+    for i, t in zip(sel.test_id, texts):
+        (OUT / "specs_numbered" / f"{i}.txt").write_text(f"item {i}\n\n{numbered(t)}\n", encoding="utf-8")
     sel["n_body_lines"] = [body_lines(t) for t in texts]
     sheet = sel[["test_id", "n_body_lines"]].rename(columns={"test_id": "item_id"})
     sheet[FIELDS] = ""
-    sheet.to_csv(OUT / "coding_sheet_TEMPLATE.csv", index=False)
+    sheet.head(N_CODED).to_csv(OUT / "coding_sheet_TEMPLATE.csv", index=False)
     sel[["test_id", "item_id", "group", "file_url_sha16", "repo_name", "file_url", "n_bytes", "n_body_lines"]].rename(
         columns={"item_id": "frame_item_id"}).to_csv(OUT / "selection.csv", index=False)
     tr = pd.DataFrame([(p.stem, body_lines(prepare(p.read_text(encoding="utf-8"))))

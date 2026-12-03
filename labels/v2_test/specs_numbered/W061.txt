@@ -1,0 +1,25 @@
+item W061
+
+     | ## ADDED Requirements
+     |
+     | ### Requirement: Protocol version compliance
+   1 | The system SHALL implement all Neo N3 v3.10.0 protocol features with byte-for-byte compatibility to the C# reference implementation.
+     |
+     | #### Scenario: Block processing matches C# implementation
+   2 | - **WHEN** processing a block from mainnet
+   3 | - **THEN** resulting state root SHALL match C# node output exactly
+     |
+     | #### Scenario: Transaction validation matches C# implementation
+   4 | - **WHEN** validating a transaction
+   5 | - **THEN** validation result SHALL match C# node for all edge cases
+     |
+     | ### Requirement: Consensus mechanism compliance
+   6 | The system SHALL implement dBFT 2.0 consensus exactly as specified in Neo N3 v3.10.0.
+     |
+     | #### Scenario: Consensus message handling
+   7 | - **WHEN** receiving consensus messages
+   8 | - **THEN** state transitions SHALL match C# implementation
+     |
+     | #### Scenario: View change handling
+   9 | - **WHEN** view change is triggered
+  10 | - **THEN** behavior SHALL match C# implementation exactly

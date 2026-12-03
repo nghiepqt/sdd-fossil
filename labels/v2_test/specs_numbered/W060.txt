@@ -1,0 +1,63 @@
+item W060
+
+     | # Cosine
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     |
+     | ### Requirement: Cosine similarity implementation
+   1 | The system SHALL provide a `Cosine` expression for token-set Cosine similarity between two strings.
+     |
+     | #### Scenario: Class location and naming
+   2 | - **WHEN** the Cosine class is created
+   3 | - **THEN** it SHALL be located in package `io.github.semyonsinchenko.sparkss.expressions.token`
+   4 | - **THEN** it SHALL be named `Cosine`
+     |
+     | #### Scenario: Cosine similarity calculation
+   5 | - **WHEN** Cosine is evaluated with two non-empty strings
+   6 | - **THEN** both inputs SHALL be tokenized into token sets using the metric tokenizer
+   7 | - **THEN** it SHALL compute: `|intersection| / sqrt(|A| * |B|)`
+   8 | - **THEN** it SHALL return a value between 0.0 and 1.0
+     |
+     | #### Scenario: Edge cases for Cosine similarity
+   9 | - **WHEN** both input strings are empty
+  10 | - **THEN** the result SHALL be 1.0 (identical empty sets)
+  11 | - **WHEN** one string is empty and the other is not
+  12 | - **THEN** the result SHALL be 0.0 (no overlap)
+     |
+     | #### Scenario: Duplicate token handling
+  13 | - **WHEN** an input contains duplicate tokens
+  14 | - **THEN** duplicates SHALL NOT increase set cardinality
+  15 | - **THEN** the score SHALL be computed from unique tokens only
+     |
+     | #### Scenario: Whitespace normalization
+  16 | - **WHEN** inputs include repeated or mixed whitespace separators
+  17 | - **THEN** token boundaries SHALL be treated consistently
+  18 | - **THEN** semantically equivalent whitespace tokenization SHALL produce identical scores
+     |
+     | #### Scenario: Code generation implementation
+  19 | - **WHEN** `doGenCode` is called
+  20 | - **THEN** it SHALL generate executable bytecode for Cosine computation
+  21 | - **THEN** the generated path SHALL match interpreted results for the same inputs
+     |
+     | ### Requirement: Test suite for Cosine similarity
+  22 | The system SHALL provide a test suite for the Cosine similarity implementation using ScalaTest.
+     |
+     | #### Scenario: Algorithm-level coverage
+  23 | - **WHEN** tests are written for Cosine similarity
+  24 | - **THEN** tests SHALL cover: identical strings, completely different strings, partial overlap
+  25 | - **THEN** tests SHALL cover edge cases: empty strings, duplicate tokens, whitespace variations
+     |
+     | #### Scenario: Catalyst-level integration coverage
+  26 | - **WHEN** expression-level tests are written
+  27 | - **THEN** tests SHALL verify null propagation at expression evaluation level
+  28 | - **THEN** tests SHALL verify interpreted/codegen parity for representative inputs
+     |
+     | ### Requirement: Cosine benchmark coverage
+  29 | The system SHALL provide benchmark coverage for Cosine in the benchmark module.
+     |
+     | #### Scenario: Relative benchmark baseline
+  30 | - **WHEN** benchmark scenarios are executed
+  31 | - **THEN** Cosine SHALL be measured against the existing Jaccard baseline
+  32 | - **THEN** scenarios SHALL include high-overlap, low-overlap, and subset-like token distributions

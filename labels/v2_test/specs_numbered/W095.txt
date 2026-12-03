@@ -1,0 +1,58 @@
+item W095
+
+     | # stock-portfolio-price-history Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: Service stores daily OHLC for TWSE and TPEx symbols
+     |
+   1 | The service SHALL maintain a `price_history` table keyed by `(symbol, date)` capturing daily open, high, low, close, volume, turnover, and source for each trading day.
+     |
+     | #### Scenario: Composite primary key prevents duplicates
+   2 | - **WHEN** two rows with the same `(symbol, date)` are written
+   3 | - **THEN** the table SHALL retain a single row representing the latest write for that key
+     |
+     | #### Scenario: Close must be positive
+   4 | - **WHEN** a write attempts to set `close <= 0`
+   5 | - **THEN** the database SHALL reject the write through a check constraint
+     |
+     | #### Scenario: Source is recorded
+   6 | - **WHEN** a row is persisted
+   7 | - **THEN** the `source` column SHALL be either `TWSE` or `TPEx`
+     |
+     | ### Requirement: Backfill endpoint ingests one trading day from TWSE, TPEx, or both
+     |
+   8 | The service SHALL expose `POST /api/portfolio/price-history/backfill?date=YYYY-MM-DD&market=TWSE|TPEX|BOTH` that fetches, parses, and upserts the daily OHLC for the requested trading day.
+     |
+     | #### Scenario: Repeat backfill of the same date is idempotent
+   9 | - **WHEN** the same date is backfilled twice
+  10 | - **THEN** the row count for that date SHALL be unchanged after the second call
+     |
+     | #### Scenario: Backfill respects the market filter
+  11 | - **WHEN** `market=TWSE` is requested
+  12 | - **THEN** only the TWSE fetcher SHALL run and the response SHALL include `twse_rows` and `tpex_rows=0`
+     |
+     | #### Scenario: Unknown market is rejected
+  13 | - **WHEN** `market` is not in `{TWSE, TPEX, BOTH}` (case-sensitive)
+  14 | - **THEN** the API SHALL return HTTP 422
+     |
+     | #### Scenario: TLS fallback policy is honoured
+  15 | - **WHEN** the upstream TWSE or TPEx endpoint fails initial verified TLS and `TWSE_TLS_MODE=fallback`
+  16 | - **THEN** the fetcher SHALL retry once with `verify=False` and log a warning; under `TWSE_TLS_MODE=verify` it SHALL fail without retrying
+     |
+     | ### Requirement: Range query returns ordered history for a normalised symbol
+     |
+  17 | The service SHALL expose `GET /api/portfolio/price-history?symbol=&from=&to=` returning rows in ascending date order, with symbol normalisation that strips an optional `.TW` or `.TWO` suffix.
+     |
+     | #### Scenario: Symbol normalisation
+  18 | - **WHEN** a client queries with `symbol=2330.TW`
+  19 | - **THEN** the service SHALL return rows stored under `symbol=2330`
+     |
+     | #### Scenario: Inclusive date range
+  20 | - **WHEN** a client queries with `from=A` and `to=B`
+  21 | - **THEN** the response SHALL include rows where `A <= date <= B` and SHALL order them ascending by date
+     |
+     | #### Scenario: Empty range
+  22 | - **WHEN** no rows exist in the requested range
+  23 | - **THEN** the response SHALL be an empty array with HTTP 200

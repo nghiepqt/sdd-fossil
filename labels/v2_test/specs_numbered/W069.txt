@@ -1,0 +1,100 @@
+item W069
+
+     | # export-cache Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     |
+     | ### Requirement: Cache conversion results in memory
+     |
+   1 | The service SHALL cache conversion results using `moka::future::Cache` with a configurable TTL (default 3600s) and max entries (default 500). Cache values SHALL be `Bytes` (raw binary). The cache SHALL be stored in `AppState` and shared across requests.
+     |
+     | #### Scenario: Cache miss triggers conversion
+     |
+   2 | - **WHEN** a request arrives for content not in cache
+   3 | - **THEN** the service runs Pandoc, stores the result in cache, and returns it with `X-Cache: MISS`
+     |
+     | #### Scenario: Cache hit skips conversion
+     |
+   4 | - **WHEN** a request arrives for content already in cache
+   5 | - **THEN** the service returns the cached bytes without invoking Pandoc, with `X-Cache: HIT`
+     |
+     | #### Scenario: TTL expiry
+     |
+   6 | - **WHEN** a cached entry has been stored longer than `CACHE_TTL_SECS`
+   7 | - **THEN** the next request for that content is treated as a cache miss
+     |
+     |
+     | [HTML comment removed: 22 line(s) (Rule 4b)]
+     |
+     | ---
+     | ### Requirement: Compute cache key via xxh3 hash
+     |
+   8 | The cache key SHALL be a `u64` computed as:
+   9 | - PDF: `xxh3(markdown + "\0" + "pdf" + "\0" + typst_hash_hex)`
+  10 | - DOCX: `xxh3(markdown + "\0" + "docx")`
+     |
+  11 | `typst_hash` SHALL be computed once at startup by reading the Typst template file bytes and hashing them with xxh3. It SHALL be stored in `AppState`.
+     |
+     | #### Scenario: Template change invalidates PDF cache
+     |
+  12 | - **WHEN** the Typst template file is modified and the service is restarted
+  13 | - **THEN** all previous PDF cache entries are effectively invalidated because the typst_hash changes
+     |
+     | #### Scenario: DOCX key excludes template hash
+     |
+  14 | - **WHEN** two DOCX requests arrive with identical markdown
+  15 | - **THEN** they produce the same cache key regardless of the Typst template
+     |
+     |
+     | [HTML comment removed: 22 line(s) (Rule 4b)]
+     |
+     | ---
+     | ### Requirement: Expose cache debug headers
+     |
+  16 | Every response from `POST /export` SHALL include:
+  17 | - `X-Cache: HIT` or `X-Cache: MISS`
+  18 | - `X-Cache-Backend: memory` (or `redis` when Redis layer served the hit)
+     |
+     | #### Scenario: Memory hit headers
+     |
+  19 | - **WHEN** the in-memory cache serves a hit
+  20 | - **THEN** response includes `X-Cache: HIT` and `X-Cache-Backend: memory`
+     |
+     | #### Scenario: Miss headers
+     |
+  21 | - **WHEN** no cache layer has the result
+  22 | - **THEN** response includes `X-Cache: MISS` and `X-Cache-Backend: memory`
+     |
+     |
+     | [HTML comment removed: 22 line(s) (Rule 4b)]
+     |
+     | ---
+     | ### Requirement: Optional Redis cache layer via feature flag
+     |
+  23 | When built with the `redis-cache` Cargo feature AND `REDIS_URL` is set at runtime, the service SHALL use a two-layer cache: Redis checked first, then memory. On a miss in both, the result SHALL be written to both layers. The Redis key format SHALL be `md-export:<cache_key_hex>`. The Redis TTL SHALL match `CACHE_TTL_SECS`.
+     |
+  24 | If `REDIS_URL` is absent at runtime (even with the feature compiled in), the service SHALL log a warning and fall back to memory-only cache.
+     |
+     | #### Scenario: Redis hit
+     |
+  25 | - **WHEN** Redis contains the key and `redis-cache` feature is active
+  26 | - **THEN** response includes `X-Cache: HIT` and `X-Cache-Backend: redis`
+     |
+     | #### Scenario: Redis miss, memory miss
+     |
+  27 | - **WHEN** neither Redis nor memory has the key
+  28 | - **THEN** service converts, writes to both Redis and memory, returns with `X-Cache: MISS`
+     |
+     | #### Scenario: Redis miss, memory hit
+     |
+  29 | - **WHEN** Redis does not have the key but in-memory cache does
+  30 | - **THEN** response includes `X-Cache: HIT` and `X-Cache-Backend: memory`
+     |
+     | #### Scenario: REDIS_URL absent with feature compiled
+     |
+  31 | - **WHEN** the binary is compiled with `redis-cache` but `REDIS_URL` is not set
+  32 | - **THEN** service starts successfully using memory-only cache and logs a warning
+     |
+     | [HTML comment removed: 22 line(s) (Rule 4b)]

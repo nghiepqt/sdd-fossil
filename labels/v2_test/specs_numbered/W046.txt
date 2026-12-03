@@ -1,0 +1,58 @@
+item W046
+
+     | # circuit-settings-operations-surface Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     |
+     | ### Requirement: Show row-level display impact and governance risk in circuit settings
+     |
+   1 | The system SHALL show row-level display impact and governance risk in `Circuit Settings`.
+     |
+     | #### Scenario: Operator reviews one circuit row
+     |
+   2 | - **WHEN** the operator inspects one circuit row
+   3 | - **THEN** the row SHALL identify its display slot impact, validation state, and dirty or save risk in a structured summary
+   4 | - **AND** the operator SHALL NOT need to infer those outcomes only from scattered captions
+     |
+     | #### Scenario: Page summary points to row-level readiness concerns
+     |
+   5 | - **WHEN** readiness findings exist for one or more circuit bindings
+   6 | - **THEN** the page summary SHALL remain consistent with the corresponding row-level display impact and validation state
+     |
+     |
+     | [HTML comment removed: 87 line(s) (Rule 4b)]
+     |
+     | ---
+     | ### Requirement: Preserve bulk table editing while strengthening bounded presentation authoring
+     |
+   7 | The system SHALL preserve bulk table editing while strengthening bounded presentation authoring for circuit display fields.
+     |
+     | #### Scenario: Operator edits many rows in one session
+     |
+   8 | - **WHEN** the operator edits multiple circuit rows in the same table session
+   9 | - **THEN** the page SHALL keep inline bulk editing as the primary workflow
+  10 | - **AND** it SHALL NOT require a separate per-row wizard to complete ordinary edits
+     |
+     | #### Scenario: Operator edits icon or presentation fields
+     |
+  11 | - **WHEN** the operator edits icon or related presentation fields
+  12 | - **THEN** the page SHALL constrain or validate those choices with a bounded authoring contract
+  13 | - **AND** it SHALL NOT treat arbitrary freeform values as equally valid display presentation choices
+     |
+     |
+     | [HTML comment removed: 87 line(s) (Rule 4b)]
+     |
+     | ---
+     | ### Requirement: Keep threshold semantics explicit during governance edits
+     |
+  14 | The system SHALL keep threshold semantics explicit during circuit governance edits.
+     |
+     | #### Scenario: Operator adjusts threshold ranges
+     |
+  15 | - **WHEN** the operator changes normal, attention, or warning thresholds for a circuit row
+  16 | - **THEN** the page SHALL show the resulting threshold semantics in the same governance surface
+  17 | - **AND** the operator SHALL be able to understand whether the row remains internally consistent and ready for display binding review
+     |
+     | [HTML comment removed: 87 line(s) (Rule 4b)]

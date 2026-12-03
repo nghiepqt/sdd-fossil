@@ -1,0 +1,42 @@
+item W092
+
+     | # external-agent-workspace Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: External Agent Workspace Convention
+     |
+   1 | The platform SHALL define a standard workspace convention for agent repositories that are maintained
+     | outside the core platform repository.
+     |
+     | #### Scenario: Operator checks out an external agent repository
+     |
+   2 | - **WHEN** an operator wants to add an externally maintained agent to the platform workspace
+   3 | - **THEN** the documentation instructs the operator to clone the repository into
+     |   `projects/<agent-name>/`
+   4 | - **AND** the platform tooling treats that checkout as a supported source location
+     |
+     | #### Scenario: Platform core repository remains independent
+     |
+   5 | - **WHEN** an agent is maintained in an external repository
+   6 | - **THEN** the platform core repository does not require the agent source to be copied into `apps/`
+   7 | - **AND** the shared infrastructure and operator tooling remain owned by the platform repository
+     |
+     | ### Requirement: Source-Origin Agnostic Runtime Contract
+     |
+   8 | The platform SHALL apply the same runtime contract to in-repository agents and externally checked
+     | out agents.
+     |
+     | #### Scenario: External agent joins discovery flow
+     |
+   9 | - **WHEN** an external agent service is started in the platform network
+  10 | - **THEN** core discovers it using the same manifest and health endpoint contract as an in-repo
+     |   agent
+  11 | - **AND** the agent can enter the same registry and lifecycle flows
+     |
+     | #### Scenario: External agent uses platform conventions
+     |
+  12 | - **WHEN** an external agent is reviewed for compatibility
+  13 | - **THEN** it is validated against the same conventions for service labels, manifest fields,
+     |   endpoint paths, and health checks as any bundled agent

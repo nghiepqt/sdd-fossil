@@ -1,0 +1,40 @@
+item W043
+
+     | # media-storage Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: Authenticated Image Upload Proxy
+   1 | The system SHALL accept image uploads through a storage service and verify the user session with the backend before accepting the upload.
+     |
+     | #### Scenario: Authenticated upload succeeds
+   2 | - **WHEN** an authenticated user uploads a jpeg, png, or webp file under 10 MB
+   3 | - **THEN** the storage service stores the file in MinIO
+   4 | - **AND** returns the media key and public URL
+     |
+     | #### Scenario: Upload rejected without authentication
+   5 | - **WHEN** a request is made without a valid session
+   6 | - **THEN** the storage service rejects the upload with an unauthorized response
+     |
+     | #### Scenario: Upload rejected for invalid file type
+   7 | - **WHEN** a file is uploaded with a non-image content type
+   8 | - **THEN** the storage service rejects the upload with a validation error
+     |
+     | #### Scenario: Upload rejected for size limit
+   9 | - **WHEN** a file exceeds 10 MB
+  10 | - **THEN** the storage service rejects the upload with a payload-too-large response
+     |
+     | ### Requirement: Public Media Access via Redirect
+  11 | The system SHALL expose a public media URL that redirects to the underlying MinIO object URL.
+     |
+     | #### Scenario: Media access redirects
+  12 | - **WHEN** a client requests the public media URL
+  13 | - **THEN** the service responds with an HTTP 302 redirect to the MinIO object
+     |
+     | ### Requirement: Media Metadata Response
+  14 | The system SHALL return media metadata after a successful upload.
+     |
+     | #### Scenario: Metadata included
+  15 | - **WHEN** an upload is accepted
+  16 | - **THEN** the response includes key, url, contentType, and size

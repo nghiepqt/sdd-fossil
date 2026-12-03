@@ -1,0 +1,31 @@
+item W029
+
+     | # audit-log Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: Audit Log Events
+   1 | The system SHALL record audit log events for relevant actions.
+     |
+   2 | Events include (minimum set):
+   3 | - supplier channel operations (test/status/key/usage refresh)
+   4 | - admin pricing factor edits
+   5 | - admin settlement edits and ledger writes
+   6 | - admin grant edits
+     |
+     | #### Scenario: Action performed
+   7 | - **WHEN** a tracked action occurs
+   8 | - **THEN** the system writes an audit log record with:
+   9 |   - timestamp
+  10 |   - actor (admin/supplier + user id)
+  11 |   - action type
+  12 |   - channel_id (when relevant)
+  13 |   - supplier_user_id (when relevant)
+     |
+     | ### Requirement: Audit Log Viewing
+  14 | The admin UI SHALL allow viewing audit logs scoped to a channel.
+     |
+     | #### Scenario: Admin views logs
+  15 | - **WHEN** an Admin expands a channel row
+  16 | - **THEN** the UI displays recent audit log entries for that channel

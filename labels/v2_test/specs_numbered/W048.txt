@@ -1,0 +1,338 @@
+item W048
+
+     | # storage Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: Storage Backend Interface
+   1 | The system SHALL define a trait for all storage backend implementations.
+     |
+     | #### Scenario: StorageBackend methods
+   2 | - **WHEN** implementing storage backend
+   3 | - **THEN** it SHALL implement: initialize, shutdown, health_check
+   4 | - **AND** it SHALL implement CRUD operations for data type
+   5 | - **AND** it SHALL support transactions for atomic operations
+     |
+     | #### Scenario: Storage backend types
+   6 | - **WHEN** describing storage backends
+   7 | - **THEN** system SHALL support: PostgreSQL, Qdrant, Redis
+   8 | - **AND** each backend SHALL implement StorageBackend trait
+     |
+     | ### Requirement: PostgreSQL Implementation
+   9 | The system SHALL implement a PostgreSQL backend for structured data storage.
+     |
+     | #### Scenario: Initialize PostgreSQL connection
+  10 | - **WHEN** system starts
+  11 | - **THEN** backend SHALL initialize PostgreSQL client using sqlx
+  12 | - **AND** backend SHALL create connection pool with deadpool
+  13 | - **AND** backend SHALL run health check
+     |
+     | #### Scenario: Create schema for episodic memories
+  14 | - **WHEN** creating episodic memory table
+  15 | - **THEN** system SHALL create table with fields: id, content, layer, identifiers, metadata, createdAt, updatedAt
+  16 | - **AND** system SHALL add indexes on layer and timestamps
+     |
+     | #### Scenario: Create schema for procedural memories
+  17 | - **WHEN** creating procedural memory table
+  18 | - **THEN** system SHALL create table with fields: id, fact, confidence, layer, metadata, createdAt, updatedAt
+  19 | - **AND** system SHALL add indexes on layer and fact
+     |
+     | #### Scenario: Create schema for user personal memories
+  20 | - **WHEN** creating user memory table
+  21 | - **THEN** system SHALL create table with fields: id, userId, content, metadata, createdAt, updatedAt
+  22 | - **AND** semantic vectors SHALL be stored in the Qdrant backend, not Postgres
+     |
+     | #### Scenario: Create schema for organization data
+  23 | - **WHEN** creating organization table
+  24 | - **THEN** system SHALL create table with fields: orgId, type, data, metadata, createdAt, updatedAt
+  25 | - **AND** system SHALL add indexes on orgId and type
+     |
+     | #### Scenario: Insert episodic memory
+  26 | - **WHEN** storing episodic memory
+  27 | - **THEN** system SHALL insert into PostgreSQL table
+  28 | - **AND** system SHALL generate ID
+  29 | - **AND** system SHALL set timestamps
+     |
+     | #### Scenario: Query episodic memories
+  30 | - **WHEN** querying episodic memories with filters
+  31 | - **THEN** system SHALL return memories matching filters
+  32 | - **AND** system SHALL support pagination with limit and offset
+  33 | - **AND** system SHALL complete in < 50ms (P95)
+     |
+     | #### Scenario: Semantic similarity search
+  34 | - **WHEN** searching user memories semantically
+  35 | - **THEN** system SHALL delegate to the Qdrant backend using cosine similarity
+  36 | - **AND** system SHALL return top N results by score
+  37 | - **AND** system SHALL complete in < 100ms (P95)
+     |
+     | #### Scenario: Tenant-scoped runtime connection
+  38 | - **WHEN** PostgreSQL queries execute against tenant-scoped tables in runtime hot paths
+  39 | - **THEN** the runtime SHALL activate the database tenant context required by row-level security policies before executing the query
+  40 | - **AND** queries SHALL continue to include explicit tenant filters as an application-layer defense in depth
+     |
+     | ### Requirement: Qdrant Implementation
+  41 | The system SHALL implement a Qdrant backend for vector storage and search.
+     |
+     | #### Scenario: Initialize Qdrant client
+  42 | - **WHEN** system starts
+  43 | - **THEN** backend SHALL initialize Qdrant client
+  44 | - **AND** backend SHALL create collections for semantic and archival layers
+  45 | - **AND** backend SHALL run health check
+     |
+     | #### Scenario: Create semantic memory collection
+  46 | - **WHEN** creating semantic memory collection
+  47 | - **THEN** system SHALL create Qdrant collection with vector dimensions
+  48 | - **AND** system SHALL set distance metric to cosine
+  49 | - **AND** system SHALL configure indexing for performance
+     |
+     | #### Scenario: Upsert vector to Qdrant
+  50 | - **WHEN** storing memory with embedding
+  51 | - **THEN** system SHALL upsert point to Qdrant
+  52 | - **AND** system SHALL include vector, payload, id
+  53 | - **AND** system SHALL complete in < 20ms (P95)
+     |
+     | #### Scenario: Vector similarity search
+  54 | - **WHEN** searching semantic memories
+  55 | - **THEN** system SHALL query Qdrant with search vector
+  56 | - **AND** system SHALL return top N results by score
+  57 | - **AND** system SHALL apply similarity threshold
+  58 | - **AND** system SHALL complete in < 200ms (P95)
+     |
+     | #### Scenario: Metadata filtering
+  59 | - **WHEN** searching with metadata filters
+  60 | - **THEN** system SHALL apply Qdrant filter to query
+  61 | - **AND** system SHALL filter by tags and custom metadata fields
+  62 | - **AND** system SHALL only return matching results
+     |
+     | #### Scenario: Batch operations
+  63 | - **WHEN** storing multiple vectors
+  64 | - **THEN** system SHALL use Qdrant batch upsert
+  65 | - **AND** system SHALL handle > 1000 vectors efficiently
+  66 | - **AND** system SHALL complete in < 500ms (P95)
+     |
+     | ### Requirement: Redis Implementation
+  67 | The system SHALL implement a Redis backend for working and session memory.
+     |
+     | #### Scenario: Initialize Redis connection
+  68 | - **WHEN** system starts
+  69 | - **THEN** backend SHALL initialize Redis client with connection pool
+  70 | - **AND** backend SHALL run health check
+     |
+     | #### Scenario: Store working memory
+  71 | - **WHEN** storing working memory (in-memory, microseconds)
+  72 | - **THEN** system SHALL store value in Redis without TTL
+  73 | - **AND** system SHALL complete in < 5ms (P95)
+     |
+     | #### Scenario: Store session memory with TTL
+  74 | - **WHEN** storing session memory
+  75 | - **THEN** system SHALL store value in Redis with TTL
+  76 | - **AND** system SHALL expire after session timeout
+  77 | - **AND** system SHALL complete in < 20ms (P95)
+     |
+     | #### Scenario: Retrieve working memory
+  78 | - **WHEN** retrieving working memory
+  79 | - **THEN** system SHALL get value from Redis by key
+  80 | - **AND** system SHALL return null if not exists
+  81 | - **AND** system SHALL complete in < 5ms (P95)
+     |
+     | #### Scenario: Cache embeddings in Redis
+  82 | - **WHEN** caching embedding for content
+  83 | - **THEN** system SHALL store content hash -> embedding mapping
+  84 | - **AND** system SHALL set TTL for cache (e.g., 24 hours)
+  85 | - **AND** system SHALL avoid redundant embedding generation
+     |
+     | ### Requirement: Storage Factory
+  86 | The system SHALL provide a factory for creating storage backends from configuration.
+     |
+     | #### Scenario: Create PostgreSQL backend
+  87 | - **WHEN** config specifies PostgreSQL
+  88 | - **THEN** factory SHALL create PostgreSQL backend instance
+  89 | - **AND** factory SHALL pass connection string and config
+     |
+     | #### Scenario: Create Qdrant backend
+  90 | - **WHEN** config specifies Qdrant
+  91 | - **THEN** factory SHALL create Qdrant backend instance
+  92 | - **AND** factory SHALL pass endpoint and collection name
+     |
+     | #### Scenario: Create Redis backend
+  93 | - **WHEN** config specifies Redis
+  94 | - **THEN** factory SHALL create Redis backend instance
+  95 | - **AND** factory SHALL pass connection URL and config
+     |
+     | ### Requirement: Connection Pooling
+  96 | The system SHALL use connection pooling for efficient database connections.
+     |
+     | #### Scenario: Configure PostgreSQL pool
+  97 | - **WHEN** creating PostgreSQL backend
+  98 | - **THEN** system SHALL configure deadpool with appropriate size
+  99 | - **AND** system SHALL set min and max connections
+ 100 | - **AND** system SHALL handle connection timeouts gracefully
+     |
+     | #### Scenario: Configure Redis pool
+ 101 | - **WHEN** creating Redis backend
+ 102 | - **THEN** system SHALL configure connection pool
+ 103 | - **AND** system SHALL set max connections based on expected load
+ 104 | - **AND** system SHALL recycle idle connections
+     |
+     | ### Requirement: Storage Health Checks
+ 105 | The system SHALL provide health check endpoints for all storage backends.
+     |
+     | #### Scenario: PostgreSQL health check
+ 106 | - **WHEN** checking PostgreSQL health
+ 107 | - **THEN** backend SHALL execute simple query (SELECT 1)
+ 108 | - **AND** backend SHALL return healthy if query succeeds
+ 109 | - **AND** backend SHALL return unhealthy with error if query fails
+     |
+     | #### Scenario: Qdrant health check
+ 110 | - **WHEN** checking Qdrant health
+ 111 | - **THEN** backend SHALL call Qdrant collections API
+ 112 | - **AND** backend SHALL return healthy if API responds
+ 113 | - **AND** backend SHALL return unhealthy with error if API fails
+     |
+     | #### Scenario: Redis health check
+ 114 | - **WHEN** checking Redis health
+ 115 | - **THEN** backend SHALL execute PING command
+ 116 | - **AND** backend SHALL return healthy if PONG received
+ 117 | - **AND** backend SHALL return unhealthy with error if timeout
+     |
+     | ### Requirement: Storage Migrations
+ 118 | The system SHALL support schema migrations for PostgreSQL backend.
+     |
+     | #### Scenario: Run initial migration
+ 119 | - **WHEN** system starts with no migrations run
+ 120 | - **THEN** system SHALL create all tables and indexes
+ 121 | - **AND** system SHALL record migration version
+ 122 | - **AND** system SHALL succeed without errors
+     |
+     | #### Scenario: Run incremental migration
+ 123 | - **WHEN** new migration is available
+ 124 | - **THEN** system SHALL apply migration to schema
+ 125 | - **AND** system SHALL verify migration success
+ 126 | - **AND** system SHALL update migration version
+     |
+     | #### Scenario: Migration rollback
+ 127 | - **WHEN** migration fails
+ 128 | - **THEN** system SHALL rollback to previous version
+ 129 | - **AND** system SHALL log rollback reason
+ 130 | - **AND** system SHALL notify admin of failure
+     |
+     | ### Requirement: Storage Metrics and Observability
+ 131 | The system SHALL emit metrics for all storage operations.
+     |
+     | #### Scenario: Emit PostgreSQL metrics
+ 132 | - **WHEN** PostgreSQL operation completes
+ 133 | - **THEN** system SHALL emit counter: storage.postgres.queries.total
+ 134 | - **AND** system SHALL emit histogram: storage.postgres.query.latency
+ 135 | - **AND** system SHALL emit gauge: storage.postgres.connections.active
+     |
+     | #### Scenario: Emit Qdrant metrics
+ 136 | - **WHEN** Qdrant operation completes
+ 137 | - **THEN** system SHALL emit counter: storage.qdrant.operations.total
+ 138 | - **AND** system SHALL emit histogram: storage.qdrant.search.latency
+ 139 | - **AND** system SHALL emit gauge: storage.qdrant.collections.size
+     |
+     | #### Scenario: Emit Redis metrics
+ 140 | - **WHEN** Redis operation completes
+ 141 | - **THEN** system SHALL emit counter: storage.redis.operations.total
+ 142 | - **AND** system SHALL emit histogram: storage.redis.get.latency
+ 143 | - **AND** system SHALL emit gauge: storage.redis.connections.active
+     |
+     | ### Requirement: Storage Error Handling
+ 144 | The system SHALL provide specific error codes for all storage failures.
+     |
+     | #### Scenario: Connection error
+ 145 | - **WHEN** storage backend cannot connect
+ 146 | - **THEN** system SHALL return STORAGE_CONNECTION_ERROR
+ 147 | - **AND** error SHALL include backend name
+ 148 | - **AND** error SHALL be retryable
+     |
+     | #### Scenario: Query error
+ 149 | - **WHEN** storage query fails
+ 150 | - **THEN** system SHALL return STORAGE_QUERY_ERROR
+ 151 | - **AND** error SHALL include query and cause
+ 152 | - **AND** error SHALL be retryable
+     |
+     | #### Scenario: Serialization error
+ 153 | - **WHEN** data cannot be serialized
+ 154 | - **THEN** system SHALL return STORAGE_SERIALIZATION_ERROR
+ 155 | - **AND** error SHALL not be retryable
+     |
+     | ### Requirement: Iceberg Catalog Storage
+ 156 | The system SHALL persist DuckDB Knowledge Graph nodes and edges to an Apache Iceberg table in object storage.
+     |
+     | #### Scenario: Transactional Write
+ 157 | - **WHEN** multiple memory modifications occur within a session
+ 158 | - **THEN** the graph updates must be committed atomically to the Iceberg catalog
+ 159 | - **AND** the snapshot must be recoverable via time-travel queries
+     |
+     | ### Requirement: Cross-Tenant Data Deletion (GDPR)
+ 160 | The system MUST support cascading soft-deletes across vector databases, relational states, and DuckDB Iceberg tables for a specific tenant or user.
+     |
+     | #### Scenario: User Data Wipe
+ 161 | - **WHEN** a tenant initiates a data deletion request for user X
+ 162 | - **THEN** all graph nodes, edges, vectors, and relational states owned by user X are marked as deleted and cascade.
+     |
+     | ### Requirement: SQLite Storage Backend
+ 163 | The storage layer SHALL support SQLite (via `better-sqlite3` in TypeScript, `rusqlite` in Rust) as an embedded storage backend for local-first memory operations.
+     |
+     | #### Scenario: SQLite backend initialization
+ 164 | - **WHEN** a local memory store is initialized
+ 165 | - **THEN** the system SHALL create or open a SQLite database with WAL journal mode
+ 166 | - **AND** the system SHALL create the required tables (`memories`, `sync_queue`, `sync_cursors`) idempotently
+ 167 | - **AND** the database file SHALL be a single `.db` file at the configured path
+     |
+     | #### Scenario: SQLite vector search
+ 168 | - **WHEN** a vector similarity search is requested on the local store
+ 169 | - **AND** stored memories have embeddings (float32 arrays stored as BLOBs)
+ 170 | - **THEN** the system SHALL load embeddings and compute cosine similarity in application code
+ 171 | - **AND** the system SHALL return the top-k results sorted by similarity score
+     |
+     | #### Scenario: SQLite text search fallback
+ 172 | - **WHEN** a search is requested and embeddings are not available
+ 173 | - **THEN** the system SHALL perform text matching using SQL `LIKE` operators
+ 174 | - **AND** results SHALL be sorted by `updated_at` descending
+     |
+     | #### Scenario: SQLite concurrent access
+ 175 | - **WHEN** multiple operations access the SQLite database concurrently (sync engine + tool calls)
+ 176 | - **THEN** the system SHALL use WAL mode to allow concurrent reads with a single writer
+ 177 | - **AND** write contention SHALL be handled via SQLite's built-in busy timeout (default 5000ms)
+     |
+     | ### Requirement: PostgreSQL Tenant Isolation Enforcement
+ 178 | The PostgreSQL storage layer SHALL enforce tenant isolation for all tenant-scoped tables using database-enforced controls.
+     |
+     | #### Scenario: Tenant-scoped governance table protected by RLS
+ 179 | - **WHEN** a tenant-scoped governance, administration, or control-plane table is created or migrated in PostgreSQL
+ 180 | - **THEN** row-level security SHALL be enabled for that table
+ 181 | - **AND** the active tenant session context SHALL be required for queries against that table
+     |
+     | #### Scenario: Malformed query path cannot cross tenants
+ 182 | - **WHEN** an application query path omits an expected tenant filter for a tenant-scoped PostgreSQL table
+ 183 | - **THEN** the database's tenant isolation policy SHALL still prevent cross-tenant reads or writes
+ 184 | - **AND** the operation SHALL fail rather than returning another tenant's rows
+     |
+     | ### Requirement: Qdrant Tenant Isolation Enforcement
+ 185 | The Qdrant storage layer SHALL enforce tenant isolation through explicit tenant-scoped routing.
+     |
+     | #### Scenario: Upsert vector uses tenant-scoped routing
+ 186 | - **WHEN** the system stores a tenant-scoped vector in Qdrant
+ 187 | - **THEN** it SHALL place the vector into the tenant's scoped collection, apply the tenant payload metadata, or both according to the configured isolation strategy
+ 188 | - **AND** later queries for other tenants SHALL NOT see that vector
+     |
+     | #### Scenario: Search query without tenant scoping is rejected
+ 189 | - **WHEN** a Qdrant search path is invoked without the tenant-scoping information required by the configured isolation strategy
+ 190 | - **THEN** the storage layer SHALL reject the request
+ 191 | - **AND** it SHALL NOT issue a cross-tenant search against the shared backend
+     |
+     | ### Requirement: Redis Tenant Isolation Enforcement
+ 192 | The Redis storage layer SHALL isolate tenant-scoped data through namespaced keys and controlled access wrappers.
+     |
+     | #### Scenario: Tenant-scoped key namespace
+ 193 | - **WHEN** the system stores tenant-scoped Redis data such as working memory, session state, checkpoints, streams, or caches
+ 194 | - **THEN** the key names SHALL include the tenant namespace defined by the storage layer
+ 195 | - **AND** the storage API SHALL construct those keys centrally rather than requiring callers to concatenate tenant prefixes manually
+     |
+     | #### Scenario: Cross-tenant key access attempt
+ 196 | - **WHEN** a caller attempts to read or mutate Redis data for a different tenant without an explicit authorized tenant context
+ 197 | - **THEN** the storage layer SHALL reject the request or resolve only the caller's authorized tenant namespace
+ 198 | - **AND** the operation SHALL NOT return another tenant's data

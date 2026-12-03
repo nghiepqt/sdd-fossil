@@ -1,0 +1,214 @@
+item W007
+
+     | # reports-table Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: Reports Table Display
+   1 | The reports table SHALL support sorting by the following columns:
+   2 | - **SBOM Name**: Sortable (maps to product name)
+   3 | - **CVE ID**: Sortable (maps to product CVE ID)
+   4 | - **Date Requested**: Sortable (maps to submittedAt timestamp)
+   5 | - **Date Completed**: Sortable (maps to completedAt timestamp)
+     |
+   6 | **Note**: Report ID column is NOT sortable - it is displayed as a clickable link for navigation purposes only.
+     |  When every component is excluded (`submissionFailures.length` equals `submittedCount`), `completedAt` SHALL be set when the last submission failure is recorded so Date Completed is not empty.
+     |
+     | #### Scenario: Default sorting by submittedAt
+   7 | - **WHEN** a user first views the reports table
+   8 | - **THEN** the table is sorted by submittedAt in descending order (newest products first, oldest products last) using server-side sorting
+   9 | - **AND** the sorting is performed by the `/api/v1/reports/product` API endpoint with `sortField=submittedAt` and `sortDirection=DESC`
+  10 | - **AND** the SBOM Name, CVE ID, Date Requested, and Date Completed columns are sortable by the user (ascending/descending)
+  11 | - **AND** the Report ID column is NOT sortable (it is a clickable link for navigation only)
+     |
+     | ### Requirement: Reports Table Filtering
+     |
+  12 | The reports table SHALL support filtering by SBOM Name and CVE ID. All filtering SHALL be performed server-side via the `/api/v1/reports/product` API endpoint. Filter state SHALL be persisted in the browser URL as query parameters to enable shareable links. The active filter attribute (which search/filter input is displayed) SHALL remain unchanged until the user manually changes it.
+     |
+     | #### Scenario: SBOM Name text search filter
+  13 | - **WHEN** a user enters text in the SBOM Name search field
+  14 | - **THEN** the filter value is sent to `/api/v1/reports/product` as `name` query parameter
+  15 | - **AND** the API performs case-insensitive partial text matching on product name field
+  16 | - **AND** products matching the search text are displayed in the table
+  17 | - **AND** partial matches are supported (e.g., searching "test" matches "test-product" and "my-test-product")
+     |
+     | #### Scenario: CVE ID text search filter
+  18 | - **WHEN** a user enters text in the CVE ID search field
+  19 | - **THEN** the filter value is sent to `/api/v1/reports/product` as `cveId` query parameter
+  20 | - **AND** the API performs exact matching on CVE ID field
+  21 | - **AND** products with matching CVE IDs are displayed in the table
+     |
+     | #### Scenario: Filter combination
+  22 | - **WHEN** a user applies multiple filters simultaneously
+  23 | - **THEN** all active filters are combined with AND logic
+  24 | - **AND** products matching all filter criteria are displayed
+  25 | - **AND** filter parameters are sent together in a single API request
+     |
+     | #### Scenario: Clear filters
+  26 | - **WHEN** a user clicks "Clear all filters"
+  27 | - **THEN** all filter values are reset to empty/default
+  28 | - **AND** the URL query parameters are removed
+  29 | - **AND** the table displays all products (unfiltered)
+     |
+     | #### Scenario: Filter state in URL
+  30 | - **WHEN** a user applies filters to the reports table
+  31 | - **THEN** the filter values are stored as query parameters in the browser URL (e.g., `/reports?name=test&cveId=CVE-2024`)
+  32 | - **AND** the URL can be shared with others to view the same filtered results
+  33 | - **AND** when navigating back to the reports page, the filter state is restored from URL parameters
+  34 | - **AND** filter parameters are combined with sort parameters in the URL
+     |
+     | #### Scenario: Filter persistence across navigation
+  35 | - **WHEN** a user applies filters and then navigates away from the reports page
+  36 | - **AND** the user navigates back to the reports page
+  37 | - **THEN** the filter state is restored from URL query parameters
+  38 | - **AND** the table displays the filtered results matching the restored filter state
+     |
+     | #### Scenario: Pagination reset on filter change
+  39 | - **WHEN** a user changes any filter value
+  40 | - **THEN** the pagination is reset to page 1
+  41 | - **AND** the filtered results are displayed starting from the first page
+     |
+     | #### Scenario: Active filter attribute persistence
+  42 | - **WHEN** a user selects a filter attribute (e.g., "SBOM Name" or "CVE ID") from the attribute selector
+  43 | - **AND** the user applies a filter value
+  44 | - **THEN** the active filter attribute remains set to the selected attribute (e.g., "SBOM Name")
+  45 | - **AND** the same filter input remains displayed even after the filter is applied
+  46 | - **AND** the active attribute only changes when the user manually selects a different attribute from the attribute selector
+     |
+     | #### Scenario: Live refresh behavior
+  47 | - **WHEN** a user views the reports table
+  48 | - **THEN** the table refreshes when the server pushes SSE catalog events (see `report-events-stream` and `api-hooks` specifications)
+  49 | - **AND** the refresh preserves current pagination, sorting, and filter settings
+  50 | - **AND** live-update invalidation uses `LiveUpdatesProvider` and `liveUpdatesRefresh` (see `api-hooks` and `report-events-stream`)
+     |
+     | ### Requirement: Optimized Single Report Navigation
+  51 | When a product has exactly one submitted report (`submittedCount === 1`), clicking on the Report ID in the reports table SHALL query the reports API for that product and navigate directly to the single report page at `/reports/component/:reportId/:cveId`, bypassing the product summary page. If the product has more than one submitted report, the system SHALL navigate to the product summary page at `/reports/product/:productId/:cveId` (current behavior).
+     |
+     | #### Scenario: Direct navigation for single report product
+  52 | - **WHEN** a user clicks on a Report ID in the reports table
+  53 | - **AND** the product has `submittedCount === 1`
+  54 | - **THEN** the system queries the `/api/v1/reports` API endpoint with `productId` filter parameter
+  55 | - **AND** a loading state indicator is displayed while the query is in progress
+  56 | - **AND** upon successful response, the system takes the first report from the results
+  57 | - **AND** the system navigates directly to `/reports/component/:reportId/:cveId` where `reportId` is the ID of the first report and `cveId` is the CVE ID from the product row
+  58 | - **AND** the user sees the repository report page without an intermediate product summary page
+     |
+     | #### Scenario: Standard navigation for multiple report product
+  59 | - **WHEN** a user clicks on a Report ID in the reports table
+  60 | - **AND** the product has `submittedCount > 1` or `submittedCount` is undefined/null
+  61 | - **THEN** the system navigates to the product summary page at `/reports/product/:productId/:cveId` (current behavior)
+  62 | - **AND** no reports API query is performed
+     |
+     | #### Scenario: Error handling for single report navigation
+  63 | - **WHEN** a user clicks on a Report ID in the reports table
+  64 | - **AND** the product has `submittedCount === 1`
+  65 | - **AND** the reports API query fails (network error, 500 error, etc.)
+  66 | - **THEN** the system falls back to the standard navigation behavior
+  67 | - **AND** the system navigates to the product summary page at `/reports/product/:productId/:cveId`
+  68 | - **AND** the error is handled gracefully without displaying an error message to the user (silent fallback)
+     |
+     | #### Scenario: Edge case handling for empty results
+  69 | - **WHEN** a user clicks on a Report ID in the reports table
+  70 | - **AND** the product has `submittedCount === 1`
+  71 | - **AND** the reports API query succeeds but returns zero reports
+  72 | - **THEN** the system falls back to the standard navigation behavior
+  73 | - **AND** the system navigates to the product summary page at `/reports/product/:productId/:cveId`
+     |
+     | #### Scenario: Loading state during single report query
+  74 | - **WHEN** a user clicks on a Report ID in the reports table
+  75 | - **AND** the product has `submittedCount === 1`
+  76 | - **AND** the reports API query is in progress
+  77 | - **THEN** a PatternFly `Spinner` component with `size="sm"` is displayed inline within the Report ID Link component
+  78 | - **AND** the Spinner replaces the Report ID text in the same table cell (first column, same row)
+  79 | - **AND** the Link component remains in the same position and maintains its clickable area styling
+  80 | - **AND** the loading indicator is visible until the query completes or fails
+  81 | - **AND** the loading indicator is removed once navigation occurs or the fallback behavior is triggered
+  82 | - **AND** only the clicked row shows the loading indicator (other rows remain unchanged)
+     |
+     | ### Requirement: Reports Table Finding Column
+  83 | The reports table SHALL display a "Finding" column with one finding per product. If any component report is still in pending, queued, or sent state, the Finding SHALL be "In progress" until every component has a terminal outcome (completed, failed, expired, or excluded). After that, six outcomes apply in priority order: Vulnerable > Uncertain > Failed > Excluded > Not vulnerable. Only the single applicable finding is shown per row. Counts for Vulnerable, Uncertain, and Excluded only; no count for In progress, Not vulnerable, or Failed.
+     |
+     | #### Scenario: Finding column header
+  84 | - **WHEN** a user views the reports table
+  85 | - **THEN** the column header is "Finding" with a help icon and popover explaining priority and states
+     |
+     | #### Scenario: Finding by priority
+  86 | - **WHEN** a product has any report in pending, queued, or sent state → display "In progress", no count, outlined grey label and InProgressIcon (even if some other repositories already have a vulnerable or uncertain result)
+  87 | - **WHEN** no reports are pending, queued, or sent, and the product has one or more vulnerable repositories → display "Vulnerable" + count, red (danger) label
+  88 | - **WHEN** no reports are pending, queued, or sent, zero vulnerable, and one or more uncertain → display "Uncertain" + count, orange (warning) label
+  89 | - **WHEN** no reports are pending, queued, or sent, zero vulnerable, zero uncertain, no failed/expired reports, and one or more excluded components (`statusCounts["excluded"]` > 0) → display "Excluded" + count, with label styling as defined (e.g. grey or info)
+  90 | - **WHEN** no reports are pending, queued, or sent, 100% of reports are completed and 100% are not vulnerable and no excluded components → display "Not vulnerable", no count, green (success) label
+     |
+     | #### Scenario: Excluded state uses submission failure count
+  91 | - **WHEN** a product has excluded components (submissionFailures length > 0) and no higher-priority finding
+  92 | - **THEN** the Finding column displays "Excluded" with the count equal to `statusCounts["excluded"]` (length of product submissionFailures)
+  93 | - **AND** the count is shown in the same format as Vulnerable and Uncertain (e.g. "3 Excluded")
+     |
+     | ### Requirement: Reports Page Tabs and Single Repositories
+     |
+  94 | The Reports page SHALL display three tabs in order: **SBOMs** (default), **Single Repositories**, **RPM**. Selecting a tab SHALL switch content and update the URL: **`/reports`** (**SBOMs**), **`/reports/single-repositories`** (**Single Repositories**), **`/reports/rpm`** (**RPM**). Direct navigation to any of those URLs SHALL show the matching tab selected. Spacing between tab bar and content SHALL use PatternFly Stack/StackItem with the standard spacer.
+     |
+     | #### Scenario: Tabs and URL
+     |
+  95 | - **WHEN** a user is on the Reports page
+  96 | - **THEN** three tabs are shown; SBOMs tab shows the product-level reports table (filtering, sorting, pagination as in Reports Table Display/Filtering) using **`GET /api/v1/reports/product`** **without** new query parameters from **reports-input-type**; Single Repositories tab shows standalone repository workflow reports; RPM tab shows standalone RPM checker reports per RPM routing below
+  97 | - **AND** clicking a tab navigates to its URL; browser Back/Forward SHALL switch tabs correctly
+     |
+     | #### Scenario: Single Repositories table
+     |
+  98 | - **WHEN** the Single Repositories tab is active
+  99 | - **THEN** a table is shown that conforms to **repository-reports-table** (**Single Repositories variant**: Repository and Commit ID columns, Finding column logic, toolbar, pagination, loading and empty/error rules)
+ 100 | - **AND** data is from **`GET /api/v1/reports`** with **`inputType=repository`** (standalone only: **no** **`metadata.product_id`**); pagination, sorting, and filtering remain server-side unless delegated to **repository-reports-table**
+ 101 | - **AND** View navigates to **`/reports/component/:cveId/:reportId`**; empty and error states are displayed when applicable
+     |
+     | #### Scenario: RPM reports tab table
+     |
+ 102 | - **WHEN** the **RPM** tab is active
+ 103 | - **THEN** a table is shown that conforms to **repository-reports-table** **RPM Reports tab variant** (**Package** and **Architecture** columns in place of Repository and Commit ID); Finding column, timestamps, CVE filter visibility, pagination, skeleton and empty/error rules SHALL match Single Repositories except where **RPM Reports tab table variant** specifies otherwise
+ 104 | - **AND** listing SHALL use **`GET /api/v1/reports`** with **`inputType=rpm`** (**RPM checker**, standalone only: **no** **`metadata.product_id`** per **reports-input-type**); paging, sorting, and filtering remain server-side
+ 105 | - **AND** View navigation SHALL use **`/reports/component/:cveId/:reportId`**
+     |
+     | #### Scenario: Implementation notes
+     |
+ 106 | - **WHEN** implementing this surface
+ 107 | - **THEN** RPM tab content MAY live alongside existing tab shells (for example **`RpmReportsTable.tsx`** or parameterized reuse of **`RepositoryReportsTable`** patterns)
+ 108 | - **AND** devservices fixture data SHALL cover at least one standalone RPM checker report (**`pipeline_mode`** **`rpm_package_checker`**, **`metadata.product_id`** absent)
+     |
+     | ### Requirement: Repos Analyzed column format
+ 109 | The reports table SHALL display the "Repos Analyzed" column using the same calculation as the report page Details card: num completed from `statusCounts["completed"]` and num submitted from `product.data.submittedCount`. The display SHALL use the same shared formatter as the report details card, with the optional suffix "analyzed" (e.g. "5/10 analyzed").
+     |
+     | #### Scenario: Repos Analyzed uses completed and submittedCount
+ 110 | - **WHEN** a user views the reports table
+ 111 | - **THEN** the Repos Analyzed column shows values in the form {completed}/{submitted} with the suffix "analyzed" (e.g. "5/10 analyzed")
+ 112 | - **AND** completed is the value of `statusCounts["completed"]` (or 0 if absent)
+ 113 | - **AND** submitted is the value of `product.data.submittedCount`
+ 114 | - **AND** the same shared formatting logic is used as for the report page Details card (with suffix enabled for the table)
+     |
+     | ### Requirement: Reports Toolbar Per-Page Selection
+ 115 | When the reports table toolbar is used with pagination, the toolbar SHALL accept optional `perPageOptions` and `onPerPageSelect` and SHALL pass them to the PatternFly Pagination component. When provided, the user SHALL be able to select a different page size from the options; selecting a new per-page value SHALL invoke the caller's handler so pagination state (e.g. page and perPage) can be updated (typically resetting to page 1).
+     |
+     | #### Scenario: Per-page options displayed and selectable
+ 116 | - **WHEN** the reports toolbar is rendered with pagination and `perPageOptions` (e.g. 10, 20, 50, 100) and `onPerPageSelect` are provided
+ 117 | - **THEN** the Pagination component displays a per-page dropdown with the given options
+ 118 | - **AND** when the user selects a new per-page value, `onPerPageSelect` is called with the new value so the caller can update state and refetch
+     |
+     | #### Scenario: Backward compatibility when options not provided
+ 119 | - **WHEN** the reports toolbar is rendered with pagination but `perPageOptions` or `onPerPageSelect` are omitted
+ 120 | - **THEN** the Pagination component still renders with page navigation (onSetPage)
+ 121 | - **AND** the per-page control may show no options or a default so existing callers do not break
+     |
+     | ### Requirement: SBOMs table rows match analysis lifecycle
+     |
+ 122 | The SBOMs tab product-level reports table SHALL list only products that correspond to vulnerability analysis work the user can reason about: either at least one report exists for the product batch **or** the product summary supports the Finding column rules without an undefined outcome. Rows SHALL NOT represent submissions that failed with an HTTP error **before** a report was persisted and queued for that attempt (for example a CycloneDX upload that returns HTTP 400 after parse for SBOM validation). The Finding column SHALL NOT remain permanently empty for any row returned by the listing API after a refresh.
+     |
+     | #### Scenario: Failed CycloneDX upload does not add an SBOMs row
+     |
+ 123 | - **WHEN** a user submits CycloneDX from the request analysis flow and the server responds with HTTP 400 (or another error) for that submission without creating a queued or completed report for that product
+ 124 | - **THEN** after the reports list refreshes (including SSE-driven refresh), the SBOMs table SHALL NOT show a new product row that exists only because of that failed submission
+ 125 | - **AND** the user does not see a row with an empty Finding and no navigable report for that attempt
+     |
+     | #### Scenario: Legitimate processing shows In progress, not blank
+     |
+ 126 | - **WHEN** a product row is returned for an accepted analysis batch where reports exist and the Finding rules classify the batch as still in progress (including edge cases where summary state is processing but individual status keys are not yet populated)
+ 127 | - **THEN** the Finding column SHALL show **In progress** (or another defined label from the Finding rules), not a permanently blank cell

@@ -1,0 +1,47 @@
+item W013
+
+     | # invitation-identity-binding Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: Invitation acceptance is bound to the invitee's authenticated identity
+     |
+   1 | The `POST /v1/invitations/accept` endpoint SHALL compare the
+     | invitation JWT's `sub` claim (the invitee email at issue time) against
+     | the authenticated user's email, case-insensitively, BEFORE writing any
+     | membership row or consuming the token's jti. On mismatch, the endpoint
+     | SHALL reject the request with `403 Forbidden` and code
+     | `invitation.identity_mismatch`. The detail field SHALL NOT echo the
+     | JWT sub back to the requester.
+     |
+     | #### Scenario: A logged-in user rejects an invitation issued to someone else
+     |
+   2 | - **GIVEN** an invitation JWT issued for `accountant@audit.test` to
+     |   tenant T1 with role `accountant`
+   3 | - **AND** an authenticated session for `owner2@audit.test`
+   4 | - **WHEN** `POST /v1/invitations/accept` is called with the token and
+     |   `Authorization: Bearer <owner2's access token>`
+   5 | - **THEN** the API SHALL respond `403 invitation.identity_mismatch`
+   6 | - **AND** `owner2@audit.test`'s membership list SHALL NOT include T1
+   7 | - **AND** the invitation's status SHALL remain `pending` (the jti
+     |   SHALL NOT be marked accepted)
+     |
+     | #### Scenario: The intended invitee accepts and joins
+     |
+   8 | - **GIVEN** the same invitation JWT for `accountant@audit.test`
+   9 | - **AND** the user `accountant@audit.test` has signed up and is
+     |   authenticated
+  10 | - **WHEN** `POST /v1/invitations/accept` is called with the token and
+     |   the accountant's access token
+  11 | - **THEN** the API SHALL respond `200 OK`
+  12 | - **AND** `/v1/tenants/me` for `accountant@audit.test` SHALL include
+     |   T1 with role `accountant`
+     |
+     | #### Scenario: Case-insensitivity in the identity check
+     |
+  13 | - **GIVEN** an invitation JWT with `sub:"Invitee@AUDIT.test"`
+  14 | - **AND** an authenticated session for `invitee@audit.test`
+  15 | - **WHEN** `POST /v1/invitations/accept` is called
+  16 | - **THEN** the API SHALL respond `200 OK` (the comparison is
+     |   case-insensitive)

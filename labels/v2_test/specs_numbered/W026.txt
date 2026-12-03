@@ -1,0 +1,50 @@
+item W026
+
+     | # batch-retry-envelope Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: Per-query batch error envelope
+   1 | Batch search operations SHALL return a per-query envelope with explicit success/error state.
+     |
+     | #### Scenario: Successful item envelope
+   2 | - **WHEN** a batch query completes successfully
+   3 | - **THEN** the item SHALL include `status="ok"`
+   4 | - **AND** the item SHALL include `attempts` and `retried` metadata
+     |
+     | #### Scenario: Failed item envelope
+   5 | - **WHEN** a batch query fails after all attempts
+   6 | - **THEN** the item SHALL include `status="error"`
+   7 | - **AND** the item SHALL include `error_code` and `error_message`
+   8 | - **AND** the item SHALL include `final_failure=true`
+     |
+     | ### Requirement: Shared retry controls
+   9 | Batch search operations SHALL expose shared retry controls across providers.
+     |
+     | #### Scenario: Retry controls accepted
+  10 | - **WHEN** a caller provides `retries` and `retry_delay_ms`
+  11 | - **THEN** each provider batch tool SHALL apply those controls to transient failures
+     |
+     | #### Scenario: Retries disabled by default
+  12 | - **WHEN** no retry controls are provided
+  13 | - **THEN** the batch operation SHALL run with default retry settings documented by the pack
+     |
+     | ### Requirement: Transient failure classification
+  14 | Batch retry logic SHALL classify transient failures consistently across providers.
+     |
+     | #### Scenario: Transient HTTP/server failure retried
+  15 | - **WHEN** a query returns timeout, connection error, HTTP 429, or HTTP 5xx
+  16 | - **THEN** the batch operation SHALL retry up to the configured retry count
+     |
+     | #### Scenario: Non-transient error not retried
+  17 | - **WHEN** a query fails with a non-transient class
+  18 | - **THEN** the batch operation SHALL return an error envelope without retrying
+     |
+     | ### Requirement: Partial success handling
+  19 | Batch search operations SHALL return successful items even when other items fail.
+     |
+     | #### Scenario: Mixed batch outcomes
+  20 | - **WHEN** some queries succeed and some fail
+  21 | - **THEN** successful items SHALL remain present in results
+  22 | - **AND** failed items SHALL include their error envelopes

@@ -1,0 +1,461 @@
+item W067
+
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     |
+     | ### Requirement: dx menu Command Contract
+   1 | The system SHALL provide a `dx menu` subcommand for interactive, context-aware selection. The command SHALL accept shell buffer context inputs and emit a structured JSON action describing how the shell should update its command line.
+     |
+   2 | `dx menu` SHALL support:
+   3 | - `--buffer <text>`: full current command line buffer
+   4 | - `--cursor <index>`: zero-based cursor position in the buffer
+   5 | - `--cwd <path>`: current working directory used for candidate context
+   6 | - `--session <id>`: session identity for recents/stack contexts
+     |
+   7 | The command SHALL output JSON to stdout with one of:
+   8 | - `{ "action": "replace", "replaceStart": <int>, "replaceEnd": <int>, "value": <string>, "terminal": "clean" | "dirty" }`
+   9 | - `{ "action": "cancel" }`
+  10 | - `{ "action": "noop" }`
+     |
+  11 | For `replace` actions, `terminal` SHALL describe whether terminal presentation is clean or dirty after `dx menu` returns. `terminal=clean` SHALL mean shell hooks can apply the replacement without redrawing the prompt. `terminal=dirty` SHALL mean shell hooks need to redraw or repaint the prompt after applying the replacement.
+     |
+  12 | If `--cursor` exceeds the buffer length, the command SHALL clamp it to the end of the provided buffer before parsing command context.
+     |
+     | #### Scenario: Replace action returned after selection
+  13 | - **WHEN** `dx menu` is invoked with valid `--buffer`, `--cursor`, `--cwd`, and `--session`, and the user selects a candidate
+  14 | - **THEN** stdout SHALL contain a JSON object with `action=replace`, replacement bounds, replacement value, and `terminal` set to either `clean` or `dirty`, and exit code SHALL be 0
+     |
+     | #### Scenario: Cancel action returned on explicit cancellation
+  15 | - **WHEN** `dx menu` is invoked with valid inputs and the user explicitly cancels the interactive menu
+  16 | - **THEN** stdout SHALL contain `{ "action": "cancel" }` and exit code SHALL be 0
+     |
+     | #### Scenario: Out-of-range cursor is clamped
+  17 | - **WHEN** `dx menu --buffer "cd proj" --cursor 999` is invoked
+  18 | - **THEN** the command SHALL treat the cursor as if it were positioned at the end of `cd proj`
+     |
+     | ### Requirement: Context-to-Mode Mapping
+  19 | `dx menu` SHALL infer the candidate source mode from command-buffer context and map to existing completion capabilities:
+     |
+  20 | - `cd <query>` -> `paths`
+  21 | - `up <query>` -> `ancestors`
+  22 | - `cdf|z <query>` -> `frecents`
+  23 | - `cdr <query>` -> `recents`
+  24 | - `back|cd- <query>` -> `stack` with `direction=back`
+  25 | - `forward|cd+ <query>` -> `stack` with `direction=forward`
+     |
+  26 | If buffer context does not match a supported dx navigation command, `dx menu` SHALL return `noop`.
+     |
+     | #### Scenario: cd buffer maps to paths mode
+  27 | - **WHEN** `dx menu` receives buffer `cd pr` with cursor at end of `pr`
+  28 | - **THEN** it SHALL build candidates using `paths` mode semantics
+     |
+     | #### Scenario: back buffer maps to stack back mode
+  29 | - **WHEN** `dx menu` receives buffer `back 2` with cursor in selector token
+  30 | - **THEN** it SHALL build candidates using `stack` mode with `direction=back`
+     |
+     | #### Scenario: Unsupported buffer returns noop
+  31 | - **WHEN** `dx menu` receives buffer `git status`
+  32 | - **THEN** it SHALL return `{ "action": "noop" }`
+     |
+     | ### Requirement: Explicit Mode Invocation for Mapped Commands
+  33 | When menu mode is active, `dx menu` SHALL support explicit mapped-command invocation via `--mode <mode>` in addition to built-in dx navigation command mappings.
+     |
+  34 | For mapped external commands, `dx menu` SHALL use the explicit mode argument instead of consulting runtime mapping configuration.
+     |
+  35 | If no explicit mode is provided and the command at the cursor is not a built-in supported context, `dx menu` SHALL return `noop`.
+     |
+     | #### Scenario: Explicit path mode invokes mapped command handling
+  36 | - **WHEN** menu mode is active, `dx menu --mode path` is invoked for buffer command `ls`
+  37 | - **THEN** `dx menu` SHALL build candidates using mapped mode `path`
+     |
+     | #### Scenario: Unmapped non-dx command remains noop
+  38 | - **WHEN** menu mode is active, no explicit mode is provided, and buffer command is `git`
+  39 | - **THEN** `dx menu` SHALL return `{ "action": "noop" }`
+     |
+     | ### Requirement: Mapped Command Candidate Dispatch by Mode
+  40 | For explicit mapped-command invocations, `dx menu` SHALL dispatch candidate sourcing according to the requested mode (`path`, `directory`, `file`) using `dx-smart` candidate behavior.
+     |
+  41 | If no candidate can produce a replace action, `dx menu` SHALL return `noop` so shell hooks can apply native fallback.
+     |
+     | #### Scenario: File mode mapped command offers file candidates
+  42 | - **WHEN** `dx menu --mode file` is invoked and menu context is `cat re`
+  43 | - **THEN** `dx menu` SHALL produce candidates filtered to files for the active token
+     |
+     | #### Scenario: No candidate for mapped command returns noop
+  44 | - **WHEN** mapped command context produces no valid candidates for the active token
+  45 | - **THEN** `dx menu` SHALL return `{ "action": "noop" }`
+     |
+     | ### Requirement: Candidate Source Reuse
+  46 | `dx menu` SHALL reuse the same candidate-generation pipelines as `dx complete` for each mapped mode.
+     |
+  47 | For `paths` mode, menu candidate ordering SHALL match the corresponding `dx complete` output for equivalent query and cwd.
+     |
+  48 | For non-`paths` modes, menu candidate ordering SHALL preserve the underlying provider order after de-duplication and removal of any candidate that resolves to the current working directory.
+     |
+  49 | For mapped modes requiring session context (`recents`, `stack`), `dx menu` SHALL use the provided `--session` value.
+     |
+     | #### Scenario: Ancestors ordering parity
+  50 | - **WHEN** `dx menu` maps to `ancestors` from `/home/user/code/projects/dx`
+  51 | - **THEN** candidate ordering SHALL preserve the same provider-relative ordering as `dx complete ancestors` after any exact current-directory entry is removed
+     |
+     | #### Scenario: Frecents parity with provider output
+  52 | - **WHEN** `dx menu` maps to `frecents` with query `proj`
+  53 | - **THEN** candidates SHALL preserve the same provider-relative ordering used by `dx complete frecents proj`, except that duplicates and any exact current-directory entry MAY be removed
+     |
+     | #### Scenario: Stack mode uses provided session
+  54 | - **WHEN** `dx menu` maps to stack mode with `--session 12345`
+  55 | - **THEN** candidates SHALL be sourced from session `12345` stack history
+     |
+     | ### Requirement: Single-Candidate Fast Path
+  56 | When initial candidate sourcing yields exactly one candidate and there are no additional hidden candidates, `dx menu` SHALL be allowed to return a final `replace` action immediately without starting the interactive TUI.
+     |
+  57 | Single-candidate fast-path replacements SHALL set `terminal` to `clean` because no interactive TUI rendering or terminal cleanup has occurred.
+     |
+     | #### Scenario: Non-interactive single candidate returns clean replace
+  58 | - **WHEN** `dx menu` is invoked without interactive stdin and initial candidate sourcing yields exactly one candidate with no overflow
+  59 | - **THEN** the command SHALL return a `replace` action for that candidate with `terminal=clean` instead of `noop`
+     |
+     | ### Requirement: Non-Interactive Fallback Behavior
+  60 | If interactive menu rendering is unavailable and the command does not take the single-candidate fast path, `dx menu` SHALL degrade gracefully by returning `noop` with exit code 0 and no stderr diagnostics unless opt-in debug logging is enabled.
+     |
+  61 | If interactive initialization, rendering, or event handling becomes unavailable during startup or runtime, `dx menu` SHALL return `noop` and restore terminal state before exit when terminal setup had already begun.
+     |
+     | #### Scenario: No interactive stdin returns noop
+  62 | - **WHEN** `dx menu` is invoked without interactive stdin and initial candidate sourcing does not produce exactly one final candidate
+  63 | - **THEN** it SHALL output `{ "action": "noop" }` and exit 0
+     |
+     | #### Scenario: Interactive runtime failure returns noop safely
+  64 | - **WHEN** `dx menu` begins interactive initialization or rendering and encounters a terminal runtime error
+  65 | - **THEN** it SHALL return `{ "action": "noop" }` and leave terminal state restored
+     |
+     | ### Requirement: Completion-Context Interactivity Contract
+  66 | `dx menu` SHALL remain interactive when invoked from shell completion contexts where stdout is captured, provided input is attached to an interactive TTY.
+     |
+  67 | The command SHALL preserve stdout for JSON action output and SHALL use TTY input/output channels for interactive key handling and rendering.
+     |
+  68 | Interactive replacement actions that occur after TUI rendering SHALL set `terminal` to `dirty` so shell hooks can refresh prompt display after applying the replacement.
+     |
+     | #### Scenario: Captured stdout with TTY stdin remains interactive
+  69 | - **WHEN** `dx menu` is invoked via command substitution with stdout captured and stdin redirected from `/dev/tty`
+  70 | - **THEN** the menu SHALL remain open for user selection and SHALL NOT immediately return `noop`
+     |
+     | #### Scenario: Completion context returns replace after selection
+  71 | - **WHEN** `dx menu` is invoked from completion context with candidates and the user selects one
+  72 | - **THEN** stdout SHALL contain a `replace` action JSON payload with `terminal=dirty`
+     |
+     | ### Requirement: Terminal Lifecycle Safety
+  73 | Interactive menu execution SHALL restore terminal state on all exit paths, including selection, Esc cancel, Ctrl+C cancel, read errors, and draw/render errors.
+     |
+  74 | Terminal restoration SHALL include raw mode disablement and alternate-screen/mouse-capture teardown when previously enabled.
+     |
+     | #### Scenario: Ctrl+C cancel restores terminal state
+  75 | - **WHEN** the user presses Ctrl+C while the menu is open
+  76 | - **THEN** `dx menu` SHALL restore terminal state before returning its final action to the shell
+     |
+     | #### Scenario: Render error restores terminal state
+  77 | - **WHEN** a draw/read error occurs during interactive menu execution
+  78 | - **THEN** `dx menu` SHALL return `{ "action": "noop" }` and restore terminal state
+     |
+     | ### Requirement: Stable Interactive Session
+  79 | When interactive mode starts with available candidates, `dx menu` SHALL keep the menu visible until explicit user selection, explicit user cancellation, or unrecoverable runtime failure.
+     |
+  80 | During interactive filtering, typed character input SHALL be treated as refinement of the initial query parsed from the shell buffer, not as arbitrary rewriting that can broaden the query beyond its starting value.
+     |
+  81 | During interactive filtering, `dx menu` SHALL dynamically reduce the rendered menu height as the number of visible candidates decreases, while preserving an interactive status area.
+     |
+  82 | Dynamic height updates SHALL NOT overlap prompt content, SHALL NOT leave stale rendered rows, and SHALL remain usable in both bordered and borderless modes.
+     |
+     | #### Scenario: Menu does not auto-dismiss on open
+  83 | - **WHEN** `dx menu` enters interactive mode with at least one candidate
+  84 | - **THEN** it SHALL remain visible and await user input instead of immediately returning `noop`
+     |
+     | #### Scenario: Interactive filtering remains clamped to initial query
+  85 | - **WHEN** `dx menu` enters interactive mode with initial query `Do`
+  86 | - **AND** the user presses Backspace without adding new refinement characters
+  87 | - **THEN** the active query SHALL remain `Do` rather than broadening to `D` or the empty string
+     |
+     | #### Scenario: Shrink menu height as filtered candidates narrow
+  88 | - **WHEN** `dx menu` opens with many visible candidates and a taller menu body
+  89 | - **AND** typed filtering reduces visible candidates to a smaller set
+  90 | - **THEN** the rendered menu height SHALL reduce to fit the smaller set up to configured row limits
+     |
+     | #### Scenario: No stale rows after shrink transition
+  91 | - **WHEN** the menu height shrinks after filtering from many matches to few matches
+  92 | - **THEN** lines that are no longer part of the menu SHALL be cleared so no stale borders, separators, or item rows remain visible
+     |
+     | ### Requirement: Page Key Navigation
+  93 | The interactive `dx menu` renderer SHALL support PageDown and PageUp keyboard navigation when candidate items are visible.
+     |
+  94 | PageDown SHALL move the selected candidate forward by one visible page. PageUp SHALL move the selected candidate backward by one visible page.
+     |
+  95 | In single-column layout, one visible page SHALL be the current visible candidate row count.
+     |
+  96 | Page key navigation SHALL clamp at the first and last candidate and SHALL NOT wrap around the candidate list.
+     |
+  97 | Page key navigation SHALL NOT change candidate sourcing, filtering, selected candidate identity semantics, status-row rendering rules, JSON action output, or shell replacement text.
+     |
+     | #### Scenario: PageDown advances by visible rows
+  98 | - **WHEN** `dx menu` is rendered in single-column layout with 10 visible candidate rows
+  99 | - **AND** the selected candidate index is 0
+ 100 | - **AND** the user presses PageDown
+ 101 | - **THEN** the selected candidate index SHALL become 10
+     |
+     | #### Scenario: PageUp moves backward by visible rows
+ 102 | - **WHEN** `dx menu` is rendered in single-column layout with 10 visible candidate rows
+ 103 | - **AND** the selected candidate index is 15
+ 104 | - **AND** the user presses PageUp
+ 105 | - **THEN** the selected candidate index SHALL become 5
+     |
+     | #### Scenario: Page navigation clamps at boundaries
+ 106 | - **WHEN** the selected candidate is within one page of the end of the candidate list
+ 107 | - **AND** the user presses PageDown
+ 108 | - **THEN** the selected candidate SHALL become the last candidate and SHALL NOT wrap to the beginning
+     |
+     | #### Scenario: Page navigation preserves output behavior
+ 109 | - **WHEN** the user moves selection with PageDown or PageUp and accepts a candidate
+ 110 | - **THEN** stdout SHALL emit the same replace action schema and replacement formatting used for accepting that candidate after arrow-key navigation
+     |
+     | ### Requirement: Interactive Status Row Layout
+ 111 | The interactive `dx menu` status row SHALL present selected-item context as the primary left-aligned element.
+     |
+ 112 | Selected-item context in the status row SHALL use the full resolved path for the selected candidate by default, not the compact candidate display label.
+     |
+ 113 | When hidden-result overflow metadata is present, the status row SHALL treat it as secondary metadata that appears after selected-item context only when sufficient space is available.
+     |
+ 114 | When the user has typed refinement characters during the current menu session, the status row SHALL present the typed refinement as a right-aligned element prefixed with `/`.
+     |
+ 115 | The status row SHALL NOT display a refinement indicator before the user has typed refinement characters during the current menu session.
+     |
+ 116 | The status row SHALL NOT use the literal label `filter:` for the refinement indicator.
+     |
+ 117 | Status-row selected-item display SHALL NOT change the selected candidate identity or the shell replacement text emitted when the user accepts a selection.
+     |
+     | #### Scenario: Selection shown without refinement
+ 118 | - **WHEN** `dx menu` opens with an initial query parsed from the shell buffer
+ 119 | - **AND** the user has not typed any refinement characters inside the menu
+ 120 | - **THEN** the status row SHALL show selected-item context without a refinement indicator
+     |
+     | #### Scenario: Status uses full resolved selected path
+ 121 | - **WHEN** the selected candidate resolves to `/Users/nick/code/personal/dx/src`
+ 122 | - **AND** the candidate list displays that candidate as `./src`
+ 123 | - **THEN** the status row SHALL show `/Users/nick/code/personal/dx/src` as selected-item context
+     |
+     | #### Scenario: Typed refinement appears on the right
+ 124 | - **WHEN** `dx menu` opens with initial query `Do`
+ 125 | - **AND** the user types refinement character `w` inside the menu
+ 126 | - **THEN** the status row SHALL show selected-item context on the left and `/w` as a right-aligned refinement indicator
+     |
+     | #### Scenario: Initial query is not repeated as refinement
+ 127 | - **WHEN** `dx menu` opens with initial query `Do`
+ 128 | - **AND** the user types refinement character `w` inside the menu
+ 129 | - **THEN** the status row refinement indicator SHALL display `/w` rather than `/Dow`
+     |
+     | #### Scenario: Overflow metadata is secondary
+ 130 | - **WHEN** the current candidate source has hidden-result overflow metadata
+ 131 | - **AND** the status row has enough width for selection, overflow metadata, and typed refinement
+ 132 | - **THEN** the status row SHALL place overflow metadata after selected-item context and before any right-aligned refinement indicator
+     |
+     | #### Scenario: Status display does not affect replacement text
+ 133 | - **WHEN** the selected candidate resolves to `/Users/nick/code/personal/dx/src`
+ 134 | - **AND** existing replacement formatting would insert `./src/`
+ 135 | - **THEN** accepting the selection SHALL still emit replacement text `./src/`
+     |
+     | ### Requirement: Status Row Compression Priority
+ 136 | When the terminal width cannot fit all status-row elements, `dx menu` SHALL preserve selected-item context ahead of overflow metadata and refinement visibility.
+     |
+ 137 | The status row SHALL drop or omit overflow metadata before truncating selected-item context or typed refinement.
+     |
+ 138 | The status row SHALL cap typed-refinement display width so an unusually long refinement cannot reduce selected-item context to zero width.
+     |
+ 139 | If the terminal is too narrow to present both useful selected-item context and useful refinement text, the status row SHALL hide the refinement indicator before hiding selected-item context.
+     |
+ 140 | Selected-item context and typed-refinement text MAY be truncated independently when both are visible.
+     |
+     | #### Scenario: Overflow is omitted before selection or refinement
+ 141 | - **WHEN** selection, overflow metadata, and typed refinement cannot all fit in the status row
+ 142 | - **THEN** `dx menu` SHALL omit overflow metadata before omitting selected-item context or typed refinement
+     |
+     | #### Scenario: Long selection preserves refinement when space allows
+ 143 | - **WHEN** the selected-item context is wider than the available left-side status area
+ 144 | - **AND** there is sufficient width to keep useful selected-item context and typed refinement visible
+ 145 | - **THEN** `dx menu` SHALL truncate selected-item context while keeping the refinement indicator visible on the right
+     |
+     | #### Scenario: Long refinement cannot consume entire status row
+ 146 | - **WHEN** the typed refinement is unusually long
+ 147 | - **THEN** `dx menu` SHALL cap or truncate the refinement indicator so selected-item context remains visible
+     |
+     | #### Scenario: Extremely narrow terminal favors selection
+ 148 | - **WHEN** the terminal is too narrow to show both useful selected-item context and useful typed refinement
+ 149 | - **THEN** `dx menu` SHALL hide the refinement indicator and show selected-item context using the available status-row width
+     |
+     | ### Requirement: Query-Style Candidate Labels
+ 150 | For filesystem path menu modes, `dx menu` SHALL render candidate item labels using the path style implied by the user's active query.
+     |
+ 151 | Filesystem path menu modes SHALL include `paths`, `path`, `directory`, and `file` modes.
+     |
+ 152 | When the active query is empty or a bare relative token without an explicit path prefix, cwd-local candidates SHALL be displayed as bare relative labels without a leading `./`.
+     |
+ 153 | When the active query starts with `./`, cwd-local candidates SHALL be displayed with a leading `./`.
+     |
+ 154 | When the active query starts with one or more `../` path segments, candidates representable relative to cwd SHALL be displayed using parent-relative labels that preserve the typed parent-relative style.
+     |
+ 155 | When the active query starts with `~` or `~/`, candidates under the user's home directory SHALL be displayed with a leading `~/`.
+     |
+ 156 | When the active query starts with `/`, candidates SHALL be displayed as absolute paths.
+     |
+ 157 | Candidate label style SHALL NOT change candidate sourcing, filtering, ranking, selected candidate identity, status-row selected path display, JSON action shape, or accepted replacement text.
+     |
+     | #### Scenario: Empty cd query shows bare cwd children
+ 158 | - **WHEN** `dx menu` opens for `cd <tab>` in `/Users/nick/project`
+ 159 | - **AND** a candidate resolves to `/Users/nick/project/src`
+ 160 | - **THEN** the candidate item label SHALL be `src` rather than `./src`
+     |
+     | #### Scenario: Bare relative query shows bare cwd child
+ 161 | - **WHEN** `dx menu` opens for `cd s<tab>` in `/Users/nick/project`
+ 162 | - **AND** a candidate resolves to `/Users/nick/project/src`
+ 163 | - **THEN** the candidate item label SHALL be `src`
+     |
+     | #### Scenario: Dot-relative query preserves dot prefix
+ 164 | - **WHEN** `dx menu` opens for `cd ./<tab>` in `/Users/nick/project`
+ 165 | - **AND** a candidate resolves to `/Users/nick/project/src`
+ 166 | - **THEN** the candidate item label SHALL be `./src`
+     |
+     | #### Scenario: Parent-relative query preserves parent prefix
+ 167 | - **WHEN** `dx menu` opens for `cd ../<tab>` in `/Users/nick/project`
+ 168 | - **AND** a candidate resolves to `/Users/nick/sibling`
+ 169 | - **THEN** the candidate item label SHALL be `../sibling`
+     |
+     | #### Scenario: Home query preserves home prefix
+ 170 | - **WHEN** `dx menu` opens for `cd ~/<tab>`
+ 171 | - **AND** a candidate resolves under the user's home directory as `/Users/nick/code`
+ 172 | - **THEN** the candidate item label SHALL be `~/code`
+     |
+     | #### Scenario: Absolute query preserves absolute path
+ 173 | - **WHEN** `dx menu` opens for `cd /Users/nick/<tab>`
+ 174 | - **AND** a candidate resolves to `/Users/nick/code`
+ 175 | - **THEN** the candidate item label SHALL be `/Users/nick/code`
+     |
+     | #### Scenario: Label style does not affect replacement
+ 176 | - **WHEN** `dx menu` opens for `cd s<tab>` in `/Users/nick/project`
+ 177 | - **AND** a candidate item label is displayed as `src`
+ 178 | - **THEN** accepting the candidate SHALL preserve existing replacement formatting behavior
+     |
+     | ### Requirement: Opt-In LS_COLORS Candidate Styling
+ 179 | The interactive `dx menu` renderer SHALL support opt-in candidate label styling from `LS_COLORS` when `DX_MENU_LS_COLORS=1` and `LS_COLORS` is present.
+     |
+ 180 | When LS_COLORS candidate styling is not enabled, candidate labels SHALL retain the existing monochrome rendering behavior.
+     |
+ 181 | LS_COLORS candidate styling SHALL apply only to candidate item labels during interactive rendering and SHALL NOT change candidate sourcing, ordering, filtering, selected candidate identity, status-row text, JSON action output, terminal cleanliness semantics, or shell replacement text.
+     |
+ 182 | Selected candidates SHALL use the existing selected-item highlight instead of LS_COLORS-derived styling.
+     |
+     | #### Scenario: Enabled with DX_MENU_LS_COLORS and LS_COLORS
+ 183 | - **WHEN** `dx menu` enters interactive rendering with `DX_MENU_LS_COLORS=1`
+ 184 | - **AND** `LS_COLORS` is present
+ 185 | - **THEN** non-selected candidate item labels SHALL be styled according to each candidate path's LS_COLORS match
+     |
+     | #### Scenario: Missing feature flag stays monochrome
+ 186 | - **WHEN** `dx menu` enters interactive rendering with `LS_COLORS` present
+ 187 | - **AND** `DX_MENU_LS_COLORS` is unset or not equal to `1`
+ 188 | - **THEN** candidate item labels SHALL use the existing monochrome rendering behavior
+     |
+     | #### Scenario: Missing LS_COLORS stays monochrome
+ 189 | - **WHEN** `dx menu` enters interactive rendering with `DX_MENU_LS_COLORS=1`
+ 190 | - **AND** `LS_COLORS` is not present
+ 191 | - **THEN** candidate item labels SHALL use the existing monochrome rendering behavior
+     |
+     | #### Scenario: Selection highlight overrides LS_COLORS
+ 192 | - **WHEN** LS_COLORS candidate styling is enabled
+ 193 | - **AND** a candidate item is selected
+ 194 | - **THEN** the selected candidate SHALL render with the existing selected-item highlight rather than its LS_COLORS-derived style
+     |
+     | #### Scenario: Candidate styling does not affect action output
+ 195 | - **WHEN** LS_COLORS candidate styling is enabled
+ 196 | - **AND** the user accepts a selected candidate
+ 197 | - **THEN** stdout SHALL emit the same replace action schema and replacement value that would be emitted with monochrome candidate rendering
+     |
+     | #### Scenario: Candidate styling works in multicolumn rendering
+ 198 | - **WHEN** LS_COLORS candidate styling is enabled
+ 199 | - **AND** the menu renders candidates in multicolumn layout
+ 200 | - **THEN** non-selected candidate cells SHALL apply the LS_COLORS-derived style for their corresponding candidate paths while preserving existing grid ordering, truncation, and navigation behavior
+     |
+     | ### Requirement: Dynamic Resize Terminal Safety
+ 201 | Interactive runtime SHALL preserve terminal safety guarantees while applying dynamic menu height changes.
+     |
+ 202 | If a dynamic resize draw step fails, `dx menu` SHALL return `{ "action": "noop" }` and restore terminal state before exit.
+     |
+ 203 | Dynamic height changes SHALL preserve stdout for final JSON action output and SHALL continue using TTY channels for interactive rendering.
+     |
+     | #### Scenario: Resize draw failure exits safely
+ 204 | - **WHEN** a runtime draw error occurs while applying a dynamic height change
+ 205 | - **THEN** `dx menu` SHALL return `{ "action": "noop" }` and restore terminal state
+     |
+     | #### Scenario: Completion-context interaction remains safe during shrink
+ 206 | - **WHEN** `dx menu` is running in completion context with stdout captured and TTY-backed interaction
+ 207 | - **AND** filtering causes menu height reductions
+ 208 | - **THEN** interaction SHALL remain usable and final action JSON SHALL still be emitted only on stdout
+     |
+     | ### Requirement: Selection Replacement Semantics
+ 209 | For `replace` actions, `replaceStart` and `replaceEnd` SHALL define a half-open byte range in the original buffer to replace. `value` SHALL be the formatted replacement token produced for the selected candidate.
+     |
+ 210 | For `paths` mode, the replacement formatter SHALL preserve the user's query style when practical:
+     |
+ 211 | - cwd-relative selections MAY be emitted as `./child/`
+ 212 | - parent-relative selections MAY be emitted as `../sibling/`
+ 213 | - explicitly absolute input SHALL preserve absolute replacement output
+     |
+ 214 | Paths-mode replacements SHALL include a trailing slash and MAY include shell quoting when needed for the selected path text.
+     |
+ 215 | When a replacement value needs both shell quoting and an appended trailing directory slash, the trailing slash SHALL be included inside the quoted path token.
+     |
+ 216 | The parser SHALL continue to accept previously emitted replacements that placed an appended trailing directory slash outside the quoted path token.
+     |
+ 217 | For non-`paths` modes, replacements SHALL identify the selected destination without a trailing slash and MAY include shell quoting when needed.
+     |
+ 218 | Replacement bounds SHALL only target the active query token under the cursor and SHALL NOT modify unrelated buffer segments.
+     |
+     | #### Scenario: Relative query preserves dot-slash style
+ 219 | - **WHEN** buffer is `cd b`, cwd contains `./benches`, and the selected candidate is that child directory
+ 220 | - **THEN** the returned replacement value MAY be `./benches/`
+     |
+     | #### Scenario: Explicit absolute query preserves absolute replacement
+ 221 | - **WHEN** buffer is `cd /tmp/b`, the selected candidate is `/tmp/benches`, and `paths` mode is active
+ 222 | - **THEN** the returned replacement value SHALL be `/tmp/benches/`
+     |
+     | #### Scenario: Quoted directory replacement keeps slash inside quotes
+ 223 | - **WHEN** the selected directory replacement requires shell quoting
+ 224 | - **THEN** the returned replacement value SHALL include the trailing `/` inside the quoted path token
+     |
+     | #### Scenario: Previously emitted outside-slash quoted replacement remains parseable
+ 225 | - **WHEN** the shell buffer contains a previously emitted quoted replacement with the trailing `/` outside the quoted path token
+ 226 | - **THEN** `dx menu` SHALL parse it as the same raw query with the trailing slash preserved
+     |
+     | #### Scenario: Replace only query token
+ 227 | - **WHEN** buffer is `cd pr --flag` and the selected replacement token is `./projects/`
+ 228 | - **THEN** replacement bounds SHALL cover only `pr`, and resulting buffer SHALL be `cd ./projects/ --flag`
+     |
+     | #### Scenario: Preserve command prefix
+ 229 | - **WHEN** buffer is `up co` and user selects `/home/user/code`
+ 230 | - **THEN** replacement SHALL preserve `up ` prefix and update only selector token
+     |
+     | ### Requirement: Path Mode Directory Replacement Uses Trailing Slash
+ 231 | When `dx menu` is invoked in explicit mapped `path` mode and the selected candidate is a directory, the replace action value SHALL include a trailing `/`.
+     |
+ 232 | When `dx menu` is invoked in explicit mapped `path` mode and the selected candidate is a file, the replace action value SHALL NOT append a trailing `/` solely because the mode is `path`.
+     |
+ 233 | Existing replacement formatting rules SHALL remain unchanged for built-in `paths` mode, mapped `directory` mode, mapped `file` mode, and non-filesystem completion modes.
+     |
+ 234 | When a mapped `path` mode directory replacement requires shell quoting, the trailing `/` SHALL be included inside the quoted path token.
+     |
+     | #### Scenario: Path mode directory selection appends slash
+ 235 | - **WHEN** `dx menu --mode path` selects a directory candidate
+ 236 | - **THEN** the replace action value SHALL end with `/`
+     |
+     | #### Scenario: Path mode file selection does not append slash
+ 237 | - **WHEN** `dx menu --mode path` selects a file candidate
+ 238 | - **THEN** the replace action value SHALL NOT append `/` solely because the selection came from `path` mode
+     |
+     | #### Scenario: Path mode quoted directory keeps slash inside quotes
+ 239 | - **WHEN** `dx menu --mode path` selects a directory candidate whose replacement value requires shell quoting
+ 240 | - **THEN** the replace action value SHALL include the trailing `/` inside the quoted path token

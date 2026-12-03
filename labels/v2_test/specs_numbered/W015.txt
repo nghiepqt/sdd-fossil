@@ -1,0 +1,95 @@
+item W015
+
+     | # Spec: Health
+     |
+   1 | **Spec ID:** specs/health
+   2 | **Version:** 1.0.1
+   3 | **Status:** ACTIVE
+   4 | **Last Updated:** 2026-04-01
+     |
+     | ---
+     |
+     | ## 1. Purpose
+     |
+   5 | Define how the driver inspects and reports the health of its browser session and provider page connectivity.
+     |
+   6 | Health checks are **non-destructive read-only operations**. They must never throw. They must always return a structured `DriverHealth` object.
+     |
+     | ---
+     |
+     | ## 2. Health Dimensions
+     |
+     | | Dimension | Type | Description |
+     | |-----------|------|-------------|
+   7 | | `ok` | boolean | Overall health — true only if all critical dimensions pass |
+   8 | | `initialized` | boolean | `init()` has been successfully called |
+   9 | | `browserRunning` | boolean | Browser process is running and responsive |
+  10 | | `pageReady` | boolean | Provider page is open and input box is visible |
+  11 | | `authenticated` | boolean | Provider page reflects a valid logged-in session |
+  12 | | `providerReachable` | boolean | See Known Limitations §6 — currently proxied from browser/session state, not a real network probe |
+  13 | | `mode` | enum | Current driver operational state |
+  14 | | `lastError` | string? | Last known error message, if any. Cleared on successful `recover()`/`init()` |
+  15 | | `lastErrorCode` | string? | Machine-readable error code from the last typed `DriverError`, if any. Absent for generic errors or when no error has occurred. Cleared on successful `recover()`/`init()` |
+     |
+     | ### Mode States
+     |
+     | ```
+  16 | idle        → init() called, no active generate()
+  17 | generating  → generate() is in progress
+  18 | recovering  → recover() is in progress
+  19 | degraded    → partial health — driver may still operate with caution
+  20 | shutdown    → shutdown() has been called
+     | ```
+     |
+     | ---
+     |
+     | ## 3. Health Evaluation Rules
+     |
+  21 | 1. `ok` = `initialized AND browserRunning AND pageReady AND authenticated AND providerReachable`
+  22 | 2. If `browserRunning = false`, all downstream dimensions default to `false`.
+  23 | 3. If `pageReady = false`, `authenticated` defaults to `false`.
+  24 | 4. `health()` MUST complete within `5000ms` — times out with a degraded report, never hangs.
+  25 | 5. `health()` MUST NOT mutate driver state.
+     |
+     | ---
+     |
+     | ## 4. Degraded vs. Not OK
+     |
+     | | Scenario | `ok` | `mode` |
+     | |----------|------|--------|
+  26 | | Everything working | true | idle |
+  27 | | Session expired only | false | degraded |
+  28 | | Page error / challenge | false | degraded |
+  29 | | Browser crash | false | degraded |
+  30 | | During recovery | false | recovering |
+  31 | | After shutdown | false | shutdown |
+     |
+     | ---
+     |
+     | ## 5. Usage Contract
+     |
+     | ```ts
+  32 | const h = await driver.health();
+  33 | if (!h.ok) {
+  34 |   // caller decides whether to recover() or abort
+  35 | }
+     | ```
+     |
+  36 | `health()` is safe to call at any time, including during `generating` or `recovering` mode.
+     |
+     | ---
+     |
+     | ## 6. Known Limitations
+     |
+     | ### `providerReachable` is not a network-level probe
+     |
+  37 | The field name implies a connectivity check at the network layer (e.g. an HTTP HEAD request or DNS resolution against the provider domain). The current implementation does **not** perform such a probe.
+     |
+  38 | **Actual behaviour:** `providerReachable` is derived from browser/session liveness — specifically, it mirrors `browserRunning`. It will return `true` as long as the browser process is alive, even if the network is unreachable or the provider domain is down.
+     |
+  39 | **Consequence for consumers:**
+  40 | - Do **not** use `providerReachable` to diagnose real network outages.
+  41 | - Do **not** branch on `providerReachable` independently of `browserRunning`; the two values are currently identical.
+  42 | - Use `lastError` / `lastErrorCode` for post-failure diagnostics instead.
+     |
+  43 | This is a known gap. A future revision may replace the proxy value with an actual network probe, at which point this limitation will be removed.

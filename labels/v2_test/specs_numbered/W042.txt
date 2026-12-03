@@ -1,0 +1,597 @@
+item W042
+
+     | # Specification: Alert Component
+     |
+     | ## Overview
+     |
+   1 | The Alert component provides feedback to users about the status of an action or system event. It follows a compound component architecture for flexible composition and supports multiple semantic color palettes and visual variants to convey different levels of urgency and meaning.
+     |
+   2 | **Component:** `Alert` (compound namespace)
+     | **Package:** `@commercetools/nimbus`
+     | **Type:** Compound component (multi-slot recipe)
+     | **React Aria:** None (presentational feedback component)
+     | **i18n:** Yes (dismiss button label)
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     |
+     | ### Requirement: Namespace Structure
+   3 | The component SHALL export as compound component namespace with coordinated parts.
+     |
+     | #### Scenario: Component parts
+   4 | - **WHEN** Alert is imported
+   5 | - **THEN** SHALL provide Alert.Root as alert container
+   6 | - **AND** SHALL provide Alert.Title for heading text
+   7 | - **AND** SHALL provide Alert.Description for detailed message
+   8 | - **AND** SHALL provide Alert.Actions for action buttons
+   9 | - **AND** SHALL provide Alert.DismissButton for closing alert
+  10 | - **AND** Root SHALL be first property in namespace
+     |
+     | #### Scenario: Flexible composition
+  11 | - **WHEN** consumer uses Alert components
+  12 | - **THEN** SHALL allow Alert.Root with only Title
+  13 | - **AND** SHALL allow Alert.Root with only Description
+  14 | - **AND** SHALL allow Alert.Root with Title and Description
+  15 | - **AND** SHALL allow any combination of parts
+  16 | - **AND** SHALL support omitting optional parts (Actions, DismissButton)
+  17 | - **AND** SHALL maintain layout consistency via multi-slot recipe
+     |
+     |
+     | ### Requirement: Root Container Component
+  18 | The component SHALL provide root container with semantic color palette configuration.
+     |
+     | #### Scenario: Root rendering
+  19 | - **WHEN** Alert.Root renders
+  20 | - **THEN** SHALL render as div element
+  21 | - **AND** SHALL accept all Chakra style props
+  22 | - **AND** SHALL apply multi-slot recipe variants
+  23 | - **AND** SHALL provide context for child slot components
+  24 | - **AND** SHALL set role="alert" for accessibility
+     |
+     | #### Scenario: ARIA role attribute
+  25 | - **WHEN** Alert.Root renders
+  26 | - **THEN** SHALL apply role="alert" attribute
+  27 | - **AND** SHALL announce to screen readers immediately on render
+  28 | - **AND** SHALL be appropriate for time-sensitive, important messages
+  29 | - **AND** SHALL not require user interaction to be announced
+     |
+     | #### Scenario: Style prop forwarding
+  30 | - **WHEN** style props are provided on Root
+  31 | - **THEN** SHALL accept and apply all Chakra style props
+  32 | - **AND** SHALL apply recipe variants first, then style overrides
+  33 | - **AND** SHALL support width, margin, padding customization
+     |
+     |
+     | ### Requirement: Semantic Color Palettes
+  34 | The component SHALL support semantic color palettes for different message types.
+     |
+     | #### Scenario: Critical palette
+  35 | - **WHEN** colorPalette="critical" is set on Root
+  36 | - **THEN** SHALL apply critical semantic colors
+  37 | - **AND** SHALL use colorPalette.11 for text and icon
+  38 | - **AND** SHALL use colorPalette.5 for outlined border
+  39 | - **AND** SHALL use colorPalette.2 for outlined background
+  40 | - **AND** SHALL convey error or destructive states
+  41 | - **AND** SHALL display ErrorOutline icon automatically
+     |
+     | #### Scenario: Info palette
+  42 | - **WHEN** colorPalette="info" is set on Root
+  43 | - **THEN** SHALL apply info semantic colors
+  44 | - **AND** SHALL use colorPalette.11 for text and icon
+  45 | - **AND** SHALL convey informational messages
+  46 | - **AND** SHALL display Info icon automatically
+     |
+     | #### Scenario: Warning palette
+  47 | - **WHEN** colorPalette="warning" is set on Root
+  48 | - **THEN** SHALL apply warning semantic colors
+  49 | - **AND** SHALL use colorPalette.11 for text and icon
+  50 | - **AND** SHALL convey cautionary messages
+  51 | - **AND** SHALL display WarningAmber icon automatically
+     |
+     | #### Scenario: Positive palette
+  52 | - **WHEN** colorPalette="positive" is set on Root
+  53 | - **THEN** SHALL apply positive semantic colors
+  54 | - **AND** SHALL use colorPalette.11 for text and icon
+  55 | - **AND** SHALL convey success or confirmation states
+  56 | - **AND** SHALL display CheckCircleOutline icon automatically
+     |
+     | #### Scenario: Color palette restrictions
+  57 | - **WHEN** colorPalette prop is set
+  58 | - **THEN** SHALL accept: critical, info, warning, positive
+  59 | - **AND** SHALL exclude neutral and primary from semantic palettes
+  60 | - **AND** SHALL type as: Exclude<SemanticPalettesOnly, "neutral" | "primary">
+     |
+     |
+     | ### Requirement: Automatic Icon Display
+  61 | The component SHALL automatically display appropriate icon based on color palette.
+     |
+     | #### Scenario: Icon selection by palette
+  62 | - **WHEN** Alert.Root renders with colorPalette
+  63 | - **THEN** SHALL render icon in dedicated icon slot
+  64 | - **AND** critical SHALL display ErrorOutline icon
+  65 | - **AND** info SHALL display Info icon
+  66 | - **AND** warning SHALL display WarningAmber icon
+  67 | - **AND** positive SHALL display CheckCircleOutline icon
+     |
+     | #### Scenario: Icon styling
+  68 | - **WHEN** icon renders
+  69 | - **THEN** SHALL position in grid column 1
+  70 | - **AND** SHALL apply icon slot styles from recipe
+  71 | - **AND** SHALL set icon color to colorPalette.11
+  72 | - **AND** SHALL set icon size to 500x500 (design token)
+  73 | - **AND** SHALL align to flex-start (top) with marginTop 50
+  74 | - **AND** SHALL not shrink (flexShrink: 0)
+     |
+     | #### Scenario: Icon source
+  75 | - **WHEN** icons render
+  76 | - **THEN** SHALL import from @commercetools/nimbus-icons
+  77 | - **AND** SHALL use: ErrorOutline, Info, WarningAmber, CheckCircleOutline
+  78 | - **AND** SHALL render as SVG elements
+     |
+     |
+     | ### Requirement: Visual Variant Styles
+  79 | The component SHALL support flat and outlined visual variants.
+     |
+     | #### Scenario: Flat variant
+  80 | - **WHEN** variant="flat" is set on Root
+  81 | - **THEN** SHALL render without border or background
+  82 | - **AND** SHALL display minimal visual weight
+  83 | - **AND** SHALL rely on icon and color for distinction
+  84 | - **AND** SHALL not apply padding, border, or borderRadius
+     |
+     | #### Scenario: Outlined variant
+  85 | - **WHEN** variant="outlined" is set on Root (default)
+  86 | - **THEN** SHALL render with visible border
+  87 | - **AND** SHALL use solid-25 border width
+  88 | - **AND** SHALL use colorPalette.5 border color
+  89 | - **AND** SHALL use colorPalette.2 background color
+  90 | - **AND** SHALL apply padding 200 (design token)
+  91 | - **AND** SHALL apply borderRadius 200 (design token)
+  92 | - **AND** SHALL provide contained, card-like appearance
+     |
+     |
+     | ### Requirement: Grid Layout System
+  93 | The component SHALL use CSS Grid for flexible multi-column layout.
+     |
+     | #### Scenario: Grid structure
+  94 | - **WHEN** Alert.Root renders
+  95 | - **THEN** SHALL use display: grid
+  96 | - **AND** SHALL define gridTemplateColumns: "auto 1fr auto"
+  97 | - **AND** SHALL define gap 200 (design token)
+  98 | - **AND** SHALL set width 100%
+  99 | - **AND** SHALL align items to start
+     |
+     | #### Scenario: Column allocation
+ 100 | - **WHEN** alert parts render
+ 101 | - **THEN** icon SHALL occupy column 1 (auto width)
+ 102 | - **AND** Title, Description, Actions SHALL occupy column 2 (flexible 1fr)
+ 103 | - **AND** DismissButton SHALL occupy column 3 (auto width)
+ 104 | - **AND** SHALL maintain consistent spacing via gap
+     |
+     |
+     | ### Requirement: Title Section
+ 105 | The component SHALL provide title component for heading text.
+     |
+     | #### Scenario: Title rendering
+ 106 | - **WHEN** Alert.Title renders
+ 107 | - **THEN** SHALL render as div element
+ 108 | - **AND** SHALL register with root context via withContext("title")
+ 109 | - **AND** SHALL accept all Chakra style props
+ 110 | - **AND** SHALL set displayName="Alert.Title"
+     |
+     | #### Scenario: Title positioning
+ 111 | - **WHEN** Alert.Title is included
+ 112 | - **THEN** SHALL position in grid column 2
+ 113 | - **AND** SHALL apply order: 1 for vertical sequencing
+ 114 | - **AND** SHALL appear before Description and Actions
+ 115 | - **AND** SHALL apply color: colorPalette.11
+     |
+     | #### Scenario: Title typography
+ 116 | - **WHEN** Title renders
+ 117 | - **THEN** SHALL apply fontWeight 600 (semibold)
+ 118 | - **AND** SHALL inherit text color from slot recipe
+ 119 | - **AND** SHALL support style prop overrides
+     |
+     |
+     | ### Requirement: Description Section
+ 120 | The component SHALL provide description component for detailed message text.
+     |
+     | #### Scenario: Description rendering
+ 121 | - **WHEN** Alert.Description renders
+ 122 | - **THEN** SHALL render as div element
+ 123 | - **AND** SHALL register with root context via withContext("description")
+ 124 | - **AND** SHALL accept all Chakra style props
+ 125 | - **AND** SHALL set displayName="Alert.Description"
+     |
+     | #### Scenario: Description positioning
+ 126 | - **WHEN** Alert.Description is included
+ 127 | - **THEN** SHALL position in grid column 2
+ 128 | - **AND** SHALL apply order: 2 for vertical sequencing
+ 129 | - **AND** SHALL appear after Title, before Actions
+ 130 | - **AND** SHALL apply color: colorPalette.11
+     |
+     | #### Scenario: Description typography
+ 131 | - **WHEN** Description renders
+ 132 | - **THEN** SHALL use default font weight (not bold)
+ 133 | - **AND** SHALL inherit text color from slot recipe
+ 134 | - **AND** SHALL support multi-line text content
+     |
+     |
+     | ### Requirement: Actions Section
+ 135 | The component SHALL provide actions container for button elements.
+     |
+     | #### Scenario: Actions rendering
+ 136 | - **WHEN** Alert.Actions renders
+ 137 | - **THEN** SHALL render as div element
+ 138 | - **AND** SHALL register with root context via withContext("actions")
+ 139 | - **AND** SHALL accept all Chakra style props
+ 140 | - **AND** SHALL set displayName="Alert.Actions"
+     |
+     | #### Scenario: Actions positioning
+ 141 | - **WHEN** Alert.Actions is included
+ 142 | - **THEN** SHALL position in grid column 2
+ 143 | - **AND** SHALL apply order: 3 for vertical sequencing
+ 144 | - **AND** SHALL appear after Title and Description
+ 145 | - **AND** SHALL not apply intrinsic color (buttons style themselves)
+     |
+     | #### Scenario: Actions content flexibility
+ 146 | - **WHEN** Actions contains button elements
+ 147 | - **THEN** SHALL support any button components
+ 148 | - **AND** SHALL support Stack for button layout
+ 149 | - **AND** SHALL support single or multiple buttons
+ 150 | - **AND** consumer SHALL manage button spacing and arrangement
+     |
+     |
+     | ### Requirement: Dismiss Button Component
+ 151 | The component SHALL provide dismiss button for closing alert.
+     |
+     | #### Scenario: Dismiss button rendering
+ 152 | - **WHEN** Alert.DismissButton renders
+ 153 | - **THEN** SHALL render as div wrapper containing IconButton
+ 154 | - **AND** wrapper SHALL register with root context via withContext("dismissButton")
+ 155 | - **AND** IconButton SHALL render Clear icon
+ 156 | - **AND** SHALL set displayName="Alert.DismissButton"
+     |
+     | #### Scenario: Dismiss button positioning
+ 157 | - **WHEN** Alert.DismissButton is included
+ 158 | - **THEN** SHALL position in grid column 3
+ 159 | - **AND** SHALL apply gridRow: 1
+ 160 | - **AND** SHALL align with Title in first row
+ 161 | - **AND** SHALL appear on right side of alert
+     |
+     | #### Scenario: Dismiss button styling
+ 162 | - **WHEN** DismissButton renders
+ 163 | - **THEN** IconButton SHALL use variant="ghost"
+ 164 | - **AND** IconButton SHALL use size="2xs"
+ 165 | - **AND** Clear icon SHALL have role="img"
+ 166 | - **AND** SHALL inherit color from parent context
+     |
+     | #### Scenario: Dismiss button interaction
+ 167 | - **WHEN** user clicks DismissButton
+ 168 | - **THEN** SHALL call onPress handler
+ 169 | - **AND** SHALL forward all ButtonProps to IconButton
+ 170 | - **AND** SHALL support keyboard activation (Enter, Space)
+ 171 | - **AND** SHALL be focusable and keyboard accessible
+     |
+     |
+     | ### Requirement: Internationalization Support
+ 172 | The component SHALL provide localized labels for dismiss button.
+     |
+     | #### Scenario: Default dismiss label
+ 173 | - **WHEN** Alert.DismissButton renders
+ 174 | - **THEN** SHALL use useLocalizedStringFormatter hook from @/hooks
+ 175 | - **AND** SHALL format message from alert.i18n.ts
+ 176 | - **AND** SHALL apply formatted message as aria-label
+ 177 | - **AND** message id SHALL be "Nimbus.Alert.dismiss"
+ 178 | - **AND** defaultMessage SHALL be "Dismiss"
+     |
+     | #### Scenario: i18n message definition
+ 179 | - **WHEN** i18n messages are defined
+ 180 | - **THEN** SHALL define messages as plain TypeScript objects
+ 181 | - **AND** SHALL include id, description, defaultMessage fields
+ 182 | - **AND** messages SHALL be extractable for translation
+ 183 | - **AND** SHALL integrate with Transifex workflow
+     |
+     |
+     | ### Requirement: Multi-Slot Recipe System
+ 184 | The component SHALL use multi-slot recipe for coordinated styling per nimbus-core standards.
+     |
+     | #### Scenario: Recipe definition
+ 185 | - **WHEN** alertRecipe is defined
+ 186 | - **THEN** SHALL use defineSlotRecipe from Chakra
+ 187 | - **AND** SHALL define slots: root, title, description, icon, actions, dismissButton
+ 188 | - **AND** SHALL set className: "nimbus-alert"
+ 189 | - **AND** SHALL define variant property with flat and outlined options
+     |
+     | #### Scenario: Recipe registration
+ 190 | - **WHEN** Alert component is used
+ 191 | - **THEN** alertRecipe SHALL be registered in theme/slot-recipes/index.ts
+ 192 | - **AND** registration SHALL use "alert" key
+ 193 | - **AND** CRITICAL: registration SHALL be manual (no auto-discovery)
+     |
+     | #### Scenario: Base slot styles
+ 194 | - **WHEN** recipe applies base styles
+ 195 | - **THEN** root SHALL define grid layout properties
+ 196 | - **AND** icon SHALL define positioning and sizing
+ 197 | - **AND** title SHALL define order and color
+ 198 | - **AND** description SHALL define order and color
+ 199 | - **AND** actions SHALL define order
+ 200 | - **AND** dismissButton SHALL define positioning
+     |
+     |
+     | ### Requirement: Context-Based Slot Coordination
+ 201 | The component SHALL use Chakra slot recipe context for part coordination.
+     |
+     | #### Scenario: Context creation
+ 202 | - **WHEN** alertRecipe context is created
+ 203 | - **THEN** SHALL use createSlotRecipeContext with key "alert"
+ 204 | - **AND** SHALL extract withProvider and withContext utilities
+ 205 | - **AND** SHALL provide recipe configuration to all slots
+     |
+     | #### Scenario: Provider component
+ 206 | - **WHEN** AlertRoot is created
+ 207 | - **THEN** SHALL use withProvider<HTMLDivElement, AlertRootSlotProps>("div", "root")
+ 208 | - **AND** SHALL wrap children with recipe context
+ 209 | - **AND** SHALL forward colorPalette and variant props to context
+     |
+     | #### Scenario: Slot components
+ 210 | - **WHEN** slot components are created
+ 211 | - **THEN** AlertTitle SHALL use withContext<HTMLDivElement, AlertTitleProps>("div", "title")
+ 212 | - **AND** AlertDescription SHALL use withContext<HTMLDivElement, AlertDescriptionProps>("div", "description")
+ 213 | - **AND** AlertIcon SHALL use withContext<HTMLDivElement, AlertIconSlotProps>("div", "icon")
+ 214 | - **AND** AlertActions SHALL use withContext<HTMLDivElement, AlertActionsSlotProps>("div", "actions")
+ 215 | - **AND** AlertDismissButton SHALL use withContext<HTMLDivElement, AlertDismissButtonProps>("div", "dismissButton")
+     |
+     |
+     | ### Requirement: Chakra Style Props Support
+ 216 | The component SHALL accept and apply Chakra style props per nimbus-core standards.
+     |
+     | #### Scenario: Style prop acceptance
+ 217 | - **WHEN** Chakra style props are provided on any Alert part
+ 218 | - **THEN** SHALL accept width, height, margin, padding, etc.
+ 219 | - **AND** SHALL apply responsive style values
+ 220 | - **AND** custom styles SHALL override recipe defaults
+ 221 | - **AND** SHALL support base, sm, md, lg, xl, 2xl breakpoints
+     |
+     | #### Scenario: Style prop composition
+ 222 | - **WHEN** multiple style sources are present
+ 223 | - **THEN** recipe base styles SHALL apply first
+ 224 | - **AND** variant styles SHALL apply second
+ 225 | - **AND** prop styles SHALL apply last (highest priority)
+ 226 | - **AND** SHALL support responsive value arrays and objects
+     |
+     |
+     | ### Requirement: Type Definitions
+ 227 | The component SHALL provide comprehensive TypeScript types per nimbus-core standards.
+     |
+     | #### Scenario: Recipe props type
+ 228 | - **WHEN** AlertRecipeProps type is defined
+ 229 | - **THEN** SHALL include variant?: SlotRecipeProps<"alert">["variant"]
+ 230 | - **AND** SHALL support autocomplete for variant values
+     |
+     | #### Scenario: Slot props types
+ 231 | - **WHEN** slot props types are defined
+ 232 | - **THEN** SHALL export AlertRootSlotProps extending HTMLChakraProps<"div", AlertRecipeProps>
+ 233 | - **AND** SHALL include colorPalette restriction: Exclude<SemanticPalettesOnly, "neutral" | "primary">
+ 234 | - **AND** SHALL export AlertIconSlotProps extending HTMLChakraProps<"div">
+ 235 | - **AND** SHALL export AlertActionsSlotProps extending HTMLChakraProps<"div">
+     |
+     | #### Scenario: Main props types
+ 236 | - **WHEN** main component props types are defined
+ 237 | - **THEN** SHALL export AlertProps with children, ref, data-* attributes
+ 238 | - **AND** SHALL export AlertTitleProps extending TextProps with ref override
+ 239 | - **AND** SHALL export AlertDescriptionProps extending TextProps with ref override
+ 240 | - **AND** SHALL export AlertActionsProps using OmitInternalProps
+ 241 | - **AND** SHALL export AlertDismissButtonProps using OmitInternalProps with ButtonProps
+ 242 | - **AND** all props SHALL have JSDoc documentation
+     |
+     |
+     | ### Requirement: DOM Reference Access
+ 243 | The component SHALL forward refs to DOM elements per nimbus-core standards.
+     |
+     | #### Scenario: Root ref
+ 244 | - **WHEN** ref prop is provided on Alert.Root
+ 245 | - **THEN** SHALL forward ref to root div element
+ 246 | - **AND** SHALL provide access to HTMLDivElement
+ 247 | - **AND** SHALL support React.Ref<HTMLDivElement> type
+     |
+     | #### Scenario: Slot refs
+ 248 | - **WHEN** ref prop is provided on Alert.Title or Alert.Description
+ 249 | - **THEN** SHALL forward ref to respective slot div element
+ 250 | - **AND** SHALL provide access to HTMLDivElement
+ 251 | - **AND** SHALL support React.Ref<HTMLDivElement> type
+     |
+     |
+     | ### Requirement: Component Display Names
+ 252 | The component SHALL provide display names for debugging per nimbus-core standards.
+     |
+     | #### Scenario: Display name setting
+ 253 | - **WHEN** Alert components are defined
+ 254 | - **THEN** Alert.Root SHALL set displayName="Alert.Root"
+ 255 | - **AND** Alert.Title SHALL set displayName="Alert.Title"
+ 256 | - **AND** Alert.Description SHALL set displayName="Alert.Description"
+ 257 | - **AND** Alert.Actions SHALL set displayName="Alert.Actions"
+ 258 | - **AND** Alert.DismissButton SHALL set displayName="Alert.DismissButton"
+ 259 | - **AND** names SHALL appear in React DevTools
+     |
+     |
+     | ### Requirement: Test and Integration Hooks
+ 260 | The component SHALL support data attributes for testing.
+     |
+     | #### Scenario: Custom data attributes
+ 261 | - **WHEN** data-* props are provided on Alert parts
+ 262 | - **THEN** SHALL forward all data attributes to respective elements
+ 263 | - **AND** SHALL support data-testid for testing
+ 264 | - **AND** SHALL support any custom data-* attributes
+ 265 | - **AND** SHALL preserve attribute values
+     |
+     |
+     | ### Requirement: Screen Reader Announcements
+ 266 | The component SHALL provide appropriate accessibility semantics.
+     |
+     | #### Scenario: Alert role announcement
+ 267 | - **WHEN** Alert.Root renders
+ 268 | - **THEN** role="alert" SHALL announce immediately to screen readers
+ 269 | - **AND** SHALL be appropriate for important, time-sensitive messages
+ 270 | - **AND** SHALL not require focus to be announced
+ 271 | - **AND** SHALL interrupt current screen reader activity
+     |
+     | #### Scenario: Alert content structure
+ 272 | - **WHEN** Alert contains Title and Description
+ 273 | - **THEN** screen reader SHALL announce both in sequence
+ 274 | - **AND** Title SHALL provide context as heading
+ 275 | - **AND** Description SHALL provide detail
+ 276 | - **AND** user SHALL understand message without visual cues
+     |
+     | #### Scenario: Dismiss button accessibility
+ 277 | - **WHEN** Alert.DismissButton is present
+ 278 | - **THEN** SHALL provide accessible name via aria-label
+ 279 | - **AND** SHALL be keyboard accessible (Tab, Enter, Space)
+ 280 | - **AND** SHALL announce action and state to screen readers
+ 281 | - **AND** SHALL meet interactive element requirements
+     |
+     |
+     | ### Requirement: Color Contrast Compliance
+ 282 | The component SHALL meet WCAG AA contrast requirements per nimbus-core standards.
+     |
+     | #### Scenario: Text contrast
+ 283 | - **WHEN** alert renders with any color palette
+ 284 | - **THEN** SHALL maintain 4.5:1 contrast ratio for text
+ 285 | - **AND** SHALL use color scale 11 for text against scale 2/3 backgrounds
+ 286 | - **AND** SHALL meet contrast requirements in light and dark modes
+     |
+     | #### Scenario: Icon contrast
+ 287 | - **WHEN** icon renders
+ 288 | - **THEN** SHALL use colorPalette.11 for icon color
+ 289 | - **AND** SHALL maintain 3:1 contrast ratio for non-text elements
+ 290 | - **AND** SHALL be visually distinguishable in all color palettes
+     |
+     |
+     | ### Requirement: Focus Management
+ 291 | The component SHALL provide visible focus indicators for interactive elements.
+     |
+     | #### Scenario: Dismiss button focus
+ 292 | - **WHEN** DismissButton receives keyboard focus
+ 293 | - **THEN** SHALL show visible focus ring
+ 294 | - **AND** SHALL meet 3:1 contrast ratio for focus indicator
+ 295 | - **AND** SHALL only show ring for keyboard focus (not mouse clicks)
+ 296 | - **AND** SHALL use IconButton focus handling
+     |
+     |
+     | ### Requirement: Content Flexibility
+ 297 | The component SHALL support flexible content composition.
+     |
+     | #### Scenario: Title only
+ 298 | - **WHEN** Alert.Root contains only Alert.Title
+ 299 | - **THEN** SHALL render title in grid layout
+ 300 | - **AND** SHALL maintain proper spacing and alignment
+ 301 | - **AND** SHALL apply all styling correctly
+     |
+     | #### Scenario: Description only
+ 302 | - **WHEN** Alert.Root contains only Alert.Description
+ 303 | - **THEN** SHALL render description in grid layout
+ 304 | - **AND** SHALL maintain proper spacing and alignment
+ 305 | - **AND** SHALL apply all styling correctly
+     |
+     | #### Scenario: Title and description
+ 306 | - **WHEN** Alert.Root contains both Title and Description
+ 307 | - **THEN** SHALL render in vertical sequence (order: 1, 2)
+ 308 | - **AND** SHALL maintain consistent spacing
+ 309 | - **AND** SHALL apply typography hierarchy
+     |
+     | #### Scenario: With actions
+ 310 | - **WHEN** Alert.Root includes Alert.Actions
+ 311 | - **THEN** SHALL render actions after Title and Description
+ 312 | - **AND** SHALL position in same column (grid column 2)
+ 313 | - **AND** SHALL maintain vertical flow with order: 3
+     |
+     | #### Scenario: With dismiss button
+ 314 | - **WHEN** Alert.Root includes Alert.DismissButton
+ 315 | - **THEN** SHALL position in grid column 3
+ 316 | - **AND** SHALL align with first row (title level)
+ 317 | - **AND** SHALL not interfere with content column layout
+     |
+     |
+     | ### Requirement: Semantic HTML Structure
+ 318 | The component SHALL use appropriate semantic elements per nimbus-core standards.
+     |
+     | #### Scenario: Non-interactive structure
+ 319 | - **WHEN** alert is display-only (no DismissButton)
+ 320 | - **THEN** SHALL use div elements for structure
+ 321 | - **AND** SHALL rely on role="alert" for semantics
+ 322 | - **AND** SHALL not require additional ARIA attributes
+ 323 | - **AND** SHALL be announced by screen readers
+     |
+     | #### Scenario: Interactive structure
+ 324 | - **WHEN** alert includes DismissButton
+ 325 | - **THEN** SHALL use appropriate button semantics via IconButton
+ 326 | - **AND** SHALL provide accessible name via aria-label
+ 327 | - **AND** SHALL be keyboard navigable
+ 328 | - **AND** SHALL support standard button interaction patterns
+     |
+     |
+     | ### Requirement: Design Token Usage
+ 329 | The component SHALL use design tokens for all values per nimbus-core standards.
+     |
+     | #### Scenario: Spacing tokens
+ 330 | - **WHEN** recipe applies spacing
+ 331 | - **THEN** SHALL use 50 for icon marginTop
+ 332 | - **AND** SHALL use 200 for gap and padding
+ 333 | - **AND** SHALL not use hardcoded pixel values
+     |
+     | #### Scenario: Border tokens
+ 334 | - **WHEN** outlined variant applies borders
+ 335 | - **THEN** SHALL use solid-25 for border width
+ 336 | - **AND** SHALL use 200 for borderRadius
+ 337 | - **AND** SHALL reference design token system
+     |
+     | #### Scenario: Size tokens
+ 338 | - **WHEN** icon renders
+ 339 | - **THEN** SHALL use 500 for icon width and height
+ 340 | - **AND** SHALL reference consistent size tokens
+ 341 | - **AND** SHALL not use hardcoded dimensions
+     |
+     | #### Scenario: Color tokens
+ 342 | - **WHEN** color styles apply
+ 343 | - **THEN** SHALL use colorPalette.2, .5, .11 scales
+ 344 | - **AND** SHALL reference semantic token system
+ 345 | - **AND** SHALL support theme switching
+     |
+     |
+     | ### Requirement: Icon Library Integration
+ 346 | The component SHALL use icons from @commercetools/nimbus-icons package.
+     |
+     | #### Scenario: Icon imports
+ 347 | - **WHEN** Alert.Root imports icons
+ 348 | - **THEN** SHALL import from @commercetools/nimbus-icons
+ 349 | - **AND** SHALL use: ErrorOutline, Info, WarningAmber, CheckCircleOutline, Clear
+ 350 | - **AND** SHALL not duplicate icon definitions
+ 351 | - **AND** SHALL benefit from icon package optimizations
+     |
+     |
+     | ### Requirement: Cross-Component Dependencies
+ 352 | The component SHALL handle cross-component imports per nimbus-core standards.
+     |
+     | #### Scenario: IconButton import
+ 353 | - **WHEN** Alert.DismissButton imports IconButton
+ 354 | - **THEN** SHALL import from direct file path
+ 355 | - **AND** SHALL use: from "../../icon-button"
+ 356 | - **AND** SHALL avoid barrel export (index.ts) to prevent circular chunks
+ 357 | - **AND** SHALL maintain build performance
+     |
+     |
+     | ### Requirement: Recipe Variant Independence
+ 358 | The component SHALL support all valid combinations of variants.
+     |
+     | #### Scenario: Variant combinations
+ 359 | - **WHEN** multiple variant and palette props are set
+ 360 | - **THEN** SHALL apply all variants independently
+ 361 | - **AND** variant SHALL not conflict with colorPalette
+ 362 | - **AND** flat and outlined SHALL produce distinct visual outputs
+ 363 | - **AND** all semantic palettes SHALL work with both variants
+     |
+     | #### Scenario: Default variant values
+ 364 | - **WHEN** no variant prop is provided
+ 365 | - **THEN** SHALL apply variant="outlined" as default
+ 366 | - **AND** SHALL require explicit variant="flat" for flat style

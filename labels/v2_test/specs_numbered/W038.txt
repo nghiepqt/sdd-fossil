@@ -1,0 +1,115 @@
+item W038
+
+     | # auth Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: Role Enum Type
+     |
+   1 | Hệ thống SHALL định nghĩa một PostgreSQL enum `public.user_role` với các giá trị cố định:
+   2 | - `user` — người dùng thường (mặc định)
+   3 | - `admin` — quản trị viên hệ thống Orchable
+   4 | - `superadmin` — quản trị viên tối cao, có thể gán role và thay đổi billing
+     |
+     | #### Scenario: Enum created
+     |
+   5 | - **WHEN** migration `add_role_system.sql` được chạy
+   6 | - **THEN** `SELECT * FROM pg_type WHERE typname = 'user_role'` trả về 1 row
+   7 | - **AND** `user_profiles.role` chấp nhận `'user'`, `'admin'`, `'superadmin'`
+   8 | - **AND** INSERT với role `'org_admin'` bị reject bởi DB constraint
+     |
+     | ---
+     |
+     | ### Requirement: User Profiles Role Column Migration
+     |
+   9 | Hệ thống SHALL migrate `user_profiles.role` từ `character varying` sang enum `public.user_role`.
+     |
+     | #### Scenario: Existing invalid values handled
+     |
+  10 | - **WHEN** migration chạy và có rows với role nằm ngoài enum set
+  11 | - **THEN** những rows đó được UPDATE thành `'user'` trước khi ALTER
+  12 | - **AND** migration hoàn thành không lỗi
+     |
+     | #### Scenario: Default role set
+     |
+  13 | - **WHEN** user mới đăng ký (row mới insert vào `user_profiles`)
+  14 | - **THEN** `role` mặc định là `'user'`
+     |
+     | ---
+     |
+     | ### Requirement: User Subscriptions Table
+     |
+  15 | Hệ thống SHALL tạo bảng `user_subscriptions` để lưu tier subscription độc lập với role.
+     |
+  16 | Schema:
+     | ```sql
+  17 | CREATE TABLE public.user_subscriptions (
+  18 |   id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  19 |   user_id       uuid UNIQUE NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  20 |   tier          varchar NOT NULL DEFAULT 'free' CHECK (tier IN ('free', 'premium')),
+  21 |   stripe_customer_id  text,
+  22 |   stripe_subscription_id text,
+  23 |   current_period_start timestamptz,
+  24 |   current_period_end   timestamptz,
+  25 |   cancel_at_period_end boolean DEFAULT false,
+  26 |   created_at    timestamptz NOT NULL DEFAULT now(),
+  27 |   updated_at    timestamptz NOT NULL DEFAULT now()
+  28 | );
+     | ```
+     |
+     | #### Scenario: Subscription row created on signup
+     |
+  29 | - **WHEN** user đăng ký tài khoản mới
+  30 | - **THEN** `user_subscriptions` có 1 row cho user đó với `tier = 'free'`
+     |
+     | #### Scenario: Tier synced to user_profiles
+     |
+  31 | - **WHEN** `user_subscriptions.tier` được UPDATE (ví dụ: Stripe webhook → `'premium'`)
+  32 | - **THEN** trigger cập nhật `user_profiles.tier` về cùng giá trị trong vòng 1 transaction
+     |
+     | ---
+     |
+     | ### Requirement: RLS Helper Functions
+     |
+  33 | Hệ thống SHALL cung cấp 2 helper functions cho RLS policies:
+     |
+     | ```sql
+  34 | -- Returns role of current authenticated user
+  35 | get_my_role() RETURNS public.user_role
+     |
+  36 | -- Returns true if current user is admin or superadmin
+  37 | is_admin() RETURNS boolean
+     | ```
+     |
+     | #### Scenario: Admin check in policy
+     |
+  38 | - **WHEN** `is_admin()` được gọi trong context của user với role `'admin'`
+  39 | - **THEN** function trả về `true`
+  40 | - **WHEN** `is_admin()` được gọi với role `'user'`
+  41 | - **THEN** function trả về `false`
+     |
+     | ---
+     |
+     | ### Requirement: Admin Bypass RLS Policies
+     |
+  42 | Hệ thống SHALL thêm admin-bypass policies trên các bảng dữ liệu quan trọng để admin có thể xem data của bất kỳ user nào (phục vụ hỗ trợ kỹ thuật).
+     |
+  43 | Bảng cần admin bypass: `orchestrator_executions`, `ai_tasks`, `task_batches`, `workflow_jobs`.
+     |
+     | #### Scenario: Admin views all executions
+     |
+  44 | - **WHEN** user với role `'admin'` query `orchestrator_executions` mà không có `WHERE user_id`
+  45 | - **THEN** query trả về executions của tất cả users
+  46 | - **AND** user với role `'user'` query cùng bảng chỉ thấy data của chính mình
+     |
+     | ---
+     |
+     | ### Requirement: Hub Publishing Open to All Authenticated Users
+     |
+  47 | Hệ thống SHALL cho phép mọi authenticated user (kể cả free tier) publish asset lên Community Hub.
+     |
+     | #### Scenario: Free user publishes to Hub
+     |
+  48 | - **WHEN** user với `tier = 'free'` INSERT vào `hub_assets` với `is_public = true`
+  49 | - **THEN** insert thành công, không bị reject bởi RLS

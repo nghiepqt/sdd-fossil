@@ -1,0 +1,63 @@
+item W028
+
+     | # global-bgm-manager Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: Global BGM manager persists across scenes
+   1 | The system SHALL provide a global music manager that is created once and preserved across scene loads using `DontDestroyOnLoad`.
+     |
+     | #### Scenario: Menu to gameplay scene transition preserves music manager
+   2 | - **WHEN** the game transitions from the menu/login UI into the gameplay session
+   3 | - **THEN** the global music manager GameObject SHALL remain active and not be destroyed by scene load
+     |
+     | ### Requirement: Menu BGM plays while the login panel is visible
+   4 | The system SHALL play a dedicated main menu BGM track while the login panel or menu UI is visible and no match is active.
+     |
+     | #### Scenario: Login panel shows menu music
+   5 | - **WHEN** the login panel becomes visible before a network session starts
+   6 | - **THEN** the global music manager SHALL start playing the menu BGM track and loop it
+     |
+     | #### Scenario: Menu music stops when gameplay begins
+   7 | - **WHEN** the player successfully connects and the login panel is hidden
+   8 | - **THEN** the global music manager SHALL stop the menu BGM track before or while starting gameplay BGM
+     |
+     | ### Requirement: Gameplay BGM plays during active match state
+   9 | The system SHALL play a separate gameplay BGM track while a match is active and the player is in-game.
+     |
+     | #### Scenario: Gameplay BGM starts on match start
+  10 | - **WHEN** the player enters an active match after the login/menu flow
+  11 | - **THEN** the global music manager SHALL start playing the gameplay BGM track and loop it
+     |
+     | #### Scenario: Gameplay BGM stops on match end
+  12 | - **WHEN** the match transitions to game over or scoreboard presentation
+  13 | - **THEN** the global music manager SHALL stop the gameplay BGM track
+     |
+     | ### Requirement: BGM playback transitions are centralized
+  14 | The system SHALL centralize BGM playback decisions in the global audio manager so menu, gameplay, and optional end-match music do not require duplicate music control logic across multiple scene managers.
+     |
+     | #### Scenario: One source controls all music tracks
+  15 | - **WHEN** menu, gameplay, or end-match state changes occur
+  16 | - **THEN** only the global audio manager SHALL decide which BGM track plays, stops, or crossfades
+     |
+     | ### Requirement: User audio settings scale menu and match music
+  17 | The global audio manager SHALL apply the player's master and BGM volume settings to menu, gameplay, and end-match background music.
+     |
+     | #### Scenario: Player changes master volume
+  18 | - **GIVEN** the shared settings overlay is visible
+  19 | - **WHEN** the player adjusts the master volume control in the shared settings overlay
+  20 | - **THEN** any active background music track SHALL update to the new volume immediately
+  21 | - **AND THEN** subsequent track switches SHALL continue using the selected user volume
+     |
+     | #### Scenario: Player changes BGM volume
+  22 | - **GIVEN** the shared settings overlay is visible
+  23 | - **WHEN** the player adjusts the BGM volume control in the shared settings overlay
+  24 | - **THEN** any active background music track SHALL update to the new volume immediately
+  25 | - **AND THEN** subsequent track switches SHALL continue using the selected user volume
+     |
+     | #### Scenario: Audio manager is not yet active
+  26 | - **GIVEN** the global audio manager has not yet initialized its active track
+  27 | - **WHEN** the player adjusts the master or BGM volume control
+  28 | - **THEN** the settings value SHALL be retained
+  29 | - **AND THEN** the volume SHALL apply when the next track becomes active

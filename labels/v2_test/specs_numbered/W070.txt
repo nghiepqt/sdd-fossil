@@ -1,0 +1,48 @@
+item W070
+
+     | # environment-manager-detection Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: Environment Manager Detection Supports Rootless Monorepos
+     |
+   1 | The system SHALL detect supported Python environment managers in repositories that do not have a root-level Python project file but do contain package-level project files.
+     |
+     | #### Scenario: Rootless monorepo with uv package files
+     |
+   2 | - **GIVEN** a repository root has no `pyproject.toml`
+   3 | - **AND** a first-level package directory contains `pyproject.toml`
+   4 | - **AND** `uv` is available on `PATH`
+   5 | - **WHEN** environment manager detection runs for the repository root
+   6 | - **THEN** the detected manager is `uv`
+   7 | - **AND** the command prefix is `uv run`
+   8 | - **AND** `specfact init ide` does not report "No Compatible Environment Manager Detected"
+     |
+     | #### Scenario: Rootless monorepo with nested uv lock
+     |
+   9 | - **GIVEN** a repository root has no `pyproject.toml`
+  10 | - **AND** a first-level or second-level package directory contains `uv.lock` or `uv.toml`
+  11 | - **AND** `uv` is available on `PATH`
+  12 | - **WHEN** environment manager detection runs for the repository root
+  13 | - **THEN** the detected manager is `uv`
+     |
+     | ### Requirement: Environment Manager Detection Falls Back To PATH Tools
+     |
+  14 | When no project marker identifies an environment manager, the system SHALL detect supported tools available on `PATH` before returning `unknown`.
+     |
+     | #### Scenario: PATH-only uv detection
+     |
+  15 | - **GIVEN** a repository has no supported root or package-level Python project marker
+  16 | - **AND** `uv` is available on `PATH`
+  17 | - **WHEN** environment manager detection runs
+  18 | - **THEN** the detected manager is `uv`
+  19 | - **AND** the command prefix is `uv run`
+     |
+     | #### Scenario: No markers or tools remain unknown
+     |
+  20 | - **GIVEN** a repository has no supported Python project marker
+  21 | - **AND** no supported environment manager executable is available on `PATH`
+  22 | - **WHEN** environment manager detection runs
+  23 | - **THEN** the detected manager remains `unknown`
+  24 | - **AND** existing direct-invocation fallback behavior is preserved

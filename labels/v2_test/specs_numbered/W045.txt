@@ -1,0 +1,85 @@
+item W045
+
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     |
+     | ### Requirement: Revelation build-preference state shape
+     |
+   1 | The system SHALL track `revelationPreferences` on each `P5xTrackedThief` containing:
+     |
+   2 | - `heavensSetId: string | null` — preferred Heavens set
+   3 | - `spaceSetId: string | null` — preferred Space set
+   4 | - `mainStats`: per-slot preference chains for the variable-stat slots:
+   5 |   - `moon: StatPreference[]`
+   6 |   - `star: StatPreference[]`
+   7 |   - `sky: StatPreference[]`
+   8 | - `subStats: StatPreference[]` — preferred substats in priority order
+     |
+   9 | This reuses the existing `StatPreference` interface (`{ stat, operator, orderIndex }`).
+     |
+     | #### Scenario: Default preferences on add
+     |
+  10 | - **WHEN** a Thief is added to the roster
+  11 | - **THEN** `revelationPreferences` has null set IDs and empty preference chains
+     |
+     | #### Scenario: Preferences independent of equipped cards
+     |
+  12 | - **WHEN** a Thief has revelation preferences set but no cards equipped
+  13 | - **THEN** preferences are persisted and displayed independently
+     |
+     | ### Requirement: Preferred set selection
+     |
+  14 | The system SHALL allow selecting a preferred Heavens set and a preferred Space set from the respective catalogs via `Select` dropdowns. Selection SHALL be persisted via debounced save.
+     |
+     | #### Scenario: Set preferred Heavens set
+     |
+  15 | - **WHEN** user selects a Heavens set from the dropdown
+  16 | - **THEN** `revelationPreferences.heavensSetId` updates in local state and is queued for DB write
+     |
+     | #### Scenario: Clear preferred set
+     |
+  17 | - **WHEN** user selects the empty/none option
+  18 | - **THEN** the set preference becomes `null`
+     |
+     | ### Requirement: Main stat preference chains
+     |
+  19 | The system SHALL allow defining a `PreferenceChain` for each variable-stat slot (Moon, Star, Sky). Sun and Space are excluded (fixed main stats). Chains use the existing `PreferenceChain` component with operators `>`, `>=`, `OR`.
+     |
+     | #### Scenario: Set Moon main stat preference
+     |
+  20 | - **WHEN** user adds stats to the Moon preference chain
+  21 | - **THEN** `revelationPreferences.mainStats.moon` is updated with ordered `StatPreference` entries
+     |
+     | #### Scenario: Stat options filtered by slot
+     |
+  22 | - **WHEN** the Moon preference chain picker is shown
+  23 | - **THEN** only Moon-valid main stats are offered (ATK%, DEF%, HP%, HP Recovery%, DMG Multiplier%)
+     |
+     | ### Requirement: Substat preference chain
+     |
+  24 | The system SHALL allow defining a substat priority chain from the shared substat pool. Uses `PreferenceChain` component.
+     |
+     | #### Scenario: Set substat priorities
+     |
+  25 | - **WHEN** user defines substat preferences
+  26 | - **THEN** `revelationPreferences.subStats` stores the ordered chain
+     |
+     | ### Requirement: Preference persistence via savePreferenceRows
+     |
+  27 | The system SHALL persist revelation preferences using the shared `savePreferenceRows` helper pattern. Preference rows SHALL be stored in a `p5x_revelation_preferences` table with columns: `id` (UUID PK), `thief_row_id` (FK ON DELETE CASCADE), `category` (TEXT — 'heavens_set', 'space_set', 'moon_main', 'star_main', 'sky_main', 'sub_stats'), `stat` (TEXT), `operator` (TEXT nullable), `order_index` (INTEGER). Set preferences are stored as single rows with `stat` = the set ID.
+     |
+     | #### Scenario: Save main stat chain
+     |
+  28 | - **WHEN** user saves Moon main stat preferences [ATK% > Crit Rate%]
+  29 | - **THEN** two rows are written: (category='moon_main', stat='ATK%', order_index=0), (category='moon_main', stat='Crit Rate%', operator='>', order_index=1)
+     |
+     | #### Scenario: Save set preference
+     |
+  30 | - **WHEN** user selects Heavens set 'strife'
+  31 | - **THEN** one row is written: (category='heavens_set', stat='strife', order_index=0)
+     |
+     | #### Scenario: Non-atomic save caveat
+     |
+  32 | - **WHEN** preference rows are saved
+  33 | - **THEN** the existing delete-then-insert pattern is used (same known limitation as HSR/N2E preferences)

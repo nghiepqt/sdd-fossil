@@ -1,0 +1,147 @@
+item W023
+
+     | ## ADDED Requirements
+     |
+     | ### Requirement: Local-first data reads
+   1 | All data reads come from IndexedDB. The UI never blocks on network availability to display data.
+     |
+     | #### Scenario: Data is available immediately from local storage
+   2 | - **WHEN** user opens the app
+   3 | - **THEN** all entities (tasks, goals, ideas, contexts, categories, checklist items, settings) are loaded from IndexedDB
+   4 | - **AND** no network request is required to render the UI
+     |
+     | #### Scenario: Data remains accessible when network is unavailable
+   5 | - **WHEN** navigator.onLine is false
+   6 | - **THEN** all read operations return data from IndexedDB
+   7 | - **AND** the UI renders normally
+     |
+     | ### Requirement: Local-first data writes
+   8 | All data writes go to IndexedDB first. Network sync happens asynchronously after the write completes.
+     |
+     | #### Scenario: Create operation succeeds without network
+   9 | - **WHEN** user creates a new entity while offline
+  10 | - **THEN** the entity is saved to IndexedDB with `needsSync=true`
+  11 | - **AND** the UI reflects the new entity immediately
+     |
+     | #### Scenario: Update operation succeeds without network
+  12 | - **WHEN** user updates an existing entity while offline
+  13 | - **THEN** the entity is updated in IndexedDB with `needsSync=true`
+  14 | - **AND** the UI reflects the change immediately
+     |
+     | #### Scenario: Delete operation succeeds without network
+  15 | - **WHEN** user deletes an entity while offline
+  16 | - **THEN** the entity is soft-deleted in IndexedDB (`is_deleted=true`, `needsSync=true`)
+  17 | - **AND** the entity disappears from the UI immediately
+     |
+     | ### Requirement: Dirty flag persistence
+  18 | Local changes marked with `needsSync=true` persist in IndexedDB until the server confirms receipt. Changes survive app restarts.
+     |
+     | #### Scenario: Dirty records survive app restart
+  19 | - **WHEN** user creates an entity while offline
+  20 | - **AND** closes and reopens the app
+  21 | - **THEN** the entity still exists in IndexedDB with `needsSync=true`
+  22 | - **AND** will be pushed to server when connection restores
+     |
+     | ### Requirement: Connection status derivation
+  23 | Connection status is derived from three inputs: backend configuration, authentication state, and sync status. Evaluation follows a strict priority order.
+     |
+     | #### Scenario: No backend configured
+  24 | - **WHEN** no backend connection config exists
+  25 | - **THEN** connection status is `not_configured`
+  26 | - **AND** this takes priority over any other state
+     |
+     | #### Scenario: Backend configured but auth required
+  27 | - **WHEN** backend config has a `clientId`
+  28 | - **AND** no access token is present
+  29 | - **THEN** connection status is `no_auth`
+  30 | - **AND** this takes priority over sync status
+     |
+     | #### Scenario: Backend configured without clientId
+  31 | - **WHEN** backend config exists without `clientId`
+  32 | - **AND** no access token is present
+  33 | - **THEN** connection status is `synced` (not `no_auth`)
+     |
+     | #### Scenario: Sync status mapping
+  34 | - **WHEN** backend is configured and authenticated
+  35 | - **THEN** connection status maps from sync status:
+     |
+     | | Sync Status  | Connection Status |
+     | |--------------|-------------------|
+  36 | | offline      | offline           |
+  37 | | error        | error             |
+  38 | | unauthorized | unauthorized      |
+  39 | | syncing      | syncing           |
+  40 | | idle         | synced            |
+     |
+     | #### Scenario: Priority — not_configured over no_auth
+  41 | - **WHEN** no backend config exists
+  42 | - **AND** no access token is present
+  43 | - **THEN** connection status is `not_configured` (not `no_auth`)
+     |
+     | #### Scenario: Priority — no_auth over sync error
+  44 | - **WHEN** backend config has a `clientId`
+  45 | - **AND** no access token is present
+  46 | - **AND** sync status is `error`
+  47 | - **THEN** connection status is `no_auth` (not `error`)
+     |
+     | ### Requirement: Offline at mount
+  48 | When the browser reports no network at startup, the app sets offline status without attempting any network requests.
+     |
+     | #### Scenario: Navigator offline at mount
+  49 | - **WHEN** `navigator.onLine` is false at mount
+  50 | - **THEN** sync status is set to `offline`
+  51 | - **AND** no sync cycle is attempted
+  52 | - **AND** ping recovery interval starts
+     |
+     | ### Requirement: Transition to offline during operation
+  53 | When network becomes unavailable during normal operation, sync status transitions appropriately.
+     |
+     | #### Scenario: Network error during sync
+  54 | - **WHEN** a sync cycle fails with a network error
+  55 | - **THEN** sync status becomes `error`
+  56 | - **AND** ping recovery interval starts
+     |
+     | #### Scenario: Browser fires offline event
+  57 | - **WHEN** the browser fires the `offline` event
+  58 | - **THEN** the app prepares for offline operation
+  59 | - **AND** ping recovery monitors for reconnection
+     |
+     | ### Requirement: Offline CRUD without backend
+  60 | The app is fully functional for CRUD operations even when no backend is configured.
+     |
+     | #### Scenario: Full CRUD in not_configured state
+  61 | - **WHEN** no backend connection config exists
+  62 | - **THEN** user can create, read, update, and delete all entities
+  63 | - **AND** all data is persisted in IndexedDB
+  64 | - **AND** connection status shows `not_configured`
+     |
+     | ### Requirement: Separation of PWA caching and offline data
+  65 | The PWA service worker handles asset caching (app shell, static files). Offline data availability is handled entirely by IndexedDB via Dexie. These are independent concerns: the service worker does NOT cache API responses or IndexedDB data.
+     |
+     | #### Scenario: Service worker caches assets, not data
+  66 | - **WHEN** the service worker precaches files
+  67 | - **THEN** only static assets (JS, CSS, HTML, icons) are cached
+  68 | - **AND** no API responses or data payloads are cached by the service worker
+     |
+     | #### Scenario: Data availability is independent of service worker
+  69 | - **WHEN** the service worker is not yet installed (first visit)
+  70 | - **THEN** data reads still work via IndexedDB
+  71 | - **AND** the app is functional for CRUD operations
+     |
+     | ### Requirement: Offline status displays dedicated UI text
+  72 | When connection status is `offline`, the UI SHALL display the `sync.noConnection` i18n key exclusively for this status. The text SHALL NOT be shared with the `error` status.
+     |
+     | #### Scenario: Offline status shows "No connection" text
+  73 | - **WHEN** connection status is `offline`
+  74 | - **THEN** the sync label displays `t("sync.noConnection")`
+  75 | - **AND** the text is "Нет связи" (ru) or "No connection" (en)
+     |
+     | #### Scenario: Offline status shows red indicator in settings
+  76 | - **WHEN** connection status is `offline`
+  77 | - **THEN** the status indicator in ServerConnectedStatus is red (`bg-red-500`)
+     |
+     | ## Relations
+     |
+  78 | - **sync-orchestration**: Covers triggers, recovery, cleanup, and full sync. This spec references offline detection (T5, preconditions) but does not duplicate it.
+  79 | - **sync-protocol**: Covers push/pull mechanics, dirty flag lifecycle, conflict resolution. This spec references `needsSync` behavior but does not redefine it.
+  80 | - **pwa**: PWA spec covers service worker lifecycle and asset caching. This spec clarifies that data availability is handled separately via IndexedDB.

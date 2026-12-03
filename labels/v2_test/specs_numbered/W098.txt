@@ -1,0 +1,32 @@
+item W098
+
+     | [HTML comment removed: 1 line(s) (Rule 4b)]
+     | # cheatsheet-methodology-evolution Specification (Tombstone)
+     |
+     | ## Status
+     |
+   1 | obsolete
+     |
+     | ## Deprecation Notice
+     |
+   2 | This placeholder spec has been retired. Its intended live behavior is now
+     | covered by methodology:
+     |
+   3 | - `methodology/cheatsheets.yaml` for cheatsheet provenance, compaction, and CRDT-like cache rules
+   4 | - `methodology/provenance.yaml` for provenance claims and evidence bundles
+   5 | - `spec-traceability` for trace, cheatsheet, and litmus-chain references
+     |
+   6 | There is no backwards-compatibility commitment.
+     |
+     | ## Historical Context
+     |
+   7 | This spec existed as a retrofit placeholder while the cheatsheet methodology was
+     | being distilled. The real rules were then moved into methodology and related
+     | specs. Keeping this tombstone preserves the history without pretending there is a
+     | separate live capability here.
+     |
+     | ## Replacement References
+     |
+   8 | - `methodology/cheatsheets.yaml`
+   9 | - `methodology/provenance.yaml`
+  10 | - `openspec/specs/spec-traceability/spec.md`

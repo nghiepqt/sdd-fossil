@@ -1,0 +1,53 @@
+item W031
+
+     | # workspace-conventions Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: Дворівнева розкладка інструкцій агентів
+     |
+   1 | Інструкції для агентів SHALL бути дворівневими: спільний контекст лишається
+     | на корені, а кожна тека `api/` і `front/` має власні `AGENTS.md` та
+     | `CLAUDE.md` під свій стек.
+     |
+     | #### Scenario: Per-folder файли інструкцій існують
+     |
+   2 | - **WHEN** перевіряється структура після зміни
+   3 | - **THEN** присутні `api/AGENTS.md`, `api/CLAUDE.md`,
+     |   `front/AGENTS.md`, `front/CLAUDE.md`
+     |
+     | #### Scenario: Кореневі інструкції роутять у підтеки
+     |
+   4 | - **WHEN** агент читає кореневі `AGENTS.md`/`CLAUDE.md`
+   5 | - **THEN** вони вказують читати Memory Bank і направляють у відповідний
+     |   `api/` або `front/` файл інструкцій залежно від області роботи
+   6 | - **AND** не дублюють загальний контекст, який уже є в Memory Bank
+     |
+     | #### Scenario: Per-folder інструкції відповідають стеку
+     |
+   7 | - **WHEN** читається `api/AGENTS.md` і `front/AGENTS.md`
+   8 | - **THEN** api-файл описує Python/`uv`/Alembic/FastAPI-нюанси, а
+     |   front-файл — Vue/TypeScript/Vite-нюанси
+     |
+     | ### Requirement: Локальні вказівники на скіли per-folder
+     |
+   9 | Локальні скіли per-folder SHALL бути реалізовані як **легкі вказівники** —
+     | короткі нотатки/посилання у `api/AGENTS.md`/`CLAUDE.md` та
+     | `front/AGENTS.md`/`CLAUDE.md` на потрібні глобальні скіли плюс стек-специфіка.
+     | Повноцінних директорій `.claude/skills/` усередині `api/`/`front/` SHALL NOT
+     | бути. Загальні (project-wide) скіли SHALL лишатися спільними на корені.
+     |
+     | #### Scenario: Вказівники присутні, без повноцінних скіл-директорій
+     |
+  10 | - **WHEN** перевіряється структура `api/` і `front/`
+  11 | - **THEN** їхні `AGENTS.md`/`CLAUDE.md` містять легкі вказівники на релевантні
+     |   скіли та стек-специфіку
+  12 | - **AND** усередині `api/`/`front/` немає директорій `.claude/skills/`
+     |
+     | #### Scenario: Зміна конвенції зафіксована
+     |
+  13 | - **WHEN** читається `docs/memory-bank/decisinLog.md`
+  14 | - **THEN** там є запис, що попереднє правило "скіли глобальні, локальних
+     |   копій не тримаємо" свідомо переглянуто на користь per-folder легких
+     |   вказівників, із причиною

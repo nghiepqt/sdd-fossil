@@ -19,6 +19,7 @@ Draft for team review. Codebook v1 in `labels/README.md` stays the codebook in f
 - **Skip HTML comments** (`<!-- … -->`). They are not body lines.
 - The **body** is everything else. A **body line** is a line with content: a paragraph line, a list item, a table row, or a line of a code block. A wrapped line belongs to the line before it. Headings, blank lines, horizontal rules (`---`), code fences, and table header and separator rows are not body lines.
 - The number of body lines is given as `n_body_lines` in the sheet. Use it as the denominator of both shares.
+- In the numbered version of a spec (`specs_numbered/`), every body line has a number. A line without a number is not a body line: it is skipped, or it continues the numbered line before it. Count with these numbers, and judge a numbered line together with its continuation lines.
 - Specs may be written in any language. Apply the same rules.
 
 ## Rule 2: body completeness
@@ -43,13 +44,22 @@ Ask both questions for every body line. **They are independent.** A line can be 
 Yes if the line states at least one of:
 - a behaviour or result the system must produce ("SHALL display…", "SHALL return an error…");
 - a constraint or quality the system must meet (security, performance, compatibility, a limit);
-- an element of the interface that the spec offers to its users: a UI element or UI text, an endpoint or route, a CLI command or flag, an event name, a request, response or file format, a configuration file or setting that users edit, a file the system produces for users, a function or type that the spec presents to its users, or the content of a prompt the system sends to an LLM or agent.
+- an element of the interface that the spec offers to its users: a UI element or UI text, an endpoint or route, a CLI command or flag, an event name, a request, response or file format, a configuration file or setting that users edit, a file the system produces for users, a function or type that the spec presents to its users, or the content of a prompt the system sends to an LLM or agent;
+- in a WHEN or GIVEN line, a user action, an interface element, or a situation users can see (see **WHEN and GIVEN lines**).
 
 **Users** are whoever uses what the spec describes: end users, operators, client programs, or developers who call a library. Do not guess who they are from outside knowledge. Rely on what the spec says.
 
-- **Developer tooling.** If the spec is about the project's own developer tooling, the developers are its users: config files, docs and commands they edit or run are Q1 and not Q2. Conventions about how source code is written (naming, class strings, layout of source files) stay Q2.
-- **Endpoints.** An endpoint or route is Q1 and not Q2, unless the spec itself says it is internal or private.
-- **Libraries.** If a scenario's WHEN line has a caller use a class or function directly ("WHEN `Client().get(url)` is called"), and the spec describes a library, package, SDK or client for callers, that class or function is interface: Q1 and not Q2, even without the word "export". A call made inside the system ("THEN the module SHALL call `f()`") stays Q2.
+The next three rules say which elements are **interface elements**. An interface element makes the line Q1 yes and does not by itself make the line Q2 yes. Other elements on the same line are judged as usual, so the line can still be Q2 yes.
+
+- **Developer tooling.** If the spec is about the project's own developer tooling, the developers are its users. The files, docs and commands that they edit or run are interface elements. Two things stay Q2: conventions about how source code is written (naming, class strings, layout of source files), and technologies chosen to build or run the system (Docker, nginx, EC2, Terraform, a CI service).
+- **Endpoints.** An endpoint or route is an interface element, unless the spec itself says it is internal or private.
+- **Libraries.** If the spec describes a library, package, SDK or client for callers, and shows a caller using a class or function directly, then that class or function, its arguments, and the types it returns to the caller are interface elements on every line of the spec. The word "export" is not needed. A caller is code outside the thing the spec describes. A call that the system makes to its own code, or to another library ("THEN the module SHALL call `f()`"), stays Q2.
+
+**WHEN and GIVEN lines.** Judge what the line describes:
+- Q1 yes if it describes a user action, names an interface element, or describes a situation users can see.
+- Q1 no if it only describes an internal state or event.
+
+Judge Q2 as usual. A WHEN or GIVEN line that only describes an internal state and names no internal detail is neither.
 
 No if the line only says how the system is built (Q2), or is neither (a reference, a link, a glossary entry, background prose with no obligation, an instruction about tests).
 
@@ -66,7 +76,7 @@ Yes if the line contains at least one of:
 
 Instructions about tests (what to test, test files, fakes or mocks) are **not** Q2. They are not Q1 either: such a line is neither.
 
-**Exception: the spec presents it to users.** A named element is **not** Q2 when the spec itself presents it as part of the interface: "the library SHALL export `parse()`", "the `deploy` command", "the `config.yaml` file that users edit", "exposes a REST API", "runs as an MCP server". Only what the spec says counts. If the spec does not present the element as offered to users, treat it as internal (Q2 yes).
+**Exception: the spec presents it to users.** A named element is **not** Q2 when the spec itself presents it as part of the interface: "the library SHALL export `parse()`", "the `deploy` command", "the `config.yaml` file that users edit", "exposes a REST API", "runs as an MCP server". This includes the interface elements defined in Q1 under Developer tooling, Endpoints and Libraries. Only what the spec says counts. If neither this exception nor those rules apply and the spec does not present the element as offered to users, treat it as internal (Q2 yes).
 
 **Exception: a technology with an outside reason.** A technology required by something outside the system ("MUST use X because the host only supports X", "the runtime supported by the platform") is a constraint: Q1 yes, Q2 no.
 
@@ -81,13 +91,13 @@ Answer yes to both. Do not choose. A THEN line that states a visible result and 
 
 Both shares use the same denominator: all body lines. A line that is yes to both counts in both extents. The two extents do not add up to 100%.
 
-Decide by **share, not absolute count**, so that short and long specs are rated alike. An estimate is enough ("under a tenth, up to half, or more than half of the body?"). **Count the lines if your estimate is 5–15% or 40–60%.** For very long specs, estimate per section.
+Decide by **share, not absolute count**, so that short and long specs are rated alike. An estimate is enough ("under a tenth, up to half, or more than half of the body?"). **Count the lines if your estimate is 5–15% or 40–60%**, using the line numbers. For very long specs, estimate per section.
 
 | Level | Rule |
 |---|---|
 | `none` | 0 lines |
 | `incidental` | more than 0 and under 10% of the body, **and** no dedicated section |
-| `substantial` | 10–50% of the body, **or** a dedicated section (below) even if under 10% |
+| `substantial` | 10–50% of the body (exactly 10% and exactly 50% included), **or** a dedicated section (below) even if under 10% |
 | `dominant` | more than 50% of the body |
 
 **Floor rule:** a single line is never more than `incidental`, whatever its share.
@@ -114,6 +124,15 @@ Examples that usually count for implementation: `## Data Model` listing tables a
 | `- **AND** playback handle SHALL be stored in this.activePlayback` | no | yes | Where an internal object stores its state. |
 | `Jeder Button in web/src/ SHALL exakt einen der drei definierten Klassen-Strings verwenden.` | no | yes | A coding convention about source files ("every button in `web/src/` SHALL use exactly one of the three defined class strings"). |
 | `**Migration**: Remove the isinstance(result, Followup) branch from src/shell/handlers/guest_request.py.` | no | yes | A code change step in a source file. |
+| `The project SHALL maintain MCP server registrations in four config files: opencode.json, .agents/mcp.json, .claude/.mcp.json, and .codex/config.toml.` | yes | no | Developer tooling: files that developers edit. |
+| `- **AND** Docker, nginx and PostgreSQL containers SHALL run on a single EC2 instance` | no | yes | Technologies chosen to run the system. |
+| `- **THEN** the client SHALL call POST /api/git/worktree/init for the new checkout without user interaction` | yes | no | The endpoint is an interface element. No other internal detail. |
+| `POST /api/orders SHALL be handled by OrderController` | yes | yes | The endpoint is an interface element (Q1). The controller is an internal class (Q2). |
+| `- **WHEN** RequestsBackend().request(RequestConfig(url="https://httpbin.org/get", method="GET")) is called` | yes | no | Library: the spec provides the backend for its users and shows a caller using the class and its argument type. |
+| `- **THEN** NormalizedResponse is returned with status_code 200` | yes | no | Library: the type returned to the caller. |
+| `- **WHEN** the user enables "Initialize on worktree" in Settings and saves from the Save Bar` | yes | no | WHEN line: a user action on the UI. |
+| `- **WHEN** the GameCanvas component unmounts` | no | yes | WHEN line: an internal event (Q1 no) that names an internal component (Q2 yes). |
+| `- **WHEN** the workspace creation DB write fails` | no | no | WHEN line: an internal event only. No named table, class or other internal detail. |
 | `See contracts-api spec for current contract endpoints.` | no | no | A reference to another spec. |
 
 ## Decision steps for one spec

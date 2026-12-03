@@ -1,0 +1,39 @@
+item W081
+
+     | # Project Setup Design
+     |
+     | ## Project Structure
+     |
+     | ```
+   1 | /Volumes/Koze_disk/Projects/Projects-Fun/StudyApp
+   2 | ├── src/
+   3 | │   ├── components/
+   4 | │   ├── context/
+   5 | │   ├── hooks/
+   6 | │   ├── pages/
+   7 | │   └── utils/
+   8 | ├── docs/
+   9 | │   ├── design.md
+  10 | │   ├── architecture.md
+  11 | │   └── setup.md
+  12 | └── public/
+     | ```
+     |
+     | ## Frontend
+     |
+  13 | - React components in `src/components/`
+  14 | - Context providers in `src/context/`
+  15 | - Hooks in `src/hooks/`
+  16 | - Pages in `src/pages/`
+  17 | - Utilities in `src/utils/`
+     |
+     | ## Data
+     |
+  18 | - DP-750 content in `src/data/`
+  19 | - LocalStorage utilities in `src/utils/storage.ts`
+     |
+     | ## Documentation
+     |
+  20 | - `docs/design.md`: Design decisions
+  21 | - `docs/architecture.md`: Architecture overview
+  22 | - `docs/setup.md`: Setup instructions

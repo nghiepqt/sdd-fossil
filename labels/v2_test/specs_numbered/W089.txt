@@ -1,0 +1,226 @@
+item W089
+
+     | # agent-runtime 规格
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: AgentLoop 执行消息循环
+     |
+   1 | 系统 SHALL 以消息列表作为主要运行状态，在每轮中调用 LLM、解析 assistant 响应、执行工具调用并把工具结果追加回消息历史。
+     |
+     | #### Scenario: assistant 返回最终文本
+     |
+   2 | - **GIVEN** 输入消息列表和可用 LLM
+   3 | - **WHEN** LLM 返回不包含工具调用的 assistant 消息
+   4 | - **THEN** AgentLoop SHALL 将最终 assistant 回复加入消息历史
+   5 | - **AND** 返回包含最终内容的运行结果
+     |
+     | #### Scenario: assistant 返回工具调用
+     |
+   6 | - **GIVEN** LLM 返回包含一个或多个 tool call 的 assistant 消息
+   7 | - **WHEN** AgentLoop 解析工具名和参数
+   8 | - **THEN** 系统 SHALL 通过 ToolRegistry 执行对应工具
+   9 | - **AND** 为每个 tool call 追加匹配的 tool result 消息
+  10 | - **AND** 继续下一轮 LLM 调用
+     |
+     | ### Requirement: tool-call 消息链合法
+     |
+  11 | 系统 SHALL 保持 assistant tool call 与 tool result 的匹配关系，不得生成缺失、错配或伪造的工具结果链。
+     |
+     | #### Scenario: 达到 max_iterations
+     |
+  12 | - **GIVEN** AgentLoop 已达到最大迭代次数
+  13 | - **WHEN** 最后一轮仍然产生工具调用或未形成最终 assistant 文本
+  14 | - **THEN** 系统 SHALL 返回受控的终止结果
+  15 | - **AND** SHALL NOT 把最后一个工具结果伪造成 assistant 最终回复
+     |
+     | ### Requirement: 生命周期扩展点
+     |
+  16 | 系统 SHALL 支持 HookManager 在 AgentLoop 运行过程中接入日志、trace、debug 和 token budget 等通过 Hook protocol 表达的横切能力。
+     |
+     | #### Scenario: 配置 hooks
+     |
+  17 | - **GIVEN** AgentLoop 构造时传入 HookManager
+  18 | - **WHEN** AgentLoop 执行 LLM 调用和工具调用
+  19 | - **THEN** hooks MAY 观察或影响对应生命周期事件
+  20 | - **AND** 核心 tool-call 协议不变量 SHALL 保持有效
+     |
+     | ### Requirement: 运行轨迹记录
+     |
+  21 | 系统 SHALL 支持通过 TraceRecorder 记录 LLM 迭代、工具调用、工具结果、编辑、diff、测试和完成状态。
+     |
+     | #### Scenario: benchmark 注入 trace_recorder
+     |
+  22 | - **GIVEN** benchmark runner 为一次任务提供 TraceRecorder
+  23 | - **WHEN** AgentLoop 执行任务
+  24 | - **THEN** 系统 SHALL 记录可序列化 trace
+  25 | - **AND** trace 可写入 benchmark artifact
+     |
+     | ### Requirement: AgentLoop 可发出 planning state 事件
+     |
+  26 | AgentLoop SHALL 支持在计划创建或状态更新时发出 `planning_state_updated` 事件，并支持在 plan mode 更新或提交 Plan Document 时发出 `plan_document_updated` / `plan_document_submitted` 事件，同时保持原有 tool-call 协议不变量。`planning_state_updated` payload SHALL 包含完整 planning state snapshot，至少包含 `items` 列表和可选 `summary`。
+     |
+     | #### Scenario: 计划状态更新
+     |
+  27 | - **GIVEN** AgentLoop 运行中产生 planning state 更新
+  28 | - **WHEN** 更新被应用
+  29 | - **THEN** 系统 SHALL 通过事件或 hook 暴露更新后的 planning state
+  30 | - **AND** SHALL NOT 插入破坏 provider tool-call 链的消息
+     |
+     | #### Scenario: LLM 调用包含只读 planning context
+     |
+  31 | - **GIVEN** AgentLoop 持有非空 planning state
+  32 | - **WHEN** AgentLoop 调用 LLM
+  33 | - **THEN** 系统 SHALL 将当前 planning state 作为临时只读上下文提供给 LLM
+  34 | - **AND** SHALL NOT 将该上下文持久 append 到 messages
+     |
+     | #### Scenario: Plan Document 更新或提交
+     |
+  35 | - **GIVEN** AgentLoop 以 plan mode 运行
+  36 | - **WHEN** 模型通过 `UpdatePlan` 更新草案或通过 `ExitPlanMode` 提交 Plan Document
+  37 | - **THEN** 系统 SHALL 发出对应的 `plan_document_updated` 或 `plan_document_submitted` 事件
+  38 | - **AND** SHALL 在 trace 中记录该 Plan Document
+     |
+     | ### Requirement: Agent runtime 提供 session id 和 run id
+     |
+  39 | Agent runtime SHALL 为一次 Agent 运行提供 run id，并在存在交互式会话时关联 session id，用于日志、事件、trace 和 UI 展示。
+     |
+     | #### Scenario: 运行事件包含 run id
+     |
+  40 | - **GIVEN** AgentLoop 开始一次运行
+  41 | - **WHEN** runtime 发布运行事件
+  42 | - **THEN** 事件 SHALL 包含可用于排查的 run id
+  43 | - **AND** 如果调用方提供了 session id，事件 SHALL 包含该 session id
+     |
+     | ### Requirement: Agent runtime 管理 session 当前 mode
+     |
+  44 | Agent runtime SHALL 维护交互式 session 的当前 mode，并支持通过统一 transition API 更新该 mode。`AgentRunConfig.mode` SHALL 表示入口初始 mode；当前实际 mode SHALL 来自 runtime state。
+     |
+     | #### Scenario: mode transition 发布事件和 trace
+     |
+  45 | - **GIVEN** session 当前 mode 为 `build`
+  46 | - **WHEN** runtime transition API 将 mode 切换为 `read_only`
+  47 | - **THEN** runtime SHALL 发布 `mode_changed` 事件
+  48 | - **AND** 事件 SHALL 至少包含 `old_mode`、`new_mode` 和 `source`
+  49 | - **AND** trace SHALL 记录该 transition
+     |
+     | #### Scenario: mode transition 不写入 provider messages
+     |
+  50 | - **GIVEN** session 发生 mode transition
+  51 | - **WHEN** runtime 更新当前 mode
+  52 | - **THEN** 系统 SHALL NOT 把该 transition 追加到 provider messages
+  53 | - **AND** tool-call 消息链 SHALL 保持合法
+     |
+     | ### Requirement: Agent runtime 发布 assistant 流式输出事件
+     |
+  54 | Agent runtime SHALL 支持在 LLM 生成过程中发布 `assistant_delta` 事件，并在 streaming 响应完成时发布 `assistant_stream_complete` 事件。最终响应完成后，runtime SHALL 继续发布完整 `llm_response`，并保持 messages 中的 assistant 消息合法。
+     |
+     | #### Scenario: assistant 文本流式输出
+     |
+  55 | - **GIVEN** provider 支持 streaming text
+  56 | - **WHEN** AgentLoop 调用 LLM
+  57 | - **THEN** runtime SHALL 发布一个或多个 `assistant_delta` 事件
+  58 | - **AND** `assistant_delta` payload SHALL 包含 `delta`
+  59 | - **AND** runtime SHALL 发布 `assistant_stream_complete`
+  60 | - **AND** 最终 `llm_response` SHALL 包含 `streamed: true`
+  61 | - **AND** 最终 SHALL 只写入完整 assistant message，不写入 partial delta message
+     |
+     | #### Scenario: provider 不支持 streaming
+     |
+  62 | - **GIVEN** provider 不支持 streaming
+  63 | - **WHEN** AgentLoop 调用 LLM
+  64 | - **THEN** runtime SHALL 不发布 `assistant_delta`
+  65 | - **AND** runtime SHALL 保持非流式 `llm_response` 行为兼容
+     |
+     | #### Scenario: streaming tool calls
+     |
+  66 | - **GIVEN** provider 在 streaming 响应中返回 tool call arguments
+  67 | - **WHEN** AgentLoop 收到完整 LLM response
+  68 | - **THEN** runtime SHALL 只在 `LLMResponse.tool_calls` 完整后执行工具
+  69 | - **AND** runtime SHALL NOT 将 tool arguments 作为 assistant text delta 暴露
+     |
+     | ### Requirement: 父 run 通过显式运行时接口管理子 session
+     |
+  70 | 父 AgentLoop SHALL 通过显式运行时接口创建、启动、查询、等待、取消和检查子 session / 子 run，而不是通过自动消息注入或伪造 tool result 把子结果并入父 messages。
+     |
+     | #### Scenario: 父 run 查询子 run 结果
+     |
+  71 | - **GIVEN** 一个已存在的子 session 和其最近一次子 run
+  72 | - **WHEN** 父 agent 调用 `GetSubagentRun`
+  73 | - **THEN** 系统 SHALL 返回结构化结果
+  74 | - **AND** SHALL NOT 直接修改父 run 的 messages transcript
+     |
+     | ### Requirement: 子 session mode 是 session 级状态
+     |
+  75 | 子 session SHALL 拥有独立的 session 级 mode。对子 session mode 的修改 SHALL 只影响后续 run，不影响当前已在运行的子 run。
+     |
+     | #### Scenario: 运行中修改子 session mode
+     |
+  76 | - **GIVEN** 一个子 session 当前正在以某个 mode 运行
+  77 | - **WHEN** 父 agent 修改该子 session 的 mode
+  78 | - **THEN** 当前子 run SHALL 继续沿用原 mode
+  79 | - **AND** 后续新的子 run SHALL 使用更新后的 mode
+     |
+     | ### Requirement: Agent runtime 入口回归使用共享测试 LLM harness
+     |
+  80 | 项目 SHALL 提供共享测试 LLM harness，用于在测试中以确定性 fake LLM 或显式 opt-in real LLM 驱动真实 AgentLoop 和入口层 smoke。默认 fake LLM SHALL 兼容现有 `LLM` protocol，并支持普通文本、streaming、tool call、错误路径和调用记录。
+     |
+     | #### Scenario: Fake LLM 驱动真实 AgentLoop
+     |
+  81 | - **GIVEN** 测试使用共享 fake LLM harness
+  82 | - **WHEN** 入口 smoke 构造 AgentLoop
+  83 | - **THEN** 系统 SHALL 使用真实 AgentLoop、ToolRegistry、Memory 和 runtime event 路径
+  84 | - **AND** SHALL 只替换 LLM provider 行为
+     |
+     | #### Scenario: Harness 记录 LLM 调用
+     |
+  85 | - **GIVEN** AgentLoop 通过共享 fake LLM harness 执行一次 run
+  86 | - **WHEN** 测试检查 harness 状态
+  87 | - **THEN** harness SHALL 暴露调用次数、messages、tools 和 model 等断言信息
+     |
+     | #### Scenario: Real LLM smoke 显式开启
+     |
+  88 | - **GIVEN** 测试 harness 支持真实 provider profile
+  89 | - **WHEN** 未显式传入 real API flag 或对应环境变量
+  90 | - **THEN** 默认回归 SHALL 使用 fake LLM
+  91 | - **AND** SHALL NOT 要求真实 API key、外部网络或真实模型输出
+     |
+     | ### Requirement: AgentLoop SHALL mediate approval-required tool calls
+     |
+  92 | AgentLoop SHALL 在工具执行前处理工具权限判定。对于 `allow`，AgentLoop MAY 通过 ToolRegistry 执行工具。对于 `deny`，AgentLoop SHALL NOT 执行工具，并 SHALL 追加可读的权限拒绝 tool result。对于 `require_approval`，AgentLoop SHALL 在执行前通过注入的 ApprovalHandler 请求审批。
+     |
+     | #### Scenario: 用户批准后执行工具
+     |
+  93 | - **GIVEN** 一个工具调用被判定为 `require_approval`
+  94 | - **AND** ApprovalHandler 返回 approved
+  95 | - **WHEN** AgentLoop 处理该工具调用
+  96 | - **THEN** AgentLoop SHALL 执行工具
+  97 | - **AND** SHALL 将实际 tool result 追加到 conversation
+     |
+     | #### Scenario: 用户拒绝后不执行工具
+     |
+  98 | - **GIVEN** 一个工具调用被判定为 `require_approval`
+  99 | - **AND** ApprovalHandler 返回 denied
+ 100 | - **WHEN** AgentLoop 处理该工具调用
+ 101 | - **THEN** AgentLoop SHALL NOT 执行工具
+ 102 | - **AND** SHALL 将可读的审批拒绝 tool result 追加到 conversation
+     |
+     | #### Scenario: 审批不可用时 fail closed
+     |
+ 103 | - **GIVEN** 一个工具调用被判定为 `require_approval`
+ 104 | - **AND** 当前 runtime 没有可交互审批通道
+ 105 | - **WHEN** AgentLoop 处理该工具调用
+ 106 | - **THEN** AgentLoop SHALL NOT 执行工具
+ 107 | - **AND** SHALL 将可读的审批不可用 tool result 追加到 conversation
+     |
+     | ### Requirement: Approval records SHALL be observable
+     |
+ 108 | AgentLoop SHALL 在 trace/debug/display 路径记录审批请求和审批决定，包含 tool name、capability、risk level、origin、当前 mode、审批结果和安全的参数摘要。参数摘要 SHALL 脱敏常见 secret/key/token/password/authorization 字段和值模式，并限制长度。
+     |
+     | #### Scenario: 审批 trace 包含权限上下文
+     |
+ 109 | - **GIVEN** 一个工具调用需要审批
+ 110 | - **WHEN** AgentLoop 创建审批请求
+ 111 | - **THEN** trace/debug/display 数据 SHALL 包含工具权限元数据和 profile 判定原因
+ 112 | - **AND** SHALL NOT 暴露未脱敏的敏感参数

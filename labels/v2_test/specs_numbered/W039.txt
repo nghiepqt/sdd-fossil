@@ -1,0 +1,230 @@
+item W039
+
+     | ## ADDED Requirements
+     |
+     | ### Requirement: 记录 MCP 工具调用
+     |
+   1 | 系统 SHALL 将每次 MCP 工具调用记录到 `mcp_logs` 表，包含以下信息：
+   2 | - `source`: "mcp-proxy"
+   3 | - `client_ips`: 客户端 IP 和转发链（逗号分隔）
+   4 | - `key_id`: 请求使用的 API Key ID
+   5 | - `key_name`: API Key 名称
+   6 | - `mcp_id`: MCP 服务 ID
+   7 | - `mcp_name`: MCP 服务名称
+   8 | - `mcp_type`: MCP 服务类型（remote/local）
+   9 | - `call_type`: "tool"
+  10 | - `call_method`: "call"
+  11 | - `call_target`: 工具模块名称
+  12 | - `input_size`: 输入参数大小（字节）（int64）
+  13 | - `output_size`: 输出内容大小（字节）（int64）
+  14 | - `latency_ms`: 调用延迟（毫秒）（int64）
+  15 | - `status`: "success" 或 "error"
+  16 | - `error_msg`: 失败时的错误消息，成功时为空
+  17 | - `created_at`: 日志创建时间戳
+     |
+     | #### Scenario: 成功的工具调用
+     |
+  18 | - **WHEN** 通过 tools/call 方法成功完成 MCP 工具调用
+  19 | - **THEN** 系统记录 MCP 日志，call_type="tool"、call_method="call"、status="success"、input_size 来自输入参数、output_size 来自响应内容、latency_ms 为计算值
+     |
+     | #### Scenario: 失败的工具调用
+     |
+  20 | - **WHEN** MCP 工具调用因错误失败
+  21 | - **THEN** 系统记录 MCP 日志，call_type="tool"、call_method="call"、status="error"、error_msg 包含错误内容、input_size 和 output_size 为 0
+     |
+     | ### Requirement: 记录 MCP 资源读取
+     |
+  22 | 系统 SHALL 将每次 MCP 资源读取记录到 `mcp_logs` 表，包含以下信息：
+  23 | - 与工具调用相同的字段，但：
+  24 | - `call_type`: "resource"
+  25 | - `call_method`: "read"
+  26 | - `call_target`: 资源模块名称
+     |
+     | #### Scenario: 成功的资源读取
+     |
+  27 | - **WHEN** 通过 resources/read 方法成功完成 MCP 资源读取
+  28 | - **THEN** 系统记录 MCP 日志，call_type="resource"、call_method="read"、status="success"、input_size 为 0、output_size 来自响应内容、latency_ms 为计算值
+     |
+     | #### Scenario: 失败的资源读取
+     |
+  29 | - **WHEN** MCP 资源读取因错误失败
+  30 | - **THEN** 系统记录 MCP 日志，call_type="resource"、call_method="read"、status="error"、error_msg 包含错误内容、input_size 和 output_size 为 0
+     |
+     | ### Requirement: 记录 MCP 提示词获取
+     |
+  31 | 系统 SHALL 将每次 MCP 提示词获取记录到 `mcp_logs` 表，包含以下信息：
+  32 | - 与工具调用相同的字段，但：
+  33 | - `call_type`: "prompt"
+  34 | - `call_method`: "get"
+  35 | - `call_target`: 提示词模块名称
+     |
+     | #### Scenario: 成功的提示词获取
+     |
+  36 | - **WHEN** 通过 prompts/get 方法成功完成 MCP 提示词获取
+  37 | - **THEN** 系统记录 MCP 日志，call_type="prompt"、call_method="get"、status="success"、input_size 来自参数、output_size 来自响应内容、latency_ms 为计算值
+     |
+     | #### Scenario: 失败的提示词获取
+     |
+  38 | - **WHEN** MCP 提示词获取因错误失败
+  39 | - **THEN** 系统记录 MCP 日志，call_type="prompt"、call_method="get"、status="error"、error_msg 包含错误内容、input_size 和 output_size 为 0
+     |
+     | ### Requirement: 不记录元数据查询
+     |
+  40 | 系统 SHALL NOT 记录元数据查询调用的 MCP 日志，包括：
+  41 | - initialize 方法
+  42 | - tools/list 方法
+  43 | - resources/list 方法
+  44 | - prompts/list 方法
+  45 | - ping 方法
+     |
+     | #### Scenario: 元数据查询不记录
+     |
+  46 | - **WHEN** 执行 MCP 元数据查询（initialize、list 方法或 ping）
+  47 | - **THEN** 系统不创建 MCP 日志条目
+     |
+     | ### Requirement: 计算输入和输出大小
+     |
+  48 | 系统 SHALL 为每次 MCP 调用计算并记录 input_size 和 output_size：
+  49 | - `input_size`: 输入数据的大小（字节）（tools/call 和 prompts/get 的参数，resources/read 为 0）
+  50 | - `output_size`: 输出内容的大小（字节）（来自 MCP 服务器的响应内容）
+     |
+     | #### Scenario: 计算工具调用的输入大小
+     |
+  51 | - **WHEN** 记录工具调用时
+  52 | - **THEN** 系统计算 input_size 为 JSON 编码的输入参数的字节大小
+     |
+     | #### Scenario: 计算资源读取的输出大小
+     |
+  53 | - **WHEN** 记录资源读取时
+  54 | - **THEN** 系统计算 output_size 为响应内容的字节大小
+     |
+     | ### Requirement: 计算延迟
+     |
+  55 | 系统 SHALL 通过测量从调用开始到完成的时间来为每次 MCP 调用计算 latency_ms。
+     |
+     | #### Scenario: 计算延迟
+     |
+  56 | - **WHEN** MCP 调用开始时
+  57 | - **THEN** 系统记录开始时间
+  58 | - **AND** 调用完成后，系统计算 latency_ms 为完成时间与开始时间的差值（毫秒）
+     |
+     | ### Requirement: 数据库索引
+     |
+  59 | 系统 SHALL 为 `mcp_logs` 表在以下列创建数据库索引：
+  60 | - `key_id`: 用于按 API Key 查询日志
+  61 | - `mcp_id`: 用于按 MCP 服务查询日志
+  62 | - `call_type`: 用于按调用类型（tool/resource/prompt）查询日志
+  63 | - `created_at`: 用于时间范围查询
+     |
+     | #### Scenario: 按 Key 查询日志
+     |
+  64 | - **WHEN** 用户按 key_id 查询 MCP 日志
+  65 | - **THEN** 查询使用 key_id 索引进行高效查找
+     |
+     | #### Scenario: 按时间范围查询日志
+     |
+  66 | - **WHEN** 用户按 created_at 时间范围查询 MCP 日志
+  67 | - **THEN** 查询使用 created_at 索引进行高效查找
+     |
+     | ### Requirement: 查询 MCP 日志 API
+     |
+  68 | 系统 SHALL 提供 API 端点查询 MCP 日志，支持时间范围过滤。
+     |
+     | #### Scenario: 使用默认时间范围查询日志
+     |
+  69 | - **WHEN** 用户请求 GET /api/v1/usage/mcp-logs 且不带参数
+  70 | - **THEN** 系统返回今天的 MCP 日志（从 00:00:00 到 23:59:59）
+     |
+     | #### Scenario: 使用自定义时间范围查询日志
+     |
+  71 | - **WHEN** 用户请求 GET /api/v1/usage/mcp-logs 并带 start_date 和 end_date 参数
+  72 | - **THEN** 系统返回指定时间范围内的 MCP 日志
+  73 | - **AND** 响应包含按 created_at 降序排序的日志
+     |
+     | #### Scenario: 查询日志响应格式
+     |
+  74 | - **WHEN** 用户成功查询 MCP 日志
+  75 | - **THEN** 响应包含 "logs" 数组，每个日志包含：id、source、client_ips、key_id、key_name、mcp_id、mcp_name、mcp_type、call_type、call_target、call_method、input_size、output_size、latency_ms、status、error_msg、created_at
+     |
+     | ### Requirement: 显示 MCP 使用统计
+     |
+  76 | 系统 SHALL 在 MCPUsage 页面显示 MCP 使用统计，包含以下组件：
+     |
+     | #### Scenario: 显示汇总统计
+     |
+  77 | - **WHEN** 用户打开 MCPUsage 页面
+  78 | - **THEN** 系统显示汇总卡片：总请求数、成功率、总数据大小（输入 + 输出）、平均延迟
+     |
+     | #### Scenario: 显示按来源统计
+     |
+  79 | - **WHEN** 用户查看 MCPUsage 页面
+  80 | - **THEN** 系统显示按来源分组的统计表（接入点统计）
+  81 | - **AND** 每行显示：来源、调用次数、输入大小、输出大小、平均延迟
+     |
+     | #### Scenario: 显示按 IP 统计
+     |
+  82 | - **WHEN** 用户查看 MCPUsage 页面
+  83 | - **THEN** 系统显示按 client_ips 分组的统计表（IP 统计）
+  84 | - **AND** 每行显示：客户端 IP（链中第一个 IP）、完整 IP 链、调用次数、输入大小、输出大小、平均延迟
+     |
+     | #### Scenario: 显示按调用类型统计
+     |
+  85 | - **WHEN** 用户查看 MCPUsage 页面
+  86 | - **THEN** 系统显示按 call_type 分组的统计表（调用类型统计）
+  87 | - **AND** 每行显示：调用类型（tool/resource/prompt）、调用次数、输入大小、输出大小、平均延迟
+     |
+     | #### Scenario: 显示按 Key 统计
+     |
+  88 | - **WHEN** 用户查看 MCPUsage 页面
+  89 | - **THEN** 系统显示按 key_name 分组的统计表（Key 统计）
+  90 | - **AND** 每行显示：Key 名称、调用次数、输入大小、输出大小、平均延迟
+     |
+     | #### Scenario: 显示按 MCP 服务统计
+     |
+  91 | - **WHEN** 用户查看 MCPUsage 页面
+  92 | - **THEN** 系统显示按 mcp_name 分组的统计表（MCP 服务统计）
+  93 | - **AND** 每行显示：MCP 服务名称、调用次数、输入大小、输出大小、平均延迟
+     |
+     | #### Scenario: 显示按 MCP 服务类型统计
+     |
+  94 | - **WHEN** 用户查看 MCPUsage 页面
+  95 | - **THEN** 系统显示按 mcp_type 分组的统计表（MCP 服务类型统计）
+  96 | - **AND** 每行显示：MCP 服务类型（remote/local）、调用次数、输入大小、输出大小、平均延迟
+     |
+     | #### Scenario: 显示按 MCP 服务和调用类型统计
+     |
+  97 | - **WHEN** 用户查看 MCPUsage 页面
+  98 | - **THEN** 系统显示按 mcp_name 和 call_type 分组的统计表（MCP 服务+调用类型统计）
+  99 | - **AND** 每行显示：MCP 服务名称、调用类型、调用次数、输入大小、输出大小、平均延迟
+     |
+     | ### Requirement: 显示 MCP 日志详情
+     |
+ 100 | 系统 SHALL 在 MCPUsage 页面以详细表格显示 MCP 日志。
+     |
+     | #### Scenario: 显示日志表格
+     |
+ 101 | - **WHEN** 用户查看 MCPUsage 页面
+ 102 | - **THEN** 系统显示 MCP 日志表格
+ 103 | - **AND** 列包含：时间、来源、客户端 IP、Key 名称、MCP 服务名称、调用类型、调用目标、输入大小、输出大小、延迟、状态、错误消息
+     |
+     | #### Scenario: 格式化数据大小
+     |
+ 104 | - **WHEN** 在日志表格中显示 input_size 和 output_size
+ 105 | - **THEN** 系统将字节格式化为人类可读格式（例如 1024 字节 → "1 KB")
+     |
+     | #### Scenario: 格式化延迟
+     |
+ 106 | - **WHEN** 在日志表格中显示 latency_ms
+ 107 | - **THEN** 系统将毫秒格式化为人类可读格式（例如 1500 ms → "1.5 s")
+     |
+     | #### Scenario: 显示 IP 链 Tooltip
+     |
+ 108 | - **WHEN** 日志在 client_ips 字段中有多个 IP
+ 109 | - **THEN** 系统在表格单元格中显示第一个 IP
+ 110 | - **AND** 悬停时显示完整 IP 链的 Tooltip
+     |
+     | #### Scenario: 显示错误消息
+     |
+ 111 | - **WHEN** 日志有 status="error"
+ 112 | - **THEN** 系统在错误列显示 error_msg
+ 113 | - **AND** 提供复制按钮以复制错误消息

@@ -1,0 +1,47 @@
+item W030
+
+     | # land-registry-migration-rollback Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     |
+     | ### Requirement: SQLite migrations SHALL be preceded by a full-file backup
+   1 | Before applying any migration SQL, the crate SHALL produce a complete SQLite backup using `VACUUM INTO 'backup-<timestamp>.db'` at the same directory as the live DB. The migration SHALL NOT proceed until the backup file exists and its size matches a successful `VACUUM INTO`.
+     |
+     | #### Scenario: Backup file created prior to migration
+   2 | - **WHEN** the migration runner detects pending migrations
+   3 | - **THEN** the runner SHALL first create `backup-<unix_ts>.db` adjacent to the live DB
+   4 | - **AND** SHALL verify the backup file size is non-zero before applying migration SQL
+     |
+     |
+     | [HTML comment removed: 338 line(s) (Rule 4b)]
+     |
+     | ---
+     | ### Requirement: Failed migrations SHALL be rolled back from the pre-migration backup
+   5 | If any migration statement raises an error, the runner SHALL replace the now-corrupt live DB with the backup file and SHALL surface `LandRegistryError::MigrationFailed` to the caller. The half-applied DB SHALL NOT be left in place.
+     |
+     | #### Scenario: Mid-migration SQL error triggers rollback
+   6 | - **GIVEN** a migration script with three statements where the second raises a constraint violation
+   7 | - **WHEN** the migration runner executes the script
+   8 | - **THEN** the runner SHALL restore the backup file as the live DB
+   9 | - **AND** SHALL return `Err(LandRegistryError::MigrationFailed { failed_statement, source })`
+     |
+     |
+     | [HTML comment removed: 338 line(s) (Rule 4b)]
+     |
+     | ---
+     | ### Requirement: Migration backups SHALL be retained for 7 days then deleted
+  10 | Successful and failed backups SHALL be retained in the data directory for 7 days after creation, then removed by a cleanup pass that runs at App startup.
+     |
+     | #### Scenario: Backup older than 7 days is removed at startup
+  11 | - **GIVEN** the data directory contains `backup-1716480000.db` whose mtime is 8 days old
+  12 | - **WHEN** the App starts up
+  13 | - **THEN** the cleanup pass SHALL delete that backup file
+     |
+     | #### Scenario: Backup younger than 7 days is preserved
+  14 | - **GIVEN** the data directory contains a backup whose mtime is 3 days old
+  15 | - **WHEN** the App starts up
+  16 | - **THEN** the cleanup pass SHALL NOT delete that backup file
+     |
+     | [HTML comment removed: 338 line(s) (Rule 4b)]

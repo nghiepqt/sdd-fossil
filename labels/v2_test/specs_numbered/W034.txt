@@ -1,0 +1,36 @@
+item W034
+
+     | # chart-rendering Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: ChartRenderer.render() returns ChartResult
+   1 | `ChartRenderer.render(code, output_path)` SHALL return a `ChartResult` object instead of a plain string. The ChartResult SHALL contain the image path, structured metadata extracted from the rendered figure, and a summary.
+     |
+     | #### Scenario: render returns ChartResult
+   2 | - **WHEN** `renderer.render(code, output_path)` completes successfully
+   3 | - **THEN** The return value SHALL be a `ChartResult` with `image_path` pointing to the generated PNG
+     |
+     | #### Scenario: metadata extracted from figure
+   4 | - **WHEN** user code sets `ax.set_title("GDP Growth")` and `ax.set_xlabel("Year")`
+   5 | - **THEN** `ChartResult.metadata.title` SHALL be "GDP Growth" and `ChartResult.metadata.xlabel` SHALL be "Year"
+     |
+     | #### Scenario: Legacy code compatibility
+   6 | - **WHEN** existing code accesses `ChartResult.image_path`
+   7 | - **THEN** It SHALL return the same string value as the old `render()` return value (the PNG file path)
+     |
+     | ### Requirement: All matplotlib charts support Chinese text
+   8 | Every matplotlib chart type SHALL render Chinese text correctly across all text elements, not only those covered by rcParams.
+     |
+     | #### Scenario: Box plot Chinese labels
+   9 | - **WHEN** a box plot is generated with Chinese title and labels
+  10 | - **THEN** All text elements SHALL display Chinese characters without tofu boxes
+     |
+     | #### Scenario: Histogram Chinese labels
+  11 | - **WHEN** a histogram is generated with Chinese title and axis labels
+  12 | - **THEN** All text elements SHALL display Chinese characters correctly
+     |
+     | #### Scenario: Heatmap Chinese annotations
+  13 | - **WHEN** a heatmap is generated with Chinese annotations via `ax.text()`
+  14 | - **THEN** All annotation text SHALL display Chinese characters correctly

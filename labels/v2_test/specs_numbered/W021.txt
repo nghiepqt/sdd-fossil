@@ -1,0 +1,219 @@
+item W021
+
+     | # documentation-requirements Specification
+     |
+     | [Purpose section removed (Rule 1)]
+     |
+     | ## Requirements
+     | ### Requirement: Documentation Requirements for New Features
+     |
+   1 | New features and capabilities MUST include documentation before being merged.
+     |
+   2 | **Rationale**: Documentation should be created alongside features to ensure accuracy and prevent documentation debt. Developers are most familiar with features when they're building them.
+     |
+     | #### Scenario: New Feature Documentation Requirement
+     |
+   3 | **Given** a pull request that adds a new user-facing feature
+   4 | **When** the PR is reviewed
+   5 | **Then** the PR includes documentation for the feature
+   6 | **And** documentation is in the appropriate Docusaurus section
+   7 | **And** documentation explains what the feature does
+   8 | **And** documentation includes usage examples
+     |
+     | #### Scenario: New Field Type Documentation Requirement
+     |
+   9 | **Given** a pull request that adds a new SukohForm field type
+  10 | **When** the PR is reviewed
+  11 | **Then** the PR includes field reference documentation
+  12 | **And** documentation is in `packages/docs/docs/field-reference/`
+  13 | **And** documentation includes field configuration schema
+  14 | **And** documentation includes working examples
+  15 | **And** documentation cross-references the Zod schema definition
+     |
+     | #### Scenario: New API Endpoint Documentation Requirement
+     |
+  16 | **Given** a pull request that adds a new backend API endpoint
+  17 | **When** the PR is reviewed
+  18 | **Then** the PR includes developer guide documentation
+  19 | **And** documentation explains the endpoint purpose
+  20 | **And** documentation includes request/response examples
+  21 | **And** documentation notes any authentication requirements
+     |
+     | ---
+     |
+     | ### Requirement: Documentation Requirements for Breaking Changes
+     |
+  22 | Breaking changes MUST update affected documentation to reflect the new behavior.
+     |
+  23 | **Rationale**: Outdated documentation for breaking changes causes user frustration and support burden. Documentation must accurately reflect current behavior.
+     |
+     | #### Scenario: Breaking Change Documentation Update
+     |
+  24 | **Given** a pull request that introduces a breaking change
+  25 | **When** the PR is reviewed
+  26 | **Then** the PR updates all affected documentation pages
+  27 | **And** updated documentation explains the new behavior
+  28 | **And** updated documentation notes the change from previous behavior
+  29 | **And** release notes document the breaking change
+     |
+     | #### Scenario: API Change Documentation
+     |
+  30 | **Given** a breaking change to a public API
+  31 | **When** the change is documented
+  32 | **Then** documentation includes migration guide
+  33 | **And** documentation shows before/after examples
+  34 | **And** documentation is added to the version's release notes
+     |
+     | ---
+     |
+     | ### Requirement: Documentation Optional for Non-User-Facing Changes
+     |
+  35 | Internal refactoring, bug fixes, and performance improvements that do not affect user-facing behavior MUST NOT require documentation updates unless they impact documented developer APIs or workflows.
+     |
+  36 | **Rationale**: Not all code changes require documentation updates. Avoiding unnecessary documentation churn for internal changes improves development velocity while ensuring user-facing changes are always documented.
+     |
+     | #### Scenario: Internal Refactoring Without Documentation
+     |
+  37 | **Given** a pull request that refactors internal code without changing behavior
+  38 | **When** the PR is reviewed
+  39 | **Then** documentation updates are optional
+  40 | **And** the PR can be merged without documentation changes
+  41 | **And** reviewers may request documentation if the change affects developers
+     |
+     | #### Scenario: Bug Fix Documentation Decision
+     |
+  42 | **Given** a pull request that fixes a bug
+  43 | **When** the PR is reviewed
+  44 | **Then** IF the bug affects documented behavior, documentation MUST be updated
+  45 | **And** IF the bug is internal, documentation updates are optional
+  46 | **And** release notes should mention significant bug fixes
+     |
+     | ---
+     |
+     | ### Requirement: Documentation Authoring Guidelines in AGENTS.md
+     |
+  47 | The AGENTS.md file MUST include comprehensive guidelines for documentation authoring.
+     |
+  48 | **Rationale**: AI coding agents need clear instructions on when and how to create documentation. These guidelines ensure consistent documentation quality.
+     |
+     | #### Scenario: Documentation Guidelines Section
+     |
+  49 | **Given** the AGENTS.md file
+  50 | **When** the file is examined
+  51 | **Then** a "Documentation Guidelines" section exists
+  52 | **And** the section is prominently placed in the file
+  53 | **And** the section is clearly written for AI agents
+     |
+     | #### Scenario: When to Document Guidelines
+     |
+  54 | **Given** the AGENTS.md documentation guidelines
+  55 | **When** an AI agent determines whether to update documentation
+  56 | **Then** guidelines specify that new features MUST be documented
+  57 | **And** guidelines specify that breaking changes MUST update documentation
+  58 | **And** guidelines specify that bug fixes MAY update documentation
+  59 | **And** guidelines specify that internal changes generally don't need documentation
+     |
+     | #### Scenario: How to Document Guidelines
+     |
+  60 | **Given** the AGENTS.md documentation guidelines
+  61 | **When** an AI agent creates documentation
+  62 | **Then** guidelines explain the Docusaurus structure
+  63 | **And** guidelines explain where different types of docs go
+  64 | **And** guidelines provide examples of good documentation
+  65 | **And** guidelines link to the documentation authoring guide in Docusaurus
+     |
+     | #### Scenario: Documentation Local Testing Guidelines
+     |
+  66 | **Given** the AGENTS.md documentation guidelines
+  67 | **When** an AI agent updates documentation
+  68 | **Then** guidelines instruct to run `npm start -w @quiqr/docs` to preview
+  69 | **And** guidelines instruct to verify images load correctly
+  70 | **And** guidelines instruct to verify links work correctly
+  71 | **And** guidelines instruct to run `npm run build -w @quiqr/docs` to validate
+     |
+     | ---
+     |
+     | ### Requirement: Pull Request Template Documentation Checklist
+     |
+  72 | The pull request template MUST include a checklist item for documentation.
+     |
+  73 | **Rationale**: PR templates remind contributors to consider documentation, reducing the chance documentation is forgotten.
+     |
+     | #### Scenario: Documentation Checklist Item
+     |
+  74 | **Given** the `.github/PULL_REQUEST_TEMPLATE.md` file
+  75 | **When** a new PR is created
+  76 | **Then** the PR description includes a documentation checklist item
+  77 | **And** the checklist prompts: "Documentation updated (if applicable)"
+  78 | **And** the checklist is optional (can be checked N/A)
+     |
+     | #### Scenario: Documentation Checklist Guidance
+     |
+  79 | **Given** the PR template documentation checklist
+  80 | **When** a contributor reads the template
+  81 | **Then** guidance explains when documentation is required
+  82 | **And** guidance links to documentation authoring guide
+  83 | **And** guidance allows marking N/A for non-user-facing changes
+     |
+     | ---
+     |
+     | ### Requirement: Release Process Documentation Updates
+     |
+  84 | The release runbook (RELEASE.md) MUST include steps for documentation validation and deployment.
+     |
+  85 | **Rationale**: Documentation deployment should be an explicit part of the release process to ensure documentation is up-to-date before releases.
+     |
+     | #### Scenario: Pre-Release Documentation Validation
+     |
+  86 | **Given** the RELEASE.md runbook
+  87 | **When** a release is prepared
+  88 | **Then** the runbook includes a step to verify documentation is up-to-date
+  89 | **And** the runbook includes a step to review release notes
+  90 | **And** the runbook instructs to verify documentation builds successfully
+     |
+     | #### Scenario: Post-Release Documentation Verification
+     |
+  91 | **Given** the RELEASE.md runbook
+  92 | **When** a release is completed
+  93 | **Then** the runbook includes a step to verify documentation deployed
+  94 | **And** the runbook instructs to check `/quiqr-desktop/docs/` is accessible
+  95 | **And** the runbook instructs to verify new features are documented
+     |
+     | #### Scenario: Automatic Documentation Deployment
+     |
+  96 | **Given** the release process
+  97 | **When** changes are pushed to main or ng branch
+  98 | **Then** documentation deploys automatically via CI/CD
+  99 | **And** no manual deployment step is required
+ 100 | **And** the runbook notes that deployment is automatic
+     |
+     | ---
+     |
+     | ### Requirement: Commit Message Guidelines for Documentation
+     |
+ 101 | Commit messages for documentation changes MUST follow project conventional commits format with `docs:` prefix.
+     |
+ 102 | **Rationale**: Consistent commit messages improve changelog generation and make it easier to understand documentation changes in git history.
+     |
+     | #### Scenario: Documentation-Only Commit Messages
+     |
+ 103 | **Given** a commit that only updates documentation
+ 104 | **When** the commit message is written
+ 105 | **Then** the commit message starts with `docs:` prefix
+ 106 | **And** the commit message briefly describes what was documented
+ 107 | **And** the commit message follows conventional commits format
+     |
+ 108 | **Examples**:
+ 109 | - `docs: add installation guide for Windows`
+ 110 | - `docs: update field reference for SelectField`
+ 111 | - `docs: fix broken links in developer guide`
+     |
+     | #### Scenario: Feature with Documentation Commit Messages
+     |
+ 112 | **Given** a commit that adds a feature and documentation
+ 113 | **When** the commit message is written
+ 114 | **Then** the commit message uses the feature type prefix (e.g., `feat:`, `fix:`)
+ 115 | **And** the commit message may mention documentation in the body
+ 116 | **And** documentation is considered part of the feature, not separate
+     |
+     | ---
