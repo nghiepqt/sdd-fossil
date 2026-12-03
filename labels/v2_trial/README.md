@@ -1,6 +1,6 @@
 # Codebook v2 trial
 
-Quick trial of the codebook v2 draft (`labels/codebook_v2_draft.md`) before the team decides whether to adopt it.
+Quick trial of the codebook v2 draft (the draft of commit a915404; later revised and frozen as `labels/codebook_v2.md`) before the team decides whether to adopt it.
 Created by `src/s20_codebook_v2_trial.py` (seed 20261129).
 
 - 20 specs (V01–V20): 10 fossil and 10 edited, drawn at random from the `llm_only` split of the coding sample, one per repository. No human had coded them before. The groups are mixed in a random order.
@@ -11,7 +11,7 @@ Created by `src/s20_codebook_v2_trial.py` (seed 20261129).
 ## How to code
 
 1. Copy the template to your own sheet and code all 20 items with the v2 draft, without discussing items with the other coder.
-2. Optional UI: `python src/label_ui.py labels/v2_trial/coding_sheet_N.csv`. The UI's built-in guide shows codebook v1, so keep `codebook_v2_draft.md` open instead and ignore the GitHub link.
+2. Optional UI: `python src/label_ui.py labels/v2_trial/coding_sheet_N.csv`. The UI's built-in guide shows codebook v1, so keep the draft open instead and ignore the GitHub link.
 3. When both sheets are done, agreement is computed and compared with the v1 agreement on the double-coding set.
 
 ## Result (2026-12-01)

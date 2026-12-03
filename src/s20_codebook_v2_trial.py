@@ -1,4 +1,4 @@
-"""Trial set for the codebook v2 draft (labels/codebook_v2_draft.md).
+"""Trial set for the codebook v2 draft (commit a915404; now labels/codebook_v2.md).
 
 Draws 20 specs (10 fossil, 10 edited) from the llm_only split of the coding sample. No human has coded these
 items. The two coders label them independently with the v2 draft; their agreement is then compared with the

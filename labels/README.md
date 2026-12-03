@@ -16,6 +16,8 @@ Known limits, for the threats to validity:
 - Requirements extent is nearly always `dominant`. With so little variation, κ can be low even when raw agreement is high (the kappa paradox), so we report raw agreement and weighted κ as well.
 - Implementation extent has the lowest reliability. Whether to also analyse it on a collapsed two-level scale is decided after double coding, on the double-coding κ, before looking at group differences.
 
+**Codebook v2.0** (`codebook_v2.md`, frozen 2026-12-03) is a separate codebook used for the v2 test set (`v2_test/`). Its extents have other definitions than v1, so v1 and v2 extent labels are not pooled.
+
 **Next step: double coding.** Each coder copies `double/coding_sheet_TEMPLATE.csv` (v1 columns, including `body_completeness`) and codes in row order, batch 1 (D001–D100) first.
 
 ## What is here

@@ -1,6 +1,6 @@
-# Codebook v2 (DRAFT, not in use)
+# Codebook v2.0
 
-Draft for team review. Codebook v1 in `labels/README.md` stays the codebook in force until the team decides otherwise.
+**Frozen 2026-12-03.** The rules do not change after this date.
 
 ## Fields
 
@@ -45,7 +45,7 @@ Yes if the line states at least one of:
 - a behaviour or result the system must produce ("SHALL display…", "SHALL return an error…");
 - a constraint or quality the system must meet (security, performance, compatibility, a limit);
 - an element of the interface that the spec offers to its users: a UI element or UI text, an endpoint or route, a CLI command or flag, an event name, a request, response or file format, a configuration file or setting that users edit, a file the system produces for users, a function or type that the spec presents to its users, or the content of a prompt the system sends to an LLM or agent;
-- in a WHEN or GIVEN line, a user action, an interface element, or a situation users can see (see **WHEN and GIVEN lines**).
+- in a WHEN or GIVEN line, a user action, an interface element, or a situation that the line itself ties to users (see **WHEN and GIVEN lines**).
 
 **Users** are whoever uses what the spec describes: end users, operators, client programs, or developers who call a library. Do not guess who they are from outside knowledge. Rely on what the spec says.
 
@@ -53,10 +53,10 @@ The next three rules say which elements are **interface elements**. An interface
 
 - **Developer tooling.** If the spec is about the project's own developer tooling, the developers are its users. The files, docs and commands that they edit or run are interface elements. Two things stay Q2: conventions about how source code is written (naming, class strings, layout of source files), and technologies chosen to build or run the system (Docker, nginx, EC2, Terraform, a CI service).
 - **Endpoints.** An endpoint or route is an interface element, unless the spec itself says it is internal or private.
-- **Libraries.** If the spec describes a library, package, SDK or client for callers, and shows a caller using a class or function directly, then that class or function, its arguments, and the types it returns to the caller are interface elements on every line of the spec. The word "export" is not needed. A caller is code outside the thing the spec describes. A call that the system makes to its own code, or to another library ("THEN the module SHALL call `f()`"), stays Q2.
+- **Libraries.** If the spec describes a library, package, SDK or client for callers, and shows a caller using a class or function directly, then that class or function, its arguments, and the types it returns to the caller are interface elements on every line of the spec. The word "export" is not needed. A caller is code outside the thing the spec describes. A call that the system makes to its own code, or to another library ("THEN the module SHALL call `f()`"), stays Q2. If the spec does not say it describes a library, package, SDK or client, this rule does not apply.
 
 **WHEN and GIVEN lines.** Judge what the line describes:
-- Q1 yes if it describes a user action, names an interface element, or describes a situation users can see.
+- Q1 yes if it describes a user action, names an interface element, or describes a situation that the line itself ties to users: it names a user, the UI, a response, an output, or a caller.
 - Q1 no if it only describes an internal state or event.
 
 Judge Q2 as usual. A WHEN or GIVEN line that only describes an internal state and names no internal detail is neither.
@@ -128,11 +128,13 @@ Examples that usually count for implementation: `## Data Model` listing tables a
 | `- **AND** Docker, nginx and PostgreSQL containers SHALL run on a single EC2 instance` | no | yes | Technologies chosen to run the system. |
 | `- **THEN** the client SHALL call POST /api/git/worktree/init for the new checkout without user interaction` | yes | no | The endpoint is an interface element. No other internal detail. |
 | `POST /api/orders SHALL be handled by OrderController` | yes | yes | The endpoint is an interface element (Q1). The controller is an internal class (Q2). |
-| `- **WHEN** RequestsBackend().request(RequestConfig(url="https://httpbin.org/get", method="GET")) is called` | yes | no | Library: the spec provides the backend for its users and shows a caller using the class and its argument type. |
-| `- **THEN** NormalizedResponse is returned with status_code 200` | yes | no | Library: the type returned to the caller. |
+| `- **WHEN** RequestsBackend().request(RequestConfig(url="https://httpbin.org/get", method="GET")) is called` | yes | no | In a spec that says it describes an HTTP client library. A caller uses the class and its argument type. Without such a statement: no / yes. |
+| `- **THEN** NormalizedResponse is returned with status_code 200` | yes | no | Same spec: the type returned to the caller. Without such a statement: yes / yes (the status code is a visible result, the type is internal). |
 | `- **WHEN** the user enables "Initialize on worktree" in Settings and saves from the Save Bar` | yes | no | WHEN line: a user action on the UI. |
 | `- **WHEN** the GameCanvas component unmounts` | no | yes | WHEN line: an internal event (Q1 no) that names an internal component (Q2 yes). |
 | `- **WHEN** the workspace creation DB write fails` | no | no | WHEN line: an internal event only. No named table, class or other internal detail. |
+| `- **WHEN** a tool execution produces an error` | no | no | WHEN line: an internal event. The line does not say that users see the error. |
+| `- **WHEN** the user submits a form with an invalid email` | yes | no | WHEN line: names a user and a user action. |
 | `See contracts-api spec for current contract endpoints.` | no | no | A reference to another spec. |
 
 ## Decision steps for one spec
