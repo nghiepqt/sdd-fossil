@@ -12,3 +12,15 @@ Double-coding set for codebook v2.0 (`labels/codebook_v2.md`, frozen 2026-12-03 
 Code all items independently. Optional UI: `python src/label_ui.py labels/v2_test/coding_sheet_N.csv` (its built-in guide still shows codebook v1).
 
 Reporting: `body_completeness` is reported as % agreement and Gwet's AC1 (κ is undefined when both coders use one value only, as in the trial).
+
+## Result (2026-12-05)
+
+`src/s22_v2_test_agreement.py` (section `v2_test_double` of `results/numbers.json`; `disagreements.csv` lists the 17 items with a differing field, not resolved). N–T on W001–W060, codebook v2.0:
+
+| Field | Agreement | κ (bootstrap 95% CI) | linear κ | AC1 |
+|---|---|---|---|---|
+| requirements_extent | 92% | 0.77 (0.56–0.95) | 0.74 | 0.91 |
+| implementation_extent | 80% | 0.71 (0.56–0.84) | 0.78 | 0.74 |
+| body_completeness | 98% | n/a (N used one value) | – | 0.98 |
+
+All 60 items are specs for both coders. Of the 17 extent gaps, 14 are adjacent levels; the 3 larger gaps are W005 (requirements none vs substantial), W029 and W035 (implementation none vs substantial). Codebook v1 on the double-coding set (200 items, other specs): κ 0.60 / 0.60, agreement 86% / 71%. Items and codebook differ, so the comparison is indicative only.

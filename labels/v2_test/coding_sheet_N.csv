@@ -1,0 +1,61 @@
+item_id,n_body_lines,is_spec,requirements_extent,implementation_extent,body_completeness,note
+W001,13,true,dominant,incidental,complete,"Line 1 (@spek/core package, pure function, no Express/HTTP framework) is Q1+Q2 (1 line -> floor rule incidental). Borderline Q1 on WHEN lines 2, 5, 7, 10, 12; counted Q1 yes as input markdown format."
+W002,71,true,dominant,incidental,complete,"Lines 1 (scripts/auto-approve/) and 46 (internal category/gate structuring) are Q2. Lines 50-53 (REQ-013 unit testability) are neither Q1 nor Q2 per Rule 3. Borderline WHEN/GIVEN lines 12, 16, 19 counted Q1 no."
+W003,22,true,dominant,substantial,complete,"Compiler/stdlib spec (cosmo0/cosmo1); core0.text-output, TextWriter, and print/println treated as public stdlib interface for Stage 1 callers, while lowering, ABI metadata, descriptor families, and driver placement are Q2."
+W004,40,true,dominant,substantial,complete,"Lines 20-22, 29, 35 name Hugo, $tooltips, bg-gray-50, and details.* fields; lines 3, 8, 9, 12, 27 also name snake_case internal data fields/enums."
+W005,40,true,none,dominant,complete,Purely internal worker/MySQL lease spec with no user-facing interface (q1_count=0). Lines 36-40 (integration tests gated on FREEBOARD_TEST_DB) are neither Q1 nor Q2 per Rule 3.
+W006,55,true,dominant,substantial,complete,"Client library + integration spec; public client surface (send(), SendParams, NotificationChannel, NotificationTemplateId) and IM endpoints are Q1, while source paths, DB tables (applications, notification_sends), env vars, and internal wrappers are Q2."
+W007,127,true,dominant,substantial,complete,"Line 108 (devservices fixture data) treated as test/fixture instruction (neither); lines 106-107 are Q2-only. Internal object fields (submittedCount, statusCounts, submissionFailures, metadata.product_id) and PatternFly/React component names counted as Q2."
+W008,74,true,dominant,substantial,complete,"Recipe format and Worker tool validation errors counted as Q1; D1 tables (recipes, kitchen_equipment), reconcile_errors, source paths (src/validate.ts, src/recipe-projection.ts), and vocab constants counted as Q2."
+W009,10,true,dominant,none,complete,"Lines 7-10 (Mock Data Simulation) treated as mocks (neither Q1 nor Q2 per Rule 3); even if counted as Q1 prototype content, requirements_extent remains dominant."
+W010,42,true,dominant,none,complete,"docs/planning-guide.md and docs/plan-checklist.md are user-facing documentation deliverables, and --spec, --phase, and project-brief.md are user-facing CLI/input interfaces."
+W011,14,true,substantial,dominant,complete,"5/14 (35.7%) Q1, 12/14 (85.7%) Q2. Lines 1 and 8 are borderline Q1 (event bus lifecycle/store reading without stating a visible UI result); lines 9 and 11 mix user tab-switching (Q1) with internal field isStreaming (Q2)."
+W012,18,true,dominant,substantial,complete,"15/18 (83.3%) Q1, 5/18 (27.8%) Q2. Line 3 (stored record SHALL have the caller's uid as its owner) is borderline Q2 (counted as Q1-only since no table/column is named)."
+W013,16,true,dominant,substantial,complete,"16/16 (100%) Q1, 2/16 (12.5%) Q2 (lines 1 and 7 mention internal membership row / jti handling)."
+W014,27,true,dominant,substantial,complete,"19/27 (70.4%) Q1, 3/27 (11.1%) Q2. Line 19 (paused lifecycle) is borderline Q2; line 2 (device creates a room with a new roomId) is borderline Q1."
+W015,43,true,dominant,incidental,complete,"Non-OpenSpec numbered structure (## 1. Purpose to ## 6. Known Limitations); ## 1. Purpose (lines 5-6) retained in numbering. Libraries rule applied via ## 5. Usage Contract (driver.health(), DriverHealth). ## 6. Known Limitations has 3/7 Q2 lines (not a majority), so no dedicated Q2 section."
+W016,20,true,dominant,substantial,complete,"15/20 (75.0%) Q1, 7/20 (35.0%) Q2. Line 3 (resulting DOM) is borderline Q2 (counted as Q1-only)."
+W017,28,true,substantial,dominant,complete,"7/28 (25.0%) Q1, 15/28 (53.6%) Q2. Lines 15 and 24 are borderline Q2; line 12 is borderline Q1; lines 26 and 28 are test instructions (neither)."
+W018,20,true,dominant,incidental,complete,"18/20 (90.0%) Q1, 1/20 (5.0%) Q2 (line 6 only; floor rule also caps a single line at incidental). after_prepare/before_cleanup treated as user/project-configured interface elements."
+W019,37,true,dominant,substantial,complete,"34/37 (91.9%) Q1, 18/37 (48.6%) Q2. Developer tooling spec (new:deck, new-deck skill, output file slides/<id>/index.tsx). Near 50% Q2 threshold: line 35 (new:deck invoking scaffolding script) is borderline Q2."
+W020,121,true,dominant,substantial,complete,"70/121 (57.9%) Q1, 57/121 (47.1%) Q2. Lines 49-50 are regression-test instructions (neither); lines 46-48 (ESLint compliance) and 109-111 (API forwarding to open stream) are borderline Q2."
+W021,116,true,dominant,incidental,complete,"Developer tooling spec (developers are users); 7 Rationale lines and line 108 (Examples:) are neither; Docusaurus (lines 6, 62, 65), Zod (line 15), and CI/CD (line 98) counted as Q2."
+W022,7,true,dominant,substantial,complete,Line 1 (existing metadata) and line 3 (internal derivation sources) are borderline Q2; line 7 (reuse seeded metadata vs. parallel taxonomy) is Q2-only.
+W023,80,true,dominant,substantial,complete,"Uses ## ADDED Requirements and ## Relations (lines 78-80; not a dedicated section); IndexedDB, Dexie, service worker, and internal flags (needsSync, is_deleted, clientId) drive Q2."
+W024,17,true,substantial,dominant,complete,"Internal PNG/HTML payload storage and migration spec; lines 7, 8, 10, 15, and 17 are borderline Q1 (preserved visible images, legacy compatibility, diagnostics, visible HTML)."
+W025,10,true,dominant,substantial,complete,"Chinese spec; Rspress, MDX, selectionTips, and ##/### heading mechanics drive Q2 (line 8 borderline Q2)."
+W026,22,true,dominant,none,complete,"Response envelope fields and caller retry controls (retries, retry_delay_ms) are interface elements (Q1)."
+W027,132,true,substantial,dominant,complete,"Lines 28-32 are test coverage (neither Q1 nor Q2); Claude Code runtime files/env vars treated as external-host constraints (Q1), while strategy registry, adapters, tmux/CAO, and repo paths drive Q2."
+W028,29,true,dominant,substantial,complete,"DontDestroyOnLoad, GameObject, and the named internal global music/audio manager component (lines 6, 8, 11, 13, 17, 26) drive Q2."
+W029,16,true,dominant,none,complete,channel_id and supplier_user_id (lines 12-13) treated as user-facing audit log fields (borderline Q2).
+W030,16,true,dominant,dominant,complete,"crate / caller (lines 5, 9) borderline library interface; SQLite, VACUUM INTO, migration runner, live DB, and cleanup pass drive Q2."
+W031,14,true,dominant,substantial,complete,"Developer-tooling spec (AGENTS.md, CLAUDE.md, .claude/skills/). Line 8 names stack technologies (Python/uv/Alembic/FastAPI, Vue/TypeScript/Vite); line 10 names api/ and front/ directories (borderline source dirs; if excluded from Q2, implementation drops to incidental via floor rule)."
+W032,87,true,substantial,dominant,complete,Non-standard structure (## tool/module sections with #### behavior subsections instead of ### Requirement: / #### Scenario:). Dedicated implementation section ## Core Module - jtaf_common.py (lines 60-68). Lines 69-87 (## Testing) are neither Q1 nor Q2. Borderline Q1 on XML-to-HCL/YAML conversion rules.
+W033,61,true,dominant,substantial,complete,"CLI skill spec. Lines 40-50 (browser_cmd helper) are internal implementation (Q2 only). Borderline Q2 on Step 0 pre-flight (lines 6, 15, 18, 31, 39), $URL_SUBSTR (line 9), and headless Chromium (line 1)."
+W034,14,true,dominant,dominant,complete,"Spec does not explicitly state it describes a library/SDK, so ChartRenderer.render() and ChartResult are treated as internal (Q2=yes) per Rule 3; if treated as external-caller library API, q2_count drops to 2 -> substantial."
+W035,13,true,dominant,none,complete,"Lines 2, 10, 12 are internal-event WHEN lines without named code elements (neither Q1 nor Q2)."
+W036,16,true,dominant,dominant,complete,"Developer-tooling spec (npm commands). Borderline whether npm/Node.js/Bun count as Q2 (technologies chosen to run the system) vs Q1-only developer-tooling constraints, and whether lines 9-11 (npm test) are excluded as test instructions."
+W037,75,true,dominant,substantial,complete,".cork.json treated as user-editable config file (Q1=yes, Q2=no when alone), while Tauri commands (get_statuses, save_statuses, list_tasks), AppState.workspace_dir, tauri_plugin_store, settings.json, and useWorkspace are internal (Q2=yes)."
+W038,49,true,substantial,dominant,complete,"Heavy PostgreSQL schema/migration/RLS detail (lines 16-28 SQL block, RLS helpers). Borderline Q1 on role definitions (lines 2-3)."
+W039,113,true,dominant,substantial,complete,"Logs/DB schema and indexes (lines 1-67) are Q2-heavy, while API/UI requirements (lines 68-113) are Q1-only. Borderline Q2 on DB field names reused in UI grouping tables (lines 83, 86, 89, 92, 95, 98)."
+W040,9,true,dominant,incidental,complete,"Line 8 names AbortError (1/9 = 11.1%, capped at incidental by the floor rule)."
+W041,22,true,dominant,incidental,complete,"e2e test lines (17-22) are neither Q1 nor Q2 per Rule 3; lines 10, 13, 15 (Chinese frontend term) are borderline Q2 (if counted, Q2=5/22 = 22.7%, substantial)."
+W042,366,true,dominant,dominant,complete,"Library spec (@commercetools/nimbus); exported Alert.* components, props, and types are Q1 interface elements under Libraries. ## Overview (lines 1-2) qualifies as a dedicated section for both extents. Q2 is borderline at ~50% (50.3%) depending on grid-column/style-prop/DOM-tag lines."
+W043,16,true,dominant,substantial,complete,Line 15 (WHEN an upload is accepted) is borderline Q1 (internal event vs. client upload).
+W044,14,true,substantial,none,complete,Lines 4-10 (smoke matrix) are test instructions (neither Q1 nor Q2 per Rule 3). Q1 is at the exact 50% substantial/dominant boundary (7/14).
+W045,33,true,dominant,dominant,complete,Q1 is borderline at 51.5% (17/33) depending on whether lines 11 and 18 (default/cleared state) count as Q1.
+W046,17,true,dominant,none,complete,Line 5 (readiness findings exist) is borderline Q1 (internal condition vs. page summary context).
+W047,13,true,dominant,substantial,complete,
+W048,198,true,substantial,dominant,complete,"Borderline Q1 calls on internal metric names (lines 131-143) and health-check internals (lines 106-117), though Q1 remains solidly substantial (10-50%)."
+W049,44,true,dominant,substantial,complete,"Line 9 (sessionAttributionMode) and line 44 (session metadata) are borderline Q2 (if counted, Q2=13/44 = 29.5%, still substantial)."
+W050,34,true,substantial,dominant,complete,"Uses Chinese WHEN/THEN keywords; lines 2-4 (no LangChain dependencies in app, tests, requirements.txt) treated as Q2 (internal libraries/dirs) rather than test instructions."
+W051,8,true,substantial,dominant,complete,"Line 6 (pedido e criado) is passive with no user/UI named, so Q1=no (borderline)."
+W052,17,true,dominant,none,complete,
+W053,39,true,substantial,dominant,complete,"Developer-tooling / build-baseline overlap on lines 2, 10-11, 28 (commands/docs vs. build/layout conventions)."
+W054,23,true,dominant,dominant,complete,"Spec does not state it is a library/SDK, though user calls create_model() / get_attention_weights() (lines 9, 17, 19); lines 2, 7, 12 name tensor shapes without a caller (Q1=no)."
+W055,3,true,dominant,none,complete,
+W056,10,true,dominant,incidental,complete,Floor rule applied to implementation_extent (1 line: @mikro/common on line 1). Line 6 (requested application id does not exist) is borderline Q1=no.
+W057,7,true,dominant,none,complete,Borderline Q2 on SwiftUI (line 1) and BlockNode/MarkdownTheme (line 3); treated as host-facing interface/constraint rather than internal detail.
+W058,23,true,dominant,substantial,complete,Uses ## ADDED Requirements (OpenSpec delta heading). Line 21 (i18n) is borderline Q2=no.
+W059,6,true,dominant,substantial,complete,"Line 1 (on the Certificate record) is borderline Q2=yes (named storage record); if treated as domain-only, Q2=1 (floor rule -> incidental)."
+W060,32,true,substantial,substantial,complete,Lines 22-28 are test instructions (neither Q1 nor Q2 per Rule 3). Spec does not declare itself a library/SDK; line 29 (benchmark module) counted as Q2=yes.

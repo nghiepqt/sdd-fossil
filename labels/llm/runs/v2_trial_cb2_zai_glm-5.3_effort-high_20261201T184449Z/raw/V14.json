@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 3298,
+  "completion_tokens": 895,
+  "total_tokens": 4193,
+  "prompt_tokens_details": {
+   "cached_tokens": 2816
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 683
+  }
+ },
+ "cost_usd": 0.005344960000000001,
+ "cost_estimated": false,
+ "thinking": "Count body lines. Spec is small.\n\nLet me list body lines (excluding headings and blank lines):\n\n1. \"The npm package SHALL include a `.cursor-plugin/plugin.json` manifest so the package can be discovered as a Cursor plugin.\"\n2. \"#### Scenario: Manifest contents\" \u2014 heading, not body.\n3. \"- **WHEN** the package is built\" \u2014 WHEN line. Q1? It's a scenario condition. Q1: does it state what the system must do? \"the package is built\" \u2014 no obligation itself. Hmm. WHEN lines are conditions; Q1 says the line must state behaviour/constraint/interface. WHEN line \"the package is built\" \u2014 neither. Q2? No internal detail. Neither.\n4. \"- **THEN** `.cursor-plugin/plugin.json` SHALL contain at minimum `name`, `version`, `description`, and `license` fields\" \u2014 Q1: yes, file format content the package produces for users. Q2? The file is a produced file for users (plugin.json manifest). Spec presents it to users \u2014 it's a file the system produces for users. Exception applies: presented to users \u2192 not Q2. So Q1 yes, Q2 no.\n5. \"The `version` field in `.cursor-plugin/plugin.json` SHALL match the version in `package.json`.\" \u2014 Q1 yes (file format constraint). Q2 no.\n6. \"- **WHEN** the package is published\" \u2014 neither.\n7. \"- **THEN** the `version` in `.cursor-plugin/plugin.json` SHALL equal the `version` in `package.json`\" \u2014 Q1 yes, Q2 no.\n8. \"The `.cursor-plugin/` directory SHALL NOT include a separate `marketplace.json` file. Cursor marketplace publishing is web-based \u2014 the plugin manifest (`plugin.json`) is sufficient for local and marketplace distribution.\" \u2014 Q1 yes (file format constraint). Q2 no.\n9. \"- **WHEN** the package is built\" \u2014 neither.\n10. \"- **THEN** `.cursor-plugin/` SHALL contain only `plugin.json`\" \u2014 Q1 yes.\n11. \"- **AND** no separate marketplace metadata file SHALL be required\" \u2014 Q1 yes (constraint).\n12. \"The plugin manifest SHALL NOT explicitly declare bundled assets. Cursor auto-discovers skills by convention from the plugin directory structure.\" \u2014 Q1 yes.\n13. \"- **WHEN** the plugin is installed\" \u2014 neither.\n14. \"- **THEN** the plugin directory SHALL contain a `skills/` subdirectory with skill files\" \u2014 Q1 yes (file the system produces / package structure for users). Q2? skills/ subdirectory \u2014 is it internal source directory or part of the package presented to users? It's the plugin directory structure \u2014 the package content users (Cursor) consume. It's a file format/directory the system produces for users. Q1 yes, Q2 no.\n\nBody lines = 14. Q1 yes: lines 1,4,5,7,8,10,11,12,14 = 9. Q2: 0.\n\nQ1 share = 9/14 \u2248 64% \u2192 dominant. Q2 = 0 \u2192 none.\n\nbody_completeness: all 4 requirements have bodies and scenarios \u2192 complete.\n\nq2_lines: empty.",
+ "request_id": null,
+ "response_id": "202612020254394c29b6f18ce34122",
+ "raw": {
+  "content": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"body_lines_estimate\": 14,\n  \"q1_lines_estimate\": 9,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 64,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"Nearly every non-WHEN body line states what the package must contain or guarantee for users (plugin.json fields, version sync with package.json, no marketplace.json, skills/ directory convention), so requirements are dominant. No line names internal code elements, source files of the implementation, or architecture; the manifest and package files are user-facing artifacts, so implementation extent is none. All four requirements have descriptive bodies and valid WHEN/THEN scenarios, so the body is complete.\"\n}",
+  "stream_events": 163
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"body_lines_estimate\": 14,\n  \"q1_lines_estimate\": 9,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 64,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"Nearly every non-WHEN body line states what the package must contain or guarantee for users (plugin.json fields, version sync with package.json, no marketplace.json, skills/ directory convention), so requirements are dominant. No line names internal code elements, source files of the implementation, or architecture; the manifest and package files are user-facing artifacts, so implementation extent is none. All four requirements have descriptive bodies and valid WHEN/THEN scenarios, so the body is complete.\"\n}",
+ "status": "ok",
+ "item_id": "V14",
+ "called_utc": "2026-12-01T18:54:48+00:00"
+}

@@ -870,35 +870,34 @@
     "top_fossil_repo_share": 0.00937456275360291
   },
   "llm_dev": {
-    "model": "qwen3:14b",
+    "criterion": {
+      "implementation_extent": {
+        "floor": 0.6,
+        "kappa_human": 0.2666666666666666,
+        "kappa_llm_vs_nghiep": 0.368421052631579,
+        "kappa_llm_vs_tran": 0.6065573770491802,
+        "mean_kappa_llm": 0.4874892148403796,
+        "met": false
+      },
+      "requirements_extent": {
+        "floor": 0.6,
+        "kappa_human": 0.3788819875776399,
+        "kappa_llm_vs_nghiep": 0.040000000000000036,
+        "kappa_llm_vs_tran": 0.52,
+        "mean_kappa_llm": 0.28,
+        "met": false
+      }
+    },
+    "model": "gemini-4-hydrogen",
     "n_items": 20,
     "n_ok": 20,
     "pairs": {
-      "llm_vs_nghiep": {
-        "body_completeness": {
-          "ac1": 1.0,
-          "agreement": 1.0,
-          "kappa": null
-        },
-        "implementation_extent": {
-          "ac1": 0.2291220556745182,
-          "agreement": 0.4,
-          "kappa": 0.16666666666666663,
-          "kappa_linear": 0.31914893617021267
-        },
-        "n": 20,
-        "requirements_extent": {
-          "ac1": 0.7298514182800541,
-          "agreement": 0.75,
-          "kappa": 0.0,
-          "kappa_linear": 0.0
-        }
-      },
-      "llm_vs_tran": {
+      "llm_vs_consensus": {
         "body_completeness": {
           "ac1": 1.0,
           "agreement": 1.0,
           "kappa": null,
+          "n": 20,
           "per_class": {
             "complete": {
               "precision": 1.0,
@@ -918,49 +917,51 @@
           }
         },
         "implementation_extent": {
-          "ac1": 0.08596300326441787,
-          "agreement": 0.3,
-          "kappa": 0.09677419354838723,
-          "kappa_linear": 0.17910447761194037,
+          "ac1": 0.8567639257294429,
+          "agreement": 0.8888888888888888,
+          "kappa": 0.8363636363636364,
+          "kappa_linear": 0.9072164948453608,
+          "n": 9,
           "per_class": {
             "dominant": {
-              "precision": 0.0,
-              "recall": 0.0,
-              "support_reference": 5
+              "precision": 1.0,
+              "recall": 1.0,
+              "support_reference": 2
             },
             "incidental": {
-              "precision": 0.3333333333333333,
-              "recall": 0.16666666666666666,
-              "support_reference": 6
+              "precision": 0.0,
+              "recall": 0.0,
+              "support_reference": 1
             },
             "none": {
-              "precision": 0.3076923076923077,
+              "precision": 0.6666666666666666,
               "recall": 1.0,
-              "support_reference": 4
+              "support_reference": 2
             },
             "substantial": {
-              "precision": 0.25,
-              "recall": 0.2,
-              "support_reference": 5
+              "precision": 1.0,
+              "recall": 1.0,
+              "support_reference": 4
             }
           }
         },
         "n": 20,
         "requirements_extent": {
-          "ac1": 0.7296079315006759,
-          "agreement": 0.75,
+          "ac1": 0.8607888631090488,
+          "agreement": 0.8666666666666667,
           "kappa": 0.0,
           "kappa_linear": 0.0,
+          "n": 15,
           "per_class": {
             "dominant": {
-              "precision": 0.75,
+              "precision": 0.8666666666666667,
               "recall": 1.0,
-              "support_reference": 15
+              "support_reference": 13
             },
             "incidental": {
               "precision": 0.0,
               "recall": 0.0,
-              "support_reference": 2
+              "support_reference": 1
             },
             "none": {
               "precision": 0.0,
@@ -970,6 +971,174 @@
             "substantial": {
               "precision": 0.0,
               "recall": 0.0,
+              "support_reference": 1
+            }
+          }
+        }
+      },
+      "llm_vs_nghiep": {
+        "body_completeness": {
+          "ac1": 1.0,
+          "agreement": 1.0,
+          "kappa": null,
+          "n": 20,
+          "per_class": {
+            "complete": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "support_reference": 20
+            },
+            "near_empty": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "support_reference": 0
+            },
+            "skeletal": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "support_reference": 0
+            }
+          }
+        },
+        "implementation_extent": {
+          "ac1": 0.41208492106695704,
+          "agreement": 0.55,
+          "kappa": 0.368421052631579,
+          "kappa_linear": 0.5575221238938054,
+          "n": 20,
+          "per_class": {
+            "dominant": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "support_reference": 2
+            },
+            "incidental": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "support_reference": 5
+            },
+            "none": {
+              "precision": 0.5,
+              "recall": 0.8,
+              "support_reference": 5
+            },
+            "substantial": {
+              "precision": 0.7142857142857143,
+              "recall": 0.625,
+              "support_reference": 8
+            }
+          }
+        },
+        "n": 20,
+        "requirements_extent": {
+          "ac1": 0.6665122742010189,
+          "agreement": 0.7,
+          "kappa": 0.040000000000000036,
+          "kappa_linear": 0.11392405063291133,
+          "n": 20,
+          "per_class": {
+            "dominant": {
+              "precision": 0.7777777777777778,
+              "recall": 0.9333333333333333,
+              "support_reference": 15
+            },
+            "incidental": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "support_reference": 1
+            },
+            "none": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "support_reference": 0
+            },
+            "substantial": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "support_reference": 4
+            }
+          }
+        }
+      },
+      "llm_vs_tran": {
+        "body_completeness": {
+          "ac1": 1.0,
+          "agreement": 1.0,
+          "kappa": null,
+          "n": 20,
+          "per_class": {
+            "complete": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "support_reference": 20
+            },
+            "near_empty": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "support_reference": 0
+            },
+            "skeletal": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "support_reference": 0
+            }
+          }
+        },
+        "implementation_extent": {
+          "ac1": 0.6019900497512437,
+          "agreement": 0.7,
+          "kappa": 0.6065573770491802,
+          "kappa_linear": 0.6774193548387096,
+          "n": 20,
+          "per_class": {
+            "dominant": {
+              "precision": 1.0,
+              "recall": 0.4,
+              "support_reference": 5
+            },
+            "incidental": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "support_reference": 6
+            },
+            "none": {
+              "precision": 0.5,
+              "recall": 1.0,
+              "support_reference": 4
+            },
+            "substantial": {
+              "precision": 0.7142857142857143,
+              "recall": 1.0,
+              "support_reference": 5
+            }
+          }
+        },
+        "n": 20,
+        "requirements_extent": {
+          "ac1": 0.8331015299026425,
+          "agreement": 0.85,
+          "kappa": 0.52,
+          "kappa_linear": 0.5454545454545454,
+          "n": 20,
+          "per_class": {
+            "dominant": {
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "support_reference": 15
+            },
+            "incidental": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "support_reference": 2
+            },
+            "none": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "support_reference": 0
+            },
+            "substantial": {
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
               "support_reference": 3
             }
           }
@@ -979,27 +1148,33 @@
         "body_completeness": {
           "ac1": 1.0,
           "agreement": 1.0,
-          "kappa": null
+          "kappa": null,
+          "n": 20
         },
         "implementation_extent": {
           "ac1": 0.27071823204419887,
           "agreement": 0.45,
           "kappa": 0.2666666666666666,
-          "kappa_linear": 0.3913043478260869
+          "kappa_linear": 0.3913043478260869,
+          "n": 20
         },
         "n": 20,
         "requirements_extent": {
           "ac1": 0.7113997113997114,
           "agreement": 0.75,
           "kappa": 0.3788819875776399,
-          "kappa_linear": 0.5145631067961165
+          "kappa_linear": 0.5145631067961165,
+          "n": 20
         }
       }
     },
-    "prompt": "v2",
-    "provider": "ollama",
-    "reference_coder": "tran",
-    "run": "dev_v2_ollama_qwen3-14b_think_20261123T220108Z",
+    "prompt": "v1",
+    "provider": "gemini",
+    "reference_coders": [
+      "nghiep",
+      "tran"
+    ],
+    "run": "dev_v1_gemini_gemini-4-hydrogen_20261123T062613Z",
     "split": "dev"
   },
   "pilot": {
@@ -3033,5 +3208,258 @@
     },
     "pilot_per_group": 15,
     "seed": 20261114
+  },
+  "v2_test_double": {
+    "bootstrap": {
+      "n": 2000,
+      "seed": 20261205
+    },
+    "codebook": "v2.0 (labels/codebook_v2.md, frozen 2026-12-03)",
+    "coders": [
+      "N",
+      "T"
+    ],
+    "fields": {
+      "body_completeness": {
+        "all": {
+          "ac1": 0.983194454169876,
+          "agreement": 0.9833333333333333,
+          "kappa": 0.0,
+          "kappa_ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 60
+        },
+        "by_group": {
+          "edited": {
+            "ac1": 0.9636481661798117,
+            "agreement": 0.9642857142857143,
+            "kappa": 0.0,
+            "n": 28
+          },
+          "fossil": {
+            "ac1": 1.0,
+            "agreement": 1.0,
+            "kappa": null,
+            "n": 32
+          }
+        },
+        "confusion": {
+          "N=complete": {
+            "T=complete": 59,
+            "T=near_empty": 0,
+            "T=skeletal": 1
+          },
+          "N=near_empty": {
+            "T=complete": 0,
+            "T=near_empty": 0,
+            "T=skeletal": 0
+          },
+          "N=skeletal": {
+            "T=complete": 0,
+            "T=near_empty": 0,
+            "T=skeletal": 0
+          }
+        },
+        "marginals": {
+          "N": {
+            "complete": 60
+          },
+          "T": {
+            "complete": 59,
+            "skeletal": 1
+          }
+        }
+      },
+      "implementation_extent": {
+        "all": {
+          "ac1": 0.7401503759398497,
+          "agreement": 0.8,
+          "kappa": 0.7109594540345243,
+          "kappa_ci95": [
+            0.5560487754164022,
+            0.8369848060742179
+          ],
+          "kappa_linear": 0.7822706065318819,
+          "kappa_linear_ci95": [
+            0.6492955226109028,
+            0.8874748044344195
+          ],
+          "n": 60,
+          "off_by_one": 10,
+          "off_by_two_or_more": 2
+        },
+        "by_group": {
+          "edited": {
+            "ac1": 0.8647705929702174,
+            "agreement": 0.8928571428571429,
+            "kappa": 0.8282208588957055,
+            "kappa_linear": 0.8738738738738738,
+            "n": 28,
+            "off_by_one": 3,
+            "off_by_two_or_more": 0
+          },
+          "fossil": {
+            "ac1": 0.6291049581455248,
+            "agreement": 0.71875,
+            "kappa": 0.6129032258064516,
+            "kappa_linear": 0.7124183006535948,
+            "n": 32,
+            "off_by_one": 7,
+            "off_by_two_or_more": 2
+          }
+        },
+        "confusion": {
+          "N=dominant": {
+            "T=dominant": 14,
+            "T=incidental": 0,
+            "T=none": 0,
+            "T=substantial": 3
+          },
+          "N=incidental": {
+            "T=dominant": 0,
+            "T=incidental": 5,
+            "T=none": 2,
+            "T=substantial": 1
+          },
+          "N=none": {
+            "T=dominant": 0,
+            "T=incidental": 1,
+            "T=none": 7,
+            "T=substantial": 2
+          },
+          "N=substantial": {
+            "T=dominant": 1,
+            "T=incidental": 2,
+            "T=none": 0,
+            "T=substantial": 22
+          }
+        },
+        "marginals": {
+          "N": {
+            "dominant": 17,
+            "incidental": 8,
+            "none": 10,
+            "substantial": 25
+          },
+          "T": {
+            "dominant": 15,
+            "incidental": 8,
+            "none": 9,
+            "substantial": 28
+          }
+        }
+      },
+      "is_spec": {
+        "all": {
+          "ac1": 1.0,
+          "agreement": 1.0,
+          "kappa": null,
+          "n": 60
+        },
+        "confusion": {
+          "N=false": {
+            "T=false": 0,
+            "T=true": 0
+          },
+          "N=true": {
+            "T=false": 0,
+            "T=true": 60
+          }
+        },
+        "marginals": {
+          "N": {
+            "true": 60
+          },
+          "T": {
+            "true": 60
+          }
+        }
+      },
+      "requirements_extent": {
+        "all": {
+          "ac1": 0.90524819708375,
+          "agreement": 0.9166666666666666,
+          "kappa": 0.7701149425287357,
+          "kappa_ci95": [
+            0.5643027839039007,
+            0.946236559139785
+          ],
+          "kappa_linear": 0.7446808510638299,
+          "kappa_linear_ci95": [
+            0.5475113122171946,
+            0.9375
+          ],
+          "n": 60,
+          "off_by_one": 4,
+          "off_by_two_or_more": 1
+        },
+        "by_group": {
+          "edited": {
+            "ac1": 0.9183673469387755,
+            "agreement": 0.9285714285714286,
+            "kappa": 0.8095238095238095,
+            "kappa_linear": 0.8095238095238095,
+            "n": 28,
+            "off_by_one": 2,
+            "off_by_two_or_more": 0
+          },
+          "fossil": {
+            "ac1": 0.8939421837598969,
+            "agreement": 0.90625,
+            "kappa": 0.7333333333333334,
+            "kappa_linear": 0.6923076923076923,
+            "n": 32,
+            "off_by_one": 2,
+            "off_by_two_or_more": 1
+          }
+        },
+        "confusion": {
+          "N=dominant": {
+            "T=dominant": 44,
+            "T=incidental": 0,
+            "T=none": 0,
+            "T=substantial": 3
+          },
+          "N=incidental": {
+            "T=dominant": 0,
+            "T=incidental": 0,
+            "T=none": 0,
+            "T=substantial": 0
+          },
+          "N=none": {
+            "T=dominant": 0,
+            "T=incidental": 0,
+            "T=none": 0,
+            "T=substantial": 1
+          },
+          "N=substantial": {
+            "T=dominant": 1,
+            "T=incidental": 0,
+            "T=none": 0,
+            "T=substantial": 11
+          }
+        },
+        "marginals": {
+          "N": {
+            "dominant": 47,
+            "none": 1,
+            "substantial": 12
+          },
+          "T": {
+            "dominant": 45,
+            "substantial": 15
+          }
+        }
+      }
+    },
+    "items": 60,
+    "items_by_group": {
+      "edited": 28,
+      "fossil": 32
+    },
+    "items_is_spec_both": 60,
+    "items_with_disagreement": 17
   }
 }

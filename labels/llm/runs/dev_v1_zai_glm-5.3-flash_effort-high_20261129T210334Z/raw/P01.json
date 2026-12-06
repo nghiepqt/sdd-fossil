@@ -1,0 +1,29 @@
+{
+ "model_version": "glm-5.3-flash",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 2779,
+  "completion_tokens": 358,
+  "total_tokens": 3137,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 206
+  }
+ },
+ "cost_usd": 0.0005958499999999999,
+ "cost_estimated": false,
+ "thinking": "Body lines: requirements section with one requirement, 7 scenarios, each with WHEN/THEN lines.\n\nCount lines with content (excluding headings): The requirement body: 2 lines (two sentences). Scenarios: each has WHEN/THEN/AND lines.\n\nScenario 1: 3 lines (WHEN, THEN, AND)\nScenario 2: 3\nScenario 3: 2\nScenario 4: 2\nScenario 5: 3\nScenario 6: 3\nScenario 7: 2\n\nTotal scenario lines: 3+3+2+2+3+3+2 = 18. Plus requirement body 2 = 20 body lines.\n\nSome lines mention UI text and field names (`Client`, `Target Weight (kg)`) \u2014 requirement (UI text). \"plans array\" \u2014 arguably implementation-ish, but it's observable behavior of saving. Mostly requirement. All lines requirement \u2192 requirements_extent dominant, implementation none, completeness complete (all requirements have body and scenarios).",
+ "request_id": null,
+ "response_id": "202611300503365572d7f8395a480a",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"body_lines_estimate\": 20,\n \"requirement_lines_estimate\": 20,\n \"implementation_lines_estimate\": 0,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All ~20 content lines are requirement material: SHALL statements plus seven fully populated WHEN/THEN scenarios describing observable UI behavior (field labels, buttons, displayed text like '\ud83c\udf57 Chicken Breast - 150g'). No implementation content (no file paths, internal classes, or dedicated implementation section), so implementation is none and requirements are dominant. The single requirement has a body and every scenario has WHEN/THEN lines, so completeness is complete.\"\n}",
+  "stream_events": 357
+ },
+ "text": "{\n \"is_spec\": true,\n \"body_lines_estimate\": 20,\n \"requirement_lines_estimate\": 20,\n \"implementation_lines_estimate\": 0,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All ~20 content lines are requirement material: SHALL statements plus seven fully populated WHEN/THEN scenarios describing observable UI behavior (field labels, buttons, displayed text like '\ud83c\udf57 Chicken Breast - 150g'). No implementation content (no file paths, internal classes, or dedicated implementation section), so implementation is none and requirements are dominant. The single requirement has a body and every scenario has WHEN/THEN lines, so completeness is complete.\"\n}",
+ "status": "schema_invalid",
+ "error": "missing implementation_extent",
+ "item_id": "P01",
+ "called_utc": "2026-11-29T21:03:42+00:00"
+}

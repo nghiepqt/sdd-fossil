@@ -1,0 +1,29 @@
+{
+ "model_version": "glm-5.3-flash",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 2461,
+  "completion_tokens": 546,
+  "total_tokens": 3007,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 406
+  }
+ },
+ "cost_usd": 0.00064215,
+ "cost_estimated": false,
+ "thinking": "Let me analyze the spec.\n\nis_spec: true \u2014 it's a real spec with requirements and scenarios.\n\nBody lines: requirements section with 1 requirement, 7 scenarios, each with WHEN/THEN lines. Let me count content lines (excluding headings and blank lines? Rule 3 says unit is share of lines with content in the body; do not count headings, blank lines, HTML comments, or Purpose).\n\nBody content lines (excluding headings):\n- Requirement body: \"The system SHALL allow...\" + \"Each plan SHALL be independent...\" = 2 lines\n- Scenario 1: WHEN + THEN + AND = 3 lines\n- Scenario 2: WHEN + THEN + AND = 3\n- Scenario 3: WHEN + THEN = 2\n- Scenario 4: WHEN + THEN = 2\n- Scenario 5: WHEN + THEN + AND = 3\n- Scenario 6: WHEN + THEN + AND = 3\n- Scenario 7: WHEN + THEN = 2\n\nTotal ~20 lines. All are requirement lines (WHEN/THEN scenarios, SHALL statements). Some THEN lines name UI fields (Client, Target Weight) \u2014 those are UI text, observable \u2192 requirement. \"plans array\" in scenario 6: \"the client's plans array\" \u2014 internal data structure, but the tester... Rule 4a black-box: \"MUST be included in the client's plans array when the client is saved\" \u2014 is that observable? The plan being included in saved client is observable; naming plans array is internal but the behavior is testable. Hmm, borderline. I'd classify as requirement since the observable behavior is that saved client includes that plan. Even if one line were implementation, it's under 10%.\n\nrequirements_extent: dominant (essentially 100%).\nimplementation_extent: none.\nbody_completeness: complete \u2014 the requirement has a body and every scenario has WHEN/THEN lines. All scenarios have WHEN/THEN.\n\nNo dedicated implementation section.",
+ "request_id": null,
+ "response_id": "20261130050302a1d81484081b401e",
+ "raw": {
+  "content": "{\n  \"is_spec\": true,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"note\": \"Single requirement with a SHALL body plus 7 fully populated scenarios (WHEN/THEN/AND). All ~20 body content lines are requirement content; no implementation lines. UI text like 'Plan 1' and 'Add Another Plan' is observable behavior (requirement); 'plans array' in the save scenario is borderline but the tester could verify the saved client includes the plan, so kept as requirement. No dedicated implementation section, no HTML comments.\",\n  \"purpose_status\": \"\"\n}",
+  "stream_events": 545
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"note\": \"Single requirement with a SHALL body plus 7 fully populated scenarios (WHEN/THEN/AND). All ~20 body content lines are requirement content; no implementation lines. UI text like 'Plan 1' and 'Add Another Plan' is observable behavior (requirement); 'plans array' in the save scenario is borderline but the tester could verify the saved client includes the plan, so kept as requirement. No dedicated implementation section, no HTML comments.\",\n  \"purpose_status\": \"\"\n}",
+ "status": "schema_invalid",
+ "error": "missing body_lines_estimate; missing requirement_lines_estimate; missing implementation_lines_estimate; missing implementation_dedicated_section; missing rationale; extra key note; extra key purpose_status",
+ "item_id": "P01",
+ "called_utc": "2026-11-29T21:03:11+00:00"
+}
