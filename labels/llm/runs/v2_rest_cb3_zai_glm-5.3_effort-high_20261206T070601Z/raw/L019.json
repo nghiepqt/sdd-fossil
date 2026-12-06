@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4387,
+  "completion_tokens": 715,
+  "total_tokens": 5102,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 466
+  }
+ },
+ "cost_usd": 0.004910200000000001,
+ "cost_estimated": false,
+ "thinking": "Let me label each body line:\n\n1: \"The subject workspace header SHALL render a visual progress bar...\" \u2014 Q1 yes (UI behaviour). Q2 no.\n2: WHEN header renders for subject with `progress` value (0\u2013100) \u2014 names user? It's the header rendering with a value. Describes a situation tied to UI (header). Q1 yes. Q2 \u2014 `progress` value, is it internal field? It's a data field. \"subject with `progress` value\" \u2014 a field of internal object? Could be Q2. But it's the data shown in UI. Hmm. The value comes from subject object. I'd say Q2 borderline; `progress` is a field name. I'll count Q2 yes? The rule: \"a field of an internal object\". The subject's progress value is data displayed. Ambiguous; I'll say Q2 no since it's the value presented to users, not an internal detail. Actually the aria attributes in line 4 reference `subject.progress`. Line 4: role=\"progressbar\", aria attributes \u2014 these are accessibility interface elements (UI element attributes). Q1 yes. `subject.progress` is a field of an object \u2014 but it's the value displayed. I'd lean Q2 no for these since they describe the UI element's attributes. Actually aria-valuenow={subject.progress} references a field name. Hmm, it's a code-level reference. But it's part of describing the UI. I'll mark Q1 yes, Q2 no.\n5: previous text removed from header subtitle \u2014 Q1 yes (UI text). Q2 no.\n6: header SHALL NOT display badge \u2014 Q1 yes.\n7: WHEN header renders \u2014 Q1 yes (situation tied to header/UI).\n8: THEN no badge appears \u2014 Q1 yes.\n9: subject identity block (icon, title, progress bar) \u2014 Q1 yes.\n\nSo Q1: all 9 lines = 100% \u2192 dominant.\nQ2: essentially 0 lines. Possibly none. So implementation_extent = none.\n\nn_body_lines = 9.\n\nq2_lines: empty.\n\nbody_completeness: two requirements, each has SHALL body and scenario with WHEN/THEN \u2192 complete.\n\nDedicated sections: none.",
+ "request_id": null,
+ "response_id": "202612061517347f75cec16f15458a",
+ "raw": {
+  "content": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 9,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 9 body lines state UI behaviour for the subject workspace header (progress bar rendering, ARIA attributes, removal of percentage text and name badge, remaining identity block), so requirements are dominant. No line names internal code elements, files, data storage or technologies, so implementation is none.\",\n  \"note\": \"Line 4 mentions `subject.progress` inside ARIA attributes, but this describes the value exposed to users via the UI element, not an internal code element, so I judged it Q2 no. Line 2's `progress` value (0\u2013100) similarly describes the data shown in the UI. Both requirements have a SHALL body and a valid WHEN/THEN scenario.\"\n}",
+  "stream_events": 135
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 9,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 9 body lines state UI behaviour for the subject workspace header (progress bar rendering, ARIA attributes, removal of percentage text and name badge, remaining identity block), so requirements are dominant. No line names internal code elements, files, data storage or technologies, so implementation is none.\",\n  \"note\": \"Line 4 mentions `subject.progress` inside ARIA attributes, but this describes the value exposed to users via the UI element, not an internal code element, so I judged it Q2 no. Line 2's `progress` value (0\u2013100) similarly describes the data shown in the UI. Both requirements have a SHALL body and a valid WHEN/THEN scenario.\"\n}",
+ "status": "ok",
+ "item_id": "L019",
+ "called_utc": "2026-12-06T07:17:44+00:00"
+}

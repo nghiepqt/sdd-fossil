@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4389,
+  "completion_tokens": 712,
+  "total_tokens": 5101,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 419
+  }
+ },
+ "cost_usd": 0.0048998,
+ "cost_estimated": false,
+ "thinking": "n_body_lines = 9.\n\nLine 1: Q1 yes (behavior: preserve checkpoints, resume). Q2? \"conversation checkpoint\" \u2014 where stored? No named table/file. Not Q2.\n\nLine 2: WHEN user interrupts (escape key, Ctrl+C) \u2014 user action, Q1 yes. Q2 no.\n\nLine 3: THEN preserves checkpoint, doesn't delete thread \u2014 visible result, Q1 yes. Q2 no (\"thread\" not internal detail named).\n\nLine 4: WHEN user restarts application \u2014 Q1 yes.\n\nLine 5: THEN loads checkpoint and resumes \u2014 Q1 yes.\n\nLine 6: WHEN user quits via `:q` command \u2014 Q1 yes (CLI command, user action).\n\nLine 7: THEN deletes checkpoint \u2014 Q1 yes.\n\nLine 8: WHEN non-AbortError occurs \u2014 internal event? It mentions network error, provider error. Does not tie to users directly. AbortError is a named internal error type \u2014 Q2? \"AbortError\" is a class/error name \u2014 named code element, Q2 yes probably. Q1: internal event, no user tie \u2014 no.\n\nLine 9: THEN handles error according to existing error handling logic \u2014 neither? \"existing error handling logic\" \u2014 no named element, no visible result stated? It says behavior according to existing logic, no change \u2014 not stating what system must produce for users. Hmm, it's a requirement-ish line but says \"no change to current behavior\". Q1 no, Q2 no (no named element). I'll say neither.\n\nQ1: 7 lines (1-7). Q2: 1 line (8). Shares: 78% Q1, 11% Q2.\n\nRequirements extent: dominant. Implementation: 11% > 10% \u2192 substantial? But floor rule: \"a single line is never more than incidental, whatever its share.\" Q2 has one line \u2192 incidental.\n\nq2_lines: quote line 8.\n\nBody completeness: every requirement has body and scenarios \u2014 complete.",
+ "request_id": null,
+ "response_id": "202612061359422f5e1c67a8b343ad",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [\n  \"- **WHEN** a non-AbortError occurs during conversation (e.g., network error, provider error)\"\n ],\n \"q1_lines_estimate\": 7,\n \"q2_lines_estimate\": 1,\n \"requirement_share_percent\": 78,\n \"implementation_share_percent\": 11,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"incidental\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"Lines 1-7 all state user-visible behavior (preserving/resuming/deleting conversation checkpoints, user interrupt and quit actions), giving 7 of 9 body lines Q1-yes (dominant). The only Q2 line is line 8, which names the internal AbortError error type; a single line is never more than incidental by the floor rule.\",\n \"note\": \"Line 8 is Q2 because 'AbortError' is a named internal error type/class; it does not tie the error to a user-visible result, so Q1 no. Line 9 ('handles the error according to existing error handling logic, no change') states no new visible result and names no internal element, so I judged it neither. The single requirement has a body and all four scenarios have WHEN/THEN lines, so completeness is complete.\"\n}",
+  "stream_events": 135
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [\n  \"- **WHEN** a non-AbortError occurs during conversation (e.g., network error, provider error)\"\n ],\n \"q1_lines_estimate\": 7,\n \"q2_lines_estimate\": 1,\n \"requirement_share_percent\": 78,\n \"implementation_share_percent\": 11,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"incidental\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"Lines 1-7 all state user-visible behavior (preserving/resuming/deleting conversation checkpoints, user interrupt and quit actions), giving 7 of 9 body lines Q1-yes (dominant). The only Q2 line is line 8, which names the internal AbortError error type; a single line is never more than incidental by the floor rule.\",\n \"note\": \"Line 8 is Q2 because 'AbortError' is a named internal error type/class; it does not tie the error to a user-visible result, so Q1 no. Line 9 ('handles the error according to existing error handling logic, no change') states no new visible result and names no internal element, so I judged it neither. The single requirement has a body and all four scenarios have WHEN/THEN lines, so completeness is complete.\"\n}",
+ "status": "ok",
+ "item_id": "W040",
+ "called_utc": "2026-12-06T05:59:52+00:00"
+}

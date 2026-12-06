@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4321,
+  "completion_tokens": 685,
+  "total_tokens": 5006,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 423
+  }
+ },
+ "cost_usd": 0.004685800000000001,
+ "cost_estimated": false,
+ "thinking": "Count body lines: 7? Lines 1-7. Wait, line 5 is \"the system SHALL NOT fabricate...\" \u2014 yes that's numbered 5. Let me recount: numbered lines 1,2,3,4,5,6,7. Yes, 7 body lines.\n\nQ1 analysis:\n1: \"SHALL scope educator runtime support visibility to flagship pathway...\" \u2014 behavior the system must produce for educators. Q1 yes. Q2? mentions \"runtime remediation and enrichment metadata\" \u2014 metadata... internal data? It's about reusing existing data. No named internal code element. Q2 no.\n2: WHEN educator views a learner \u2014 user action, Q1 yes. Q2 no.\n3: THEN system SHALL derive runtime support visibility from existing flagship continuation guidance, assessment evidence, mastery evidence \u2014 visible result for educator, Q1 yes. Q2 \u2014 \"derives from... guidance, evidence\" \u2014 internal data sources? These are data, but not named tables/columns. I'd say Q2 no (no named internal element). Borderline but no.\n4: WHEN educator views learner outside flagship \u2014 user action, Q1 yes.\n5: THEN SHALL NOT fabricate equivalent runtime support visibility \u2014 visible guarantee, Q1 yes. Q2 no.\n6: WHEN educator runtime support visibility references remediation or enrichment context \u2014 situation tied to users? It's about educator-facing visibility \u2014 arguably yes. Q1 yes-ish. Hmm, \"educator runtime support visibility references\" \u2014 it's a WHEN tied to user-facing feature. I'll say Q1 yes.\n7: THEN system SHALL reuse existing seeded flagship metadata and content references rather than introducing a parallel support taxonomy \u2014 Q1 yes (behavior/guarantee), Q2? \"seeded flagship metadata and content references\" \u2014 no named code elements. Q2 no.\n\nSo Q1: 7/7 = 100% \u2192 dominant. Q2: 0 \u2192 none.\n\nbody_completeness: One requirement, has body, has 3 scenarios each with WHEN/THEN \u2192 complete.",
+ "request_id": null,
+ "response_id": "20261206134506e241bcd9f2824e72",
+ "raw": {
+  "content": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 7,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 7 body lines state behaviour or guarantees for educators (scoping, derivation of visibility, not fabricating support states, reusing existing metadata) with WHEN lines describing educator actions; every line is Q1 yes and none names an internal code element, file, table or technology, so requirements are dominant and implementation is none. The single requirement has a body and three scenarios with WHEN/THEN, so the spec is complete.\",\n  \"note\": \"Lines 3 and 7 reference internal data sources (flagship continuation guidance, assessment/mastery evidence, seeded metadata) but none is a named table, module or file, so I judged them not Q2; the spec also never presents them as user-editable interface elements, they are behaviour statements.\"\n}",
+  "stream_events": 132
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 7,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 7 body lines state behaviour or guarantees for educators (scoping, derivation of visibility, not fabricating support states, reusing existing metadata) with WHEN lines describing educator actions; every line is Q1 yes and none names an internal code element, file, table or technology, so requirements are dominant and implementation is none. The single requirement has a body and three scenarios with WHEN/THEN, so the spec is complete.\",\n  \"note\": \"Lines 3 and 7 reference internal data sources (flagship continuation guidance, assessment/mastery evidence, seeded metadata) but none is a named table, module or file, so I judged them not Q2; the spec also never presents them as user-editable interface elements, they are behaviour statements.\"\n}",
+ "status": "ok",
+ "item_id": "W022",
+ "called_utc": "2026-12-06T05:45:14+00:00"
+}

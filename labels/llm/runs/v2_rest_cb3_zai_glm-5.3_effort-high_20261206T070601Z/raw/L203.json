@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4394,
+  "completion_tokens": 704,
+  "total_tokens": 5098,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 471
+  }
+ },
+ "cost_usd": 0.0048716,
+ "cost_estimated": false,
+ "thinking": "n_body_lines = 5.\n\nLine 1: Operator configures footerType, custom properties footerText, targetValue \u2014 interface for operators (config settings users edit). Q1 yes. Q2? Named fields of internal object? The schema is presented as user-editable configuration (footerType, footerText, targetValue) \u2014 presented to users, so not Q2. I'd say Q1 yes, Q2 no.\n\nLine 2: WHEN operator selects progress and sets targetValue \u2014 user action, interface. Q1 yes. Q2 no.\n\nLine 3: THEN card renders a progress bar \u2014 visible result. Q1 yes, Q2 no.\n\nLine 4: WHEN persisted page configuration lacks footerType \u2014 hmm, internal state? \"persisted page configuration\" \u2014 describes a situation. Does it name users? Not directly. But it's about configuration lacking attribute \u2014 internal state? The rule: Q1 no if only internal state or event. \"Persisted page configuration lacks footerType attribute\" \u2014 it's about the config file users edit? The page configuration is a config that operators edit (per line 1). It names footerType, an interface element (configuration setting users edit). Q1 yes arguably \u2014 names a config setting users edit. I'll say Q1 yes, Q2 no.\n\nLine 5: THEN fallback to predefined seed footer configuration \u2014 seed configuration is internal default? \"predefined seed footer configuration\" \u2014 internal data. It describes system behavior though: fallback. The visible result is which footer is rendered (progress for today, text for total, co2-tree for CO2 cards). That's a visible result for users. Q1 yes, Q2... \"seed\" is internal naming of default data. It could be Q2 (where data stored). Hmm. The fallback says the card will show the default footer \u2014 visible result. I'd say Q1 yes; Q2 \u2014 \"seed footer configuration\" is internal default data, borderline. I'll count Q2 no since the visible result is what footer shows.\n\nSo Q1 \u2248 5, Q2 \u2248 0.\n\nBody completeness: requirement has body with SHALL, and scenarios with WHEN/THEN. Complete.\n\nExtents: requirements dominant (100%), implementation none. No dedicated sections.\n\nq2_lines: empty.",
+ "request_id": null,
+ "response_id": "202612061644203767810305014a80",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 5,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 5 body lines describe operator-facing configuration (footerType, footerText, targetValue) and visible card-rendering behaviour, so Q1 is dominant. No line names internal code elements, files, tables, or chosen technologies; the schema properties are presented as configuration operators edit, so Q2 is zero.\",\n \"note\": \"Line 5 names the 'seed footer configuration' (default data), but the line states the visible fallback footer each card shows, so I judged it Q1 yes / Q2 no. Line 4 was judged Q1 yes because footerType is a configuration attribute operators set; the fallback situation is tied to that user-editable schema.\"\n}",
+  "stream_events": 138
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 5,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 5 body lines describe operator-facing configuration (footerType, footerText, targetValue) and visible card-rendering behaviour, so Q1 is dominant. No line names internal code elements, files, tables, or chosen technologies; the schema properties are presented as configuration operators edit, so Q2 is zero.\",\n \"note\": \"Line 5 names the 'seed footer configuration' (default data), but the line states the visible fallback footer each card shows, so I judged it Q1 yes / Q2 no. Line 4 was judged Q1 yes because footerType is a configuration attribute operators set; the fallback situation is tied to that user-editable schema.\"\n}",
+ "status": "ok",
+ "item_id": "L203",
+ "called_utc": "2026-12-06T08:44:32+00:00"
+}

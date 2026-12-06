@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4455,
+  "completion_tokens": 782,
+  "total_tokens": 5237,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 499
+  }
+ },
+ "cost_usd": 0.005300200000000001,
+ "cost_estimated": false,
+ "thinking": "Small spec, 14 body lines.\n\nLine 1: AppBottomSheet confirmation prompt \u2014 UI element name. AppBottomSheet is a component name \u2014 internal? It's presented as UI element... \"display an `AppBottomSheet` confirmation prompt\" \u2014 the UI result is a prompt. Q1 yes (UI behaviour). Q2: AppBottomSheet names an internal component \u2192 Q2 yes.\n\nLine 2: WHEN user taps Logout item in Account Preferences \u2014 user action, Q1 yes, Q2 no.\n\nLine 3: THEN a bottom sheet appears with: \u2014 Q1 yes.\n\nLine 4: alertTriangle icon (error color) \u2014 icon name; visible UI element. `alertTriangle` is an icon name \u2014 part of UI content. Q1 yes (UI element/text). Q2? Icon identifier \u2014 internal? The spec shows it as visible icon. I'd say Q1 yes, Q2 no.\n\nLine 5: Title \"Log out?\" \u2014 Q1 yes, Q2 no.\n\nLine 6: Message text \u2014 Q1 yes.\n\nLine 7: Primary button \"Log out\" (error theme with `logOut` icon) \u2014 Q1 yes, Q2 no (logOut icon is a UI icon name).\n\nLine 8: Secondary button \"Cancel\" \u2014 Q1 yes.\n\nLine 9: design tokens for typography/spacing/colors; centered layout \u2014 Q1 yes (UI constraint), no Q2? Design tokens \u2014 naming internal tokens? \"utilizing standard design tokens\" \u2014 generic, no named code elements. Q1 yes, Q2 no.\n\nLine 10: WHEN prompt is displayed \u2014 situation tied to UI \u2192 Q1 yes.\n\nLine 11: THEN centered alignment, buttons stacked \u2014 Q1 yes.\n\nLine 12: navigate user to home screen, guest state \u2014 Q1 yes.\n\nLine 13: WHEN user confirms logout \u2014 Q1 yes.\n\nLine 14: THEN prompt closes, redirected to `/home` \u2014 Q1 yes (route is interface element).\n\nQ1: 14/14 \u2192 100% \u2192 dominant.\n\nQ2: line 1 only (AppBottomSheet internal component name). One line, ~7% \u2014 incidental (floor: single line never more than incidental). 1/14 = 7% \u2192 incidental.\n\nbody_completeness: 3 requirements, each with SHALL body and scenario with WHEN/THEN \u2192 complete.\n\nq2_lines: line 1.",
+ "request_id": null,
+ "response_id": "202612061715169f68075f26f94043",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [\n  \"The system SHALL display an `AppBottomSheet` confirmation prompt\"\n ],\n \"q1_lines_estimate\": 14,\n \"q2_lines_estimate\": 1,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 7,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"incidental\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"Every body line states visible UI behaviour, user actions, or interface elements (buttons, titles, messages, the /home route), so Q1 covers 100% of the body and requirements_extent is dominant. The only internal detail is the `AppBottomSheet` component name on line 1, which is a single Q2 line (~7%), so implementation_extent is incidental by the share and floor rules.\",\n \"note\": \"Lines 4, 7 and 14 name icon names (`alertTriangle`, `logOut`) and the `/home` route; I treated icons and UI text/route as interface elements, not internal detail. Line 9 mentions 'design tokens' generically without naming any token, so it is not Q2. All three requirements have a SHALL body and a WHEN/THEN scenario, hence complete.\"\n}",
+  "stream_events": 145
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [\n  \"The system SHALL display an `AppBottomSheet` confirmation prompt\"\n ],\n \"q1_lines_estimate\": 14,\n \"q2_lines_estimate\": 1,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 7,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"incidental\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"Every body line states visible UI behaviour, user actions, or interface elements (buttons, titles, messages, the /home route), so Q1 covers 100% of the body and requirements_extent is dominant. The only internal detail is the `AppBottomSheet` component name on line 1, which is a single Q2 line (~7%), so implementation_extent is incidental by the share and floor rules.\",\n \"note\": \"Lines 4, 7 and 14 name icon names (`alertTriangle`, `logOut`) and the `/home` route; I treated icons and UI text/route as interface elements, not internal detail. Line 9 mentions 'design tokens' generically without naming any token, so it is not Q2. All three requirements have a SHALL body and a WHEN/THEN scenario, hence complete.\"\n}",
+ "status": "ok",
+ "item_id": "L259",
+ "called_utc": "2026-12-06T09:15:27+00:00"
+}

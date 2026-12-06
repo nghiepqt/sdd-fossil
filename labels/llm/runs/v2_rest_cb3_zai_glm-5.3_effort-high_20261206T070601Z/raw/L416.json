@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 5047,
+  "completion_tokens": 523,
+  "total_tokens": 5570,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 291
+  }
+ },
+ "cost_usd": 0.0049894,
+ "cost_estimated": false,
+ "thinking": "Let me analyze the spec. n_body_lines = 31.\n\nAll lines are about UI behavior and API requests. Q1: nearly all lines describe user-visible behavior, endpoints, UI controls. Endpoints `/api/activities` are interface elements. Q2: any internal details? Lines like \"issues `/api/activities?...`\" \u2014 endpoint, Q1 yes, no internal detail. No named functions, files, tables (MaDonVi is a data field \u2014 could be a column name? `MaDonVi` equal to the user's unit \u2014 it's a field in the response data; is it a database column? It says \"activities with `MaDonVi` equal to the user's unit\" \u2014 this is response content, an interface element (response format). Not Q2.\n\nLine 1: pagination controls, parameterized requests \u2014 Q1 yes.\nLines 2-12: all describe user actions and UI results \u2014 Q1 yes. Any Q2? No named internal code elements.\nLine 13: debounce, query params \u2014 Q1.\nLines 14-22: user actions, UI results \u2014 Q1.\nLines 23-31: Q1.\n\nSo Q1 \u2248 31/31 = 100% \u2192 dominant. Q2 = 0 \u2192 none.\n\nDedicated sections: none.\n\nbody_completeness: every requirement has body and scenarios with WHEN/THEN \u2192 complete.",
+ "request_id": null,
+ "response_id": "20261206192310edf8be23e1114b40",
+ "raw": {
+  "content": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 31,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 31 body lines describe user-visible pagination, search, and filter behavior of the Activities catalog (UI controls, query parameters, `/api/activities` requests, rendered results), so requirements_extent is dominant. No line names an internal function, file, table, or technology, so implementation_extent is none.\",\n  \"note\": \"`MaDonVi` appears only as response/response-data content describing which activities a user sees, not as a named internal storage element, so I judged it Q1-only. All three requirements have a body and at least one full WHEN/THEN scenario, so completeness is complete.\"\n}",
+  "stream_events": 99
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 31,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 31 body lines describe user-visible pagination, search, and filter behavior of the Activities catalog (UI controls, query parameters, `/api/activities` requests, rendered results), so requirements_extent is dominant. No line names an internal function, file, table, or technology, so implementation_extent is none.\",\n  \"note\": \"`MaDonVi` appears only as response/response-data content describing which activities a user sees, not as a named internal storage element, so I judged it Q1-only. All three requirements have a body and at least one full WHEN/THEN scenario, so completeness is complete.\"\n}",
+ "status": "ok",
+ "item_id": "L416",
+ "called_utc": "2026-12-06T11:23:16+00:00"
+}

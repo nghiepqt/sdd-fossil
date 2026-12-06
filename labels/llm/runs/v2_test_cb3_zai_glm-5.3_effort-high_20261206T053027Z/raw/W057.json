@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4323,
+  "completion_tokens": 711,
+  "total_tokens": 5034,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 429
+  }
+ },
+ "cost_usd": 0.004803,
+ "cost_estimated": false,
+ "thinking": "Body lines: 6. This is a library spec (SwiftUI MarkdownView, host registers renderers). It's a library/package for callers \u2014 the `.markdownBlockRenderer` modifier is what hosts call, so interface element.\n\nLine 1: \"MarkdownView SHALL let a host register a custom SwiftUI view... via .markdownBlockRenderer(_:render:)\" \u2014 Q1 yes (interface element, behavior). Q2: `.markdownBlockRenderer` is presented to users (hosts) \u2014 interface, so not Q2. \"SwiftUI view\" \u2014 SwiftUI is a framework... but SwiftUI is the host platform; the spec is about SwiftUI views. Hmm, \"register a custom SwiftUI view\" \u2014 naming SwiftUI framework. The library is a SwiftUI component; SwiftUI required by platform? I'd say Q1 yes, Q2 no \u2014 the modifier is the interface; SwiftUI is the platform context. Q2 maybe yes due to framework mention? I'll say no \u2014 it's presented as the interface for hosts.\n\nLine 3: \"receiving the BlockNode and resolved MarkdownTheme\" \u2014 BlockNode and MarkdownTheme are types presented to callers (host's view receives them). Per Libraries rule, arguments/types returned to caller are interface elements. Q1 yes; Q2 no (presented to users). Actually the THEN line says \"renders with the host's view, receiving the BlockNode and resolved MarkdownTheme\" \u2014 visible result plus types given to the caller's view. Q1 yes, Q2 no.\n\nLines 2,4,6: WHEN lines naming interface elements (.callout, .codeBlock, .markdownBlockRenderer) \u2014 Q1 yes, Q2 no.\n\nLine 5: \"headings, lists, and other kinds still render with the built-in views\" \u2014 Q1 yes, Q2 no (\"built-in views\" not internal detail named).\n\nLine 7: \"all registered overrides take effect\" \u2014 Q1 yes.\n\nSo Q1: 6/6 = 100% \u2192 dominant. Q2: 0 \u2192 none.\n\nBody completeness: every requirement has a body and scenarios \u2192 complete.",
+ "request_id": null,
+ "response_id": "20261206140954e969a96ab156467d",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 6,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"Every body line states host-facing behaviour of the library: the `.markdownBlockRenderer` registration interface (lines 1, 6), the visible rendering results for registered and unregistered kinds (lines 3, 5, 7), and host actions in the WHEN lines (lines 2, 4). No line names internal code elements, files, storage, or chosen technologies, so implementation_extent is none; the requirement share (6/6) makes requirements_extent dominant.\",\n \"note\": \"Treated as a library spec for hosts/callers: `.markdownBlockRenderer(_:render:)`, `BlockNode`, and `MarkdownTheme` are presented to hosts, so they count as interface elements (Q1, not Q2). SwiftUI is the surrounding platform rather than an implementation choice; no line names internal structure. The single requirement has three scenarios, each with WHEN/THEN, so completeness is complete.\"\n}",
+  "stream_events": 135
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 6,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"Every body line states host-facing behaviour of the library: the `.markdownBlockRenderer` registration interface (lines 1, 6), the visible rendering results for registered and unregistered kinds (lines 3, 5, 7), and host actions in the WHEN lines (lines 2, 4). No line names internal code elements, files, storage, or chosen technologies, so implementation_extent is none; the requirement share (6/6) makes requirements_extent dominant.\",\n \"note\": \"Treated as a library spec for hosts/callers: `.markdownBlockRenderer(_:render:)`, `BlockNode`, and `MarkdownTheme` are presented to hosts, so they count as interface elements (Q1, not Q2). SwiftUI is the surrounding platform rather than an implementation choice; no line names internal structure. The single requirement has three scenarios, each with WHEN/THEN, so completeness is complete.\"\n}",
+ "status": "ok",
+ "item_id": "W057",
+ "called_utc": "2026-12-06T06:10:02+00:00"
+}

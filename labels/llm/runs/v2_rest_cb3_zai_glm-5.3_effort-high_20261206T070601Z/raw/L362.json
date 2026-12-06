@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4292,
+  "completion_tokens": 609,
+  "total_tokens": 4901,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 378
+  }
+ },
+ "cost_usd": 0.0043108,
+ "cost_estimated": false,
+ "thinking": "Body lines: 1-6, n=6.\n\nLine 1: \"The point of interest data model SHALL support optional social metrics...\" \u2014 behaviour system must produce; \"data model\" \u2014 is that internal? It says \"point of interest data model SHALL support...\" \u2014 a capability. Q1 yes (behaviour/guarantee). Q2: data model? Not named table/column. No internal detail named. Q2 no.\n\nLine 2: WHEN a POI is retrieved via the Geo API \u2014 Geo API is an endpoint/interface. Q1 yes. Q2 no.\n\nLine 3: THEN it SHALL include `external_rating` and `external_reviews_count` in its properties if linked to a Google Maps listing \u2014 visible output/properties returned. Q1 yes. Q2: `external_rating`, `external_reviews_count` are fields \u2014 but these are returned to users (via Geo API response). Presented as output format \u2192 interface elements, not Q2. I'd say Q1 yes, Q2 no.\n\nLine 4: POI editor in admin map SHALL allow admins to paste Google Maps CID/URL \u2014 UI behaviour. Q1 yes, Q2 no.\n\nLine 5: WHEN an admin provides a link in POI properties \u2014 user action. Q1 yes, Q2 no.\n\nLine 6: THEN system SHALL prioritize this link for fetching social data over automatic matching \u2014 behaviour. Q1 yes; mentions fetching mechanism but not named internal. Q2 no.\n\nSo Q1: 6/6 = 100%, dominant. Q2: 0, none.\n\nq2_lines: empty.\n\nCompleteness: two requirements, each has body and scenario with WHEN/THEN. complete.\n\nRationale: all six body lines state user-visible behaviours (Geo API response fields, admin editor linkage, prioritization); no internal implementation detail named.",
+ "request_id": null,
+ "response_id": "20261206184009ef25ebfb77d74552",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 6,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 6 body lines state user-visible behaviour or guarantees: the Geo API response fields `external_rating` and `external_reviews_count` (lines 2-3) and the admin POI editor's manual linkage and its priority over automatic matching (lines 4-6), so requirements_extent is dominant. No line names an internal code element, file, table, or technology, so implementation_extent is none.\",\n \"note\": \"Line 3 names `external_rating` and `external_reviews_count`, but these are fields of the Geo API response presented to users, so they count as interface elements (Q1) rather than internal detail (Q2).\"\n}",
+  "stream_events": 114
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 6,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 6 body lines state user-visible behaviour or guarantees: the Geo API response fields `external_rating` and `external_reviews_count` (lines 2-3) and the admin POI editor's manual linkage and its priority over automatic matching (lines 4-6), so requirements_extent is dominant. No line names an internal code element, file, table, or technology, so implementation_extent is none.\",\n \"note\": \"Line 3 names `external_rating` and `external_reviews_count`, but these are fields of the Geo API response presented to users, so they count as interface elements (Q1) rather than internal detail (Q2).\"\n}",
+ "status": "ok",
+ "item_id": "L362",
+ "called_utc": "2026-12-06T10:40:16+00:00"
+}

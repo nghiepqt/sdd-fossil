@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4326,
+  "completion_tokens": 693,
+  "total_tokens": 5019,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 438
+  }
+ },
+ "cost_usd": 0.004728,
+ "cost_estimated": false,
+ "thinking": "Small spec, 8 body lines.\n\nLines:\n1. \"\u7cfb\u7edf SHALL \u5728\u5ba1\u6279\u6a2a\u5e45\u4e2d\u663e\u793a\u5de5\u5177\u8c03\u7528\u7684\u5173\u952e\u53c2\u6570\u6458\u8981...\" \u2014 visible UI behavior. Q1 yes, Q2 no.\n2. WHEN \u5ba1\u6279\u6a2a\u5e45\u663e\u793a \u2014 banner displays; names UI element. Q1 yes, Q2 no.\n3. THEN \u6a2a\u5e45\u5305\u542b\u5de5\u5177\u540d + \u5173\u952e\u53c2\u6570\u503c\uff08\u5982 Bash(\"go test ./...\")\uff09 \u2014 visible UI text. Q1 yes. Q2? \"Bash(\"go test ./...\")\" is example output shown to users \u2014 sample output, not internal detail. Q2 no.\n4. WHEN \u53c2\u6570\u5305\u542b\u654f\u611f key\uff08password\u3001token\u3001secret \u7b49\uff09 \u2014 situation tied to parameters... It describes data content, not user action. Hmm. It's a situation about parameters containing sensitive keys. Does the line tie it to users? It refers to parameters of tool calls shown in the banner. Not user action, no interface element named. Q1 no? It's a situation. \"password\u3001token\u3001secret\" are parameter keys, not interface elements. I'd say Q1 no, Q2 no (no internal named element). Actually parameters of tool calls \u2014 internal data. So neither.\n5. THEN \u53c2\u6570\u503c\u663e\u793a\u4e3a \"***\" \u2014 visible display result. Q1 yes, Q2 no.\n6. \u7cfb\u7edf SHALL \u5728\u5ba1\u6279\u6a2a\u5e45\u4e2d\u63d0\u4f9b \"always\" \u9009\u9879\uff08a \u952e\uff09 \u2014 UI element. Q1 yes, Q2 no.\n7. WHEN \u7528\u6237\u6309 a \u2014 user action. Q1 yes.\n8. THEN \u672c\u6b21\u5de5\u5177\u8c03\u7528\u88ab\u6279\u51c6\uff0c\u540e\u7eed\u540c\u7c7b\u5de5\u5177\u8c03\u7528\u81ea\u52a8\u6279\u51c6 \u2014 visible result for user. Q1 yes, Q2 no.\n\nQ1 yes: lines 1,2,3,5,6,7,8 = 7. Q2 yes: 0.\n\nShares: 7/8 = 88% \u2192 dominant requirements. Implementation: 0 \u2192 none.\n\nDedicated sections: none for either. Note line 4 hesitation.\n\nbody_completeness: two requirements, each has SHALL body and scenarios with WHEN/THEN \u2192 complete.",
+ "request_id": null,
+ "response_id": "20261206163604a6d8c7f82fce4527",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 7,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 88,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"Nearly every body line (7 of 8) describes visible approval-banner UI behaviour or user actions (banner display, parameter summary, masked sensitive values, the 'always' option and its key), so requirements_extent is dominant. No line names any internal code element, file, library or data storage, so implementation_extent is none. Both requirements have SHALL bodies and valid WHEN/THEN scenarios, so the spec is complete.\",\n \"note\": \"Line 4 ('WHEN \u53c2\u6570\u5305\u542b\u654f\u611f key\uff08password\u3001token\u3001secret \u7b49\uff09') was judged neither: it describes a data condition, not a user action or interface element, and names no internal implementation detail. Line 3's `Bash(\\\"go test ./...\\\")` is example UI output, not an internal code reference.\"\n}",
+  "stream_events": 130
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 7,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 88,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"Nearly every body line (7 of 8) describes visible approval-banner UI behaviour or user actions (banner display, parameter summary, masked sensitive values, the 'always' option and its key), so requirements_extent is dominant. No line names any internal code element, file, library or data storage, so implementation_extent is none. Both requirements have SHALL bodies and valid WHEN/THEN scenarios, so the spec is complete.\",\n \"note\": \"Line 4 ('WHEN \u53c2\u6570\u5305\u542b\u654f\u611f key\uff08password\u3001token\u3001secret \u7b49\uff09') was judged neither: it describes a data condition, not a user action or interface element, and names no internal implementation detail. Line 3's `Bash(\\\"go test ./...\\\")` is example UI output, not an internal code reference.\"\n}",
+ "status": "ok",
+ "item_id": "L186",
+ "called_utc": "2026-12-06T08:36:12+00:00"
+}

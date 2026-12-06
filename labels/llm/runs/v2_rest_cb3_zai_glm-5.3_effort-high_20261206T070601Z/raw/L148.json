@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4950,
+  "completion_tokens": 512,
+  "total_tokens": 5462,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 236
+  }
+ },
+ "cost_usd": 0.004805200000000001,
+ "cost_estimated": false,
+ "thinking": "Count body lines: 38. All lines are user-facing behaviors (keybindings, UI, output, clipboard, quit). No internal details anywhere \u2014 Q2 lines: none. Let me verify: no functions, files, tables, libraries. Line 26 mentions `<files>` block \u2014 output format, Q1 yes, not internal.\n\nQ1: essentially all lines. Line 3 \"cursor moves down one item\" \u2014 visible result, yes. Line 33 \"copy completes\" \u2014 internal event? WHEN line: describes situation tied to output... \"WHEN copy completes\" \u2014 internal event, no user named. Q1 no, Q2 no? Hmm. Line 13 \"WHEN a file is selected\" \u2014 internal state? Ties to UI display... \"a file is selected\" refers to user selection; borderline. Line 17 \"WHEN files are selected\" similar. These are arguably user state. Even if a few are no, share ~90%+ \u2192 dominant.\n\nQ2: 0 lines \u2192 none.\n\nDedicated sections: no.\n\nCompleteness: every requirement has body and scenarios \u2192 complete.\n\nQ2_lines: empty.",
+ "request_id": null,
+ "response_id": "20261206161908529a709724d142c0",
+ "raw": {
+  "content": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 36,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 95,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 38 body lines describe user-visible behaviour: keybindings (j/k/h/l/Space/Tab/y/q/Ctrl+C), selection indicators, the XML output format, and clipboard copy. No line names a function, module, file, table, library or internal wiring, so implementation_extent is none (0 lines). Requirements take more than half of the body, so requirements_extent is dominant.\",\n  \"note\": \"Lines 13 and 17 ('WHEN a file is selected') and line 33 ('WHEN copy completes') are borderline: they describe state transitions without naming a user, but they tie to visible UI results and were counted as Q1 yes; excluding them would not change the dominant rating. Line 26's `<files>` block was treated as output format (Q1), not internal detail.\"\n}",
+  "stream_events": 98
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 36,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 95,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 38 body lines describe user-visible behaviour: keybindings (j/k/h/l/Space/Tab/y/q/Ctrl+C), selection indicators, the XML output format, and clipboard copy. No line names a function, module, file, table, library or internal wiring, so implementation_extent is none (0 lines). Requirements take more than half of the body, so requirements_extent is dominant.\",\n  \"note\": \"Lines 13 and 17 ('WHEN a file is selected') and line 33 ('WHEN copy completes') are borderline: they describe state transitions without naming a user, but they tie to visible UI results and were counted as Q1 yes; excluding them would not change the dominant rating. Line 26's `<files>` block was treated as output format (Q1), not internal detail.\"\n}",
+ "status": "ok",
+ "item_id": "L148",
+ "called_utc": "2026-12-06T08:19:16+00:00"
+}

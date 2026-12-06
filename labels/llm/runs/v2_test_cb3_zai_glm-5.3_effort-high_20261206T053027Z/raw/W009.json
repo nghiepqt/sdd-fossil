@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4320,
+  "completion_tokens": 887,
+  "total_tokens": 5207,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 627
+  }
+ },
+ "cost_usd": 0.0055732,
+ "cost_estimated": false,
+ "thinking": "Let me identify body lines. n_body_lines = 10 (lines 1-10).\n\nLine 1: \"The Home Page MUST distinguish between global activity and individual habits.\" \u2014 Q1 yes (behaviour), Q2 no.\n\nLine 2: \"Given the user is on the Home Page / Then they see the 'Activity Log' section at the top / And it renders the `Calendar View` with aggregated data\" \u2014 user action + visible result. `Calendar View` \u2014 is it an interface element? It's a UI element name (component rendered). Q1 yes. Q2: \"Calendar View\" could be a named component... but it's presented as UI element visible to user. I'd say Q2 no. The \"Activity Log\" section is UI. Q1 yes.\n\nLine 3: \"Given the user scrolls below the Activity Log / Then they see a list of individual habits / And each item displays:\" \u2014 Q1 yes.\n\nLine 4: \"- The Habit Title\" \u2014 content of UI display. Q1 yes (UI element/text). Q2 no.\n\nLine 5: \"- A `Line View` of the last 4-5 days\" \u2014 Line View is a UI view. Q1 yes. Q2? It's a view presented to user. I'd say Q1 yes, Q2 no.\n\nLine 6: \"- Distinguishable colors for each habit\" \u2014 visible. Q1 yes.\n\nLine 7: \"The mock habits MUST be:\" \u2014 part of requirements about mock data. Q1 yes? Mock data \u2014 what system must provide. Yes.\n\nLine 8: \"- 'Drink Water' (Cyan), varying recent history\" \u2014 mock data content. Q1 yes (content displayed to users). Q2 no.\n\nLine 9: same. Q1 yes.\n\nLine 10: same. Q1 yes.\n\nQ1: 10/10 = 100%. Q2: 0.\n\nRequirements extent: dominant. Implementation: none.\n\nDedicated sections: none.\n\nBody completeness: Requirements have scenarios. Requirement \"Home Page Structure\" has body (line 1) and scenarios. Scenarios have GIVEN/THEN lines \u2014 Scenario \"Mock Data Simulation\" has no WHEN/THEN, just a list. Rule 2: complete requires every requirement has body AND at least one scenario (per requirement). The one requirement has a body and three scenarios, two with Given/Then. Scenario 3 (Mock Data Simulation) has no WHEN/THEN \u2014 does the rule require each scenario to count? Rule: \"A scenario counts if it has a `#### Scenario:` heading and at least one WHEN/THEN line.\" For complete: \"Every requirement has a body and at least one scenario.\" The requirement has at least one counting scenario. So complete.\n\nq1_lines_estimate: 10, q2_lines_estimate: 0.\n\nq2_lines: empty array.\n\nRationale: all 10 lines describe visible UI behaviour; no internal details named; Calendar View / Line View are UI views, mock data names colors.",
+ "request_id": null,
+ "response_id": "20261206133708d2f256fafb5346a8",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 10,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 10 body lines describe visible Home Page behaviour for the user (structure, Activity Log, habits list, habit titles, colors, mock habit names), so Q1 share is 100% and requirements_extent is dominant. No line names a function, file, module, data store or chosen technology, so implementation_extent is none. The single requirement has a body sentence and two GIVEN/THEN scenarios, so body completeness is complete.\",\n \"note\": \"`Calendar View` and `Line View` are backtick-quoted but are presented as UI views the user sees, so I treated them as interface elements (Q1 yes, Q2 no) rather than internal components. The 'Mock Data Simulation' scenario lacks a WHEN/THEN, but the requirement still has two counting scenarios, so completeness is complete.\"\n}",
+  "stream_events": 164
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 10,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 10 body lines describe visible Home Page behaviour for the user (structure, Activity Log, habits list, habit titles, colors, mock habit names), so Q1 share is 100% and requirements_extent is dominant. No line names a function, file, module, data store or chosen technology, so implementation_extent is none. The single requirement has a body sentence and two GIVEN/THEN scenarios, so body completeness is complete.\",\n \"note\": \"`Calendar View` and `Line View` are backtick-quoted but are presented as UI views the user sees, so I treated them as interface elements (Q1 yes, Q2 no) rather than internal components. The 'Mock Data Simulation' scenario lacks a WHEN/THEN, but the requirement still has two counting scenarios, so completeness is complete.\"\n}",
+ "status": "ok",
+ "item_id": "W009",
+ "called_utc": "2026-12-06T05:37:18+00:00"
+}

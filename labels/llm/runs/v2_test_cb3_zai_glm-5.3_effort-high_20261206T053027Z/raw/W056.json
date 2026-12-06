@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4498,
+  "completion_tokens": 807,
+  "total_tokens": 5305,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 498
+  }
+ },
+ "cost_usd": 0.005470399999999999,
+ "cost_estimated": false,
+ "thinking": "Let me analyze this spec.\n\nBody lines: 10 numbered lines.\n\nLine 1: \"The API server SHALL provide an authenticated, reviewer-gated procedure that renders a single loan application as a PDF document, identified by application id. The PDF SHALL summarize the request: applicant identity, business, credit request, references, housing, and the Mikro Score summary (ISC, risk band, recommendation). The renderer SHALL reuse the existing `@mikro/common` PDF/receipt rendering stack rather than introducing a new PDF dependency.\"\n- Q1: yes (behaviour: renders PDF, summarizes content).\n- Q2: yes (`@mikro/common` internal package, renderer stack).\n\nLine 2: WHEN reviewer requests PDF \u2014 user action, Q1 yes, Q2 no.\n\nLine 3: THEN server returns rendered PDF bytes \u2014 Q1 yes, Q2 no.\n\nLine 4: WHEN non-reviewer requests \u2014 user action, Q1 yes.\n\nLine 5: THEN rejected with forbidden error \u2014 Q1 yes.\n\nLine 6: WHEN application id doesn't exist \u2014 situation tied to user request? It describes the requested id; ties to users. Q1 yes (it names application id which is the user-facing request). I'd say yes.\n\nLine 7: THEN not-found error \u2014 Q1 yes.\n\nLine 8: PDF content constraints \u2014 Q1 yes (readable printable layout, MUST NOT include internals). Q2 no.\n\nLine 9: WHEN PDF generated \u2014 internal event, no user mention. Q1 no. Q2 no? \"the request PDF is generated\" \u2014 no internal detail. Neither.\n\nLine 10: THEN contains fields in printable layout \u2014 Q1 yes.\n\nQ1 count: 1,2,3,4,5,6,7,8,10 = 9/10 = 90% \u2192 dominant.\nQ2 count: line 1 only = 1/10 = 10%. Floor rule: a single line is never more than incidental. So incidental... wait, 10% would be substantial per share (10-50% inclusive), but floor rule says single line never more than incidental. So implementation_extent = incidental.\n\nDedicated sections: none.\n\nBody completeness: every requirement has body and scenarios? Req 1: body line 1, three scenarios with WHEN/THEN. Req 2: body line 8, one scenario with WHEN/THEN. Complete.",
+ "request_id": null,
+ "response_id": "2026120614094252500685e45940b3",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [\n  \"The renderer SHALL reuse the existing `@mikro/common` PDF/receipt rendering stack\"\n ],\n \"q1_lines_estimate\": 9,\n \"q2_lines_estimate\": 1,\n \"requirement_share_percent\": 90,\n \"implementation_share_percent\": 10,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"incidental\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"Nearly every body line states user-facing behaviour or constraints (reviewer-gated rendering, PDF content, forbidden/not-found errors), giving requirements a dominant share of about 90%. The only implementation detail is line 1's reference to reusing the internal `@mikro/common` PDF stack; that single line is capped at incidental by the floor rule despite its 10% share. Both requirements have a body and at least one WHEN/THEN scenario, so the spec is complete.\",\n \"note\": \"Line 1 is both Q1 and Q2 (visible behaviour plus a named internal package). Line 6 ('the requested application id does not exist') was judged Q1 yes because it is tied to the user's request; it names no internal detail, so Q2 no. Line 9 ('WHEN the request PDF is generated') is an internal event with no user tie and no named internal element, so neither.\"\n}",
+  "stream_events": 147
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [\n  \"The renderer SHALL reuse the existing `@mikro/common` PDF/receipt rendering stack\"\n ],\n \"q1_lines_estimate\": 9,\n \"q2_lines_estimate\": 1,\n \"requirement_share_percent\": 90,\n \"implementation_share_percent\": 10,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"incidental\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"Nearly every body line states user-facing behaviour or constraints (reviewer-gated rendering, PDF content, forbidden/not-found errors), giving requirements a dominant share of about 90%. The only implementation detail is line 1's reference to reusing the internal `@mikro/common` PDF stack; that single line is capped at incidental by the floor rule despite its 10% share. Both requirements have a body and at least one WHEN/THEN scenario, so the spec is complete.\",\n \"note\": \"Line 1 is both Q1 and Q2 (visible behaviour plus a named internal package). Line 6 ('the requested application id does not exist') was judged Q1 yes because it is tied to the user's request; it names no internal detail, so Q2 no. Line 9 ('WHEN the request PDF is generated') is an internal event with no user tie and no named internal element, so neither.\"\n}",
+ "status": "ok",
+ "item_id": "W056",
+ "called_utc": "2026-12-06T06:09:50+00:00"
+}

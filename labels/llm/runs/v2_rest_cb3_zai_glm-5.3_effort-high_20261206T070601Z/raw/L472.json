@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4239,
+  "completion_tokens": 514,
+  "total_tokens": 4753,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 258
+  }
+ },
+ "cost_usd": 0.0038186000000000006,
+ "cost_estimated": false,
+ "thinking": "Small spec, 4 body lines, all Q1 yes (UI constraints on tokens). Are they Q2? \"surface, border, radius, shadow, spacing tokens\" \u2014 design tokens; does naming tokens count as internal detail? Tokens are design tokens, presented to users? The spec is about UI styling constraints. Tokens are named elements... \"shared highlight token\" \u2014 tokens could be considered internal design system elements or config users edit. I'd say these are constraints on visible UI (Q1 yes). Tokens naming: \"token\" is like a variable/constant in code \u2014 Q2 yes? The lines say \"MUST use the same surface, border, radius, shadow, and spacing tokens as the current quit confirmation dialog\" \u2014 names token categories, not specific internal code elements. I'd judge Q1 yes, Q2 no. Design tokens are like UI configuration... Hmm. These are style constraints on visible dialogs; they reference tokens which are named code values. I'll say Q2 no \u2014 no specific named internal element, just categories of design tokens matching existing styling. Borderline; note hesitation.\n\nShares: Q1 4/4 = 100% \u2192 dominant. Q2 0 \u2192 none.\n\nBody completeness: requirements have bodies but no scenarios \u2192 skeletal.",
+ "request_id": null,
+ "response_id": "202612062007567ef4b1cc39af4a52",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 4,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"skeletal\",\n \"rationale\": \"All 4 body lines state visible UI constraints (surface, action, focus and highlight tokens that dialogs and list items must use), so Q1 is 100% and requirements_extent is dominant. No line names a source file, internal module, library or other internal detail, so implementation_extent is none. Each requirement has a body but none has a scenario, so body completeness is skeletal.\",\n \"note\": \"Hesitation on Q2: the lines mention design tokens (surface, border, radius, shadow, spacing, highlight) which are arguably named internal constants, but the lines only reference token categories matching existing visible styling rather than naming specific code elements or files, so I judged them Q2 no. If tokens were counted as internal, implementation would be substantial (100%).\"\n}",
+  "stream_events": 104
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 4,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"skeletal\",\n \"rationale\": \"All 4 body lines state visible UI constraints (surface, action, focus and highlight tokens that dialogs and list items must use), so Q1 is 100% and requirements_extent is dominant. No line names a source file, internal module, library or other internal detail, so implementation_extent is none. Each requirement has a body but none has a scenario, so body completeness is skeletal.\",\n \"note\": \"Hesitation on Q2: the lines mention design tokens (surface, border, radius, shadow, spacing, highlight) which are arguably named internal constants, but the lines only reference token categories matching existing visible styling rather than naming specific code elements or files, so I judged them Q2 no. If tokens were counted as internal, implementation would be substantial (100%).\"\n}",
+ "status": "ok",
+ "item_id": "L472",
+ "called_utc": "2026-12-06T12:08:04+00:00"
+}

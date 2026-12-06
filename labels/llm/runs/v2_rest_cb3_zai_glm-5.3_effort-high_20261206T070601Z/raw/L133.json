@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4420,
+  "completion_tokens": 653,
+  "total_tokens": 5073,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 396
+  }
+ },
+ "cost_usd": 0.0046836000000000004,
+ "cost_estimated": false,
+ "thinking": "Line 1: states behavior (evaluate readiness without separate model) \u2014 Q1 yes; \"lesson-readiness model\" \u2014 is that internal detail? It forbids introducing a separate model; that's more of a constraint. \"existing lesson content and linked sources\" \u2014 internal data? It's more of a design constraint. I'd say Q1 yes, Q2 probably no (no named code element). Actually \"separate lesson-readiness model\" is architecture-ish but it's a prohibition; Q1 yes.\n\nLine 2: WHEN \u2014 lesson has title, objective, key concepts, sections, cited source. These are interface/data elements of lesson content; user-facing content. Q1 yes (situation tied to lesson content users edit). Q2? no named code elements.\n\nLine 3: THEN marks ready \u2014 Q1 yes, Q2 no.\n\nLine 4: WHEN lacks elements \u2014 Q1 yes, Q2 no.\n\nLine 5: THEN returns readiness result identifying missing elements \u2014 Q1 yes, Q2 no.\n\nLine 6: SHALL block transitions into reviewer-controlled states \u2014 Q1 yes; Q2 no? \"reviewer-controlled lesson states\" \u2014 behavior. Q1 yes.\n\nLine 7: WHEN requests `review_status` of `reviewed` \u2014 review_status is a field of a request... it's a user-editable field/setting (interface element). Q1 yes. Q2? Field of an internal object? It's a request field \u2014 interface. Q1 yes, Q2 no.\n\nLine 8: THEN rejects update and returns deficiencies \u2014 Q1 yes.\n\nLine 9: same as 7 \u2014 Q1 yes.\n\nLine 10: Q1 yes.\n\nSo Q1: 10/10 = 100% \u2192 dominant. Q2: 0 lines \u2192 none.\n\nBody completeness: every requirement has body and scenarios \u2192 complete.\n\nDedicated sections: none.\n\nq2_lines: empty.",
+ "request_id": null,
+ "response_id": "2026120616115099906ada50d343c3",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 10,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 10 body lines state visible system behaviour or user-facing constraints (readiness evaluation, blocking of review-state transitions, rejection messages, the `review_status` request field users set), so requirements_extent is dominant. No line names an internal code element, file, table or technology, so implementation_extent is none. Both requirements have SHALL bodies and two valid WHEN/THEN scenarios each, so the body is complete.\",\n \"note\": \"Line 1's prohibition of a 'separate lesson-readiness model' was judged a design constraint on behaviour rather than internal implementation detail (no named internal element). Lines 7 and 9 name `review_status`, which is a field of the user's update request, so it is treated as an interface element (Q1) rather than internal detail.\"\n}",
+  "stream_events": 120
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 10,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 10 body lines state visible system behaviour or user-facing constraints (readiness evaluation, blocking of review-state transitions, rejection messages, the `review_status` request field users set), so requirements_extent is dominant. No line names an internal code element, file, table or technology, so implementation_extent is none. Both requirements have SHALL bodies and two valid WHEN/THEN scenarios each, so the body is complete.\",\n \"note\": \"Line 1's prohibition of a 'separate lesson-readiness model' was judged a design constraint on behaviour rather than internal implementation detail (no named internal element). Lines 7 and 9 name `review_status`, which is a field of the user's update request, so it is treated as an interface element (Q1) rather than internal detail.\"\n}",
+ "status": "ok",
+ "item_id": "L133",
+ "called_utc": "2026-12-06T08:11:59+00:00"
+}

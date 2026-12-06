@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4469,
+  "completion_tokens": 326,
+  "total_tokens": 4795,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 122
+  }
+ },
+ "cost_usd": 0.0033134,
+ "cost_estimated": false,
+ "thinking": "Small game spec, 12 body lines. All lines describe game behavior \u2014 visible results. Q1: essentially all 12 lines yes (display, attacks, camera lock, health bar, damage, victory). Q2: any internal details? Line 4 mentions deprecation warning boxes with emoji \u2014 that's visual elements, Q1. No internal code elements named. \"stack trace air puffs\" \u2014 game content. No Q2 lines. Implementation extent: none.\n\nQ1 lines: 12/12 = 100% dominant.\n\nCompleteness: every requirement has SHALL body + scenario \u2192 complete.",
+ "request_id": null,
+ "response_id": "202612061712301fbccbd5419448c0",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 12,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"Every one of the 12 body lines states visible game behaviour (boss rendering, falling warning boxes, puffs, damage, camera lock, health bar, victory state, 'BUILD SUCCESSFUL' screen), so requirements are dominant. No line names any internal code element, file, library, or internal state, so implementation is none.\",\n \"note\": \"No hesitations. Emoji glyphs on line 4 are visual game content, not internal detail. All four requirements have a SHALL body and a scenario with WHEN/THEN lines.\"\n}",
+  "stream_events": 64
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 12,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"Every one of the 12 body lines states visible game behaviour (boss rendering, falling warning boxes, puffs, damage, camera lock, health bar, victory state, 'BUILD SUCCESSFUL' screen), so requirements are dominant. No line names any internal code element, file, library, or internal state, so implementation is none.\",\n \"note\": \"No hesitations. Emoji glyphs on line 4 are visual game content, not internal detail. All four requirements have a SHALL body and a scenario with WHEN/THEN lines.\"\n}",
+ "status": "ok",
+ "item_id": "L251",
+ "called_utc": "2026-12-06T09:12:34+00:00"
+}

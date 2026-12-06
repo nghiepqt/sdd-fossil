@@ -1,0 +1,338 @@
+{
+ "run": "v2_trial_cb4_zai_glm-5.3_effort-high_20261206T051043Z",
+ "split": "v2_trial",
+ "prompt": "cb4",
+ "provider": "zai",
+ "model": "glm-5.3",
+ "reference_coders": [
+  "nghiep",
+  "tran"
+ ],
+ "n_ok": 20,
+ "n_items": 20,
+ "pairs": {
+  "llm_vs_nghiep": {
+   "n": 20,
+   "requirements_extent": {
+    "n": 20,
+    "agreement": 0.85,
+    "kappa": 0.6026490066225165,
+    "ac1": 0.829140958709065,
+    "kappa_linear": 0.6703296703296704,
+    "per_class": {
+     "none": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_reference": 0
+     },
+     "incidental": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support_reference": 1
+     },
+     "substantial": {
+      "precision": 1.0,
+      "recall": 0.4,
+      "support_reference": 5
+     },
+     "dominant": {
+      "precision": 0.8235294117647058,
+      "recall": 1.0,
+      "support_reference": 14
+     }
+    }
+   },
+   "implementation_extent": {
+    "n": 20,
+    "agreement": 0.85,
+    "kappa": 0.7872340425531914,
+    "ac1": 0.804028307022319,
+    "kappa_linear": 0.8728813559322034,
+    "per_class": {
+     "none": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support_reference": 4
+     },
+     "incidental": {
+      "precision": 0.5,
+      "recall": 0.5,
+      "support_reference": 2
+     },
+     "substantial": {
+      "precision": 0.75,
+      "recall": 0.8571428571428571,
+      "support_reference": 7
+     },
+     "dominant": {
+      "precision": 1.0,
+      "recall": 0.8571428571428571,
+      "support_reference": 7
+     }
+    }
+   },
+   "body_completeness": {
+    "n": 20,
+    "agreement": 1.0,
+    "kappa": null,
+    "ac1": 1.0,
+    "per_class": {
+     "complete": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support_reference": 20
+     },
+     "skeletal": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_reference": 0
+     },
+     "near_empty": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_reference": 0
+     }
+    }
+   }
+  },
+  "llm_vs_tran": {
+   "n": 20,
+   "requirements_extent": {
+    "n": 20,
+    "agreement": 0.6,
+    "kappa": 0.11111111111111138,
+    "ac1": 0.5364558184451955,
+    "kappa_linear": 0.16666666666666685,
+    "per_class": {
+     "none": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_reference": 0
+     },
+     "incidental": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_reference": 0
+     },
+     "substantial": {
+      "precision": 0.5,
+      "recall": 0.125,
+      "support_reference": 8
+     },
+     "dominant": {
+      "precision": 0.6470588235294118,
+      "recall": 0.9166666666666666,
+      "support_reference": 12
+     }
+    }
+   },
+   "implementation_extent": {
+    "n": 20,
+    "agreement": 0.7,
+    "kappa": 0.5714285714285715,
+    "ac1": 0.611231101511879,
+    "kappa_linear": 0.6491228070175439,
+    "per_class": {
+     "none": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "support_reference": 2
+     },
+     "incidental": {
+      "precision": 0.5,
+      "recall": 0.5,
+      "support_reference": 2
+     },
+     "substantial": {
+      "precision": 0.625,
+      "recall": 0.8333333333333334,
+      "support_reference": 6
+     },
+     "dominant": {
+      "precision": 1.0,
+      "recall": 0.6,
+      "support_reference": 10
+     }
+    }
+   },
+   "body_completeness": {
+    "n": 20,
+    "agreement": 1.0,
+    "kappa": null,
+    "ac1": 1.0,
+    "per_class": {
+     "complete": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support_reference": 20
+     },
+     "skeletal": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_reference": 0
+     },
+     "near_empty": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_reference": 0
+     }
+    }
+   }
+  },
+  "nghiep_vs_tran": {
+   "n": 20,
+   "requirements_extent": {
+    "n": 20,
+    "agreement": 0.75,
+    "kappa": 0.47916666666666674,
+    "ac1": 0.7034107760751359,
+    "kappa_linear": 0.5098039215686275
+   },
+   "implementation_extent": {
+    "n": 20,
+    "agreement": 0.65,
+    "kappa": 0.4927536231884059,
+    "ac1": 0.5471698113207548,
+    "kappa_linear": 0.6052631578947368
+   },
+   "body_completeness": {
+    "n": 20,
+    "agreement": 1.0,
+    "kappa": null,
+    "ac1": 1.0
+   }
+  },
+  "llm_vs_consensus": {
+   "n": 20,
+   "requirements_extent": {
+    "n": 15,
+    "agreement": 0.8,
+    "kappa": 0.32835820895522383,
+    "ac1": 0.7795918367346939,
+    "kappa_linear": 0.32835820895522383,
+    "per_class": {
+     "none": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_reference": 0
+     },
+     "incidental": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_reference": 0
+     },
+     "substantial": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "support_reference": 4
+     },
+     "dominant": {
+      "precision": 0.7857142857142857,
+      "recall": 1.0,
+      "support_reference": 11
+     }
+    }
+   },
+   "implementation_extent": {
+    "n": 13,
+    "agreement": 0.9230769230769231,
+    "kappa": 0.8869565217391304,
+    "ac1": 0.9006369426751593,
+    "kappa_linear": 0.9333333333333333,
+    "per_class": {
+     "none": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support_reference": 2
+     },
+     "incidental": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "support_reference": 1
+     },
+     "substantial": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "support_reference": 4
+     },
+     "dominant": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support_reference": 6
+     }
+    }
+   },
+   "body_completeness": {
+    "n": 20,
+    "agreement": 1.0,
+    "kappa": null,
+    "ac1": 1.0,
+    "per_class": {
+     "complete": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support_reference": 20
+     },
+     "skeletal": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_reference": 0
+     },
+     "near_empty": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_reference": 0
+     }
+    }
+   }
+  }
+ },
+ "criterion": {
+  "requirements_extent": {
+   "kappa_llm_vs_nghiep": 0.6026490066225165,
+   "kappa_llm_vs_tran": 0.11111111111111138,
+   "mean_kappa_llm": 0.35688005886681395,
+   "kappa_human": 0.47916666666666674,
+   "floor": 0.6,
+   "met": false,
+   "delta": 0.1,
+   "c1_floor": false,
+   "c2_near_human": false,
+   "share_gap_by_level": {
+    "none": 0.0,
+    "incidental": 0.025,
+    "substantial": -0.225,
+    "dominant": 0.20000000000000007
+   },
+   "c3_no_level_bias": false,
+   "agreement_by_group": {
+    "fossil": 0.65,
+    "edited": 0.8
+   },
+   "c4_no_group_gap": true
+  },
+  "implementation_extent": {
+   "kappa_llm_vs_nghiep": 0.7872340425531914,
+   "kappa_llm_vs_tran": 0.5714285714285715,
+   "mean_kappa_llm": 0.6793313069908815,
+   "kappa_human": 0.4927536231884059,
+   "floor": 0.6,
+   "met": false,
+   "delta": 0.1,
+   "c1_floor": true,
+   "c2_near_human": true,
+   "share_gap_by_level": {
+    "none": 0.04999999999999999,
+    "incidental": 0.0,
+    "substantial": 0.07500000000000007,
+    "dominant": -0.125
+   },
+   "c3_no_level_bias": false,
+   "agreement_by_group": {
+    "fossil": 0.75,
+    "edited": 0.8
+   },
+   "c4_no_group_gap": true
+  }
+ }
+}

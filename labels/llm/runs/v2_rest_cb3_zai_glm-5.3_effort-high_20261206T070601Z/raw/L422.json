@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4679,
+  "completion_tokens": 282,
+  "total_tokens": 4961,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 32
+  }
+ },
+ "cost_usd": 0.0034138000000000003,
+ "cost_estimated": false,
+ "thinking": "All lines are user-facing requirements, no internal detail. 22 body lines. Q1: essentially all 22 lines. Q2: 0 lines.",
+ "request_id": null,
+ "response_id": "2026120619264919bbc0f6fc0e47bf",
+ "raw": {
+  "content": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 22,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 22 body lines state user-visible behaviour (rule preview, approval, applying category/counterparty changes, visible preview lists) or user actions in WHEN lines, so requirements_extent is dominant. No line names any internal code element, file, table, library or architecture, so implementation_extent is none. Every requirement has a body and at least one scenario with WHEN/THEN lines, so body_completeness is complete.\",\n  \"note\": \"Lines 2, 5, 8, 10, 13, 17, 19, 21 are WHEN lines describing user actions; lines 2 and 21 name transactions matching rules (data, not internal implementation detail).\"\n}",
+  "stream_events": 56
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 22,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 22 body lines state user-visible behaviour (rule preview, approval, applying category/counterparty changes, visible preview lists) or user actions in WHEN lines, so requirements_extent is dominant. No line names any internal code element, file, table, library or architecture, so implementation_extent is none. Every requirement has a body and at least one scenario with WHEN/THEN lines, so body_completeness is complete.\",\n  \"note\": \"Lines 2, 5, 8, 10, 13, 17, 19, 21 are WHEN lines describing user actions; lines 2 and 21 name transactions matching rules (data, not internal implementation detail).\"\n}",
+ "status": "ok",
+ "item_id": "L422",
+ "called_utc": "2026-12-06T11:26:56+00:00"
+}

@@ -33,3 +33,26 @@ With all 20 items (the extra key ignored): LLM–N 0.62 / 0.58, LLM–T 0.55 / 0
 ## Use of these items later
 
 If v2 is adopted, these 20 items must be left out of the v2 test set: the coders will have seen them and may have discussed them.
+
+## LLM with codebook v2.0 (2026-12-06)
+
+GLM-5.3 (z.ai), prompt `cb3` (codebook v2.0, body lines numbered in the input), reasoning effort high, run `labels/llm/runs/v2_trial_cb3_zai_glm-5.3_effort-high_20261206T045415Z` (20/20 ok, USD 0.41). The human labels here were made with the earlier draft (commit a915404), so rules that changed later (interface elements, WHEN/GIVEN lines, the library default) can explain part of the gaps.
+
+| κ (20 items) | requirements_extent | implementation_extent |
+|---|---|---|
+| LLM–N | 0.36 | 0.86 |
+| LLM–T | 0.32 | 0.64 |
+| N–T | 0.48 | 0.49 |
+
+Criterion C1–C4 (`labels/llm/README.md`): requirements fails C1–C3 (mean κ 0.34; the LLM rates `dominant` 15 points more often than the coders), passes C4. Implementation passes C1, C2 and C4 (mean κ 0.75) and fails C3 (`substantial` +13 points, `dominant` −12). Raw agreement on requirements (75% with N, 70% with T) is close to N–T (75%); κ is low because most items are `dominant`. 6 of the 7 requirements gaps are `dominant` vs `substantial`; in 4 of them the LLM's Q1 share is 53–67%, near the 50% boundary.
+
+Prompt `cb4` (same codebook; the model lists the numbers of the Q1-yes and Q2-yes lines instead of estimating counts), run `labels/llm/runs/v2_trial_cb4_zai_glm-5.3_effort-high_20261206T051043Z` (20/20 ok, USD 0.48). The listed lines match the reported shares on 19 of 20 items.
+
+| mean κ (LLM–N, LLM–T) | requirements_extent | implementation_extent |
+|---|---|---|
+| cb3 | 0.34 (0.36 / 0.32) | 0.75 (0.86 / 0.64) |
+| cb4 | 0.36 (0.60 / 0.11) | 0.68 (0.79 / 0.57) |
+
+cb4 does not fix requirements: the LLM rates `dominant` 20 points more often than the coders (cb3: 15), mostly where T rated `substantial`. It moves closer to N and further from T. Implementation is lower than with cb3. With 20 items one item changes κ by about 0.05, so neither difference is clear.
+
+**Choice for the test set (2026-12-06, before any LLM run on W001–W060):** prompt `cb3`, GLM-5.3, reasoning effort high, run once on `v2_test`. Reason: requirements is about equal under cb3 and cb4, implementation is higher under cb3, and further tuning on 20 items labelled with the earlier draft would fit noise.

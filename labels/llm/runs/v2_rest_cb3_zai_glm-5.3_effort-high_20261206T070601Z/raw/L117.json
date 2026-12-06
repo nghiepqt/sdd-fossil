@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4319,
+  "completion_tokens": 540,
+  "total_tokens": 4859,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 315
+  }
+ },
+ "cost_usd": 0.004045,
+ "cost_estimated": false,
+ "thinking": "Small spec, 7 body lines. All lines state user-visible behavior. Q1: all 7 yes (educator-facing states). Q2: any internal detail? No named code elements, no files, no tech. Line 1 mentions \"read-only runtime support state\" \u2014 user-visible. WHEN lines describe evidence mapping \u2014 line 2: \"weak recent assessment or mastery evidence that maps to remediation guidance\" \u2014 internal situation? It ties to learner evidence, but doesn't name a user. Hmm, \"flagship learner has weak recent assessment or mastery evidence\" \u2014 is this a situation tied to users? It names the learner, but learner is not the user here (educator is). But the spec says \"for educators\" \u2014 WHEN lines describe the learner state. These describe... the situation tied to what educators see. I'd judge Q1 yes for WHEN lines since they describe a state that maps to the result educators see; they name \"learner\" \u2014 a user of the system (learner uses it). Actually the codebook: Q1 yes if describes situation that the line itself ties to users: it names a user, the UI, a response, an output, or a caller. \"A flagship learner has weak recent assessment\" \u2014 names a user (learner) and their evidence. I'd say yes.\n\nQ2: none. 0 lines.\n\nShares: Q1 100% \u2192 dominant. Q2 0% \u2192 none.\n\nBody completeness: requirement has body and three scenarios \u2192 complete.\n\nDedicated sections: none.",
+ "request_id": null,
+ "response_id": "20261206160329500699b1f9524beb",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 7,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 7 body lines describe educator-visible runtime support states (SHALL statements and WHEN lines naming learner evidence tied to the educator-facing result), so requirements_extent is dominant. No line names a code element, file, table or technology, so implementation_extent is none. The single requirement has a body and three scenarios with WHEN/THEN lines, so body_completeness is complete.\",\n \"note\": \"The WHEN lines describe learner evidence states rather than explicit user actions, but they name the learner and directly condition what the educator sees, so I judged them Q1 yes. No hesitation on Q2: the spec contains no internal detail.\"\n}",
+  "stream_events": 102
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 7,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 7 body lines describe educator-visible runtime support states (SHALL statements and WHEN lines naming learner evidence tied to the educator-facing result), so requirements_extent is dominant. No line names a code element, file, table or technology, so implementation_extent is none. The single requirement has a body and three scenarios with WHEN/THEN lines, so body_completeness is complete.\",\n \"note\": \"The WHEN lines describe learner evidence states rather than explicit user actions, but they name the learner and directly condition what the educator sees, so I judged them Q1 yes. No hesitation on Q2: the spec contains no internal detail.\"\n}",
+ "status": "ok",
+ "item_id": "L117",
+ "called_utc": "2026-12-06T08:03:37+00:00"
+}

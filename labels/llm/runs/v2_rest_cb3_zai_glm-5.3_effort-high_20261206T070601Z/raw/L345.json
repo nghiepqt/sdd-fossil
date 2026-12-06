@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4357,
+  "completion_tokens": 838,
+  "total_tokens": 5195,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 518
+  }
+ },
+ "cost_usd": 0.005409400000000001,
+ "cost_estimated": false,
+ "thinking": "Body lines: 10. This is a tombstone spec \u2014 it's a real spec file but obsolete. Is it a spec? It's not an empty template or unrelated file; it's a tombstone notice. I'd say is_spec true (it's a spec file, though obsolete). Body has no requirements.\n\nQ1: none of these lines state what the system must do for users. Lines 3,4,5,8,9,10 are references to other files/specs (neither). Line 2, 7 prose background. Line 6 \"There is no backwards-compatibility commitment\" \u2014 arguably a commitment statement but it's a deprecation notice; no user-facing behaviour. I'd say Q1 no. Hmm, \"no backwards-compatibility commitment\" could be a constraint/guarantee? It states what the system won't guarantee. It's a statement about the spec, not the system. I'll say no.\n\nQ2: references to methodology files \u2014 are those source files? They're configuration files... `methodology/cheatsheets.yaml` \u2014 are these files users edit? They're described as where behavior is covered. Line 3 mentions \"cheatsheet provenance, compaction, and CRDT-like cache rules\" \u2014 mentions file paths. These are references, not really implementation detail about how the system described here is built. The spec describes nothing to build. I'd say Q2 no for all. References to other files are \"neither\" like the example \"See contracts-api spec\". So Q2 = 0.\n\nDedicated sections: Deprecation Notice etc. \u2014 these aren't implementation sections. No.\n\nrequirements_extent: none (0 lines). implementation_extent: none (0 lines).\n\nbody_completeness: no requirements at all \u2192 no requirement has a body. But is it \"near_empty\"? Rule 2: near_empty = \"No requirement has a body (only headings or titles).\" There are no Requirement headings at all. The spec has body lines though. With no requirements, near_empty seems right \u2014 the structure has no requirements with bodies. Hmm, \"complete\" requires every requirement has a body and scenario \u2014 vacuously true? That's silly. Standard practice: tombstone \u2192 skeletal or near_empty. Since there are no requirements, near_empty.\n\nActually, wait \u2014 is_spec: it's a tombstone for an obsolete spec. It is a spec file in the specs directory with content, not an empty template. is_spec = true.\n\nq2_lines: empty.",
+ "request_id": null,
+ "response_id": "20261206182639c5adae61cf344a0c",
+ "raw": {
+  "content": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 0,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 0,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"none\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"near_empty\",\n  \"rationale\": \"This is a tombstone/deprecation spec with 10 body lines, none of which state any system behaviour, constraint, or interface element (Q1 = 0). The lines are deprecation prose and references to other files and specs, which contain no internal implementation detail of the system described here (Q2 = 0), so both extents are 'none'. With no Requirement headings, no requirement has a body or scenarios, so body_completeness is near_empty.\",\n  \"note\": \"I treated the tombstone as a spec file since it is not an empty template or unrelated file, though one could argue it is purely administrative. Lines 3-5, 8-10 are file/spec references counted as neither Q1 nor Q2 (like the 'See contracts-api spec' example). Line 6 ('no backwards-compatibility commitment') was considered as a possible guarantee, but it concerns the spec's own deprecation rather than system behaviour for users, so Q1 no. The 'Status: obsolete' line is administrative.\"\n}",
+  "stream_events": 158
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 0,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 0,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"none\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"near_empty\",\n  \"rationale\": \"This is a tombstone/deprecation spec with 10 body lines, none of which state any system behaviour, constraint, or interface element (Q1 = 0). The lines are deprecation prose and references to other files and specs, which contain no internal implementation detail of the system described here (Q2 = 0), so both extents are 'none'. With no Requirement headings, no requirement has a body or scenarios, so body_completeness is near_empty.\",\n  \"note\": \"I treated the tombstone as a spec file since it is not an empty template or unrelated file, though one could argue it is purely administrative. Lines 3-5, 8-10 are file/spec references counted as neither Q1 nor Q2 (like the 'See contracts-api spec' example). Line 6 ('no backwards-compatibility commitment') was considered as a possible guarantee, but it concerns the spec's own deprecation rather than system behaviour for users, so Q1 no. The 'Status: obsolete' line is administrative.\"\n}",
+ "status": "ok",
+ "item_id": "L345",
+ "called_utc": "2026-12-06T10:26:50+00:00"
+}

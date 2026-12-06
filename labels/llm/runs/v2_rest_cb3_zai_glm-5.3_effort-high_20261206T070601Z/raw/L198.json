@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4288,
+  "completion_tokens": 630,
+  "total_tokens": 4918,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 381
+  }
+ },
+ "cost_usd": 0.004397600000000001,
+ "cost_estimated": false,
+ "thinking": "Small spec, 5 body lines.\n\nLine 1: \"The system SHALL allow authenticated administrators to force-remove a stuck pending request from the active pending list (both DB and CSV backup file)...\" \u2014 user-visible behavior (admin function). Q1 yes. Q2? Names DB and CSV backup file \u2014 \"both DB and CSV backup file\" \u2014 names where data is stored. Hmm, \"mw_pending\" table not named here, just \"DB and CSV backup file\". It mentions storage. Q2: \"a database table, a column, or where and how data is stored\". \"DB and CSV backup file\" \u2014 where data is stored. I'd say Q2 yes. Borderline; the codebook says a line can be both. The requirement is both a behavior and names storage. I'll count Q2 yes.\n\nLine 2: WHEN admin sends DELETE to `/v1/_mw/admin/pending/{request_id}` \u2014 user action, endpoint interface element. Q1 yes. Q2 no.\n\nLine 3: THEN system SHALL delete request ID from `mw_pending` table and `pending.csv`, returning success JSON status 200. Q1 yes (visible response). Q2 yes (table name, file).\n\nLine 4: WHEN administrator clicks Clear button in modal \u2014 user action on UI. Q1 yes, Q2 no.\n\nLine 5: THEN system SHALL prompt for confirmation and trigger the DELETE API request. Q1 yes (UI behavior + triggers the endpoint). Q2 no \u2014 DELETE API is interface element.\n\nQ1: 5/5 = 100% \u2192 dominant.\nQ2: 2/5 = 40% \u2192 substantial.\n\nDedicated sections: none.\n\nBody completeness: each requirement \u2014 only one requirement, has body and scenarios (with WHEN/THEN). Complete.\n\nq2_lines: lines 1 and 3.",
+ "request_id": null,
+ "response_id": "2026120616423132f9d0582ec341ef",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [\n  \"force-remove a stuck pending request (both DB and CSV backup file)\",\n  \"SHALL delete the request ID from the mw_pending table and pending.csv backup file\"\n ],\n \"q1_lines_estimate\": 5,\n \"q2_lines_estimate\": 2,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 40,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"substantial\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 5 body lines state admin-facing behaviour (DELETE endpoint, Clear button, confirmation prompt, 200 response), so requirements are dominant. Lines 1 and 3 name the mw_pending table and pending.csv storage, giving 2/5 (40%) implementation share: substantial, with no dedicated implementation section.\",\n \"note\": \"Line 1 counts as Q2 because it names where data is stored (DB and CSV backup file) even though the table name only appears in line 3; the DELETE endpoint and Clear button are interface elements, not Q2.\"\n}",
+  "stream_events": 117
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [\n  \"force-remove a stuck pending request (both DB and CSV backup file)\",\n  \"SHALL delete the request ID from the mw_pending table and pending.csv backup file\"\n ],\n \"q1_lines_estimate\": 5,\n \"q2_lines_estimate\": 2,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 40,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"substantial\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 5 body lines state admin-facing behaviour (DELETE endpoint, Clear button, confirmation prompt, 200 response), so requirements are dominant. Lines 1 and 3 name the mw_pending table and pending.csv storage, giving 2/5 (40%) implementation share: substantial, with no dedicated implementation section.\",\n \"note\": \"Line 1 counts as Q2 because it names where data is stored (DB and CSV backup file) even though the table name only appears in line 3; the DELETE endpoint and Clear button are interface elements, not Q2.\"\n}",
+ "status": "ok",
+ "item_id": "L198",
+ "called_utc": "2026-12-06T08:42:40+00:00"
+}

@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4655,
+  "completion_tokens": 614,
+  "total_tokens": 5269,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 401
+  }
+ },
+ "cost_usd": 0.004841,
+ "cost_estimated": false,
+ "thinking": "Let me analyze each body line.\n\nLines 1-13, 13 body lines.\n\nLine 1: Describes API endpoint with cursor parameters `?after=`, `?before=`, event `chat:new-message:<id>`, frontend behavior. Q1: yes (endpoint/route, event name, behavior). Q2: no? It names frontend behavior but no internal code elements. The endpoint is interface. Q2 no.\n\nLine 2: WHEN client calls GET endpoint. Q1 yes (client action, endpoint). Q2 no.\n\nLine 3: THEN response contains only messages with id > msgId. Q1 yes (response content). Q2 \u2014 `id`? Message id is part of response format. Q2 no.\n\nLine 4: AND empty list if none. Q1 yes, Q2 no.\n\nLine 5: WHEN client calls before. Q1 yes, Q2 no.\n\nLine 6: THEN response page. Q1 yes, Q2 no.\n\nLine 7: WHEN active conversation receives event. Q1 \u2014 event name `chat:new-message:<id>` \u2014 is it an interface element (event name)? Yes, Q1. Q2 no.\n\nLine 8: THEN frontend appends message via `?after=`. Q1 yes (visible behavior). Q2 no.\n\nLine 9: AND does not reload. Q1 yes, Q2 no.\n\nLine 10: authorization/visibility unchanged. Q1 yes, Q2 no.\n\nLine 11: WHEN client calls cursor on conversation. Q1 yes, Q2 no.\n\nLine 12: THEN result matches full fetch. Q1 yes, Q2 no.\n\nLine 13: AND contains no messages user cannot see. Q1 yes, Q2 no.\n\nSo Q2: 0 lines. Implementation extent: none. Requirements: 100% \u2192 dominant.\n\nBody completeness: both requirements have bodies and scenarios. Complete.\n\nq2_lines: empty.",
+ "request_id": null,
+ "response_id": "2026120615191287201501b4974418",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 13,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 13 body lines describe the externally visible chat endpoint behavior (cursor parameters, response content, event-driven frontend append, authorization guarantees); none names internal code, files, tables or libraries, so Q2 is 0. Both requirements have SHALL bodies and scenarios with WHEN/THEN, so completeness is complete.\",\n \"note\": \"The endpoint GET /api/chat/conversations/{id}/messages and the chat:new-message:<id> event are treated as interface elements (Q1, not Q2). Message ids in responses are part of the response format, not internal detail.\"\n}",
+  "stream_events": 115
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 13,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 13 body lines describe the externally visible chat endpoint behavior (cursor parameters, response content, event-driven frontend append, authorization guarantees); none names internal code, files, tables or libraries, so Q2 is 0. Both requirements have SHALL bodies and scenarios with WHEN/THEN, so completeness is complete.\",\n \"note\": \"The endpoint GET /api/chat/conversations/{id}/messages and the chat:new-message:<id> event are treated as interface elements (Q1, not Q2). Message ids in responses are part of the response format, not internal detail.\"\n}",
+ "status": "ok",
+ "item_id": "L023",
+ "called_utc": "2026-12-06T07:19:20+00:00"
+}

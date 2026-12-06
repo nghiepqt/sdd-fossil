@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4218,
+  "completion_tokens": 405,
+  "total_tokens": 4623,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 177
+  }
+ },
+ "cost_usd": 0.0033096,
+ "cost_estimated": false,
+ "thinking": "Small spec, 5 body lines.\n\nLine 1: README.md in root \u2014 developer tooling? README is a file for users/developers; interface element. Q1 yes. Q2? README.md is a file the project produces for users, presented as interface \u2014 not internal source file. Q2 no.\n\nLine 2: WHEN user navigates to project root \u2014 user action, Q1 yes, Q2 no.\n\nLine 3: THEN README.md visible \u2014 Q1 yes, Q2 no.\n\nLine 4: WHEN user reads README.md \u2014 Q1 yes, Q2 no.\n\nLine 5: THEN must contain sections \u2014 Q1 yes (content visible), Q2 no.\n\nQ1: 5/5 = 100% \u2192 dominant. Q2: 0 \u2192 none.\n\nBody completeness: one requirement with body and two scenarios \u2192 complete.",
+ "request_id": null,
+ "response_id": "202612061547550d9b029423a642c2",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 5,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 5 body lines describe user- or developer-visible behaviour: the README.md file offered to users, its required presence, and its required content sections. No line names internal code, source files used for implementation, or any internal detail, so Q2 is 0 and implementation_extent is none. The single requirement has a body and two scenarios with WHEN/THEN lines, so the spec is complete.\",\n \"note\": \"README.md is treated as a file the project produces for users (interface element), not an internal source file, so it is not Q2. Line 5 names README sections as required content, which is a visible result.\"\n}",
+  "stream_events": 75
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 5,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 5 body lines describe user- or developer-visible behaviour: the README.md file offered to users, its required presence, and its required content sections. No line names internal code, source files used for implementation, or any internal detail, so Q2 is 0 and implementation_extent is none. The single requirement has a body and two scenarios with WHEN/THEN lines, so the spec is complete.\",\n \"note\": \"README.md is treated as a file the project produces for users (interface element), not an internal source file, so it is not Q2. Line 5 names README sections as required content, which is a visible result.\"\n}",
+ "status": "ok",
+ "item_id": "L085",
+ "called_utc": "2026-12-06T07:48:00+00:00"
+}

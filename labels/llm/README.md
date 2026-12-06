@@ -21,6 +21,12 @@ as a third coder (team decision of 2026-11-28).
   - C3: for every level, the LLM's share of items differs from the mean share of N and T by at most 10 percentage points;
   - C4: the mean raw agreement of the LLM with N and T differs by at most 0.15 between fossil and edited items.
   Prompts and models are tuned on `v2_trial` (V01–V20) only; the chosen setup runs once on `v2_test`. Main results on the extents come from the human labels; LLM labels for the other specs extend them.
+  Result (2026-12-06, GLM-5.3, prompt `cb3`): implementation_extent meets C1–C4 (mean κ 0.67); requirements_extent fails C2 (mean κ 0.63 < 0.67) and passes C1, C3, C4. Details in `labels/v2_test/README.md`.
+- **Use of the v2 LLM labels (team decision of 2026-12-06, after the test result and before any further analysis).** The criterion result stands: requirements_extent is not met. The criterion is not changed after the result.
+  1. All findings on requirements_extent come from the 60 human-labelled specs (W001–W060). The report gives the result next to the threshold, with raw agreement and AC1 (87–88% and 0.85–0.87 for the LLM against 92% and 0.91 between the coders), because most items are `dominant` and κ is low under such skew.
+  2. The LLM labels for requirements_extent are used only in a sensitivity analysis, reported as a deviation from the plan: the analysis is repeated with the LLM-labelled specs added, and the report says whether the conclusions change.
+  The implementation_extent LLM labels meet the criterion and extend the human labels as planned. Prediction-powered inference was considered and not adopted.
+- **v2 labels for the remaining specs (2026-12-06).** Split `v2_rest`: the 437 `llm_only` specs without a cb3 label (V01–V20 and W001–W060 are labelled by their own cb3 runs; W061–W100 are included). Run `runs/v2_rest_cb3_zai_glm-5.3_effort-high_20261206T070601Z`, same setup as on the test set (GLM-5.3, `cb3`, effort high). First pass: 422 ok, 12 `max_tokens` (16,000 tokens used up while reasoning) and 3 `schema_invalid`; 13 of the 15 were edited specs, mostly long ones, so leaving them out would bias the sample. The 15 were re-sent once with max_tokens 32,000 (`--retry-failed`; earlier attempts kept in `raw_failed/`, the old setting in `settings_history` of the manifest, the value per item in `raw/<item>.json`) and all came back ok. Result: 437/437 ok, USD 11.13 in total.
 
 ## Model input and settings
 

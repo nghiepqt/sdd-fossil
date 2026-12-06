@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4405,
+  "completion_tokens": 794,
+  "total_tokens": 5199,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 489
+  }
+ },
+ "cost_usd": 0.005283,
+ "cost_estimated": false,
+ "thinking": "n_body_lines = 8.\n\nLine 1: \"SHALL expose a websocket proxy route family... forward websocket upgrade traffic to rt-gateway /ws while preserving query parameters.\" Route family is interface (Q1 yes). rt-gateway /ws \u2014 internal? The spec describes a proxy; rt-gateway /ws is upstream internal service endpoint. Q2 yes (internal service, wiring). Yes both.\n\nLine 2: WHEN a frontend client connects to gateway-facing BFF websocket route with sessionId \u2014 user action on interface (Q1 yes). sessionId \u2014 query param, interface? The route params are part of interface. Q2? No internal detail. Q1 yes only.\n\nLine 3: THEN api-service proxies the request to rt-gateway /ws and preserves query values \u2014 proxying behavior is visible result? It forwards traffic \u2014 that's what the system does (behaviour). rt-gateway /ws internal service (Q2 yes). Q1 yes (behaviour: preserves query values for recovery). Both.\n\nLine 4: WHEN a non-websocket-compatible method is sent to websocket proxy route \u2014 user action on interface, Q1 yes. Q2 no.\n\nLine 5: THEN api-service returns deterministic method-not-allowed behavior \u2014 visible result, Q1 yes. Q2 no.\n\nLine 6: The BFF realtime bootstrap response SHALL return wsUrl targeting gateway/BFF websocket proxy route rather than direct rt-gateway /ws. Response format interface (Q1 yes). Mentions rt-gateway /ws internal (Q2 yes? it names an internal endpoint in contrast). It names rt-gateway /ws \u2014 internal wiring detail. I'd say Q2 yes. Hmm, \"rather than direct rt-gateway /ws\" \u2014 this is design rationale, mentions internal service. Q2 yes.\n\nLine 7: WHEN frontend requests realtime bootstrap config through BFF \u2014 user action, Q1 yes. Q2 no.\n\nLine 8: THEN response includes wsUrl... sessionId, lastSeenVersion \u2014 response format interface, Q1 yes. Q2 no.\n\nQ1: all 8 lines yes = 100% dominant.\nQ2: lines 1, 3, 6 = 3/8 = 37.5% \u2248 38% \u2192 substantial.\n\nDedicated sections: no.\n\nBody completeness: both requirements have body lines and scenarios with WHEN/THEN \u2192 complete.",
+ "request_id": null,
+ "response_id": "20261206160056cd14397f88fb486b",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [\n  \"SHALL forward websocket upgrade traffic to rt-gateway /ws preserving query parameters\",\n  \"THEN api-service proxies the request to rt-gateway /ws and preserves query values\",\n  \"SHALL return wsUrl targeting gateway/BFF proxy route rather than direct rt-gateway /ws\"\n ],\n \"q1_lines_estimate\": 8,\n \"q2_lines_estimate\": 3,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 38,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"substantial\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 8 body lines state interface behaviour or response formats (proxy routes, wsUrl in the bootstrap response, method-not-allowed results), so requirements_extent is dominant. Lines 1, 3 and 6 additionally name the internal rt-gateway /ws upstream wiring, giving 3/8 \u2248 38% Q2 lines and a substantial implementation extent with no dedicated section.\",\n \"note\": \"Line 6 counts as Q2 because it names the internal rt-gateway /ws endpoint even while specifying the user-facing wsUrl field; lines 2-8 name only routes, query parameters and response fields, which are interface elements. Both requirements have a body and WHEN/THEN scenarios, so completeness is complete.\"\n}",
+  "stream_events": 140
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [\n  \"SHALL forward websocket upgrade traffic to rt-gateway /ws preserving query parameters\",\n  \"THEN api-service proxies the request to rt-gateway /ws and preserves query values\",\n  \"SHALL return wsUrl targeting gateway/BFF proxy route rather than direct rt-gateway /ws\"\n ],\n \"q1_lines_estimate\": 8,\n \"q2_lines_estimate\": 3,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 38,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"substantial\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 8 body lines state interface behaviour or response formats (proxy routes, wsUrl in the bootstrap response, method-not-allowed results), so requirements_extent is dominant. Lines 1, 3 and 6 additionally name the internal rt-gateway /ws upstream wiring, giving 3/8 \u2248 38% Q2 lines and a substantial implementation extent with no dedicated section.\",\n \"note\": \"Line 6 counts as Q2 because it names the internal rt-gateway /ws endpoint even while specifying the user-facing wsUrl field; lines 2-8 name only routes, query parameters and response fields, which are interface elements. Both requirements have a body and WHEN/THEN scenarios, so completeness is complete.\"\n}",
+ "status": "ok",
+ "item_id": "L111",
+ "called_utc": "2026-12-06T08:01:06+00:00"
+}

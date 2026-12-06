@@ -24,3 +24,23 @@ Reporting: `body_completeness` is reported as % agreement and Gwet's AC1 (κ is 
 | body_completeness | 98% | n/a (N used one value) | – | 0.98 |
 
 All 60 items are specs for both coders. Of the 17 extent gaps, 14 are adjacent levels; the 3 larger gaps are W005 (requirements none vs substantial), W029 and W035 (implementation none vs substantial). Codebook v1 on the double-coding set (200 items, other specs): κ 0.60 / 0.60, agreement 86% / 71%. Items and codebook differ, so the comparison is indicative only.
+
+## LLM labels (2026-12-06)
+
+GLM-5.3 (z.ai), prompt `cb3`, reasoning effort high, one run on W001–W060 after tuning on V01–V20 only (choice recorded in `labels/v2_trial/README.md` before the run): `labels/llm/runs/v2_test_cb3_zai_glm-5.3_effort-high_20261206T053027Z` (60/60 ok, USD 1.17). Section `llm_v2_test` of `results/numbers.json`.
+
+| | requirements_extent | implementation_extent |
+|---|---|---|
+| κ LLM–N | 0.60 | 0.72 |
+| κ LLM–T | 0.67 | 0.62 |
+| mean κ LLM | 0.63 | 0.67 |
+| κ N–T | 0.77 | 0.71 |
+| agreement LLM–N / LLM–T / N–T | 87% / 88% / 92% | 80% / 73% / 80% |
+| AC1 LLM–N / LLM–T / N–T | 0.85 / 0.87 / 0.91 | 0.74 / 0.65 / 0.74 |
+| C1 mean κ ≥ 0.60 | pass | pass |
+| C2 mean κ ≥ κ N–T − 0.10 | **fail** (0.63 < 0.67) | pass (0.67 ≥ 0.61) |
+| C3 level shares within 10 points | pass (max 3.3) | pass (max 8.3) |
+| C4 fossil vs edited agreement within 0.15 | pass (0.83 vs 0.93) | pass (0.73 vs 0.80) |
+| **criterion met** | **no** | **yes** |
+
+By the criterion fixed on 2026-12-05: LLM labels for implementation_extent can extend the human labels to the other specs; LLM labels for requirements_extent are exploratory only.

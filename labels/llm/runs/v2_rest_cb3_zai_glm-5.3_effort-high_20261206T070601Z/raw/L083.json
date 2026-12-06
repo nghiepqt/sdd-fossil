@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4255,
+  "completion_tokens": 822,
+  "total_tokens": 5077,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 545
+  }
+ },
+ "cost_usd": 0.005196200000000001,
+ "cost_estimated": false,
+ "thinking": "Small spec, 5 body lines.\n\nLine 1: \"NumPP SHALL provide a poly1d class (highest-degree-first) supporting evaluation, deriv, integ, roots and +/-/* arithmetic, plus polyfit_weighted, matching numpy.\" This is a library spec \u2014 the class and function are presented to callers (poly1d class, polyfit_weighted). Is this a library? NumPP sounds like a numpy-like library. The spec says \"NumPP SHALL provide a poly1d class... supporting evaluation, deriv, integ...\" \u2014 presents the class as offered to users. Interface elements: class, functions deriv/integ/roots, polyfit_weighted. Q1 yes. Q2? \"matching numpy\" \u2014 matching numpy is a constraint on behavior. \"highest-degree-first\" is a format detail. The class is presented to users, so not Q2. deriv, integ, roots \u2014 internal methods or user-facing? They're methods of the poly1d class offered to users. polyfit_weighted \u2014 user-facing function. \"matching numpy\" \u2014 numpy is a reference for behavior, not necessarily implementation choice... it could be a Q2 (library chosen)? It's a spec for behavior parity with numpy \u2014 that's a requirement (result equals numpy). I'd say Q1 yes, Q2 no. Actually \"matching numpy\" could imply implementation based on numpy, but here it's about behavior matching. Q1 yes, Q2 no.\n\nLine 2: WHEN a poly1d is evaluated, differentiated, integrated, multiplied, or its roots taken \u2014 describes caller actions on the class. Names interface element (poly1d). Q1 yes. Q2? poly1d is interface. Q2 no.\n\nLine 3: THEN the result equals numpy.poly1d for the same operation \u2014 visible result for caller. Q1 yes. Q2? names numpy.poly1d \u2014 a library. But it's the reference for expected output, not the implementation. Q2 no.\n\nLine 4: WHEN polyfit_weighted fits a polynomial with per-point weights \u2014 interface function. Q1 yes, Q2 no.\n\nLine 5: THEN the coefficients equal numpy.polyfit(x, y, deg, w=w) \u2014 result guarantee; shows signature of numpy.polyfit as reference. Q1 yes. Q2? It names a call signature \u2014 sample expected output? It's comparing to expected value; the call is a reference. Q2 no.\n\nSo Q1: 5/5 = 100% \u2192 dominant. Q2: 0 \u2192 none.\n\nBody completeness: requirement has body and scenarios with WHEN/THEN \u2192 complete.\n\nq2_lines: empty.",
+ "request_id": null,
+ "response_id": "20261206154731fb3de12722764096",
+ "raw": {
+  "content": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 5,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 5 body lines state what the library provides to callers (poly1d class with evaluation/deriv/integ/roots/arithmetic, polyfit_weighted) and the observable numpy-matching results, so requirements are dominant (100%). No line names internal code elements, files, storage, or implementation choices: numpy appears only as the behavioral reference for expected outputs, so implementation is none.\",\n  \"note\": \"The spec presents poly1d and polyfit_weighted as interface elements of the NumPP library, so those names are Q1, not Q2. 'matching numpy' and 'numpy.polyfit(x, y, deg, w=w)' are reference values for expected behavior, not a chosen implementation technology. Both scenarios have WHEN/THEN lines, and the single requirement has a body, so completeness is complete.\"\n}",
+  "stream_events": 151
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 5,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 5 body lines state what the library provides to callers (poly1d class with evaluation/deriv/integ/roots/arithmetic, polyfit_weighted) and the observable numpy-matching results, so requirements are dominant (100%). No line names internal code elements, files, storage, or implementation choices: numpy appears only as the behavioral reference for expected outputs, so implementation is none.\",\n  \"note\": \"The spec presents poly1d and polyfit_weighted as interface elements of the NumPP library, so those names are Q1, not Q2. 'matching numpy' and 'numpy.polyfit(x, y, deg, w=w)' are reference values for expected behavior, not a chosen implementation technology. Both scenarios have WHEN/THEN lines, and the single requirement has a body, so completeness is complete.\"\n}",
+ "status": "ok",
+ "item_id": "L083",
+ "called_utc": "2026-12-06T07:47:42+00:00"
+}

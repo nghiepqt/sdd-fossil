@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 5107,
+  "completion_tokens": 501,
+  "total_tokens": 5608,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 244
+  }
+ },
+ "cost_usd": 0.0049766,
+ "cost_estimated": false,
+ "thinking": "All lines are user-facing behaviors. No internal details \u2014 no functions, tables, files, technologies. Q2: none. Line 1 mentions fields and \"Prospects and Customers\" \u2014 these are data model fields but presented as interface elements (form fields users edit). Q1 yes.\n\nQ1: nearly all lines are yes (user actions, visible results, form fields, constraints). All 27 body lines? Let me check: every line describes user actions/results. Lines like 3, 15, 10... all visible results or user actions. Yes, all 27.\n\nQ2: check for internal details \u2014 \"stores a reference to the resulting Customer\" (line 13)? That's about data storage... \"stores a reference\" \u2014 how data is stored? Borderline, but it's a behavioral result mostly. \"records the reason\" (line 10) \u2014 storing data. These are behaviors describing what system does for users, not internal implementation. I'd say Q2: 0 lines.\n\nn_body_lines = 27. Q1 share = 100% \u2192 dominant. Q2 = 0 \u2192 none.\n\nCompleteness: all requirements have bodies and scenarios \u2192 complete.",
+ "request_id": null,
+ "response_id": "20261206175541625825bc72ef4d66",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 27,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"Every body line states user-facing behaviour: form fields with validation rules, conversion results, uniqueness errors, and user actions in WHEN lines, so all 27 lines are Q1 yes (dominant). No line names an internal code element, file, table, library, or architecture detail \u2014 storage mentions like 'stores a reference' or 'records the reason' are visible outcomes for users \u2014 so Q2 is 0 lines (none). All five requirements have SHALL bodies and at least one valid WHEN/THEN scenario.\",\n \"note\": \"Fields in line 1 (company name, status, etc.) are treated as interface elements of the Prospect form the users edit. 'Prospects and Customers' record references are domain entities, not named internal tables or code elements. No hesitation on completeness.\"\n}",
+  "stream_events": 93
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 27,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"Every body line states user-facing behaviour: form fields with validation rules, conversion results, uniqueness errors, and user actions in WHEN lines, so all 27 lines are Q1 yes (dominant). No line names an internal code element, file, table, library, or architecture detail \u2014 storage mentions like 'stores a reference' or 'records the reason' are visible outcomes for users \u2014 so Q2 is 0 lines (none). All five requirements have SHALL bodies and at least one valid WHEN/THEN scenario.\",\n \"note\": \"Fields in line 1 (company name, status, etc.) are treated as interface elements of the Prospect form the users edit. 'Prospects and Customers' record references are domain entities, not named internal tables or code elements. No hesitation on completeness.\"\n}",
+ "status": "ok",
+ "item_id": "L314",
+ "called_utc": "2026-12-06T09:55:48+00:00"
+}

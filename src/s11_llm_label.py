@@ -261,8 +261,49 @@ for _old, _new in [
     assert _old in TASK_CB3
     TASK_CB3 = TASK_CB3.replace(_old, _new)
 
-TASKS = {"v1": TASK_V1, "v2": TASK_V2, "cb2": TASK_CB2, "cb3": TASK_CB3}
-SCHEMAS = {"v1": SCHEMA, "v2": SCHEMA_V2, "cb2": SCHEMA_CB2, "cb3": SCHEMA_CB3}
+# cb4 (2026-12-06): cb3 asked for estimated counts; on the trial most requirements gaps were near the 50%
+# boundary. cb4 asks for the numbers of the Q1-yes and Q2-yes lines instead of estimates and quotes, so the
+# shares follow from per-line decisions. Same codebook text as cb3. Tuned on v2_trial only.
+SCHEMA_CB4 = {
+    "type": "object",
+    "properties": {
+        "is_spec": {"type": "boolean"},
+        "q1_line_numbers": {"type": "array", "items": {"type": "integer"}},
+        "q2_line_numbers": {"type": "array", "items": {"type": "integer"}},
+        "requirement_share_percent": {"type": "integer"},
+        "implementation_share_percent": {"type": "integer"},
+        "requirement_dedicated_section": {"type": "boolean"},
+        "implementation_dedicated_section": {"type": "boolean"},
+        "requirements_extent": {"type": "string", "enum": EXTENT},
+        "implementation_extent": {"type": "string", "enum": EXTENT},
+        "body_completeness": {"type": "string", "enum": COMPLETENESS},
+        "rationale": {"type": "string"},
+        "note": {"type": "string"},
+    },
+    "required": ["is_spec", "q1_line_numbers", "q2_line_numbers", "requirement_share_percent",
+                 "implementation_share_percent", "requirement_dedicated_section",
+                 "implementation_dedicated_section", "requirements_extent", "implementation_extent",
+                 "body_completeness", "rationale"],
+    "additionalProperties": False,
+}
+
+TASK_CB4 = TASK_CB3
+for _old, _new in [
+    ("""3. In q2_lines, quote every line with Q2 yes, shortened to at most 12 words (at most 40 quotes; if there are more,
+   quote 40 representative ones).
+4. Estimate the number of Q1-yes lines and of Q2-yes lines, and compute both shares
+   (Q1 lines / n_body_lines x 100, Q2 lines / n_body_lines x 100, rounded).""",
+     """3. Go through the body lines in order, one by one. In q1_line_numbers, list the number of every line with
+   Q1 yes; in q2_line_numbers, list the number of every line with Q2 yes. A line can be in both lists or in
+   neither. Decide each line on its own; do not fill a list by estimate.
+4. Compute both shares from the lists: len(q1_line_numbers) / n_body_lines x 100 and
+   len(q2_line_numbers) / n_body_lines x 100, rounded."""),
+]:
+    assert _old in TASK_CB4
+    TASK_CB4 = TASK_CB4.replace(_old, _new)
+
+TASKS = {"v1": TASK_V1, "v2": TASK_V2, "cb2": TASK_CB2, "cb3": TASK_CB3, "cb4": TASK_CB4}
+SCHEMAS = {"v1": SCHEMA, "v2": SCHEMA_V2, "cb2": SCHEMA_CB2, "cb3": SCHEMA_CB3, "cb4": SCHEMA_CB4}
 
 
 def schema_for(version):
@@ -289,7 +330,7 @@ def codebook_v2_text():
 def system_prompt(version):
     if version not in TASKS:
         raise SystemExit(f"unknown prompt version {version}")
-    book = codebook_v2_text() if version in ("cb2", "cb3") else codebook_text()
+    book = codebook_v2_text() if version in ("cb2", "cb3", "cb4") else codebook_text()
     prompt = TASKS[version] + book + "\n"
     out = LLM / "prompts" / f"{version}.txt"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -324,8 +365,16 @@ def items(split):
         folder = LABELS / split / "specs"
         ids = pd.read_csv(LABELS / split / "coding_sheet_TEMPLATE.csv", dtype=str).item_id   # v2_test: first 60 only
         texts = {i: (folder / f"{i}.md").read_text(encoding="utf-8") for i in sorted(ids)}
-    elif split == "rest":
+    elif split in ("rest", "v2_rest"):
         sub = frame[frame.split == "llm_only"]
+        if split == "v2_rest":
+            # llm_only specs without a cb3 label yet: V01-V20 (v2_trial) and W001-W060 (v2_test) are left out,
+            # their cb3 labels come from those runs (keys: frame item ids, as in selection.csv)
+            done = set(pd.read_csv(LABELS / "v2_trial" / "selection.csv", dtype=str).frame_item_id)
+            sel = pd.read_csv(LABELS / "v2_test" / "selection.csv", dtype=str)
+            coded = set(pd.read_csv(LABELS / "v2_test" / "coding_sheet_TEMPLATE.csv", dtype=str).item_id)
+            done |= set(sel.frame_item_id[sel.test_id.isin(coded)])
+            sub = sub[~sub.index.isin(done)]
         con = connect()
         content = dict(con.sql(f"""SELECT file_url_sha16, content FROM read_parquet('{DERIVED / "living_content.parquet"}')
             WHERE file_url_sha16 IN (SELECT unnest(?::VARCHAR[]))""", params=[sorted(sub.file_url_sha16)]).fetchall())
@@ -673,12 +722,15 @@ def run(args):
         args.model, args.effort = manifest["model"], manifest.get("settings", {}).get("effort", args.effort)
         if args.budget_usd is None:
             args.budget_usd = manifest.get("budget_usd")
-        args.max_tokens = manifest.get("settings", {}).get("max_tokens") or args.max_tokens
+        if args.max_tokens is None:   # an explicit --max-tokens on resume applies to the items sent from now on
+            args.max_tokens = manifest.get("settings", {}).get("max_tokens")
+    if args.max_tokens is None:
+        args.max_tokens = MAX_OUTPUT_TOKENS
     if not args.model:
         raise SystemExit("--model is required (see: python s11_llm_label.py models)")
     system = system_prompt(args.prompt)
     texts = items(args.split)
-    if args.prompt == "cb3":
+    if args.prompt in ("cb3", "cb4"):
         from s21_codebook_v2_test import numbered
         texts = {i: numbered(t) for i, t in texts.items()}
     if args.provider == "zai" and args.budget_usd is None and not args.dry_run:
@@ -707,7 +759,11 @@ def run(args):
         print(f"\n--- user message for {first} (first 1200 chars) ---\n{user_message(texts[first])[:1200]}")
         return
     prov = make_provider(args.provider, args.model, args.effort, args.max_tokens)
+    old = manifest.get("settings")
     manifest["settings"] = prov.settings()
+    if old and old != manifest["settings"]:   # e.g. failed items re-sent with a larger max_tokens
+        manifest.setdefault("settings_history", []).append(
+            {"settings": old, "replaced_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")})
     if prov.name == "gemini":
         manifest["sdk"] = f"google-genai {prov.genai.__version__}"
     elif prov.name == "zai":
@@ -728,7 +784,10 @@ def run(args):
         done = set(stored)
     else:
         done = {i for i, r in stored.items() if r.get("status") == "ok"}
+    # failed attempts replaced by --retry-failed are kept in raw_failed/ and still count as spent
+    failed_dir = run_dir / "raw_failed"
     spent = sum(r.get("cost_usd") or 0 for r in stored.values())
+    spent += sum(json.loads(p.read_text()).get("cost_usd") or 0 for p in failed_dir.glob("*.json"))
     todo = [i for i in sorted(texts) if i not in done]
     if args.limit:
         todo = todo[:args.limit]
@@ -766,6 +825,12 @@ def run(args):
                              f"Continue later with: python s11_llm_label.py run --resume {run_dir.name}")
         spent += rec.get("cost_usd") or 0
         rec["item_id"] = item
+        if prov.name == "zai":
+            rec["max_tokens"] = args.max_tokens
+        if item in stored and stored[item].get("status") != "ok":
+            failed_dir.mkdir(exist_ok=True)
+            k = len(list(failed_dir.glob(f"{item}_*.json"))) + 1
+            (failed_dir / f"{item}_{k}.json").write_text(json.dumps(stored[item], indent=1, default=str))
         rec["called_utc"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
         (run_dir / "raw" / f"{item}.json").write_text(json.dumps(rec, indent=1, default=str))
         extra = f" {spent:.4f} USD" if prov.name == "zai" else ""
@@ -935,9 +1000,9 @@ def evaluate(args):
             "c1_floor": mean is not None and mean >= KAPPA_FLOOR,
             "c2_near_human": mean is not None and human is not None and mean >= human - V2_DELTA,
             "share_gap_by_level": share_gap,
-            "c3_no_level_bias": max(abs(v) for v in share_gap.values()) <= V2_MAX_SHARE_GAP,
+            "c3_no_level_bias": max(abs(v) for v in share_gap.values()) <= V2_MAX_SHARE_GAP + 1e-9,
             "agreement_by_group": by_group,
-            "c4_no_group_gap": abs(by_group["fossil"] - by_group["edited"]) <= V2_MAX_GROUP_GAP,
+            "c4_no_group_gap": abs(by_group["fossil"] - by_group["edited"]) <= V2_MAX_GROUP_GAP + 1e-9,
         })
         rec["met"] = all(rec[c] for c in ("c1_floor", "c2_near_human", "c3_no_level_bias", "c4_no_group_gap"))
     if manifest["split"] != "v2_trial":   # the codebook v2 trial is exploratory: kept out of numbers.json
@@ -958,14 +1023,15 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("models")
     r = sub.add_parser("run")
-    r.add_argument("--split", choices=["dev", "test", "rest", "v2_trial", "v2_test"])
+    r.add_argument("--split", choices=["dev", "test", "rest", "v2_trial", "v2_test", "v2_rest"])
     r.add_argument("--prompt", default="v1")
     r.add_argument("--provider", choices=["gemini", "anthropic", "zai"], default="gemini")
     r.add_argument("--model")
     r.add_argument("--effort", default="high", help="anthropic effort, or zai reasoning_effort (low/high/max)")
     r.add_argument("--budget-usd", type=float, help="zai: cumulative cost cap of the run (required)")
-    r.add_argument("--max-tokens", type=int, default=MAX_OUTPUT_TOKENS,
-                   help="zai: max_tokens per call, reasoning included (default %(default)s)")
+    r.add_argument("--max-tokens", type=int, default=None,
+                   help=f"zai: max_tokens per call, reasoning included (default {MAX_OUTPUT_TOKENS}; on --resume, "
+                        "the run's value unless given)")
     r.add_argument("--limit", type=int, help="label at most this many of the remaining items (smoke tests)")
     r.add_argument("--retry-failed", action="store_true", help="zai: re-send items stored with a failed status")
     r.add_argument("--rpm", type=float, default=5, help="max requests per minute")

@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4280,
+  "completion_tokens": 805,
+  "total_tokens": 5085,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 541
+  }
+ },
+ "cost_usd": 0.0051564,
+ "cost_estimated": false,
+ "thinking": "Small spec, 8 body lines. Let me judge each.\n\nLine 1: \"The TUI SHALL suggest which pillar to generate content for...\" \u2014 user-visible behavior. Q1 yes, Q2 no.\n\nLine 2: WHEN user selects \"Generate cluster suggestions...\" \u2014 user action on UI (TUI command). Q1 yes, Q2 no.\n\nLine 3: THEN the system analyzes content gaps \u2014 internal behavior, no visible result stated? \"analyzes content gaps\" \u2014 internal step. Q1 no (no visible result), Q2? \"analyzes\" \u2014 no named code element, no algorithm name... it's an internal step maybe. \"the system analyzes content gaps\" \u2014 architecture/internal steps? It says what system does internally without naming details. Hmm, per rule \"internal steps\" count for Q2. But the example \"the GameCanvas component unmounts\" is Q2 yes due to named component. \"system analyzes content gaps\" \u2014 I'd say neither, similar to \"DB write fails\" internal event with no internal detail. Actually it's a THEN line describing what the system does internally without a visible result. I'll mark Q1 no, Q2 no. Hmm, but \"analyzes content gaps\" could be an internal step. The Q2 rule says \"architecture, wiring between components, internal steps, algorithms\". \"Analyzes content gaps\" is vague \u2014 not really internal detail. I'll say neither.\n\nLine 4: suggests the pillar with highest need (e.g., \"Recommended: [Pillar Name]\") \u2014 visible UI text. Q1 yes, Q2 no.\n\nLine 5: \"The pillar selection list MUST display actionable metrics for each pillar.\" \u2014 UI behavior. Q1 yes, Q2 no.\n\nLine 6: WHEN the list of pillars is displayed \u2014 situation tied to UI. Q1 yes (names UI element \"list of pillars\"). Q2 no.\n\nLine 7: THEN each entry shows the number of unposted photos \u2014 visible UI content. Q1 yes, Q2 no.\n\nLine 8: AND optionally shows total number of clusters \u2014 visible. Q1 yes, Q2 no.\n\nSo Q1: lines 1,2,4,5,6,7,8 = 7. Q2: 0 lines. Line 3: neither.\n\nq2_lines: empty.\n\nShares: 7/8 = 88% \u2192 dominant. Implementation: 0% \u2192 none.\n\nBody completeness: two requirements, each with body and a scenario with WHEN/THEN \u2192 complete. Note: it's a \"TUI Specification\" \u2014 no mention of library/SDK.",
+ "request_id": null,
+ "response_id": "20261206165708c9edc25881b542b7",
+ "raw": {
+  "content": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 7,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 88,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"Lines 1, 2, 4, 5, 6, 7, 8 state user-visible TUI behaviour (suggestions, displayed metrics, UI text) and user actions, giving 7 of 8 body lines Q1 yes (dominant). No line names any internal code element, file, table or technology, so Q2 is 0 lines (none). Both requirements have a body and a valid WHEN/THEN scenario, so completeness is complete.\",\n  \"note\": \"Line 3 ('THEN the system analyzes content gaps') was judged neither: it describes an internal action with no visible result and no named internal detail. Line 6 was counted Q1 yes because it names the UI element 'the list of pillars'.\"\n}",
+  "stream_events": 145
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 7,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 88,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"Lines 1, 2, 4, 5, 6, 7, 8 state user-visible TUI behaviour (suggestions, displayed metrics, UI text) and user actions, giving 7 of 8 body lines Q1 yes (dominant). No line names any internal code element, file, table or technology, so Q2 is 0 lines (none). Both requirements have a body and a valid WHEN/THEN scenario, so completeness is complete.\",\n  \"note\": \"Line 3 ('THEN the system analyzes content gaps') was judged neither: it describes an internal action with no visible result and no named internal detail. Line 6 was counted Q1 yes because it names the UI element 'the list of pillars'.\"\n}",
+ "status": "ok",
+ "item_id": "L228",
+ "called_utc": "2026-12-06T08:57:17+00:00"
+}

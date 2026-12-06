@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4487,
+  "completion_tokens": 746,
+  "total_tokens": 5233,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 462
+  }
+ },
+ "cost_usd": 0.0051866,
+ "cost_estimated": false,
+ "thinking": "Small spec, 14 body lines. Let me classify each.\n\nLines:\n1. \"Release-facing acceptance evidence artifacts SHALL include recent run timestamps, execution environment context, and a clear interpretation of outcome class.\" \u2014 Q1: yes (artifact content the system produces for users, behaviour). Q2: no.\n2. WHEN live acceptance run appended to evidence artifact \u2014 user action? It's an internal event (\"a live acceptance run is appended\"). Not user-tied. Q1 no. Q2 no? No named code element. Neither.\n3. THEN entry includes timestamp, environment fields, endpoint outcome summary \u2014 visible result content. Q1 yes. Q2 no.\n4. WHEN release validation finds no recent entry \u2014 internal event. Q1 no, Q2 no.\n5. THEN release validation fails and requests a refreshed acceptance run \u2014 visible result. Q1 yes. Q2 no.\n6. WHEN readiness scoring consumes evidence quality inputs \u2014 internal. Neither.\n7. THEN stale or missing evidence reduces operational confidence component with explicit penalty reason \u2014 visible result? \"operational confidence component\" \u2014 output to users. Q1 yes, Q2 no.\n8. \"Acceptance evidence SHALL classify gate-path outcomes as...\" \u2014 behaviour, visible classification. Q1 yes, Q2 no.\n9. WHEN gate endpoints return valid HTTP responses with explicit failure semantics \u2014 names gate endpoints (interface element). Q1 yes. Q2 no.\n10. THEN evidence marks outcome as contract-valid failure, includes rationale \u2014 visible result. Q1 yes.\n11. WHEN gate endpoints return route-not-found or internal errors \u2014 endpoints named. Q1 yes.\n12. THEN release validation marks evidence blocking until corrected \u2014 visible result. Q1 yes.\n13. WHEN users inspect promotion readiness details \u2014 user action. Q1 yes.\n14. THEN system exposes environment caveats and gate-path classification \u2014 visible. Q1 yes.\n\nQ1 count: lines 1,3,5,7,8,9,10,11,12,13,14 = 11. Q2: 0.\n\nShares: 11/14 = 79% \u2192 dominant. Q2 0% \u2192 none.\n\nBody completeness: two requirements, each has body and scenarios with WHEN/THEN \u2192 complete.\n\nNo dedicated sections.",
+ "request_id": null,
+ "response_id": "2026120618265172de92313b6f4fb5",
+ "raw": {
+  "content": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 11,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 79,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"11 of 14 body lines state visible outcomes, evidence-artifact content, gate endpoint behaviour, or user actions (e.g. lines 1, 3, 5, 8, 9, 13, 14); requirements share is ~79%, dominant. No line names a code element, file, library or internal wiring, so implementation_extent is none. Both requirements have SHALL bodies and multiple WHEN/THEN scenarios, so the body is complete.\",\n  \"note\": \"Lines 2, 4, 6 are WHEN lines describing internal events (evidence appending, release validation, readiness scoring) with no named internal detail, so they count as neither; I treated line 7 as Q1 yes since it describes an explicit penalty reason surfaced in readiness output. 'Gate endpoints' are interface elements (lines 9, 11).\"\n}",
+  "stream_events": 133
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 11,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 79,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"11 of 14 body lines state visible outcomes, evidence-artifact content, gate endpoint behaviour, or user actions (e.g. lines 1, 3, 5, 8, 9, 13, 14); requirements share is ~79%, dominant. No line names a code element, file, library or internal wiring, so implementation_extent is none. Both requirements have SHALL bodies and multiple WHEN/THEN scenarios, so the body is complete.\",\n  \"note\": \"Lines 2, 4, 6 are WHEN lines describing internal events (evidence appending, release validation, readiness scoring) with no named internal detail, so they count as neither; I treated line 7 as Q1 yes since it describes an explicit penalty reason surfaced in readiness output. 'Gate endpoints' are interface elements (lines 9, 11).\"\n}",
+ "status": "ok",
+ "item_id": "L346",
+ "called_utc": "2026-12-06T10:26:59+00:00"
+}

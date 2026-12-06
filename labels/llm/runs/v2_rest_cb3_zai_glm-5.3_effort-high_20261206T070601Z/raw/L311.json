@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 5367,
+  "completion_tokens": 581,
+  "total_tokens": 5948,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 309
+  }
+ },
+ "cost_usd": 0.005692600000000001,
+ "cost_estimated": false,
+ "thinking": "n_body_lines = 59. All lines are user-facing requirements: UI behaviors, buttons, results. Q2: essentially no internal details. Let me check for Q2 lines:\n\n- Line 4: \"smart defaults (their location, most-used category)\" \u2014 visible behavior, no internal detail.\n- Line 9: \"producer context is automatically applied\" \u2014 behavior, no named code element.\n- Line 14: \"manageable cards with quick actions\" \u2014 UI.\n- Line 17: Bandit appears \u2014 character, UI.\n- Line 31-32: display names, no private info \u2014 security constraint Q1.\n\nNo Q2 lines at all. implementation_extent = none, 0%.\n\nQ1: essentially all lines are Q1 yes. Lines 1,10,19,28,33,42,52 are SHALL statements \u2014 yes. Scenarios: GIVEN/WHEN lines describing user actions \u2014 yes. THEN lines \u2014 yes. Line 49: \"a passerby scans it\" \u2014 user action, yes. Line 58: \"their listings appear on the map\" \u2014 situation tied to... WHEN line describing an internal event? \"a producer's schedule says they're available now\" \u2014 internal state? It's a schedule setting (user-set), tied to a producer. Q1 yes. Line 58: listings appearing on map \u2014 names UI. Yes.\n\nSo Q1 ~59/59 = 100% \u2192 dominant.\n\nCompleteness: every requirement has body and scenarios \u2192 complete.",
+ "request_id": null,
+ "response_id": "202612061753102232e5278b6b4367",
+ "raw": {
+  "content": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 59,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"Every one of the 59 body lines states user-visible behaviour, UI elements (buttons, badges, cards), or constraints (no private info exposed, posting under 60 seconds), so requirements_extent is dominant. No line names any internal code element, file, table, library or architecture, so implementation_extent is none. All six requirements have SHALL statements and each has at least one scenario with GIVEN/WHEN/THEN lines, so the body is complete.\",\n  \"note\": \"No hesitations. Lines like 'producer context is automatically applied' (line 9) and 'smart defaults' (line 4) state visible behaviour without naming internal details, so they are Q1-only. The 'Bandit' character commentary (lines 17, 38) is UI text presented to users.\"\n}",
+  "stream_events": 106
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 59,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"Every one of the 59 body lines states user-visible behaviour, UI elements (buttons, badges, cards), or constraints (no private info exposed, posting under 60 seconds), so requirements_extent is dominant. No line names any internal code element, file, table, library or architecture, so implementation_extent is none. All six requirements have SHALL statements and each has at least one scenario with GIVEN/WHEN/THEN lines, so the body is complete.\",\n  \"note\": \"No hesitations. Lines like 'producer context is automatically applied' (line 9) and 'smart defaults' (line 4) state visible behaviour without naming internal details, so they are Q1-only. The 'Bandit' character commentary (lines 17, 38) is UI text presented to users.\"\n}",
+ "status": "ok",
+ "item_id": "L311",
+ "called_utc": "2026-12-06T09:53:17+00:00"
+}

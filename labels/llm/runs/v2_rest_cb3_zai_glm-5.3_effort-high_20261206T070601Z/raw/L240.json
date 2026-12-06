@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4274,
+  "completion_tokens": 402,
+  "total_tokens": 4676,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 194
+  }
+ },
+ "cost_usd": 0.0033748000000000003,
+ "cost_estimated": false,
+ "thinking": "Line 1: Q1 yes (UI behaviour, centered on screen). Q2 no.\nLine 2: WHEN describes user-facing display on device \u2014 \"audio controls are displayed on a mobile device\" \u2014 situation tied to UI. Q1 yes. Q2 no.\nLine 3: THEN controls centered \u2014 Q1 yes.\nLine 4,5: same Q1 yes.\nLine 6: screen size changes \u2014 situation tied to UI? It says \"screen size changes (orientation or dimensions)\" \u2014 no user named, but describes display situation... Hmm, internal? It's about the screen, ties to UI. I'd say Q1 yes (situation tied to UI via controls displayed). Line 7: Q1 yes.\n\nNo Q2 lines. implementation_extent: none, 0 lines.\n\nRequirements: all 7 lines Q1 yes \u2192 dominant. Completeness: one requirement with body and scenarios \u2192 complete.\n\nq2_lines: empty.",
+ "request_id": null,
+ "response_id": "20261206170222beac7ec4edf1494d",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 7,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 7 body lines describe visible UI behaviour (centered audio controls across devices and screen sizes) and none names any internal code, file, library, or architecture detail, so requirements_extent is dominant and implementation_extent is none. The single requirement has a body and three scenarios with WHEN/THEN lines, so the spec is complete.\",\n \"note\": \"Lines 2 and 4 are WHEN lines describing the controls being displayed on a device, which ties them to the UI; I counted them as Q1 yes. No Q2 lines anywhere.\"\n}",
+  "stream_events": 79
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 7,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 7 body lines describe visible UI behaviour (centered audio controls across devices and screen sizes) and none names any internal code, file, library, or architecture detail, so requirements_extent is dominant and implementation_extent is none. The single requirement has a body and three scenarios with WHEN/THEN lines, so the spec is complete.\",\n \"note\": \"Lines 2 and 4 are WHEN lines describing the controls being displayed on a device, which ties them to the UI; I counted them as Q1 yes. No Q2 lines anywhere.\"\n}",
+ "status": "ok",
+ "item_id": "L240",
+ "called_utc": "2026-12-06T09:02:29+00:00"
+}

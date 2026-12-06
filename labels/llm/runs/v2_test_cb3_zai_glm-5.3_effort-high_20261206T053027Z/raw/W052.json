@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4763,
+  "completion_tokens": 592,
+  "total_tokens": 5355,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 324
+  }
+ },
+ "cost_usd": 0.004895399999999999,
+ "cost_estimated": false,
+ "thinking": "Count body lines: 17. All lines are requirement-like. Line 15 names routes (`order-scheduling` route) \u2014 interface element, Q1 yes; no Q2. Line 11 mentions internal data sources (\"process schedule rows, production order items, material transfer records\") \u2014 is that internal? It describes calculation from internal records; mentions of \"production order items, material transfer records\" \u2014 these are data entities. Are they tables? It doesn't name tables; describes data entities. Possibly Q2 (where data is stored/derived). But the visible result \"show order rows with totals\" is Q1. Line 11 is both possibly. But minor.\n\nQ1: essentially all 17 lines. Share ~100% \u2192 dominant.\n\nQ2: any lines? Line 3: \"persist the review fields\" \u2014 no internal detail named. Line 11: names internal records used for calculation \u2014 could count as internal wiring/architecture. Line 15: routes are interface elements, not Q2. I'd say 0-1 Q2 lines. 1 line \u2192 incidental (share ~6%, under 10%). Floor rule: single line never more than incidental. If 0, none. Line 11: \"calculated from order quantity, process schedule rows, production order items, and material transfer records\" \u2014 describes internal data sources. This is arguably Q2 (internal steps/data). I'll count it as Q2 yes. So implementation_extent = incidental (1 line, ~6%, no dedicated section).\n\nBody completeness: all requirements have bodies and scenarios \u2192 complete.",
+ "request_id": null,
+ "response_id": "20261206140727b4341ffb42684879",
+ "raw": {
+  "content": "{\n  \"is_spec\": true,\n  \"q2_lines\": [\n    \"THEN show order rows with totals calculated from process schedule rows, order items, transfer records\"\n  ],\n  \"q1_lines_estimate\": 17,\n  \"q2_lines_estimate\": 1,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 6,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"incidental\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 17 body lines state user-visible behaviour, fields, views, routes or results (Q1), so requirements are dominant. Only line 11 names internal data sources used for calculation (Q2), giving one Q2 line (~6%), which is incidental by share and the floor rule.\",\n  \"note\": \"Line 15 names the `order-scheduling` and `production-scheduling` routes, which are interface elements (Q1, not Q2). Line 11 was counted as Q2 because it names internal record sources behind the calculation; it is also Q1 for the visible totals. Excel references are treated as background/domain description, not implementation detail.\"\n}",
+  "stream_events": 118
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"q2_lines\": [\n    \"THEN show order rows with totals calculated from process schedule rows, order items, transfer records\"\n  ],\n  \"q1_lines_estimate\": 17,\n  \"q2_lines_estimate\": 1,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 6,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"incidental\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 17 body lines state user-visible behaviour, fields, views, routes or results (Q1), so requirements are dominant. Only line 11 names internal data sources used for calculation (Q2), giving one Q2 line (~6%), which is incidental by share and the floor rule.\",\n  \"note\": \"Line 15 names the `order-scheduling` and `production-scheduling` routes, which are interface elements (Q1, not Q2). Line 11 was counted as Q2 because it names internal record sources behind the calculation; it is also Q1 for the visible totals. Excel references are treated as background/domain description, not implementation detail.\"\n}",
+ "status": "ok",
+ "item_id": "W052",
+ "called_utc": "2026-12-06T06:07:34+00:00"
+}

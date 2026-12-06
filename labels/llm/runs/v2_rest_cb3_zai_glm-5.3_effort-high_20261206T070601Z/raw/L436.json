@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4148,
+  "completion_tokens": 630,
+  "total_tokens": 4778,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 357
+  }
+ },
+ "cost_usd": 0.004201600000000001,
+ "cost_estimated": false,
+ "thinking": "Small spec, 3 body lines. n_body_lines = 3.\n\nLine 1: \"ReservationCache ABC SHALL be defined in `src/ports/reservation_cache.py`. No behavioral changes.\" \u2014 names source file \u2192 Q2 yes. Is it Q1? It's about where a class is defined in source code \u2014 a code organization convention, not a user-facing interface. The spec doesn't present it as a library. So Q1 no, Q2 yes.\n\nLine 2: \"WHEN code imports ReservationCache\" \u2014 a developer/caller action? \"code imports\" \u2014 it says code imports the class. Hmm, is this a library spec? It doesn't explicitly say it describes a library. The Libraries rule requires the spec to say it describes a library/package/SDK/client. It doesn't. So the class is internal \u2192 Q2 yes (named class). Q1: WHEN line describing... \"code imports ReservationCache\" \u2014 a user action? Code importing could be a caller action, but without library statement, treat as internal. Q1 no, Q2 yes.\n\nLine 3: \"THEN the import SHALL be from `src.ports.reservation_cache`\" \u2014 source file path \u2192 Q2 yes. Q1: it's about import path, a code convention. No.\n\nSo Q1: 0 lines \u2192 requirements_extent: none. Q2: 3/3 = 100% \u2192 dominant.\n\nDedicated sections: no.\n\nbody_completeness: Requirement has a body (line 1) and a scenario with WHEN/THEN. Per Rule 2 complete requires EVERY requirement has body AND at least one scenario. Only one requirement, it has both \u2192 complete.\n\nq2_lines: quote all 3.",
+ "request_id": null,
+ "response_id": "20261206193656140d1f2e4c204cf6",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [\n  \"ReservationCache ABC SHALL be defined in `src/ports/reservation_cache.py`. No behavioral changes.\",\n  \"WHEN code imports ReservationCache\",\n  \"THEN the import SHALL be from `src.ports.reservation_cache`\"\n ],\n \"q1_lines_estimate\": 0,\n \"q2_lines_estimate\": 3,\n \"requirement_share_percent\": 0,\n \"implementation_share_percent\": 100,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"none\",\n \"implementation_extent\": \"dominant\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 3 body lines concern code layout (a source file path, an internal class, an import path), so Q2 is 3/3 (dominant) and no line states user-facing behaviour, constraints or interface elements (Q1 = 0, none). The single requirement has a body and a valid WHEN/THEN scenario, so completeness is complete.\",\n \"note\": \"The spec does not state it describes a library, so the ReservationCache class and its import path are treated as internal code detail (Q2), not as a caller-facing interface. 'No behavioral changes' carries no obligation of its own.\"\n}",
+  "stream_events": 114
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [\n  \"ReservationCache ABC SHALL be defined in `src/ports/reservation_cache.py`. No behavioral changes.\",\n  \"WHEN code imports ReservationCache\",\n  \"THEN the import SHALL be from `src.ports.reservation_cache`\"\n ],\n \"q1_lines_estimate\": 0,\n \"q2_lines_estimate\": 3,\n \"requirement_share_percent\": 0,\n \"implementation_share_percent\": 100,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"none\",\n \"implementation_extent\": \"dominant\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 3 body lines concern code layout (a source file path, an internal class, an import path), so Q2 is 3/3 (dominant) and no line states user-facing behaviour, constraints or interface elements (Q1 = 0, none). The single requirement has a body and a valid WHEN/THEN scenario, so completeness is complete.\",\n \"note\": \"The spec does not state it describes a library, so the ReservationCache class and its import path are treated as internal code detail (Q2), not as a caller-facing interface. 'No behavioral changes' carries no obligation of its own.\"\n}",
+ "status": "ok",
+ "item_id": "L436",
+ "called_utc": "2026-12-06T11:37:03+00:00"
+}

@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4284,
+  "completion_tokens": 936,
+  "total_tokens": 5220,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 658
+  }
+ },
+ "cost_usd": 0.0057384,
+ "cost_estimated": false,
+ "thinking": "Small spec, 8 body lines.\n\nLine 1: \"`nebula-tool-gap-analyzer` SHALL evaluate disabled, human-in-loop, and fully-autonomous synthesis modes.\" \u2014 names an internal module (nebula-tool-gap-analyzer) but also states behavior... The module is a named code element. Is it presented to users? Spec describes a \"security-gatekeeper\" \u2014 the analyzer seems internal. Q2 yes. Q1: behavior/result the system must produce \u2014 evaluating modes. Hmm, does it state what the system must do for its users? It states a behavior. The line says a component SHALL evaluate modes. The decision visible? Q1: \"a behaviour or result the system must produce\" \u2014 yes, I'd say Q1 yes (it's a requirement statement). But the module name makes Q2 yes too. I'll count both yes.\n\nLine 2: GIVEN synthesis mode is `human-in-loop` \u2014 a configuration setting. Is it a config users edit? Possibly, but not clearly presented to users. It's a situation/internal state. Q1: names a configuration mode... hard to say. I'd lean Q1 no, Q2... it's a mode, not an internal element detail. Actually synthesis mode is likely a config setting. Hmm. I'd say Q1 yes (situation tied to a setting \u2014 but does it tie to users?). Not clearly. I'll mark neither.\n\nLine 3: WHEN a missing tool signal is evaluated \u2014 internal event, no detail. Neither.\n\nLine 4: THEN the gate emits an approval-required decision \u2014 visible result. Q1 yes, Q2 no.\n\nLine 5: \"The gate SHALL reject missing tool signals that request imports outside the configured allow list.\" \u2014 behavior. Q1 yes. Q2: \"allow list\" \u2014 a configuration? \"configured allow list\" \u2014 configuration. No named file. Q2 no.\n\nLine 6: GIVEN a signal requests a disallowed WIT import \u2014 WIT import \u2014 is that internal? WIT is an interface language (WASM interface types). Requests imports \u2014 hmm. Q1: user action? Not really. Q2: \"WIT import\" \u2014 a format element? The gate validates WIT imports; import is like a request format. I'd lean Q1 no, Q2 no... or Q2 yes since imports are internal detail? Actually the allow list config \u2014 line 5 mentions config. Line 6 describes a signal requesting an import \u2014 neither clearly.\n\nLine 7: WHEN the gate evaluates the signal \u2014 internal. Neither.\n\nLine 8: THEN it rejects the request \u2014 visible result/behavior. Q1 yes, Q2 no.\n\nCounts: Q1 yes: lines 1, 4, 5, 8 = 4. Q2 yes: line 1 = 1 (maybe line 5? no). Share Q1 = 4/8 = 50% \u2192 substantial. Q2 = 1/8 \u2248 13%... but floor rule: single line never more than incidental \u2192 incidental.\n\nBody completeness: every requirement has a body and at least one scenario each \u2192 complete.\n\nq2_lines: line 1 quote.",
+ "request_id": null,
+ "response_id": "20261206161238ffceaa66c28c499a",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [\n  \"`nebula-tool-gap-analyzer` SHALL evaluate disabled, human-in-loop, and fully-autonomous synthesis modes\"\n ],\n \"q1_lines_estimate\": 4,\n \"q2_lines_estimate\": 1,\n \"requirement_share_percent\": 50,\n \"implementation_share_percent\": 13,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"substantial\",\n \"implementation_extent\": \"incidental\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"Half the body lines (the requirement statements and the two THEN lines with approval-required/rejection decisions) state system behaviour, so requirements_extent is substantial at exactly 50%. Only line 1 names the internal module `nebula-tool-gap-analyzer` (Q2); one line is capped at incidental by the floor rule.\",\n \"note\": \"Judged `nebula-tool-gap-analyzer` as an internal module (Q2) since the spec does not present it to users; the same line still states required behaviour (Q1). The `human-in-loop` / WIT import GIVEN lines were treated as neither, as they are not clearly tied to user actions or internal code elements. Both requirements have bodies and scenarios, so completeness is complete.\"\n}",
+  "stream_events": 174
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [\n  \"`nebula-tool-gap-analyzer` SHALL evaluate disabled, human-in-loop, and fully-autonomous synthesis modes\"\n ],\n \"q1_lines_estimate\": 4,\n \"q2_lines_estimate\": 1,\n \"requirement_share_percent\": 50,\n \"implementation_share_percent\": 13,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"substantial\",\n \"implementation_extent\": \"incidental\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"Half the body lines (the requirement statements and the two THEN lines with approval-required/rejection decisions) state system behaviour, so requirements_extent is substantial at exactly 50%. Only line 1 names the internal module `nebula-tool-gap-analyzer` (Q2); one line is capped at incidental by the floor rule.\",\n \"note\": \"Judged `nebula-tool-gap-analyzer` as an internal module (Q2) since the spec does not present it to users; the same line still states required behaviour (Q1). The `human-in-loop` / WIT import GIVEN lines were treated as neither, as they are not clearly tied to user actions or internal code elements. Both requirements have bodies and scenarios, so completeness is complete.\"\n}",
+ "status": "ok",
+ "item_id": "L135",
+ "called_utc": "2026-12-06T08:12:49+00:00"
+}

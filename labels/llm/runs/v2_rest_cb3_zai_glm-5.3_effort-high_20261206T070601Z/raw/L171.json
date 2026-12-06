@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4411,
+  "completion_tokens": 667,
+  "total_tokens": 5078,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 416
+  }
+ },
+ "cost_usd": 0.0047326,
+ "cost_estimated": false,
+ "thinking": "Let me analyze each body line (12 body lines).\n\nLine 1: \"The workflow SHALL provide a deep brownfield intake analysis command before strict governance rollout.\" \u2014 Q1: yes (behaviour/command offered to users). Q2: no internal detail.\n\nLine 2: WHEN contributor runs `sbk intake analyze --target-repo-root <path>` \u2014 user action, CLI command: Q1 yes, Q2 no.\n\nLine 3: THEN command generates architecture and risk artifacts under `.metrics/` \u2014 output files the system produces for users: Q1 yes. `.metrics/` is output directory for users... it's a file the system produces. Q1 yes, Q2 no.\n\nLine 4: AND output includes explicit scoring dimensions and rationale \u2014 Q1 yes.\n\nLine 5: SHALL generate a staged hardening plan from intake outputs \u2014 Q1 yes.\n\nLine 6: WHEN contributor runs `sbk intake plan ...` \u2014 Q1 yes.\n\nLine 7: THEN command outputs phased backlog for `lite`, `balanced`, `strict` progression \u2014 output content, Q1 yes.\n\nLine 8: each phase includes entry criteria and verification commands \u2014 Q1 yes (content of output, verification commands offered to users).\n\nLine 9: Strict-mode rollout SHALL require explicit readiness verification \u2014 Q1 yes.\n\nLine 10: WHEN contributor runs `sbk intake verify ...` \u2014 Q1 yes.\n\nLine 11: THEN command fails when critical prerequisites are not met \u2014 Q1 yes.\n\nLine 12: AND remediation guidance references missing artifacts and thresholds \u2014 Q1 yes.\n\nAll 12 lines Q1 yes, 100%. Q2: zero lines. Wait \u2014 `.metrics/` directory \u2014 is that a source file? No, it's output the system produces for users. Q2 no.\n\nSo requirements_extent: dominant (100%). implementation_extent: none. body_completeness: every requirement has a body (SHALL sentence) and at least one scenario with WHEN/THEN: complete.\n\nq2_lines: empty.",
+ "request_id": null,
+ "response_id": "20261206163109da7a08acbc6a486d",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 12,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 12 body lines state user-facing behaviour or results: CLI commands (`sbk intake analyze/plan/verify`), their flags, output artifacts under `.metrics/`, and failure/remediation behaviour, so Q1 is 100% (dominant). No line names internal code elements, files, tables, or technologies, so Q2 is 0 (none). Each of the three requirements has a SHALL body plus a WHEN/THEN scenario, so the spec is complete.\",\n \"note\": \"`.metrics/` is an output directory the system produces for users, not a source directory, so it is not Q2. The phase names `lite`, `balanced`, `strict` are part of the command output content, not internal implementation detail.\"\n}",
+  "stream_events": 118
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 12,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 12 body lines state user-facing behaviour or results: CLI commands (`sbk intake analyze/plan/verify`), their flags, output artifacts under `.metrics/`, and failure/remediation behaviour, so Q1 is 100% (dominant). No line names internal code elements, files, tables, or technologies, so Q2 is 0 (none). Each of the three requirements has a SHALL body plus a WHEN/THEN scenario, so the spec is complete.\",\n \"note\": \"`.metrics/` is an output directory the system produces for users, not a source directory, so it is not Q2. The phase names `lite`, `balanced`, `strict` are part of the command output content, not internal implementation detail.\"\n}",
+ "status": "ok",
+ "item_id": "L171",
+ "called_utc": "2026-12-06T08:31:16+00:00"
+}

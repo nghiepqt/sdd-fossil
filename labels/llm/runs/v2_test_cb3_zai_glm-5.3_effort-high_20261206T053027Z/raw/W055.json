@@ -1,0 +1,28 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4232,
+  "completion_tokens": 403,
+  "total_tokens": 4635,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 174
+  }
+ },
+ "cost_usd": 0.0033204000000000003,
+ "cost_estimated": false,
+ "thinking": "Tiny spec: 3 body lines.\n\nLine 1: README.md file documenting purpose, installation, config format, skill usage \u2014 README is a file the plugin produces for users; the `/worktree-bootstrap:configure` command and `.worktreeinclude.yaml` config are interface elements. Q1 yes. Q2? README.md is documentation for users \u2014 presented to users, not internal source file. Q2 no.\n\nLine 2: WHEN user views the README \u2014 user action, Q1 yes, Q2 no.\n\nLine 3: THEN they find documentation covering... `/worktree-bootstrap:configure` command \u2014 interface element, Q1 yes, Q2 no.\n\nQ1 share 100%, Q2 share 0%.\n\nrequirements_extent: dominant. implementation_extent: none.\n\nbody_completeness: requirement has body + scenario with WHEN/THEN \u2192 complete.",
+ "request_id": null,
+ "response_id": "20261206140930e202f1875d0643ba",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 3,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 3 body lines are user-facing requirements: the README.md file produced for users with its documented contents (line 1), a user action in the WHEN line (line 2), and visible documentation including the /worktree-bootstrap:configure command and .worktreeinclude.yaml format (line 3). No line names internal code elements, files, or architecture, so implementation_extent is none.\",\n \"note\": \"README.md, the .worktreeinclude.yaml config format, and the configure command/skill are all interface elements presented to users, so they are Q1 only. No internal detail appears anywhere; the removed HTML comment was not counted.\"\n}",
+  "stream_events": 76
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 3,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 3 body lines are user-facing requirements: the README.md file produced for users with its documented contents (line 1), a user action in the WHEN line (line 2), and visible documentation including the /worktree-bootstrap:configure command and .worktreeinclude.yaml format (line 3). No line names internal code elements, files, or architecture, so implementation_extent is none.\",\n \"note\": \"README.md, the .worktreeinclude.yaml config format, and the configure command/skill are all interface elements presented to users, so they are Q1 only. No internal detail appears anywhere; the removed HTML comment was not counted.\"\n}",
+ "status": "ok",
+ "item_id": "W055",
+ "called_utc": "2026-12-06T06:09:35+00:00"
+}
