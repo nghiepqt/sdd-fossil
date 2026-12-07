@@ -5632,6 +5632,116 @@
       }
     }
   },
+  "rq1_born_placeholder": {
+    "checks": {
+      "edited_born_given_archive_commit": {
+        "false": {
+          "ci_hi": 0.16925390579510835,
+          "ci_lo": 0.046786421476167094,
+          "k": 8,
+          "n": 88,
+          "p": 0.09090909090909091
+        },
+        "true": {
+          "ci_hi": 0.3663790926553437,
+          "ci_lo": 0.2529921020910772,
+          "k": 77,
+          "n": 251,
+          "p": 0.30677290836653387
+        }
+      },
+      "first_given_snapshot_placeholder": {
+        "edited": {
+          "ci_hi": 0.9999999999999999,
+          "ci_lo": 0.9273021807795035,
+          "k": 49,
+          "n": 49,
+          "p": 1.0
+        },
+        "fossil": {
+          "ci_hi": 1.0,
+          "ci_lo": 0.9888924282421392,
+          "k": 342,
+          "n": 342,
+          "p": 1.0
+        }
+      }
+    },
+    "counts": {
+      "E0": 10038,
+      "F": 14294,
+      "M0": 10115,
+      "R_ph": 7031,
+      "R_ph_edited": 2449,
+      "R_ph_merge_only": 4582,
+      "living": 72971
+    },
+    "definitions": {
+      "bootstrap_b": 2000,
+      "born": "F + R_ph + r_e * E0 + x * M0 (see s25 docstring)",
+      "seed": 20261207
+    },
+    "filled_in_archive_commit": {
+      "ci_hi": 0.2182669124927264,
+      "ci_lo": 0.028748611335993407,
+      "k": 3,
+      "n": 36,
+      "p": 0.08333333333333333
+    },
+    "fossil_share_x0": {
+      "ci_hi": 0.6447579860443866,
+      "ci_lo": 0.6202913343789825,
+      "p": 0.6332877965075261
+    },
+    "r_edited_fixed": {
+      "boot_hi": 0.17125030040855554,
+      "boot_lo": 0.08413615038769792,
+      "ci_hi": 0.16707228746542493,
+      "ci_lo": 0.09103104187780967,
+      "k": 36,
+      "n": 290,
+      "p": 0.12413793103448276,
+      "repos": 225
+    },
+    "scenarios": {
+      "x0": {
+        "born": 22571.09655172414,
+        "born_share_of_living": 0.30931598240018826,
+        "fixed": 0.055207621343011465,
+        "fixed_edited": 1246.096551724138,
+        "fixed_merge_only": 0.0,
+        "fossil": 0.6332877965075261,
+        "kept_through_revision": 0.3115045821494624
+      },
+      "x0_r_hi": {
+        "born": 23044.010515501082,
+        "born_share_of_living": 0.31579683046006063,
+        "fixed": 0.07459684651440115,
+        "fixed_edited": 1719.0105155010806,
+        "fixed_merge_only": 0.0,
+        "fossil": 0.6202913329858452,
+        "kept_through_revision": 0.30511182049975355
+      },
+      "x0_r_lo": {
+        "born": 22169.55867759171,
+        "born_share_of_living": 0.30381327757042814,
+        "fixed": 0.03809542128799185,
+        "fixed_edited": 844.5586775917118,
+        "fixed_merge_only": 0.0,
+        "fossil": 0.6447579858433503,
+        "kept_through_revision": 0.3171465928686579
+      },
+      "x1": {
+        "born": 32686.09655172414,
+        "born_share_of_living": 0.4479326931482937,
+        "fixed": 0.3475819308599839,
+        "fixed_edited": 1246.096551724138,
+        "fixed_merge_only": 10115.0,
+        "fossil": 0.43731131912250365,
+        "kept_through_revision": 0.21510675001751245
+      }
+    }
+  },
   "rq1_robustness": {
     "definitions": {
       "bootstrap_b": 1000,

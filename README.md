@@ -18,43 +18,50 @@ maintained, or written once and forgotten? The full plan is in
 
 ## Where we are
 
-**Done (as of November 9, 2026).** All numbers below come from [`results/numbers.json`](results/numbers.json).
+**Status on December 7, 2026: all planned analyses have code and results; the report is not written yet.**
+Every number below comes from [`results/numbers.json`](results/numbers.json) (LaTeX macros in `report/numbers.tex`).
 
-- The data pipeline is reproducible from the raw SpecMine tables.
-  - SpecMine v1.0 has 470,795 spec files in 73,030 repositories.
-  - Our cohort keeps the 468,163 specs that have both a commit history and content (735,667 commits). The 2,632 dropped files lack one or both.
-  - OpenSpec accounts for 274,955 files (58.4%) in 8,926 repositories.
-- Headline result: of the 72,971 OpenSpec living specs,
-  - 62.7% (95% CI [62.4, 63.1]) were never revised after creation;
-  - 29.2% hold an unfilled placeholder;
-  - **19.6% (14,294 specs, CI [19.3, 19.9]) are fossils**;
-  - 9.6% kept the placeholder through at least one revision.
-- Baseline from OpenSpec's other roles: 96.7% of archived specs and 89.7% of delta specs were never revised.
-- Fossils sit in 2,488 repositories, and the largest single repository holds 0.94% of them.
-- Fossils cluster by repository. Among the 4,618 repositories with at least 3 living specs, 70% have a fossil rate at or below 10% or at or above 90%: 56% have none, 7% have only fossils.
-- File-age robustness: among specs at least 90 days old, 58.0% were never revised and 16.8% are fossils.
-- Checks on the data:
-  - The placeholder flag catches all 19,651 specs that hold the archive text (recall 100.0%), and 92.2% of flagged specs hold that text.
-  - SpecMine histories do not follow renames (29 of 30 sampled specs match a path-only `git log`), so revision counts are lower bounds.
-- Sample sizes for manual coding (95% confidence, ±5%): 375 fossils and 379 revised specs.
-- The proposal was revised after the instructor's 11 comments: four RQs, and a category taxonomy taken from the SpecMine paper. See [`proposal/response_to_comments.md`](proposal/response_to_comments.md).
+**Data.**
+- SpecMine v1.0 has 470,795 spec files in 73,030 repositories. Our cohort keeps the 468,163 specs that have both a commit history and content (735,667 commits); the 2,632 dropped files lack one or both. OpenSpec accounts for 274,955 files (58.4%) in 8,926 repositories.
+- The placeholder flag catches all 19,651 specs that hold the archive text (recall 100.0%), and 92.2% of flagged specs hold that text.
+- SpecMine histories do not follow renames (29 of 30 sampled specs match a path-only `git log`), so revision counts are lower bounds.
+- OpenSpec's fix (PR #1431) shipped in v1.7.0 on 2026-07-29, after the snapshot (2026-07-11): every spec in the cohort predates it, so no tool-version split is needed.
 
-**Done (November 10–15, 2026).**
-- RQ1 revision split (`s06`): 68.0% of the 71,407 revisions of living specs are archive merges. 17.1% of living specs (12,487) have at least one other edit; we call them *maintained*. 20.1% were revised only by archive merges.
-- Repository cluster bootstrap (`s07`, B = 1,000): its 95% CIs are 3 to 8 times wider than the Wilson CIs, e.g. fossils 19.6% [18.5, 20.8] vs Wilson [19.3, 19.9]. Report both.
-- Coding samples (`s08`, at most 3 specs per repository and group): 374 fossils and 373 maintained specs. They split into a 30-spec pilot, 200 specs for double coding, and the rest for the LLM. See [`labels/README.md`](labels/README.md).
-- Decisions of Nov 12 applied: "maintained" = at least one other edit; the dataset DOI; the bootstrap; "34%–67%" dropped.
+**RQ1: what portion of living specs get revised, and how many become fossils?** (`s00`, `s06`, `s07`, `s24`, `s25`)
+- Of the 72,971 OpenSpec living specs, 62.7% [62.4, 63.1] were never revised, 29.2% hold an unfilled placeholder, **19.6% (14,294) are fossils** and 9.6% kept the placeholder through a revision. Baseline: 96.7% of archived and 89.7% of delta specs were never revised.
+- 68.0% of the revisions are archive merges. 17.1% of living specs (12,487) have at least one other edit (*edited*, the maintained specs); 20.1% were revised only by archive merges (*merge only*).
+- Repository cluster bootstrap: CIs 3 to 8 times wider than Wilson, e.g. fossils [18.5, 20.8]. Report both.
+- File age: among specs at least 90 days old, 58.0% were never revised and 16.8% are fossils.
+- Repository dominance (`s24`): leaving out the 1, 10 or top-1% (61) largest repositories moves every share by at most 2.3 points. Weighting every repository equally (caps, mean of per-repository shares) raises never revised to 71.6% and fossils to 22.2%: small repositories revise less.
+- Among specs born with the placeholder (`s25`): fossils are at most 63.3% [62.0, 64.5] and at least 43.7%; 31.2% kept it through a revision and 5.5% were fixed (upper bound of the fossil share, assuming no merge-only spec was fixed). The bound is wide because merge-only specs without the placeholder (10,115) were never sampled; on the edited sample, 12.4% of the specs without the placeholder at the snapshot were born with it.
+- Fossils cluster by repository: among the 4,618 repositories with at least 3 living specs, 70% have a fossil rate at or below 10% or at or above 90%.
+
+**RQ2: what characterizes maintained living specs?** (`s13`, `s14`, `s17`, `s23`)
+- Kaplan–Meier: 15.0% of living specs get another edit within 30 days, 18.5% within 90 days and 21.2% within 180 days (39.7% within 90 days when archive merges count, the baseline).
+- AI agents make 33.9% of the other edits and 31.7% of first edits (agent = a Co-authored-by trailer or an agent account; a lower bound).
+- On the edited sample, 25.1% were born with the placeholder and 42.4% of those were fixed; 69.4% of the fills were by humans, 30.6% by agents, 8.3% in an archive commit.
+
+**RQ3: what characterizes fossils?** (`s15`, `s17`, `s23`)
+- Against never-revised specs without a placeholder, every automatic trait differs little (Cramér's V ≤ 0.18, the largest for creation by an archive commit; size and structure: |rank-biserial| ≤ 0.05). 52.6% of fossils sit in a repository still active 30+ days after creation (47.6% of the baseline).
+- On the coded sample, code drift (a code commit more than 30 days after creation, specs ≥ 60 days old): 50.6% of fossils vs 71.5% of edited specs (V 0.21).
+- All coded fossils are complete except the Purpose section (100%, codebook v2 body completeness).
+
+**RQ4: how do edited specs and fossils differ?** (`s16`, `s23`)
+- Automatic features: spec size (V 0.32), creation by an archive commit (0.29) and repository activity (0.23) differ most; the ranges over the age, per-repository-cap and leave-largest-out checks are 0.29–0.33, 0.27–0.30 and 0.17–0.29.
+- Spec content (codebook v2, 747 coded specs): fossils have no implementation detail more often (19.8% vs 9.1%; V 0.15, both versions N and T). Requirements extent shows no difference on the 60 human-labelled specs (permutation p 0.52 and 1.0), and adding the LLM labels does not change that.
+
+**Coding and LLM labels** (`s08`–`s11`, `s20`–`s23`; details in [`labels/README.md`](labels/README.md) and [`labels/llm/README.md`](labels/llm/README.md)).
+- Sample: 374 fossils and 373 edited specs, at most 3 per repository and group.
+- Codebook v1: κ 0.60 on both extents (200 double-coded specs). After a calibration session, codebook v2.0 (frozen 2026-12-03): κ 0.77 (requirements) and 0.71 (implementation) on W001–W060.
+- LLM (GLM-5.3, prompt `cb3`): meets the pre-registered criterion C1–C4 for implementation_extent and fails C2 for requirements_extent, whose results therefore come from the human labels only. All 747 specs have a cb3 label (USD 17.62 for the cb3 runs, 19.15 for all z.ai runs, as stored in `raw/`).
+- s17 read the git history of 681 of the 747 sample specs; 59 failed because the repository is deleted or private, 7 because the snapshot commit is gone (33 fossils, 34 edited).
 
 **Not done yet.**
-- Codebook v1 recheck (10 pilot items, `labels/pilot/recheck/`), then double coding with v1. The pilot was coded with v0 on 2026-11-19; agreement was too low (κ ≤ 0.12), and taxonomy B was dropped by its stop rule. See [`labels/README.md`](labels/README.md).
-- Double coding (Cohen's κ) and the LLM labelling pipeline.
-- Cloning repositories to find *fixed* specs and later code changes.
-- RQ2–RQ4 (Kaplan–Meier, χ² / Cramér's V).
-- The course report and the MSR paper.
+- The course report (`report/project.tex` is still the template) and the MSR challenge paper.
+- Optional: a sample of merge-only specs without the placeholder, to narrow the RQ1 bound among specs born with the placeholder.
+- `[VERIFY]` before submission: the data-use terms of the Gemini and z.ai APIs (`labels/llm/README.md`).
 
-The dated plan is Fig. 3 of the proposal: numbers are frozen on Nov 22, the presentation is on Nov 26, the report and the MSR abstract are due on Dec 18, and the MSR paper on Dec 23.
-
-**Decisions.** A1, A3 and A4 in [`proposal/open_issues.md`](proposal/open_issues.md) were settled on Nov 12 and are applied (see the update notes there). One "(to be decided)" is left in the proposal: whether RQ1 also reports shares among specs born with the placeholder.
+**Dates.** The proposal plan (its Fig. 3) has the report and the MSR abstract due on Dec 18 and the MSR paper on Dec 23. `AGENTS.md` gives December 13, 2026 as the hard end date of the course project: confirm which applies.
 
 ## Setup
 
@@ -152,6 +159,7 @@ bash src/run_all.sh ~/specmine_clones     # the argument is where s03 clones rep
 | `s22_v2_test_agreement.py` | Agreement of the two coders on W001–W060 with codebook v2.0 (κ with bootstrap CI, AC1, linear κ). | `v2_test_double`; `labels/v2_test/disagreements.csv` |
 | `s23_label_analysis.py` | RQ2–RQ4 on the 747 coded specs with codebook v2.0 labels (Step 7). implementation_extent and body_completeness: versions N and T (each coder's labels on W001–W060, LLM on the rest). requirements_extent: the 60 human-labelled specs only, plus a sensitivity analysis with the LLM labels. Shares with Wilson and repository-bootstrap CIs; fossil vs edited by χ², Cramér's V (bootstrap CI), permutation p and rank-biserial; crosstabs with creator, bulk, archive commit, repository activity and code drift. Needs `s13`, `s17`, `s09` and the cb3 runs. | `labels_v2`; `labels/v2_labels.csv`, `results/figures/labels_extent.pdf` |
 | `s24_rq1_robustness.py` | RQ1 robustness to repository dominance: the RQ1 shares with at most 1, 3 or 10 specs per repository (100 seeded draws each), as the mean of per-repository shares (bootstrap CI over repositories), and without the 1, 10 and top-1% largest repositories. Needs `s06`. | `rq1_robustness`; `results/tables/rq1_robustness.csv` |
+| `s25_rq1_born_placeholder.py` | RQ1 among living specs born with the placeholder: fossils, kept through a revision, fixed. Combines the population counts of `s06` with the share of edited specs without the placeholder that were born with it (`s17` sample); merge-only specs without the placeholder are unsampled, so the result is a bound. Also checks the archive-commit flag as a proxy (not usable). Needs `s06`, `s17`. | `rq1_born_placeholder` |
 | `label_ui.py` | Local web UI for coding a sheet (v0 or v1). Not part of `run_all.sh`. | coder sheets |
 | `s11_llm_label.py` | LLM labelling (export/import for Colab, run, evaluate). Not part of `run_all.sh`; see [`labels/llm/README.md`](labels/llm/README.md). | `llm_dev`, `llm_test`; `labels/llm/` |
 | `make_macros.py` | Turns `numbers.json` into LaTeX macros. | `proposal/numbers.tex`, `report/numbers.tex` |

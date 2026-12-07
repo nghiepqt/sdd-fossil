@@ -265,6 +265,20 @@ def build(n):
                   f"ppGapDropTop{w}": pp(q["max_abs_gap_pp_drop_top"][key]),
                   f"ppGapRepoWeight{w}": pp(q["max_abs_gap_pp_repo_weighting"][key])}
         m |= {"ppGapDropTopMax": pp(max(q["max_abs_gap_pp_drop_top"].values()))}
+    if "rq1_born_placeholder" in n:   # s25_rq1_born_placeholder.py (RQ1 among specs born with the placeholder)
+        q = n["rq1_born_placeholder"]
+        x0, x1, r, fx = q["scenarios"]["x0"], q["scenarios"]["x1"], q["r_edited_fixed"], q["fossil_share_x0"]
+        m |= {"pctBornFossilUpper": pct(x0["fossil"]), "ciBornFossilUpper": ci(fx),
+              "pctBornFossilLower": pct(x1["fossil"]),
+              "pctBornKept": pct(x0["kept_through_revision"]), "pctBornKeptLower": pct(x1["kept_through_revision"]),
+              "pctBornFixed": pct(x0["fixed"]), "pctBornFixedMax": pct(x1["fixed"]),
+              "numBornMin": i(round(x0["born"])), "numBornMax": i(round(x1["born"])),
+              "pctBornOfLivingMin": pct(x0["born_share_of_living"]),
+              "pctBornOfLivingMax": pct(x1["born_share_of_living"]),
+              "pctFixedRateEdited": pct(r["p"]), "ciFixedRateEdited": ci(r),
+              "numFixedRateK": i(r["k"]), "numFixedRateN": i(r["n"]),
+              "numMergeOnlyNoPh": i(q["counts"]["M0"]),
+              "pctBornGivenArchiveCommit": pct(q["checks"]["edited_born_given_archive_commit"]["true"]["p"])}
     if "labels_v2" in n:   # s23_label_analysis.py (codebook v2.0 labels on the 747 coded specs)
         q = n["labels_v2"]
         vci = lambda t: f"[{t['v_boot_lo']:.2f}, {t['v_boot_hi']:.2f}]"
