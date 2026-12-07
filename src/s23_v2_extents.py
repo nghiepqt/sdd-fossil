@@ -1,19 +1,22 @@
 """Fossil vs edited specs on the two extents of codebook v2.0 (RQ3/RQ4, sample part).
 
-Sample: the 517 `llm_only` specs of the coding sample (259 fossil, 258 edited; labels/sample_frame.csv). Codebook v1
-labels (pilot, double) are not pooled with v2 labels (labels/README.md).
+Sample: all 747 specs of the coding sample (374 fossil, 373 edited; labels/sample_frame.csv): the 517 `llm_only`
+specs and the 230 pilot and double-coding specs, which have v2 LLM labels since the v2_pilot_double run (2026-12-06).
+Their codebook v1 human labels are not pooled with v2 labels (labels/README.md). A first version of this script
+(2026-12-07) used the 517 `llm_only` specs only.
 
 Labels (team decision of 2026-12-06, labels/llm/README.md, "Use of the v2 LLM labels"):
 - Human: W001-W060 (labels/v2_test/coding_sheet_N.csv, _T.csv). The 17 N-T disagreements are not resolved, so
   every analysis that uses human labels is run twice, once with N's labels and once with T's.
-- LLM: GLM-5.3, prompt cb3, effort high. Runs v2_test (W001-W060), v2_trial (V01-V20) and v2_rest (the other 437).
+- LLM: GLM-5.3, prompt cb3, effort high. Runs v2_test (W001-W060), v2_trial (V01-V20), v2_rest (the other 437
+  `llm_only` specs) and v2_pilot_double (P01-P30, D001-D200).
 
 Analyses per extent (levels none < incidental < substantial < dominant):
-- implementation_extent, main: human labels on W001-W060 plus LLM labels on the other 457 specs (n = 517).
+- implementation_extent, main: human labels on W001-W060 plus LLM labels on the other 687 specs (n = 747).
 - requirements_extent, main: human labels on W001-W060 only (n = 60).
-- requirements_extent, sensitivity (a deviation from the plan): the main analysis repeated with the 457
-  LLM-labelled specs added (n = 517).
-- Both extents, LLM labels on all 517 specs: reported for reference only.
+- requirements_extent, sensitivity (a deviation from the plan): the main analysis repeated with the 687
+  LLM-labelled specs added (n = 747).
+- Both extents, LLM labels on all 747 specs: reported for reference only.
 
 Statistics, fossil vs edited: share of each level per group (Wilson 95% CI); chi-square test on the 2 x 4 table
 with a permutation p-value (group labels shuffled, N_PERM times; small cells at n = 60) and Cramer's V with a 95%
@@ -38,7 +41,8 @@ LABELS = ROOT / "labels"
 RUNS = LABELS / "llm" / "runs"
 LLM_RUNS = {"v2_test": "v2_test_cb3_zai_glm-5.3_effort-high_20261206T053027Z",
             "v2_trial": "v2_trial_cb3_zai_glm-5.3_effort-high_20261206T045415Z",
-            "v2_rest": "v2_rest_cb3_zai_glm-5.3_effort-high_20261206T070601Z"}
+            "v2_rest": "v2_rest_cb3_zai_glm-5.3_effort-high_20261206T070601Z",
+            "v2_pilot_double": "v2_pilot_double_cb3_zai_glm-5.3_effort-high_20261206T230800Z"}
 EXTENTS = ("requirements_extent", "implementation_extent")
 LEVELS = ["none", "incidental", "substantial", "dominant"]
 GROUPS = ("fossil", "edited")
@@ -49,9 +53,8 @@ ALPHA = 0.05
 
 
 def load():
-    """One row per llm_only spec: frame item_id, group, repo, human flag, LLM and N/T labels per extent."""
-    frame = pd.read_csv(LABELS / "sample_frame.csv", dtype=str)
-    frame = frame[frame.split == "llm_only"].set_index("item_id")[["group", "repo_name"]]
+    """One row per sample spec: frame item_id, group, repo, human flag, LLM and N/T labels per extent."""
+    frame = pd.read_csv(LABELS / "sample_frame.csv", dtype=str).set_index("item_id")[["group", "repo_name"]]
 
     to_frame = {}
     for split, col in (("v2_test", "test_id"), ("v2_trial", "trial_id")):
@@ -63,11 +66,11 @@ def load():
         d = pd.read_csv(RUNS / run / "labels.csv", dtype=str)
         if not (d.status == "ok").all():
             raise SystemExit(f"{run}: items not ok: {list(d.item_id[d.status != 'ok'])}")
-        d["frame_id"] = d.item_id.map(to_frame) if split != "v2_rest" else d.item_id
+        d["frame_id"] = d.item_id.map(to_frame) if split in ("v2_test", "v2_trial") else d.item_id
         llm.append(d.set_index("frame_id")[list(EXTENTS)].add_prefix("llm_"))
     llm = pd.concat(llm)
     if llm.index.duplicated().any() or set(llm.index) != set(frame.index):
-        raise SystemExit("LLM labels do not cover the llm_only split exactly once")
+        raise SystemExit("LLM labels do not cover the sample exactly once")
     df = frame.join(llm)
 
     df["human"] = False
