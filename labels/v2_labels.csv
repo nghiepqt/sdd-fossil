@@ -250,7 +250,7 @@ L048,fossil,llm_only,zyb377610/human-action-correction,5d006eea35a5f170,75,W054,
 L049,fossil,llm_only,luismayta/dotfiles,97bb10dc7c0baa40,31,L049,v2_rest_cb3_zai_glm-5.3_effort-high_20261206T070601Z,true,substantial,substantial,complete,,,,,,,,,human,5-9,no,no,
 L050,fossil,llm_only,WinterChenS/winter-agent,e8d11cbf889d0f6b,12,W034,v2_test_cb3_zai_glm-5.3_effort-high_20261206T053027Z,true,none,dominant,complete,true,dominant,dominant,complete,true,dominant,dominant,complete,agent,5-9,yes,,
 L051,fossil,llm_only,Steven-Mendez/nica-erp,d3026c641b16f012,37,W013,v2_test_cb3_zai_glm-5.3_effort-high_20261206T053027Z,true,substantial,dominant,complete,true,substantial,dominant,complete,true,substantial,dominant,complete,human,10+,yes,no,
-L052,fossil,llm_only,stussysenik/math-chat,688fe65aa6dc2753,140,L052,v2_rest_cb3_zai_glm-5.3_effort-high_20261206T070601Z,true,dominant,dominant,complete,,,,,,,,,agent,2-4,yes,yes,
+L052,fossil,llm_only,stussysenik/math-chat,688fe65aa6dc2753,140,L052,v2_rest_cb3_zai_glm-5.3_effort-high_20261206T070601Z,true,dominant,dominant,complete,,,,,,,,,agent,2-4,yes,yes,yes
 L053,fossil,llm_only,astorise/Nebula,b36aad15e6e6854e,54,L053,v2_rest_cb3_zai_glm-5.3_effort-high_20261206T070601Z,true,dominant,substantial,complete,,,,,,,,,human,5-9,yes,no,
 L054,fossil,llm_only,nano-step/nano-brain,87915f06a148292f,34,L054,v2_rest_cb3_zai_glm-5.3_effort-high_20261206T070601Z,true,dominant,substantial,complete,,,,,,,,,human,5-9,yes,yes,
 L055,fossil,llm_only,py-pack/SyncWorkCalendar,a16052450132cc6e,29,W031,v2_test_cb3_zai_glm-5.3_effort-high_20261206T053027Z,true,incidental,dominant,complete,true,substantial,dominant,complete,true,incidental,dominant,complete,human,2-4,yes,,
