@@ -24,13 +24,20 @@ Per field and version:
   expected counts are below 5, so a permutation p-value (group labels shuffled over specs, N_PERM) is given too;
   levels are ordered, so also Mann-Whitney U with the rank-biserial correlation (positive = fossils higher);
 - a few descriptive binary shares (e.g. implementation `none`, i.e. no implementation detail at all).
+Conclusion of one comparison, fixed before the first run (2026-12-07): (1) direction, the sign of the rank-biserial
+correlation; (2) significance, permutation p < ALPHA; (3) size band of Cramer's V (df* = 1 for every table here):
+negligible < 0.1, small < 0.3, medium < 0.5, large otherwise. The requirements_extent sensitivity analysis "changes
+the conclusion" for a coder if any of the three differs between human_<coder> and <coder>_plus_llm.
+(This merges the former s23_v2_extents.py, which ran the same fossil-vs-edited comparison on the two extents with a
+bootstrap stratified by group; its point estimates were identical, its p_perm and CIs differed in the third decimal.)
 Crosstabs (implementation_extent and body_completeness, versions N, T and llm): label level x automatic feature
 (creator, bulk class, created by an archive commit, repository still active, code drift), chi-square and V, over
 the whole sample and within each group. These are exploratory: many tests, read V, not p.
 "Complete except Purpose": fossils whose body is `complete` (every coded fossil holds the archive placeholder).
 
 Writes labels/v2_labels.csv (one row per sample spec: LLM and human labels, group, run), section "labels_v2" of
-results/numbers.json and results/figures/labels_extent.pdf/.png. Labels are only read here, never changed.
+results/numbers.json, results/tables/labels_v2.csv (shares and test per field, version and level) and
+results/figures/labels_extent.pdf/.png. Labels are only read here, never changed.
 """
 import matplotlib
 
@@ -41,7 +48,7 @@ import pandas as pd
 from scipy.stats import chi2_contingency, mannwhitneyu
 from statsmodels.stats.proportion import proportion_confint
 
-from common import DERIVED, FIGURES, ROOT, update_numbers
+from common import DERIVED, FIGURES, RESULTS, ROOT, update_numbers
 from s17_sample_history import LAG_DAYS, MIN_AGE_DAYS
 
 LABELS = ROOT / "labels"
@@ -67,6 +74,8 @@ BINARY = {"implementation_extent": {"none": ["none"], "substantial_plus": ["subs
 GROUPS = ("fossil", "edited")
 FEATURES = ["creator", "bulk_class", "created_in_archive_commit", "repo_active", "drift"]
 B, N_PERM, SEED = 2000, 10000, 20261207
+ALPHA = 0.05
+SENSITIVITY = {c: (f"human_{c}", f"{c}_plus_llm") for c in CODERS}   # requirements_extent: main -> sensitivity
 
 INK, INK2, GRID, SURFACE = "#0b0b0b", "#52514e", "#e4e3df", "#ffffff"
 # one hue (the project's series color #2a78d6), light -> dark for the ordered levels
@@ -186,7 +195,19 @@ def compare(df, labels, levels, rng):
                    "min_expected": None if chi2 is None else float(chi2_contingency(
                        table[:, table.sum(axis=0) > 0], correction=False)[3].min()),
                    "mann_whitney_p": float(p_mw), "rank_biserial": float(2 * u / (len(a) * len(b)) - 1)}
+    out["conclusion"] = conclusion(out["test"])
     return out
+
+
+def band(v):
+    return "negligible" if v < 0.1 else "small" if v < 0.3 else "medium" if v < 0.5 else "large"
+
+
+def conclusion(t):
+    """The three parts of a fossil-vs-edited conclusion, fixed before the first run (module docstring)."""
+    rb, v, p = t["rank_biserial"], t["cramers_v"] or 0.0, t["p_perm"]
+    return {"direction": "fossil higher" if rb > 0 else "edited higher" if rb < 0 else "none",
+            "significant": p is not None and p < ALPHA, "v_band": band(v)}
 
 
 def binaries(df, labels, field):
@@ -284,7 +305,9 @@ def main():
 
     res = {"definitions": {"runs": RUNS, "versions": VERSIONS, "main_versions": MAIN, "bootstrap_b": B,
                            "n_perm": N_PERM, "seed": SEED, "drift": {"lag_days": LAG_DAYS, "min_age_days": MIN_AGE_DAYS},
-                           "features": FEATURES},
+                           "features": FEATURES, "alpha": ALPHA,
+                           "v_bands": "negligible <0.1, small <0.3, medium <0.5, large",
+                           "requirements_sensitivity": SENSITIVITY},
            "n": {gr: int((df.group == gr).sum()) for gr in GROUPS},
            "is_spec_false": {src: int((df[f"{src}_is_spec"] == "false").sum()) for src in ("llm",) + CODERS}}
     for field, levels in FIELDS.items():
@@ -304,8 +327,30 @@ def main():
         lab = version(df, "body_completeness", v)
         k = int(((lab == "complete") & fos & (tbd == "tbd_archive")).sum())
         res["complete_except_purpose"][v] = wilson(k, int(fos.sum()))
+    req = res["requirements_extent"]
+    res["requirements_sensitivity_changes_conclusion"] = {}
+    for c, (main_v, sens_v) in SENSITIVITY.items():
+        ch = {k: req[main_v]["conclusion"][k] != req[sens_v]["conclusion"][k] for k in ("direction", "significant", "v_band")}
+        res["requirements_sensitivity_changes_conclusion"][c] = {**ch, "any": any(ch.values())}
     update_numbers("labels_v2", res)
     figure(res)
+
+    rows = []
+    for field, levels in FIELDS.items():
+        for v in VERSIONS[field]:
+            r = res[field][v]
+            t = r["test"]
+            for x in levels:
+                rows.append({"field": field, "version": v, "main": v in MAIN[field], "level": x,
+                             **{f"n_{gr}": r["n"][gr] for gr in GROUPS},
+                             **{f"share_{gr}": round(r["shares"][gr][x]["p"], 4) for gr in GROUPS},
+                             "cramers_v": None if t["cramers_v"] is None else round(t["cramers_v"], 4),
+                             "v_boot_lo": None if t["v_boot_lo"] is None else round(t["v_boot_lo"], 4),
+                             "v_boot_hi": None if t["v_boot_hi"] is None else round(t["v_boot_hi"], 4),
+                             "p_perm": None if t["p_perm"] is None else round(t["p_perm"], 4),
+                             "rank_biserial": round(t["rank_biserial"], 4)})
+    (RESULTS / "tables").mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_csv(RESULTS / "tables" / "labels_v2.csv", index=False)
 
     pct = lambda s: f"{100 * s['p']:5.1f}% [{100 * s['ci_lo']:.1f}, {100 * s['ci_hi']:.1f}]"
     print("sample:", res["n"], "| is_spec false:", res["is_spec_false"])
@@ -319,6 +364,7 @@ def main():
                   f"(min expected {t['min_expected']:.1f})")
             for gr in GROUPS:
                 print(f"    {gr:<7} " + "  ".join(f"{x[:5]} {100 * r['shares'][gr][x]['p']:5.1f}" for x in levels))
+    print("\nrequirements sensitivity changes the conclusion:", res["requirements_sensitivity_changes_conclusion"])
     print("\ncomplete except Purpose (fossils):", {v: pct(s) for v, s in res["complete_except_purpose"].items()})
     print("\ncrosstabs, implementation_extent version N (V: all / fossil / edited):")
     for feat, rec in res["implementation_extent"]["N"]["crosstabs"].items():

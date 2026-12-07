@@ -895,6 +895,11 @@
             }
           }
         },
+        "conclusion": {
+          "direction": "edited higher",
+          "significant": true,
+          "v_band": "small"
+        },
         "crosstabs": {
           "bulk_class": {
             "all": {
@@ -1289,6 +1294,11 @@
             }
           }
         },
+        "conclusion": {
+          "direction": "edited higher",
+          "significant": true,
+          "v_band": "small"
+        },
         "crosstabs": {
           "bulk_class": {
             "all": {
@@ -1682,6 +1692,11 @@
               "p_value": 9.809584537904905e-06
             }
           }
+        },
+        "conclusion": {
+          "direction": "edited higher",
+          "significant": true,
+          "v_band": "small"
         },
         "crosstabs": {
           "bulk_class": {
@@ -2078,6 +2093,7 @@
       }
     },
     "definitions": {
+      "alpha": 0.05,
       "bootstrap_b": 2000,
       "drift": {
         "lag_days": 30,
@@ -2105,6 +2121,16 @@
         ]
       },
       "n_perm": 10000,
+      "requirements_sensitivity": {
+        "N": [
+          "human_N",
+          "N_plus_llm"
+        ],
+        "T": [
+          "human_T",
+          "T_plus_llm"
+        ]
+      },
       "runs": {
         "v2_pilot_double": "v2_pilot_double_cb3_zai_glm-5.3_effort-high_20261206T230800Z",
         "v2_rest": "v2_rest_cb3_zai_glm-5.3_effort-high_20261206T070601Z",
@@ -2112,6 +2138,7 @@
         "v2_trial": "v2_trial_cb3_zai_glm-5.3_effort-high_20261206T045415Z"
       },
       "seed": 20261207,
+      "v_bands": "negligible <0.1, small <0.3, medium <0.5, large",
       "versions": {
         "body_completeness": [
           "N",
@@ -2184,6 +2211,11 @@
               "p_value": 0.003593143814650473
             }
           }
+        },
+        "conclusion": {
+          "direction": "edited higher",
+          "significant": true,
+          "v_band": "small"
         },
         "crosstabs": {
           "bulk_class": {
@@ -2679,6 +2711,11 @@
             }
           }
         },
+        "conclusion": {
+          "direction": "edited higher",
+          "significant": true,
+          "v_band": "small"
+        },
         "crosstabs": {
           "bulk_class": {
             "all": {
@@ -3173,6 +3210,11 @@
             }
           }
         },
+        "conclusion": {
+          "direction": "edited higher",
+          "significant": true,
+          "v_band": "small"
+        },
         "crosstabs": {
           "bulk_class": {
             "all": {
@@ -3657,6 +3699,11 @@
             }
           }
         },
+        "conclusion": {
+          "direction": "fossil higher",
+          "significant": false,
+          "v_band": "negligible"
+        },
         "n": {
           "edited": 373,
           "fossil": 374
@@ -3781,6 +3828,11 @@
               "p_value": 0.44731942020123794
             }
           }
+        },
+        "conclusion": {
+          "direction": "fossil higher",
+          "significant": false,
+          "v_band": "negligible"
         },
         "n": {
           "edited": 373,
@@ -3907,6 +3959,11 @@
             }
           }
         },
+        "conclusion": {
+          "direction": "fossil higher",
+          "significant": false,
+          "v_band": "small"
+        },
         "n": {
           "edited": 28,
           "fossil": 32
@@ -4031,6 +4088,11 @@
             }
           }
         },
+        "conclusion": {
+          "direction": "none",
+          "significant": false,
+          "v_band": "negligible"
+        },
         "n": {
           "edited": 28,
           "fossil": 32
@@ -4154,6 +4216,11 @@
             }
           }
         },
+        "conclusion": {
+          "direction": "fossil higher",
+          "significant": false,
+          "v_band": "negligible"
+        },
         "n": {
           "edited": 373,
           "fossil": 374
@@ -4254,6 +4321,20 @@
           "v_boot_hi": 0.14991528645969532,
           "v_boot_lo": 0.03359383218714624
         }
+      }
+    },
+    "requirements_sensitivity_changes_conclusion": {
+      "N": {
+        "any": true,
+        "direction": false,
+        "significant": false,
+        "v_band": true
+      },
+      "T": {
+        "any": true,
+        "direction": true,
+        "significant": false,
+        "v_band": false
       }
     }
   },
@@ -7356,713 +7437,6 @@
     },
     "pilot_per_group": 15,
     "seed": 20261114
-  },
-  "v2_extents": {
-    "definitions": {
-      "alpha": 0.05,
-      "levels": [
-        "none",
-        "incidental",
-        "substantial",
-        "dominant"
-      ],
-      "llm_runs": {
-        "v2_pilot_double": "v2_pilot_double_cb3_zai_glm-5.3_effort-high_20261206T230800Z",
-        "v2_rest": "v2_rest_cb3_zai_glm-5.3_effort-high_20261206T070601Z",
-        "v2_test": "v2_test_cb3_zai_glm-5.3_effort-high_20261206T053027Z",
-        "v2_trial": "v2_trial_cb3_zai_glm-5.3_effort-high_20261206T045415Z"
-      },
-      "n_boot": 2000,
-      "n_perm": 10000,
-      "seed": 20261207,
-      "v_bands": "negligible <0.1, small <0.3, medium <0.5, large"
-    },
-    "implementation_main": {
-      "N": {
-        "chi2": 17.43834118511984,
-        "conclusion": {
-          "direction": "edited higher",
-          "significant": true,
-          "v_band": "small"
-        },
-        "cramers_v": 0.1527890689102911,
-        "cramers_v_ci": [
-          0.08925506938523045,
-          0.22933505719529512
-        ],
-        "mann_whitney_p": 0.0044722677867898054,
-        "n": 747,
-        "n_human": 60,
-        "p_perm": 0.000999900009999,
-        "rank_biserial": -0.11242849564880786,
-        "shares": {
-          "edited": {
-            "dominant": {
-              "ci_hi": 0.27592376842014704,
-              "ci_lo": 0.19069542833962796,
-              "k": 86,
-              "n": 373,
-              "p": 0.23056300268096513
-            },
-            "incidental": {
-              "ci_hi": 0.2073628799583384,
-              "ci_lo": 0.13188179662466648,
-              "k": 62,
-              "n": 373,
-              "p": 0.16621983914209115
-            },
-            "n": 373,
-            "none": {
-              "ci_hi": 0.124678115849774,
-              "ci_lo": 0.0659629538603324,
-              "k": 34,
-              "n": 373,
-              "p": 0.09115281501340483
-            },
-            "substantial": {
-              "ci_hi": 0.5624090700217049,
-              "ci_lo": 0.4614736525114394,
-              "k": 191,
-              "n": 373,
-              "p": 0.5120643431635389
-            }
-          },
-          "fossil": {
-            "dominant": {
-              "ci_hi": 0.2497525429469983,
-              "ci_lo": 0.1679926650916946,
-              "k": 77,
-              "n": 374,
-              "p": 0.20588235294117646
-            },
-            "incidental": {
-              "ci_hi": 0.19815177786927088,
-              "ci_lo": 0.12431537330302642,
-              "k": 59,
-              "n": 374,
-              "p": 0.15775401069518716
-            },
-            "n": 374,
-            "none": {
-              "ci_hi": 0.24121970770180753,
-              "ci_lo": 0.16064582419248616,
-              "k": 74,
-              "n": 374,
-              "p": 0.19786096256684493
-            },
-            "substantial": {
-              "ci_hi": 0.4891644357273618,
-              "ci_lo": 0.38909138049891023,
-              "k": 164,
-              "n": 374,
-              "p": 0.4385026737967914
-            }
-          }
-        }
-      },
-      "T": {
-        "chi2": 16.679398385631153,
-        "conclusion": {
-          "direction": "edited higher",
-          "significant": true,
-          "v_band": "small"
-        },
-        "cramers_v": 0.1494272796215221,
-        "cramers_v_ci": [
-          0.08645009016863257,
-          0.22751493975630696
-        ],
-        "mann_whitney_p": 0.005278961652321208,
-        "n": 747,
-        "n_human": 60,
-        "p_perm": 0.0008999100089991,
-        "rank_biserial": -0.11017763186190876,
-        "shares": {
-          "edited": {
-            "dominant": {
-              "ci_hi": 0.27309789978223026,
-              "ci_lo": 0.18821402530351272,
-              "k": 85,
-              "n": 373,
-              "p": 0.22788203753351208
-            },
-            "incidental": {
-              "ci_hi": 0.2073628799583384,
-              "ci_lo": 0.13188179662466648,
-              "k": 62,
-              "n": 373,
-              "p": 0.16621983914209115
-            },
-            "n": 373,
-            "none": {
-              "ci_hi": 0.124678115849774,
-              "ci_lo": 0.0659629538603324,
-              "k": 34,
-              "n": 373,
-              "p": 0.09115281501340483
-            },
-            "substantial": {
-              "ci_hi": 0.565055520353126,
-              "ci_lo": 0.4641344738540505,
-              "k": 192,
-              "n": 373,
-              "p": 0.514745308310992
-            }
-          },
-          "fossil": {
-            "dominant": {
-              "ci_hi": 0.246910993332284,
-              "ci_lo": 0.16554098932494254,
-              "k": 76,
-              "n": 374,
-              "p": 0.20320855614973263
-            },
-            "incidental": {
-              "ci_hi": 0.19815177786927088,
-              "ci_lo": 0.12431537330302642,
-              "k": 59,
-              "n": 374,
-              "p": 0.15775401069518716
-            },
-            "n": 374,
-            "none": {
-              "ci_hi": 0.23836989038929593,
-              "ci_lo": 0.15820241612353134,
-              "k": 73,
-              "n": 374,
-              "p": 0.19518716577540107
-            },
-            "substantial": {
-              "ci_hi": 0.49452088723502263,
-              "ci_lo": 0.39432137975418224,
-              "k": 166,
-              "n": 374,
-              "p": 0.44385026737967914
-            }
-          }
-        }
-      }
-    },
-    "llm_only_reference": {
-      "implementation": {
-        "chi2": 18.33290431314398,
-        "conclusion": {
-          "direction": "edited higher",
-          "significant": true,
-          "v_band": "small"
-        },
-        "cramers_v": 0.15665899457051513,
-        "cramers_v_ci": [
-          0.09045535547692243,
-          0.2328606954532757
-        ],
-        "mann_whitney_p": 0.004442073026123888,
-        "n": 747,
-        "n_human": 60,
-        "p_perm": 0.00039996000399960006,
-        "rank_biserial": -0.11249301085289098,
-        "shares": {
-          "edited": {
-            "dominant": {
-              "ci_hi": 0.26460566726079576,
-              "ci_lo": 0.18078444280285094,
-              "k": 82,
-              "n": 373,
-              "p": 0.21983914209115282
-            },
-            "incidental": {
-              "ci_hi": 0.21314183800668718,
-              "ci_lo": 0.13671738192438188,
-              "k": 64,
-              "n": 373,
-              "p": 0.17158176943699732
-            },
-            "n": 373,
-            "none": {
-              "ci_hi": 0.124678115849774,
-              "ci_lo": 0.0659629538603324,
-              "k": 34,
-              "n": 373,
-              "p": 0.09115281501340483
-            },
-            "substantial": {
-              "ci_hi": 0.5677005322325658,
-              "ci_lo": 0.4667967336486429,
-              "k": 193,
-              "n": 373,
-              "p": 0.517426273458445
-            }
-          },
-          "fossil": {
-            "dominant": {
-              "ci_hi": 0.24406672823966288,
-              "ci_lo": 0.16309202903609724,
-              "k": 75,
-              "n": 374,
-              "p": 0.20053475935828877
-            },
-            "incidental": {
-              "ci_hi": 0.203936721029925,
-              "ci_lo": 0.12911688090530515,
-              "k": 61,
-              "n": 374,
-              "p": 0.16310160427807488
-            },
-            "n": 374,
-            "none": {
-              "ci_hi": 0.24406672823966288,
-              "ci_lo": 0.16309202903609724,
-              "k": 75,
-              "n": 374,
-              "p": 0.20053475935828877
-            },
-            "substantial": {
-              "ci_hi": 0.48648402178557837,
-              "ci_lo": 0.3864785690592273,
-              "k": 163,
-              "n": 374,
-              "p": 0.4358288770053476
-            }
-          }
-        }
-      },
-      "requirements": {
-        "chi2": 3.7481873287436387,
-        "conclusion": {
-          "direction": "fossil higher",
-          "significant": false,
-          "v_band": "negligible"
-        },
-        "cramers_v": 0.07083539877681923,
-        "cramers_v_ci": [
-          0.032504941368776186,
-          0.15069219195574418
-        ],
-        "mann_whitney_p": 0.19298636927509805,
-        "n": 747,
-        "n_human": 60,
-        "p_perm": 0.28657134286571345,
-        "rank_biserial": 0.03743315508021383,
-        "shares": {
-          "edited": {
-            "dominant": {
-              "ci_hi": 0.8315475166100129,
-              "ci_lo": 0.7495987316965008,
-              "k": 296,
-              "n": 373,
-              "p": 0.7935656836461126
-            },
-            "incidental": {
-              "ci_hi": 0.03822503082709019,
-              "ci_lo": 0.009119703684149766,
-              "k": 7,
-              "n": 373,
-              "p": 0.01876675603217158
-            },
-            "n": 373,
-            "none": {
-              "ci_hi": 0.04521419318451636,
-              "ci_lo": 0.012745084674787768,
-              "k": 9,
-              "n": 373,
-              "p": 0.024128686327077747
-            },
-            "substantial": {
-              "ci_hi": 0.20446827546421564,
-              "ci_lo": 0.12946912944475714,
-              "k": 61,
-              "n": 373,
-              "p": 0.16353887399463807
-            }
-          },
-          "fossil": {
-            "dominant": {
-              "ci_hi": 0.8636548197617033,
-              "ci_lo": 0.7874119021586672,
-              "k": 310,
-              "n": 374,
-              "p": 0.8288770053475936
-            },
-            "incidental": {
-              "ci_hi": 0.03812418956174734,
-              "ci_lo": 0.009095241774295763,
-              "k": 7,
-              "n": 374,
-              "p": 0.01871657754010695
-            },
-            "n": 374,
-            "none": {
-              "ci_hi": 0.023314857984006156,
-              "ci_lo": 0.0027316718261712492,
-              "k": 3,
-              "n": 374,
-              "p": 0.008021390374331552
-            },
-            "substantial": {
-              "ci_hi": 0.1836244424207435,
-              "ci_lo": 0.11237658184422167,
-              "k": 54,
-              "n": 374,
-              "p": 0.1443850267379679
-            }
-          }
-        }
-      }
-    },
-    "n": {
-      "edited": 373,
-      "fossil": 374
-    },
-    "n_human": {
-      "edited": 28,
-      "fossil": 32
-    },
-    "requirements_main": {
-      "N": {
-        "chi2": 1.6057180851063833,
-        "conclusion": {
-          "direction": "fossil higher",
-          "significant": false,
-          "v_band": "small"
-        },
-        "cramers_v": 0.16359085575027227,
-        "cramers_v_ci": [
-          0.022182776648237697,
-          0.3803443888153781
-        ],
-        "mann_whitney_p": 0.6190161801767022,
-        "n": 60,
-        "n_human": 60,
-        "p_perm": 0.5095490450954905,
-        "rank_biserial": 0.0546875,
-        "shares": {
-          "edited": {
-            "dominant": {
-              "ci_hi": 0.8732350508070669,
-              "ci_lo": 0.5664432968100103,
-              "k": 21,
-              "n": 28,
-              "p": 0.75
-            },
-            "incidental": {
-              "ci_hi": 0.12064330476584569,
-              "ci_lo": 1.3877787807814457e-17,
-              "k": 0,
-              "n": 28,
-              "p": 0.0
-            },
-            "n": 28,
-            "none": {
-              "ci_hi": 0.12064330476584569,
-              "ci_lo": 1.3877787807814457e-17,
-              "k": 0,
-              "n": 28,
-              "p": 0.0
-            },
-            "substantial": {
-              "ci_hi": 0.43355670318998973,
-              "ci_lo": 0.12676494919293316,
-              "k": 7,
-              "n": 28,
-              "p": 0.25
-            }
-          },
-          "fossil": {
-            "dominant": {
-              "ci_hi": 0.9111045531043405,
-              "ci_lo": 0.6469084479862404,
-              "k": 26,
-              "n": 32,
-              "p": 0.8125
-            },
-            "incidental": {
-              "ci_hi": 0.10717919825507066,
-              "ci_lo": 0.0,
-              "k": 0,
-              "n": 32,
-              "p": 0.0
-            },
-            "n": 32,
-            "none": {
-              "ci_hi": 0.1574426382001256,
-              "ci_lo": 0.005537860164003122,
-              "k": 1,
-              "n": 32,
-              "p": 0.03125
-            },
-            "substantial": {
-              "ci_hi": 0.317541495975304,
-              "ci_lo": 0.0686442028250571,
-              "k": 5,
-              "n": 32,
-              "p": 0.15625
-            }
-          }
-        }
-      },
-      "T": {
-        "chi2": 0.0,
-        "conclusion": {
-          "direction": "none",
-          "significant": false,
-          "v_band": "negligible"
-        },
-        "cramers_v": 0.0,
-        "cramers_v_ci": [
-          0.0,
-          0.28396506953195094
-        ],
-        "mann_whitney_p": 1.0,
-        "n": 60,
-        "n_human": 60,
-        "p_perm": 1.0,
-        "rank_biserial": 0.0,
-        "shares": {
-          "edited": {
-            "dominant": {
-              "ci_hi": 0.8732350508070669,
-              "ci_lo": 0.5664432968100103,
-              "k": 21,
-              "n": 28,
-              "p": 0.75
-            },
-            "incidental": {
-              "ci_hi": 0.12064330476584569,
-              "ci_lo": 1.3877787807814457e-17,
-              "k": 0,
-              "n": 28,
-              "p": 0.0
-            },
-            "n": 28,
-            "none": {
-              "ci_hi": 0.12064330476584569,
-              "ci_lo": 1.3877787807814457e-17,
-              "k": 0,
-              "n": 28,
-              "p": 0.0
-            },
-            "substantial": {
-              "ci_hi": 0.43355670318998973,
-              "ci_lo": 0.12676494919293316,
-              "k": 7,
-              "n": 28,
-              "p": 0.25
-            }
-          },
-          "fossil": {
-            "dominant": {
-              "ci_hi": 0.8674759908149097,
-              "ci_lo": 0.5789344100575551,
-              "k": 24,
-              "n": 32,
-              "p": 0.75
-            },
-            "incidental": {
-              "ci_hi": 0.10717919825507066,
-              "ci_lo": 0.0,
-              "k": 0,
-              "n": 32,
-              "p": 0.0
-            },
-            "n": 32,
-            "none": {
-              "ci_hi": 0.10717919825507066,
-              "ci_lo": 0.0,
-              "k": 0,
-              "n": 32,
-              "p": 0.0
-            },
-            "substantial": {
-              "ci_hi": 0.4210655899424449,
-              "ci_lo": 0.1325240091850904,
-              "k": 8,
-              "n": 32,
-              "p": 0.25
-            }
-          }
-        }
-      }
-    },
-    "requirements_sensitivity": {
-      "N": {
-        "chi2": 2.339133731267397,
-        "conclusion": {
-          "direction": "fossil higher",
-          "significant": false,
-          "v_band": "negligible"
-        },
-        "cramers_v": 0.0559586495266871,
-        "cramers_v_ci": [
-          0.026387931896169833,
-          0.14071382126906704
-        ],
-        "mann_whitney_p": 0.3127641664809149,
-        "n": 747,
-        "n_human": 60,
-        "p_perm": 0.5067493250674933,
-        "rank_biserial": 0.02911069375349462,
-        "shares": {
-          "edited": {
-            "dominant": {
-              "ci_hi": 0.8340059947664846,
-              "ci_lo": 0.7524475252140612,
-              "k": 297,
-              "n": 373,
-              "p": 0.7962466487935657
-            },
-            "incidental": {
-              "ci_hi": 0.03822503082709019,
-              "ci_lo": 0.009119703684149766,
-              "k": 7,
-              "n": 373,
-              "p": 0.01876675603217158
-            },
-            "n": 373,
-            "none": {
-              "ci_hi": 0.04521419318451636,
-              "ci_lo": 0.012745084674787768,
-              "k": 9,
-              "n": 373,
-              "p": 0.024128686327077747
-            },
-            "substantial": {
-              "ci_hi": 0.20157016589854454,
-              "ci_lo": 0.12705996733639613,
-              "k": 60,
-              "n": 373,
-              "p": 0.16085790884718498
-            }
-          },
-          "fossil": {
-            "dominant": {
-              "ci_hi": 0.8588193419558359,
-              "ci_lo": 0.7816609292016017,
-              "k": 308,
-              "n": 374,
-              "p": 0.8235294117647058
-            },
-            "incidental": {
-              "ci_hi": 0.03812418956174734,
-              "ci_lo": 0.009095241774295763,
-              "k": 7,
-              "n": 374,
-              "p": 0.01871657754010695
-            },
-            "n": 374,
-            "none": {
-              "ci_hi": 0.027172963770288695,
-              "ci_lo": 0.004166791421355126,
-              "k": 4,
-              "n": 374,
-              "p": 0.0106951871657754
-            },
-            "substantial": {
-              "ci_hi": 0.18653765341299158,
-              "ci_lo": 0.11475659623344,
-              "k": 55,
-              "n": 374,
-              "p": 0.14705882352941177
-            }
-          }
-        }
-      },
-      "T": {
-        "chi2": 3.1668936505531367,
-        "conclusion": {
-          "direction": "fossil higher",
-          "significant": false,
-          "v_band": "negligible"
-        },
-        "cramers_v": 0.06511131083458983,
-        "cramers_v_ci": [
-          0.030686730833251085,
-          0.1449914739354923
-        ],
-        "mann_whitney_p": 0.39641360590706076,
-        "n": 747,
-        "n_human": 60,
-        "p_perm": 0.3668633136686331,
-        "rank_biserial": 0.02458746111166854,
-        "shares": {
-          "edited": {
-            "dominant": {
-              "ci_hi": 0.8340059947664846,
-              "ci_lo": 0.7524475252140612,
-              "k": 297,
-              "n": 373,
-              "p": 0.7962466487935657
-            },
-            "incidental": {
-              "ci_hi": 0.03822503082709019,
-              "ci_lo": 0.009119703684149766,
-              "k": 7,
-              "n": 373,
-              "p": 0.01876675603217158
-            },
-            "n": 373,
-            "none": {
-              "ci_hi": 0.04521419318451636,
-              "ci_lo": 0.012745084674787768,
-              "k": 9,
-              "n": 373,
-              "p": 0.024128686327077747
-            },
-            "substantial": {
-              "ci_hi": 0.20157016589854454,
-              "ci_lo": 0.12705996733639613,
-              "k": 60,
-              "n": 373,
-              "p": 0.16085790884718498
-            }
-          },
-          "fossil": {
-            "dominant": {
-              "ci_hi": 0.8539711224498159,
-              "ci_lo": 0.7759226979446889,
-              "k": 306,
-              "n": 374,
-              "p": 0.8181818181818182
-            },
-            "incidental": {
-              "ci_hi": 0.03812418956174734,
-              "ci_lo": 0.009095241774295763,
-              "k": 7,
-              "n": 374,
-              "p": 0.01871657754010695
-            },
-            "n": 374,
-            "none": {
-              "ci_hi": 0.023314857984006156,
-              "ci_lo": 0.0027316718261712492,
-              "k": 3,
-              "n": 374,
-              "p": 0.008021390374331552
-            },
-            "substantial": {
-              "ci_hi": 0.1952538906755596,
-              "ci_lo": 0.12192003511527127,
-              "k": 58,
-              "n": 374,
-              "p": 0.15508021390374332
-            }
-          }
-        }
-      }
-    },
-    "requirements_sensitivity_changes_conclusion": {
-      "N": {
-        "any": true,
-        "direction": false,
-        "significant": false,
-        "v_band": true
-      },
-      "T": {
-        "any": true,
-        "direction": true,
-        "significant": false,
-        "v_band": false
-      }
-    }
   },
   "v2_test_double": {
     "bootstrap": {
