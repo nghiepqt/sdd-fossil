@@ -1,0 +1,29 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4455,
+  "completion_tokens": 472,
+  "total_tokens": 4927,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 231
+  }
+ },
+ "cost_usd": 0.0039362,
+ "cost_estimated": false,
+ "thinking": "13 body lines? Let's count: n_body_lines = 14? Lines 1-14, but line 14 is last. Actually numbered lines: 1,2,3,4,5,6,7,8,9,10,11,12,13,14 = 14 body lines.\n\nAll lines are user-facing UI behavior \u2192 Q1 yes. Any Q2? Line 3, 4, 10, 13 mention UI text/links/modals \u2014 all interface elements. No internal details named. No code elements, no files, no technologies. Q2: 0 lines.\n\nQ1: all 14 lines yes \u2192 100%.\n\nImplementation extent: none (0 lines). Requirements extent: dominant (>50%).\n\nbody_completeness: every requirement has body + at least one scenario each. Requirement \"Non-Intrusive Design\" (line 14) has body but no scenario \u2192 skeletal. Requirements: Global Footer (scenario), Footer Responsiveness (scenario), Donation Options (two scenarios), Non-Intrusive Design (body, no scenario) \u2192 skeletal.\n\nq2_lines: empty.",
+ "request_id": null,
+ "response_id": "2026120709050078ce8b58f95e4fa0",
+ "raw": {
+  "content": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 14,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"skeletal\",\n  \"rationale\": \"All 14 body lines describe visible UI behaviour for users (footer display, localized credit link, mobile padding, Pix modal, external donation link), so requirements_extent is dominant. No line names any internal code element, file, library or architecture detail, so implementation_extent is none. The 'Non-Intrusive Design' requirement (line 14) has a body sentence but no scenario, making the spec skeletal.\",\n  \"note\": \"Line 4 names an external URL presented as a UI link, not an internal detail; line 11 and line 13 describe visible modals and new-tab behaviour. No implementation-related lines found at all.\"\n}",
+  "stream_events": 88
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 14,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"skeletal\",\n  \"rationale\": \"All 14 body lines describe visible UI behaviour for users (footer display, localized credit link, mobile padding, Pix modal, external donation link), so requirements_extent is dominant. No line names any internal code element, file, library or architecture detail, so implementation_extent is none. The 'Non-Intrusive Design' requirement (line 14) has a body sentence but no scenario, making the spec skeletal.\",\n  \"note\": \"Line 4 names an external URL presented as a UI link, not an internal detail; line 11 and line 13 describe visible modals and new-tab behaviour. No implementation-related lines found at all.\"\n}",
+ "status": "ok",
+ "item_id": "D079",
+ "max_tokens": 16000,
+ "called_utc": "2026-12-07T01:05:05+00:00"
+}

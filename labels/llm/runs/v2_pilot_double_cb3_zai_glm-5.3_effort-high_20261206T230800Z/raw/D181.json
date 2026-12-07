@@ -1,0 +1,29 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4668,
+  "completion_tokens": 659,
+  "total_tokens": 5327,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 354
+  }
+ },
+ "cost_usd": 0.0050572,
+ "cost_estimated": false,
+ "thinking": "Small spec, 17 body lines. All lines are about endpoints, schemas, responses.\n\nLine 1: endpoints \u2014 Q1 yes (endpoints), Q2? \"read-only endpoints\" \u2014 no internal detail. Pydantic is in line 13. Line 1 Q2 no.\nLines 2-5: endpoint requests/responses \u2014 Q1 yes, Q2 no.\nLine 6: 404 behavior \u2014 Q1 yes, Q2 no.\nLines 7-12: Q1 yes, Q2 no.\nLine 13: \"explicit Pydantic response schemas\" \u2014 Pydantic is a library chosen for implementation. Response schemas are the response format (interface element \u2014 Q1 yes). Pydantic library \u2192 Q2 yes? The schema is the response format presented to users. Pydantic names a framework chosen. I'd say Q1 yes (response schema/format), Q2 yes (Pydantic library chosen). Hmm, but is Pydantic a constraint with outside reason? Not stated. So Q2 yes.\nLines 14-17: response fields \u2014 Q1 yes (response format content), Q2? Field names like `academic_area_id` are part of the response schema \u2014 interface, not internal object fields. Q2 no.\n\nSo Q1: all 17 lines yes. Q2: line 13 only. Share: 100% and ~6%.\n\nDedicated sections: none outside standard structure.\n\nImplementation extent: 1 line, ~6%, no dedicated section \u2192 incidental. Floor rule: single line never more than incidental anyway.\n\nRequirements extent: dominant (>50%).\n\nBody completeness: every requirement has body and scenarios \u2192 complete.\n\nq2_lines: quote line 13.",
+ "request_id": null,
+ "response_id": "2026120712025829b91204093f4d88",
+ "raw": {
+  "content": "{\n  \"is_spec\": true,\n  \"q2_lines\": [\n    \"The system SHALL return responses through explicit Pydantic response schemas\"\n  ],\n  \"q1_lines_estimate\": 17,\n  \"q2_lines_estimate\": 1,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 6,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"incidental\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"Every body line states endpoint routes, response behaviour, HTTP status codes, or response field shapes, all of which are interface elements or visible results, so Q1 covers 100% of the body (dominant). The only implementation detail is line 13 naming the Pydantic library chosen for the response schemas; one line (~6%) with no dedicated implementation section gives incidental.\",\n  \"note\": \"Line 13 is Q1 yes (explicit response schemas are part of the response format offered to clients) and Q2 yes (Pydantic is a framework chosen for the implementation; no outside reason is stated). The field names in lines 15 and 17 (e.g. academic_area_id) are part of the response schema content, so they are treated as interface, not internal fields. All three requirements have SHALL/MUST sentences and scenarios with WHEN/THEN lines.\"\n}",
+  "stream_events": 120
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"q2_lines\": [\n    \"The system SHALL return responses through explicit Pydantic response schemas\"\n  ],\n  \"q1_lines_estimate\": 17,\n  \"q2_lines_estimate\": 1,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 6,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"incidental\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"Every body line states endpoint routes, response behaviour, HTTP status codes, or response field shapes, all of which are interface elements or visible results, so Q1 covers 100% of the body (dominant). The only implementation detail is line 13 naming the Pydantic library chosen for the response schemas; one line (~6%) with no dedicated implementation section gives incidental.\",\n  \"note\": \"Line 13 is Q1 yes (explicit response schemas are part of the response format offered to clients) and Q2 yes (Pydantic is a framework chosen for the implementation; no outside reason is stated). The field names in lines 15 and 17 (e.g. academic_area_id) are part of the response schema content, so they are treated as interface, not internal fields. All three requirements have SHALL/MUST sentences and scenarios with WHEN/THEN lines.\"\n}",
+ "status": "ok",
+ "item_id": "D181",
+ "max_tokens": 16000,
+ "called_utc": "2026-12-07T04:03:05+00:00"
+}

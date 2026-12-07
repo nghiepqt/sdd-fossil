@@ -1,0 +1,29 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4435,
+  "completion_tokens": 450,
+  "total_tokens": 4885,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 221
+  }
+ },
+ "cost_usd": 0.0038114000000000004,
+ "cost_estimated": false,
+ "thinking": "Small spec, 9 body lines. All lines describe documentation/content behavior \u2014 what materials must show. Q1: lines 1-9 all seem to state what the system (docs/specs) must do/guarantee for readers/contributors. Q2: no internal code details. All Q1 yes, Q2 none.\n\nLine 1: requirement about workflow remaining as historical reference \u2014 behavior for contributors/readers. Q1 yes.\nLines 2-3: WHEN/THEN \u2014 users (contributors, readers) inspect docs; THEN materials identify as deprecated. Q1 yes.\nLine 4: artifacts shall not be treated as acceptance criteria \u2014 yes Q1.\nLine 5-6: contributor reviews requirements, THEN those requirements don't depend \u2014 Q1 yes.\nLine 7: narrative SHALL preserve legacy wording for readers \u2014 Q1 yes.\nLines 8-9: reader discovers notebook \u2014 Q1 yes.\n\nQ1 = 9/9 = 100% \u2192 dominant. Q2 = 0 \u2192 none.\n\nBody completeness: every requirement has body and scenarios \u2192 complete.",
+ "request_id": null,
+ "response_id": "20261207085756334d9092c2dd4f82",
+ "raw": {
+  "content": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 9,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 9 body lines state guarantees for readers/contributors (docs must label the legacy SNF workflow as deprecated, artifacts must not be acceptance criteria), so Q1 is 100%. No line names internal code elements, files, storage, or technologies, so Q2 is 0. Every requirement has a body and a valid WHEN/THEN scenario.\",\n  \"note\": \"This is a documentation-governance spec; its 'system' is the retained spec/notebook material, and its users are readers and contributors. No implementation detail appears anywhere, hence no q2_lines.\"\n}",
+  "stream_events": 87
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 9,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 9 body lines state guarantees for readers/contributors (docs must label the legacy SNF workflow as deprecated, artifacts must not be acceptance criteria), so Q1 is 100%. No line names internal code elements, files, storage, or technologies, so Q2 is 0. Every requirement has a body and a valid WHEN/THEN scenario.\",\n  \"note\": \"This is a documentation-governance spec; its 'system' is the retained spec/notebook material, and its users are readers and contributors. No implementation detail appears anywhere, hence no q2_lines.\"\n}",
+ "status": "ok",
+ "item_id": "D070",
+ "max_tokens": 16000,
+ "called_utc": "2026-12-07T00:58:03+00:00"
+}

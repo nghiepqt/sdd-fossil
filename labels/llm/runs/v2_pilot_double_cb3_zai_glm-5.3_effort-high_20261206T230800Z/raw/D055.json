@@ -1,0 +1,29 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4201,
+  "completion_tokens": 424,
+  "total_tokens": 4625,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 178
+  }
+ },
+ "cost_usd": 0.0033694000000000007,
+ "cost_estimated": false,
+ "thinking": "Small spec. Body lines: 1-4.\n\nQ1:\n1. yes \u2014 behaviour the system must provide.\n2. WHEN line: \"the prompt shows quarter note + quarter note = ?\" \u2014 prompt shown to users? It describes a user-facing prompt/situation. It's a prompt shown to the user \u2014 interface element (UI text). Q1 yes. Q2: no internal detail.\n3. THEN: selecting 2 marked correct \u2014 visible result. Q1 yes. Q2 no.\n4. \"proceed with feedback to the next round\" \u2014 Q1 yes, Q2 no.\n\nQ1: 4/4 = 100%. Q2: 0/4 = 0%. requirements dominant, implementation none.\n\nCompleteness: one requirement with body and scenario (WHEN/THEN present) \u2192 complete.\n\nDedicated sections: none.",
+ "request_id": null,
+ "response_id": "202612070748303522fb53959745f1",
+ "raw": {
+  "content": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 4,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 4 body lines describe user-visible game behaviour (the math game, the prompt shown, correct-answer selection, and feedback advancing rounds), so Q1 is 100% and requirements_extent is dominant. No line names any internal code element, file, storage, or technology, so Q2 is 0 and implementation_extent is none. The single requirement has a body and a scenario with WHEN/THEN lines, so body_completeness is complete.\",\n  \"note\": \"Line 2 (WHEN the prompt shows...) was judged Q1 yes because the prompt is user-facing UI text tied to users. No hesitations on Q2; nothing internal is named anywhere.\"\n}",
+  "stream_events": 81
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 4,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 4 body lines describe user-visible game behaviour (the math game, the prompt shown, correct-answer selection, and feedback advancing rounds), so Q1 is 100% and requirements_extent is dominant. No line names any internal code element, file, storage, or technology, so Q2 is 0 and implementation_extent is none. The single requirement has a body and a scenario with WHEN/THEN lines, so body_completeness is complete.\",\n  \"note\": \"Line 2 (WHEN the prompt shows...) was judged Q1 yes because the prompt is user-facing UI text tied to users. No hesitations on Q2; nothing internal is named anywhere.\"\n}",
+ "status": "ok",
+ "item_id": "D055",
+ "max_tokens": 16000,
+ "called_utc": "2026-12-06T23:48:35+00:00"
+}

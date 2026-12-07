@@ -1,0 +1,29 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4538,
+  "completion_tokens": 842,
+  "total_tokens": 5380,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 572
+  }
+ },
+ "cost_usd": 0.0056803999999999995,
+ "cost_estimated": false,
+ "thinking": "n_body_lines = 19. This is a CPU instruction set spec. Lines describe instructions, opcodes, effects, cycles, scenarios with addresses and values.\n\nQ1: Does each line state what the system must do? The ISA is the interface to users (programmers/developers calling via assembler). Instruction names, opcodes, effects, cycles \u2014 the ISA is the interface. Lines 1, 7, 13: SHALL support instruction with opcode \u2014 interface element (instruction set is what users program with) \u2192 Q1 yes. Effect lines (2, 8, 14): behavior/results \u2192 Q1 yes. Cycles lines (3, 9, 15): constraint/quality (performance timing) \u2192 Q1 yes. Scenario lines: WHEN memory contains value, AND instruction executed \u2014 user action (executing an instruction)? Line 5: \"the instruction 0x1100 is executed\" \u2014 describes executing an instruction, which is the interface. WHEN lines name memory addresses and instruction \u2014 arguably the interface. Line 4: \"memory address 0x0100 contains 0x1234\" \u2014 a situation; does it tie to users? It's about memory state... it names an interface element (memory address of the machine). Hmm.\n\nThis is like a hardware spec \u2014 the ISA is the public interface. Programmers are users. Instructions, opcodes, registers (AC), memory addresses are interface elements. So most lines Q1 yes. Q2: any internal detail? No named functions, files, libraries. Architecture components like AC, memory \u2014 these are the interface of the machine (registers visible to programmers). I'd say Q2 = 0 lines.\n\nSo requirements_extent: all 19 lines Q1? Let me check each:\n- Lines 1,7,13: SHALL support instruction with opcode \u2192 yes (interface element + behavior).\n- 2,8,14: effect \u2192 yes.\n- 3,9,15: cycles \u2192 constraint \u2192 yes.\n- 4: WHEN memory address contains value \u2014 internal state? It's a precondition about memory. Doesn't name a user. But it names memory address... memory is part of the machine's interface for programmers. The codebook says WHEN line Q1 yes if it names an interface element. Memory address is arguably interface (programmer writes to addresses). Given it's an ISA spec where the machine's registers/memory are the programming interface, I'll count yes.\n- 5: instruction executed \u2014 instruction is interface \u2192 yes.\n- 6: THEN AC contains value \u2014 visible result (register state) \u2192 yes.\n\nSimilarly for all scenarios. So Q1 = 19/19 = 100% \u2192 dominant. Q2 = 0 \u2192 none.\n\nBody completeness: every requirement has body + scenario \u2192 complete.",
+ "request_id": null,
+ "response_id": "2026120711002636ea0daf4d57451a",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 19,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"Every body line states the ISA's externally visible behaviour or constraints: instructions with opcodes (lines 1, 7, 13), their effects (2, 8, 14), cycle counts (3, 9, 15), and register/memory-level scenarios (4-6, 10-12, 16-19). No line names any internal code element, file, table or chosen technology, so Q2 is 0 and implementation_extent is none.\",\n \"note\": \"Treated the instruction set (opcodes, AC register, memory addresses) as the interface offered to programmers, since the spec describes a computer architecture and its users program with exactly these elements; under that reading even the WHEN precondition lines about memory contents are interface-level. No internal implementation detail appears anywhere, so the Q2 count is zero with high confidence.\"\n}",
+  "stream_events": 162
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 19,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"Every body line states the ISA's externally visible behaviour or constraints: instructions with opcodes (lines 1, 7, 13), their effects (2, 8, 14), cycle counts (3, 9, 15), and register/memory-level scenarios (4-6, 10-12, 16-19). No line names any internal code element, file, table or chosen technology, so Q2 is 0 and implementation_extent is none.\",\n \"note\": \"Treated the instruction set (opcodes, AC register, memory addresses) as the interface offered to programmers, since the spec describes a computer architecture and its users program with exactly these elements; under that reading even the WHEN precondition lines about memory contents are interface-level. No internal implementation detail appears anywhere, so the Q2 count is zero with high confidence.\"\n}",
+ "status": "ok",
+ "item_id": "D136",
+ "max_tokens": 16000,
+ "called_utc": "2026-12-07T03:00:42+00:00"
+}

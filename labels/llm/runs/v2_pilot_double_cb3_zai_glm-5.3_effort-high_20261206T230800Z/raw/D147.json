@@ -1,0 +1,29 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4514,
+  "completion_tokens": 616,
+  "total_tokens": 5130,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 340
+  }
+ },
+ "cost_usd": 0.004652399999999999,
+ "cost_estimated": false,
+ "thinking": "Body lines: 10. All lines.\n\nAssess Q1:\n1. Interface: MCP tool `get-skill`, name param, returns content \u2014 yes Q1. Q2? \"YAML frontmatter metadata and Markdown body\" \u2014 file format returned to users, not internal. No internal code elements. Q2 no.\n2. WHEN: client calls `get-skill` with name \u2014 interface element, Q1 yes. Q2 no.\n3. THEN: response contains JSON with fields \u2014 response format, Q1 yes. Q2 no.\n4. WHEN: calls get-skill \u2014 Q1 yes.\n5. THEN: response error message, lists names \u2014 Q1 yes.\n6. WHEN: valid skill name \u2014 user action via client, Q1 yes.\n7. THEN: JSON with metadata, empty content \u2014 Q1 yes.\n8. Tool description content (prompt to LLM) \u2014 Q1 yes. `list-skills` tool, `nodered://skills/{name}` resource URI \u2014 interface elements. Q2 no.\n9. WHEN: LLM reads MCP tool list \u2014 Q1 yes.\n10. THEN: tool description \u2014 Q1 yes.\n\nAll 10 Q1 yes \u2192 100% \u2192 dominant.\n\nQ2: any internal detail? Line 1: \"YAML frontmatter\" is a format description, not internal. No named internal code elements, files, libraries. \"MCP tool\" \u2014 presented to users. Q2: 0 lines \u2192 none.\n\nq2_lines: empty.\n\nDedicated sections: none.\n\nBody completeness: two requirements, each has SHALL body and scenarios with WHEN/THEN \u2192 complete.",
+ "request_id": null,
+ "response_id": "2026120711093002eb84db76144050",
+ "raw": {
+  "content": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 10,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 10 body lines describe the externally visible `get-skill` MCP tool, its parameters, response/error formats, and the tool description shown to the LLM \u2014 interface elements and user-visible results, so every line is Q1 yes (100%, dominant). No line names an internal function, module, file, library, or storage detail; MCP tool names, the resource URI, and the JSON response fields are all presented as the interface, so Q2 is zero.\",\n  \"note\": \"Line 8's tool description is the content of a prompt sent to the LLM, which counts as interface (Q1). The `nodered-*` skills and YAML frontmatter are described as returned content, not internal storage. Both requirements have SHALL bodies and valid WHEN/THEN scenarios, so completeness is complete.\"\n}",
+  "stream_events": 112
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 10,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 10 body lines describe the externally visible `get-skill` MCP tool, its parameters, response/error formats, and the tool description shown to the LLM \u2014 interface elements and user-visible results, so every line is Q1 yes (100%, dominant). No line names an internal function, module, file, library, or storage detail; MCP tool names, the resource URI, and the JSON response fields are all presented as the interface, so Q2 is zero.\",\n  \"note\": \"Line 8's tool description is the content of a prompt sent to the LLM, which counts as interface (Q1). The `nodered-*` skills and YAML frontmatter are described as returned content, not internal storage. Both requirements have SHALL bodies and valid WHEN/THEN scenarios, so completeness is complete.\"\n}",
+ "status": "ok",
+ "item_id": "D147",
+ "max_tokens": 16000,
+ "called_utc": "2026-12-07T03:09:38+00:00"
+}

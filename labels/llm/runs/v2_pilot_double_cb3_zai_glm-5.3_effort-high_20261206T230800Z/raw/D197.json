@@ -1,0 +1,29 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4434,
+  "completion_tokens": 916,
+  "total_tokens": 5350,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 641
+  }
+ },
+ "cost_usd": 0.005860400000000001,
+ "cost_estimated": false,
+ "thinking": "Body lines: 1-8. Let me judge each.\n\n1. \"The method MUST use previous_screen field instead of hardcoded Dashboard.\" \u2014 names an internal field, implementation detail. Q2 yes. Q1? It describes behavior indirectly but mainly internal implementation. \"The method\" \u2014 internal method. Q1 no, Q2 yes.\n\n2. \"Given user opens stream from Detail screen\" \u2014 user action, Q1 yes. Q2 no.\n\nAlso \"When user presses q...\" and \"Then they return to Detail screen, not Dashboard\" \u2014 wait, these are continuation lines without numbers. Line 2 is \"Given user opens stream from Detail screen\"; subsequent lines \"When user presses q to close stream\" and \"Then they return to Detail screen, not Dashboard\" are continuations of line 2? Per rule: \"A line without a number... continues the numbered line before it. Count with these numbers, and judge a numbered line together with its continuation lines.\" So scenario lines under 2 count as line 2. So line 2 = Given/When/Then: user actions and visible result. Q1 yes, Q2 no.\n\n3. \"Pressing attach or detail on a disconnected session MUST show a status message.\" \u2014 user action, visible result. Q1 yes, Q2 no.\n\n4. Scenario lines: \"Given a session is marked disconnected on Dashboard / When user presses 'a' / Then status bar shows ... / And the attach still attempts\" \u2014 user action and status bar text. Q1 yes, Q2 no.\n\n5. \"Help text MUST include Detail-specific help...\" \u2014 UI text. Q1 yes, Q2 no.\n\n6. \"Given user is on Detail screen and presses ? / Then help shows Detail-specific keys...\" \u2014 Q1 yes, Q2 no.\n\n7. \"When a pending confirmation is replaced by a different action, a cancellation message MUST appear.\" \u2014 hmm, user presses? Line 8 mentions \"user presses Enter\". Line 7 itself: \"pending confirmation is replaced by a different action\" \u2014 user action (approve pending). Visible result: cancellation message appears. Q1 yes, Q2 no.\n\n8. Given user presses Enter / When user presses Backspace / Then status shows \"Approval cancelled...\" \u2014 Q1 yes, Q2 no.\n\nQ1: 2,3,4,5,6,7,8 = 7 lines. Q2: line 1 = 1 line. Total 8 body lines. Q1 share 87.5% \u2192 88% dominant. Q2 share 12.5% \u2192 13%... but floor rule: single line is never more than incidental. So implementation_extent = incidental.\n\nBody completeness: every requirement has a body and each has a scenario with WHEN/THEN. Scenarios: line 2 block has Given/When/Then \u2713; line 4 \u2713; line 6 has Given and Then \u2014 \"Given user is on Detail screen and presses ? / Then help shows...\" \u2014 THEN present \u2713; line 8 has Given/When/Then \u2713. All requirements have bodies and scenarios \u2192 complete.",
+ "request_id": null,
+ "response_id": "20261207121206901ef452cdb24e7a",
+ "raw": {
+  "content": "{\n  \"is_spec\": true,\n  \"q2_lines\": [\n    \"The method MUST use previous_screen field instead of hardcoded Dashboard.\"\n  ],\n  \"q1_lines_estimate\": 7,\n  \"q2_lines_estimate\": 1,\n  \"requirement_share_percent\": 88,\n  \"implementation_share_percent\": 13,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"incidental\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"Seven of eight body lines state visible UI behaviour for users (key presses, status bar messages, help text, navigation results), so requirements_extent is dominant. Only line 1 names an internal field (previous_screen) as an implementation change, and the floor rule caps a single line at incidental. All four requirements have bodies and valid scenarios, so the spec is complete.\",\n  \"note\": \"Line 1 could be read as implying user-visible behaviour (returning to the previous screen), but it is phrased purely as an internal implementation change to a method, so I judged it Q2 only. The scenario continuation lines (When/Then under each numbered Given line) were judged together with their numbered line per Rule 1.\"\n}",
+  "stream_events": 165
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"q2_lines\": [\n    \"The method MUST use previous_screen field instead of hardcoded Dashboard.\"\n  ],\n  \"q1_lines_estimate\": 7,\n  \"q2_lines_estimate\": 1,\n  \"requirement_share_percent\": 88,\n  \"implementation_share_percent\": 13,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"incidental\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"Seven of eight body lines state visible UI behaviour for users (key presses, status bar messages, help text, navigation results), so requirements_extent is dominant. Only line 1 names an internal field (previous_screen) as an implementation change, and the floor rule caps a single line at incidental. All four requirements have bodies and valid scenarios, so the spec is complete.\",\n  \"note\": \"Line 1 could be read as implying user-visible behaviour (returning to the previous screen), but it is phrased purely as an internal implementation change to a method, so I judged it Q2 only. The scenario continuation lines (When/Then under each numbered Given line) were judged together with their numbered line per Rule 1.\"\n}",
+ "status": "ok",
+ "item_id": "D197",
+ "max_tokens": 16000,
+ "called_utc": "2026-12-07T04:12:15+00:00"
+}

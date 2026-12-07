@@ -1,0 +1,29 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4501,
+  "completion_tokens": 319,
+  "total_tokens": 4820,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 93
+  }
+ },
+ "cost_usd": 0.0033274000000000008,
+ "cost_estimated": false,
+ "thinking": "Small spec, 9 body lines. All lines describe endpoints and returns \u2014 Q1 yes. Q2: endpoints are interface elements, so not Q2. Lines like \"\u56de\u50b3\u6700\u8fd1 6 \u500b\u6708\u4efd\u8207\u5404\u6708\u4efd\u7e3d\u6d88\u8cbb\" \u2014 visible result. No internal details. So Q2 = 0.\n\nBody completeness: three requirements, each has SHALL and a scenario with WHEN/THEN. Complete.\n\nRequirements extent: dominant (100%).",
+ "request_id": null,
+ "response_id": "20261207120310071c2b7f8dff475e",
+ "raw": {
+  "content": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 9,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 9 body lines describe API endpoints (GET /api/analytics/trend, /categories, /banks), their query parameters, defaults, and returned data \u2014 all interface elements and visible results, so Q1 is yes on every line. No line names any internal code element, file, table, or technology, so Q2 is zero and implementation_extent is none.\",\n  \"note\": \"Each of the three requirements has a SHALL sentence and a WHEN/THEN scenario, so body completeness is complete. The spec is written in Traditional Chinese; the same rules were applied.\"\n}",
+  "stream_events": 62
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 9,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 9 body lines describe API endpoints (GET /api/analytics/trend, /categories, /banks), their query parameters, defaults, and returned data \u2014 all interface elements and visible results, so Q1 is yes on every line. No line names any internal code element, file, table, or technology, so Q2 is zero and implementation_extent is none.\",\n  \"note\": \"Each of the three requirements has a SHALL sentence and a WHEN/THEN scenario, so body completeness is complete. The spec is written in Traditional Chinese; the same rules were applied.\"\n}",
+ "status": "ok",
+ "item_id": "D182",
+ "max_tokens": 16000,
+ "called_utc": "2026-12-07T04:03:15+00:00"
+}

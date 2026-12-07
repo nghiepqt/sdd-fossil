@@ -1,0 +1,29 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4192,
+  "completion_tokens": 361,
+  "total_tokens": 4553,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 140
+  }
+ },
+ "cost_usd": 0.0030796000000000005,
+ "cost_estimated": false,
+ "thinking": "Body lines: 4. All are Q1 yes: description of game behavior; WHEN describes pattern situation... \"a 6-beat pattern includes two silent beats\" \u2014 situation tied to users? It's the game pattern the learner experiences; the THEN lines are visible results. Line 2 WHEN: describes a game situation (pattern) \u2014 the spec is a game for learners; the pattern includes silences \u2014 this is part of the game interface for users. I'd say Q1 yes. No Q2 lines.\n\nShares: Q1 100% \u2192 dominant. Q2 0% \u2192 none.\n\nBody completeness: one requirement with body and one scenario with WHEN/THEN \u2192 complete.",
+ "request_id": null,
+ "response_id": "202612071210501f4c4678f80b4a67",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 4,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 4 body lines describe visible game behavior (the rest-counting game, selecting an answer, feedback to the next round) for the learner, so requirements are dominant. No line names any internal code element, file, library or architecture, so implementation is none. The single requirement has a body and one full WHEN/THEN scenario, so completeness is complete.\",\n \"note\": \"Line 2 (WHEN a 6-beat pattern includes two silent beats) is judged Q1 yes as a game situation tied to the learner's experience; no internal detail is named, so it is not Q2.\"\n}",
+  "stream_events": 70
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 4,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 4 body lines describe visible game behavior (the rest-counting game, selecting an answer, feedback to the next round) for the learner, so requirements are dominant. No line names any internal code element, file, library or architecture, so implementation is none. The single requirement has a body and one full WHEN/THEN scenario, so completeness is complete.\",\n \"note\": \"Line 2 (WHEN a 6-beat pattern includes two silent beats) is judged Q1 yes as a game situation tied to the learner's experience; no internal detail is named, so it is not Q2.\"\n}",
+ "status": "ok",
+ "item_id": "D193",
+ "max_tokens": 16000,
+ "called_utc": "2026-12-07T04:10:54+00:00"
+}

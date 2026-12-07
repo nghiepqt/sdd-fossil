@@ -1,0 +1,29 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 5151,
+  "completion_tokens": 777,
+  "total_tokens": 5928,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 478
+  }
+ },
+ "cost_usd": 0.0062526000000000005,
+ "cost_estimated": false,
+ "thinking": "Count body lines: 23.\n\nQ1 assessment: nearly all lines state user-facing behavior. Lines 1-23: mostly Q1 yes.\n\nQ2: check for internal details.\n- Line 1: names route `w/[slug]` (interface element, Q1), `workspace-foundation` route context \u2014 that's a reference to another spec/concept. \"explicit workspace route context defined by workspace-foundation\" \u2014 a reference to another spec; not internal code detail. I'd say Q1 yes, Q2 no.\n- Line 8: lists processing states (queued, preprocessing, transcribing, generating_recap...) \u2014 these are state names, possibly internal enum values but they're described as visible grouping... The line states behavior for users (surface two activity groups). State names could be internal detail, but they describe what users see grouped. Hmm, the states are like transcript processing statuses \u2014 could be Q2 (fields of internal object)? They're data states. The line's main content is user-facing behavior. I'd count Q1 yes, Q2 no (states are domain concepts, not code elements). Borderline.\n- Lines 2-7, 9-23: WHEN/THEN user actions and visible results, no internal details. Q1 yes, Q2 no.\n\nSo Q2 = 0 lines essentially. Implementation extent: none.\n\nQ1: essentially all 23 lines? Line 1 yes, 8 yes, 17 yes, all scenario lines describe user actions/visible results. Even line 4-7 (inaccessible/archived) \u2014 users see behavior. Line 5 \"not-found behavior\" \u2014 visible. Line 18-19: \"the system resolves a current workspace\" \u2014 WHEN line describing internal-ish event? Line 18: \"WHEN the system resolves a current workspace for an authenticated user who has no explicit private destination\" \u2014 names a user, tied to user. Q1 yes.\n\nSo Q1 = 23/23 = 100% \u2192 dominant.\n\nQ2 lines: none. implementation_share_percent = 0, extent none.\n\nNo dedicated sections.\n\nBody completeness: every requirement has body and scenarios \u2192 complete.\n\nq2_lines: empty.\n\nRationale: all body lines state user-facing behavior on the overview route; no internal code elements, files, or tech choices.",
+ "request_id": null,
+ "response_id": "202612070746545830418b9b394d28",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 23,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 23 body lines state user-facing behaviour: the overview route w/[slug], landing behavior, activity groups, empty states, and navigation, each with WHEN/THEN scenarios naming user actions and visible results. No line names internal code elements, files, storage, or chosen technologies; the only cross-reference ('workspace-foundation' route context, line 1) is a reference to another spec's contract, not internal implementation detail, so implementation_extent is none.\",\n \"note\": \"Line 8 lists transcript processing states (queued, preprocessing, generating_recap, etc.); these are treated as domain/data states surfaced in the visible active-work grouping rather than internal code elements, so the line is Q1 yes and Q2 no. Line 1's mention of the workspace-foundation route context was judged a reference to another spec, not internal wiring. Line 18's WHEN ('the system resolves a current workspace') was counted Q1 yes because it names the authenticated user and their landing outcome.\"\n}",
+  "stream_events": 148
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 23,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 23 body lines state user-facing behaviour: the overview route w/[slug], landing behavior, activity groups, empty states, and navigation, each with WHEN/THEN scenarios naming user actions and visible results. No line names internal code elements, files, storage, or chosen technologies; the only cross-reference ('workspace-foundation' route context, line 1) is a reference to another spec's contract, not internal implementation detail, so implementation_extent is none.\",\n \"note\": \"Line 8 lists transcript processing states (queued, preprocessing, generating_recap, etc.); these are treated as domain/data states surfaced in the visible active-work grouping rather than internal code elements, so the line is Q1 yes and Q2 no. Line 1's mention of the workspace-foundation route context was judged a reference to another spec, not internal wiring. Line 18's WHEN ('the system resolves a current workspace') was counted Q1 yes because it names the authenticated user and their landing outcome.\"\n}",
+ "status": "ok",
+ "item_id": "D051",
+ "max_tokens": 16000,
+ "called_utc": "2026-12-06T23:47:17+00:00"
+}

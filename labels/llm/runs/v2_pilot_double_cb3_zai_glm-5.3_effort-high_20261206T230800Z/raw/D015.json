@@ -1,0 +1,29 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 5042,
+  "completion_tokens": 892,
+  "total_tokens": 5934,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 658
+  }
+ },
+ "cost_usd": 0.006606,
+ "cost_estimated": false,
+ "thinking": "Body lines: 23. Let me go through each.\n\nLine 1: Config format description \u2014 YAML config with fields. Users edit the config file (developer tooling / config file users edit). Q1 yes (config file format). Also names `source_root`, `profiles`, `compositions` \u2014 these are config fields, part of the interface. The mention of `symlink`, `copy`, `hardlink` modes \u2014 config values. Q1 yes, Q2 no.\n\nLine 2: WHEN \u2014 config contents, names config fields (user-editable). Q1 yes, Q2 no.\n\nLine 3: THEN \u2014 accepts config. Q1 yes, Q2 no.\n\nLine 4: WHEN \u2014 rule declares mode; config user content. Q1 yes, Q2 no.\n\nLine 5: THEN \u2014 fails validation, reports mode unknown. Q1 yes.\n\nLine 6: WHEN \u2014 ignore pattern in config. Q1 yes.\n\nLine 7: THEN \u2014 fails validation. Q1 yes.\n\nLine 8: WHEN \u2014 composition output path, source_root. Q1 yes.\n\nLine 9: THEN \u2014 fails. Q1 yes.\n\nLine 10: WHEN \u2014 profile declares required composition. Q1 yes.\n\nLine 11: THEN \u2014 fails. Q1 yes.\n\nLine 12: describes resolution behaviour \u2014 visible result? \"resolve a requested profile by reading its rules...\" internal steps? It states behaviour the system must produce (resolve intents). It mentions `select` matcher, `to`, `enabled: false` \u2014 config fields (interface). The behaviour is deterministic sync intents \u2014 a result. I'd say Q1 yes. Internal steps like \"expanding each select matcher\" \u2014 algorithm-ish but tied to config fields. Q1 yes, Q2 probably no (no named code elements; `select`, `to` are config fields users write).\n\nLine 13: WHEN \u2014 profile contains rules. Q1 yes (config situation).\n\nLine 14: THEN \u2014 emits sync intents in order. Q1 yes.\n\nLine 15: WHEN \u2014 rule marked enabled:false. Q1 yes.\n\nLine 16: THEN \u2014 excludes rule. Q1 yes.\n\nLine 17: WHEN \u2014 profile declares source_root. Q1 yes.\n\nLine 18: THEN \u2014 expands globs relative. Q1 yes (config field behaviour).\n\nLine 19: WHEN \u2014 rules with modes and ignore lists. Q1 yes.\n\nLine 20: THEN \u2014 intent reports mode. Q1 yes.\n\nLine 21: MUST reject profile command \u2014 Q1 yes.\n\nLine 22: WHEN \u2014 operator runs a profile command. Q1 yes.\n\nLine 23: THEN \u2014 stops, reports. Q1 yes.\n\nQ2: any line with internal detail? Line 12: \"reading its rules in declaration order... expanding each select matcher\" \u2014 algorithmic steps, but all reference config fields. No named internal code elements. I'd say Q2 no throughout. So implementation_extent: none.\n\nQ1: all 23 lines yes \u2192 100% \u2192 dominant.\n\nDedicated sections: none for either (all under standard Requirement headings).\n\nbody_completeness: every requirement has body and scenarios \u2192 complete.\n\nq2_lines: empty.",
+ "request_id": null,
+ "response_id": "2026120707194262e458a7e2bc4b25",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 23,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"Every body line states behaviour, validation results, or config-file contents that users write (version, source_root, profiles, compositions, modes symlink/copy/hardlink), so Q1 covers all 23 lines. No line names an internal function, module, file, table, or technology, so implementation is 0 lines and 'none'.\",\n \"note\": \"Line 12 describes resolution steps (expanding select matchers, pairing assets with destinations), but every named element is a config field users declare, not internal code; I judged it Q1 yes / Q2 no. All WHEN lines describe user-editable config contents or operator actions, hence Q1 yes.\"\n}",
+  "stream_events": 162
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 23,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"Every body line states behaviour, validation results, or config-file contents that users write (version, source_root, profiles, compositions, modes symlink/copy/hardlink), so Q1 covers all 23 lines. No line names an internal function, module, file, table, or technology, so implementation is 0 lines and 'none'.\",\n \"note\": \"Line 12 describes resolution steps (expanding select matchers, pairing assets with destinations), but every named element is a config field users declare, not internal code; I judged it Q1 yes / Q2 no. All WHEN lines describe user-editable config contents or operator actions, hence Q1 yes.\"\n}",
+ "status": "ok",
+ "item_id": "D015",
+ "max_tokens": 16000,
+ "called_utc": "2026-12-06T23:19:51+00:00"
+}

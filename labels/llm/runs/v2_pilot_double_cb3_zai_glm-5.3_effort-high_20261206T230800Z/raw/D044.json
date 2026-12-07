@@ -1,0 +1,29 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 5142,
+  "completion_tokens": 660,
+  "total_tokens": 5802,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 378
+  }
+ },
+ "cost_usd": 0.005725200000000001,
+ "cost_estimated": false,
+ "thinking": "Count body lines: 26. Each line judge Q1/Q2.\n\nThis spec describes MCP tools exposed to users (caller). MCP tools are interface elements (CLI commands / events... \"a function or type that the spec presents to its users\"). Tool names like `create_pull_review` \u2014 the spec presents them as offered tools, so Q1 yes, Q2 no (exception).\n\nLine 1: exposes tool, parameters, returns \u2014 Q1 yes. \"standard response helpers\" \u2014 internal? It names \"response helpers\" but not a specific named function... \"standard response helpers\" is vague, mentions internal formatting mechanism but no named code element. Q2 no? It's a description of how output is produced internally, but not a named element, file, or library. I'd say Q2 no.\n\nLines 2-26: WHEN lines describe tool calls with parameters \u2014 interface elements (tool parameters) \u2014 Q1 yes. Q2 no. THEN lines: visible results \u2014 Q1 yes.\n\nLine 7: \"the SDK returns an error and the tool propagates it to the caller\" \u2014 \"the SDK\" \u2014 internal component? It mentions SDK. Is SDK an internal service? The system presumably wraps an SDK. \"SDK returns an error\" \u2014 internal call, no named function though. Q2? \"a library... chosen\"? No, \"the SDK\" isn't naming a specific library. Hmm, but it does mention internal architecture (tool propagates). I'd lean Q2 no since no specific named element. Actually the propagation is internal wiring... but no named code element. Keep Q2 no.\n\nSimilarly line 18.\n\nSo Q1 \u2248 26 lines, Q2 = 0. Requirements extent dominant (100%). Implementation extent none.\n\nBody completeness: every requirement has body and scenarios \u2014 complete.\n\nq2_lines: empty.",
+ "request_id": null,
+ "response_id": "2026120707421295b2c9ba90eb40d1",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 26,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 26 body lines describe MCP tools the spec exposes to users (tool names, parameters, states, returned results), so Q1 is dominant. No line names an internal code element, file, table or library: tool names and parameters are interface elements, 'standard response helpers' is generic prose without a named element, and 'the SDK returns an error' states a visible result without naming a library or function, so Q2 is 0.\",\n \"note\": \"Line 7 and 18 mention 'the SDK' returning an error; I judged this as a propagated error the caller sees (Q1) and not a named library or code element (Q2 no). If 'the SDK' were counted as a named internal component, implementation_extent would still be incidental (2/26 < 10%, no dedicated section). Every requirement has a body and at least one scenario, so completeness is complete.\"\n}",
+  "stream_events": 126
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 26,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 26 body lines describe MCP tools the spec exposes to users (tool names, parameters, states, returned results), so Q1 is dominant. No line names an internal code element, file, table or library: tool names and parameters are interface elements, 'standard response helpers' is generic prose without a named element, and 'the SDK returns an error' states a visible result without naming a library or function, so Q2 is 0.\",\n \"note\": \"Line 7 and 18 mention 'the SDK' returning an error; I judged this as a propagated error the caller sees (Q1) and not a named library or code element (Q2 no). If 'the SDK' were counted as a named internal component, implementation_extent would still be incidental (2/26 < 10%, no dedicated section). Every requirement has a body and at least one scenario, so completeness is complete.\"\n}",
+ "status": "ok",
+ "item_id": "D044",
+ "max_tokens": 16000,
+ "called_utc": "2026-12-06T23:42:20+00:00"
+}

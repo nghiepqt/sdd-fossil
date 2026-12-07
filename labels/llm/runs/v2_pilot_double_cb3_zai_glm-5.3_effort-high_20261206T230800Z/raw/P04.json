@@ -1,0 +1,29 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4348,
+  "completion_tokens": 499,
+  "total_tokens": 4847,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 290
+  }
+ },
+ "cost_usd": 0.0039052,
+ "cost_estimated": false,
+ "thinking": "Small spec. Body lines: 1-5. Count Q1 and Q2.\n\nLine 1: \"The backend MUST serve the compiled frontend application static files.\" \u2014 behaviour the system must produce: Q1 yes. \"compiled frontend application static files\" \u2014 no internal detail named. Q2 no.\n\nLine 2: Given/When/Then lines \u2014 each numbered line is a multi-line? The numbered version: line 2 has \"Given the backend is running / When a user requests `GET /` / Then the server redirects...\" \u2014 continuation lines belong to the numbered line. So 5 numbered body lines.\n\nLine 2: user requests GET / (route, user action), redirects to /u with status 302 \u2014 visible result, interface. Q1 yes, Q2 no.\n\nLine 3: user requests GET /assets/style.css, returns CSS with MIME type \u2014 Q1 yes, Q2 no.\n\nLine 4: GET /u/some-route returns index.html \u2014 Q1 yes; index.html is a file the system produces for users? It's a served file. Q2 no.\n\nLine 5: 404 \u2014 Q1 yes, Q2 no.\n\nQ1: 5/5 = 100%. Q2: 0.\n\nCompleteness: every requirement has body and scenarios. Complete.\n\nDedicated sections: none.\n\nrequirements_extent: dominant. implementation_extent: none.",
+ "request_id": null,
+ "response_id": "202612071216390532c6b25010421e",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 5,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 5 body lines state user-visible serving behaviour (redirect to /u, static asset delivery with MIME type, index.html fallback for /u/ routes, 404 otherwise), so Q1 is 100% (dominant). No line names an internal code element, file, library or architecture detail, so implementation is none. The single requirement has a body and four scenarios with WHEN/THEN lines.\",\n \"note\": \"index.html and the static files are served to users, treated as interface output rather than internal implementation. No hesitations.\"\n}",
+  "stream_events": 98
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 5,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 5 body lines state user-visible serving behaviour (redirect to /u, static asset delivery with MIME type, index.html fallback for /u/ routes, 404 otherwise), so Q1 is 100% (dominant). No line names an internal code element, file, library or architecture detail, so implementation is none. The single requirement has a body and four scenarios with WHEN/THEN lines.\",\n \"note\": \"index.html and the static files are served to users, treated as interface output rather than internal implementation. No hesitations.\"\n}",
+ "status": "ok",
+ "item_id": "P04",
+ "max_tokens": 16000,
+ "called_utc": "2026-12-07T04:16:44+00:00"
+}

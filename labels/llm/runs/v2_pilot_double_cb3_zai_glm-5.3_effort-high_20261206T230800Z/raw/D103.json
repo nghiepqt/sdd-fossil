@@ -1,0 +1,29 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4564,
+  "completion_tokens": 415,
+  "total_tokens": 4979,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 213
+  }
+ },
+ "cost_usd": 0.003838,
+ "cost_estimated": false,
+ "thinking": "Count body lines: n = 11.\n\nQ1: line 1 yes (behavior). 2 yes (Operator action). 3 yes (visible result). 4 yes. 5 yes. 6 yes. 7 yes. 8 yes? \"a base branch is requested\" \u2014 requested by whom? Interface element / request situation. I'd say yes, it's a request to the system; mentions \"requested\" \u2014 a request. Yes. 9 yes (error visible). 10 yes (Operator). 11 yes. So 11/11 Q1 \u2192 100% \u2192 dominant.\n\nQ2: any internal details? Line 1 mentions `origin/main`, `main`/`master` \u2014 git branch names, not internal code. Not a source file or library. Line 3, 5, 11 similar \u2014 no internal code elements. No functions, files, tables. Q2 = 0 lines \u2192 none.\n\nDedicated sections: none.\n\nCompleteness: requirement has body and scenarios \u2192 complete.",
+ "request_id": null,
+ "response_id": "202612070916443d5c3aad4b2144e2",
+ "raw": {
+  "content": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 11,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 11 body lines state operator-facing behaviour (base selection, auto-detection, reported base, error on unknown base, pre-selection), so Q1 is ~100% and requirements_extent is dominant. No line names an internal code element, file, table, library or architecture detail; branch names like origin/main are user-facing git concepts, so Q2 is 0 and implementation_extent is none. The single requirement has a body and five scenarios with WHEN/THEN lines, so body_completeness is complete.\"\n}",
+  "stream_events": 83
+ },
+ "text": "{\n \"is_spec\": true,\n \"q2_lines\": [],\n \"q1_lines_estimate\": 11,\n \"q2_lines_estimate\": 0,\n \"requirement_share_percent\": 100,\n \"implementation_share_percent\": 0,\n \"requirement_dedicated_section\": false,\n \"implementation_dedicated_section\": false,\n \"requirements_extent\": \"dominant\",\n \"implementation_extent\": \"none\",\n \"body_completeness\": \"complete\",\n \"rationale\": \"All 11 body lines state operator-facing behaviour (base selection, auto-detection, reported base, error on unknown base, pre-selection), so Q1 is ~100% and requirements_extent is dominant. No line names an internal code element, file, table, library or architecture detail; branch names like origin/main are user-facing git concepts, so Q2 is 0 and implementation_extent is none. The single requirement has a body and five scenarios with WHEN/THEN lines, so body_completeness is complete.\"\n}",
+ "status": "ok",
+ "item_id": "D103",
+ "max_tokens": 16000,
+ "called_utc": "2026-12-07T01:16:49+00:00"
+}

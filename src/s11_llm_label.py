@@ -365,8 +365,12 @@ def items(split):
         folder = LABELS / split / "specs"
         ids = pd.read_csv(LABELS / split / "coding_sheet_TEMPLATE.csv", dtype=str).item_id   # v2_test: first 60 only
         texts = {i: (folder / f"{i}.md").read_text(encoding="utf-8") for i in sorted(ids)}
-    elif split in ("rest", "v2_rest"):
-        sub = frame[frame.split == "llm_only"]
+    elif split in ("rest", "v2_rest", "v2_pilot_double"):
+        # v2_pilot_double (2026-12-06): the 230 pilot and double-coding specs, human-coded with codebook v1 only;
+        # cb3 labels them so that the whole coding sample (747 specs) has v2 labels. Text from the same source
+        # as v2_rest (snapshot content), not from the v1 specs/ folders.
+        sub = frame[frame.split.isin(["pilot", "double"])] if split == "v2_pilot_double" \
+            else frame[frame.split == "llm_only"]
         if split == "v2_rest":
             # llm_only specs without a cb3 label yet: V01-V20 (v2_trial) and W001-W060 (v2_test) are left out,
             # their cb3 labels come from those runs (keys: frame item ids, as in selection.csv)
@@ -1023,7 +1027,8 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("models")
     r = sub.add_parser("run")
-    r.add_argument("--split", choices=["dev", "test", "rest", "v2_trial", "v2_test", "v2_rest"])
+    r.add_argument("--split", choices=["dev", "test", "rest", "v2_trial", "v2_test", "v2_rest",
+                                             "v2_pilot_double"])
     r.add_argument("--prompt", default="v1")
     r.add_argument("--provider", choices=["gemini", "anthropic", "zai"], default="gemini")
     r.add_argument("--model")

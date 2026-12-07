@@ -1,0 +1,29 @@
+{
+ "model_version": "glm-5.3",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4394,
+  "completion_tokens": 893,
+  "total_tokens": 5287,
+  "prompt_tokens_details": {
+   "cached_tokens": 3840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 599
+  }
+ },
+ "cost_usd": 0.005703200000000001,
+ "cost_estimated": false,
+ "thinking": "n_body_lines = 13.\n\nLine 1: requirement statement \u2014 behavior the system must produce (collect free-form text, display message). Q1 yes. Q2? No internal details named. Q1 yes, Q2 no.\n\nLine 2: WHEN a handler calls `input.text({ message: \"Project name?\" })` \u2014 this describes a caller using a function with arguments. Is the spec about a library for callers? The spec says \"a handler calls input.text(...)\" \u2014 this looks like a library/SDK spec (prompt API for handlers). The handler is a caller. So `input.text` and its message argument are interface elements. Q1 yes, Q2 no.\n\nLine 3: THEN prompt SHALL render and wait for input \u2014 visible behavior. Q1 yes, Q2 no.\n\nLine 4: WHEN the user types `my-project` and submits \u2014 user action. Q1 yes, Q2 no.\n\nLine 5: THEN the prompt SHALL return `\"my-project\"` \u2014 visible result returned to caller. Q1 yes. Q2? Returns a value \u2014 the return to caller is interface element. Q2 no.\n\nLine 6: WHEN a handler provides `placeholder` and a default/initial value \u2014 handler (caller) provides arguments; interface elements. Q1 yes, Q2 no.\n\nLine 7: THEN prompt SHALL render those values in the input UI \u2014 Q1 yes, Q2 no.\n\nLine 8: WHEN validation returns an error \u2014 internal event? \"validation returns an error for invalid input\" \u2014 this is a callback/validation. Hmm. Does it tie to users? Validation feedback displayed to user in next line. Line 8 itself: validation returning an error \u2014 could be the caller-supplied validation function's result. It's a situation tied to the caller's validation. Arguably Q1 yes since it's the caller's callback result. But conservatively: it describes a situation involving validation (part of the API). I'd say Q1 yes (interface: validation is a caller-provided option). Or it could be internal. Given the library framing, validation is a parameter callers provide, so Q1 yes.\n\nLine 9: THEN prompt SHALL remain active and display validation feedback \u2014 Q1 yes.\n\nLine 10: WHEN a valid input is submitted \u2014 user action? \"a valid input is submitted\" \u2014 ties to user submitting. Q1 yes.\n\nLine 11: THEN the prompt SHALL return that value \u2014 Q1 yes.\n\nLine 12: WHEN the user presses Escape or Ctrl+C \u2014 user action. Q1 yes.\n\nLine 13: THEN prompt SHALL cancel cleanly \u2014 Q1 yes.\n\nQ1: 13/13 = 100%. Q2: 0.\n\nImplementation extent: none. Requirements extent: dominant.\n\nbody_completeness: every requirement has body and scenarios. One requirement with 4 scenarios each having WHEN/THEN. Complete.\n\nq2_lines: empty.",
+ "request_id": null,
+ "response_id": "2026120707221920b80935425d47f4",
+ "raw": {
+  "content": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 13,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"Every body line states prompt behaviour visible to the user or the calling handler (render, wait, return a value, validation feedback, cancel), and the WHEN lines describe caller invocations of the prompt API (`input.text({...})`) or user actions, so all 13 lines are Q1 yes. No line names an internal code element, file, table, or chosen technology, so Q2 is 0. The single requirement has a full body and four scenarios each with WHEN/THEN, so completeness is complete.\",\n  \"note\": \"I treated the spec as describing a prompt library/API for calling handlers, so `input.text({...})` and its `placeholder`/validation arguments are interface elements (Q1), not internal detail. Line 8 ('WHEN validation returns an error') was counted Q1 yes because validation is caller-supplied in this API; even without that, the share stays dominant.\"\n}",
+  "stream_events": 167
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"q2_lines\": [],\n  \"q1_lines_estimate\": 13,\n  \"q2_lines_estimate\": 0,\n  \"requirement_share_percent\": 100,\n  \"implementation_share_percent\": 0,\n  \"requirement_dedicated_section\": false,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"Every body line states prompt behaviour visible to the user or the calling handler (render, wait, return a value, validation feedback, cancel), and the WHEN lines describe caller invocations of the prompt API (`input.text({...})`) or user actions, so all 13 lines are Q1 yes. No line names an internal code element, file, table, or chosen technology, so Q2 is 0. The single requirement has a full body and four scenarios each with WHEN/THEN, so completeness is complete.\",\n  \"note\": \"I treated the spec as describing a prompt library/API for calling handlers, so `input.text({...})` and its `placeholder`/validation arguments are interface elements (Q1), not internal detail. Line 8 ('WHEN validation returns an error') was counted Q1 yes because validation is caller-supplied in this API; even without that, the share stays dominant.\"\n}",
+ "status": "ok",
+ "item_id": "D020",
+ "max_tokens": 16000,
+ "called_utc": "2026-12-06T23:22:30+00:00"
+}
