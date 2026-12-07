@@ -246,6 +246,25 @@ def build(n):
               "pctAnyCodeAfterEdited": pw(q["any_code_after_creation"]["edited"]),
               "numMedCodeAfterLagFossil": i(q["code_commits_after_lag_median"]["fossil"]),
               "numMedCodeAfterLagEdited": i(q["code_commits_after_lag_median"]["edited"])}
+    if "rq1_robustness" in n:   # s24_rq1_robustness.py (repository dominance)
+        q = n["rq1_robustness"]
+        va, pp = q["variants"], lambda x: f"{x:.1f}"
+        rci = lambda r: f"[{100 * r['ci_lo']:.1f}, {100 * r['ci_hi']:.1f}]\\%"
+        words = {"never_revised": "NeverRevised", "fossil": "Fossil", "placeholder": "Placeholder",
+                 "edited": "Edited", "merge_only": "MergeOnly", "placeholder_revised": "PlaceholderRevised"}
+        top_pct = va["drop_top_1pct"]
+        m |= {"numTopOnePctRepos": i(top_pct["repos_dropped"]), "pctTopOnePctSpecs": pct(top_pct["specs_dropped_share"]),
+              "numLargestRepoSpecs": i(q["n"]["largest_repo_specs"]),
+              "numRobustCapDraws": i(q["definitions"]["draws"])}
+        for key, w in words.items():
+            rm = va["repo_mean_all"]["shares"][key]
+            m |= {f"pct{w}RepoMean": pct(rm["mean"]), f"ci{w}RepoMean": rci(rm),
+                  f"pct{w}CapThree": pct(va["cap_3"]["shares"][key]["median"]),
+                  f"pct{w}DropTopTen": pct(va["drop_top_10"]["shares"][key]),
+                  f"pct{w}DropTopOnePct": pct(top_pct["shares"][key]),
+                  f"ppGapDropTop{w}": pp(q["max_abs_gap_pp_drop_top"][key]),
+                  f"ppGapRepoWeight{w}": pp(q["max_abs_gap_pp_repo_weighting"][key])}
+        m |= {"ppGapDropTopMax": pp(max(q["max_abs_gap_pp_drop_top"].values()))}
     if "labels_v2" in n:   # s23_label_analysis.py (codebook v2.0 labels on the 747 coded specs)
         q = n["labels_v2"]
         vci = lambda t: f"[{t['v_boot_lo']:.2f}, {t['v_boot_hi']:.2f}]"

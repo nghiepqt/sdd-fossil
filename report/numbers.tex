@@ -23,17 +23,23 @@
 \newcommand{\ciEditByOneEighty}{[20.7, 21.6]\%\xspace}
 \newcommand{\ciEditBySeven}{[9.8, 10.2]\%\xspace}
 \newcommand{\ciEditByThirty}{[14.7, 15.2]\%\xspace}
+\newcommand{\ciEditedRepoMean}{[12.9, 14.3]\%\xspace}
 \newcommand{\ciEditsByAgent}{[33.3, 34.5]\%\xspace}
 \newcommand{\ciFossil}{[19.3, 19.9]\%\xspace}
+\newcommand{\ciFossilRepoMean}{[21.3, 23.1]\%\xspace}
 \newcommand{\ciImplNoneEditedLlm}{[6.6, 12.5]\%\xspace}
 \newcommand{\ciImplNoneEditedN}{[6.6, 12.5]\%\xspace}
 \newcommand{\ciImplNoneEditedT}{[6.6, 12.5]\%\xspace}
 \newcommand{\ciImplNoneFossilLlm}{[16.3, 24.4]\%\xspace}
 \newcommand{\ciImplNoneFossilN}{[16.1, 24.1]\%\xspace}
 \newcommand{\ciImplNoneFossilT}{[15.8, 23.8]\%\xspace}
+\newcommand{\ciMergeOnlyRepoMean}{[14.2, 15.4]\%\xspace}
 \newcommand{\ciNeverRevised}{[62.4, 63.1]\%\xspace}
+\newcommand{\ciNeverRevisedRepoMean}{[70.8, 72.4]\%\xspace}
 \newcommand{\ciPhMergeOnly}{[6.1, 6.5]\%\xspace}
 \newcommand{\ciPlaceholder}{[28.9, 29.6]\%\xspace}
+\newcommand{\ciPlaceholderRepoMean}{[28.8, 30.9]\%\xspace}
+\newcommand{\ciPlaceholderRevisedRepoMean}{[7.2, 8.2]\%\xspace}
 \newcommand{\ciTypeEdited}{[16.8, 17.4]\%\xspace}
 \newcommand{\ciVImplLlm}{[0.10, 0.24]\xspace}
 \newcommand{\ciVImplN}{[0.09, 0.23]\xspace}
@@ -98,6 +104,7 @@
 \newcommand{\numHistReposOk}{515\xspace}
 \newcommand{\numLabelEdited}{373\xspace}
 \newcommand{\numLabelFossil}{374\xspace}
+\newcommand{\numLargestRepoSpecs}{450\xspace}
 \newcommand{\numLiving}{72{,}971\xspace}
 \newcommand{\numLivingOldNinety}{26{,}887\xspace}
 \newcommand{\numLivingRepos}{6{,}085\xspace}
@@ -134,6 +141,7 @@
 \newcommand{\numReqHumanFossil}{32\xspace}
 \newcommand{\numRevised}{27{,}184\xspace}
 \newcommand{\numRevisions}{71{,}407\xspace}
+\newcommand{\numRobustCapDraws}{100\xspace}
 \newcommand{\numSampleCap}{3\xspace}
 \newcommand{\numSampleEdited}{373\xspace}
 \newcommand{\numSampleEditedRepos}{289\xspace}
@@ -144,6 +152,7 @@
 \newcommand{\numSampleRevised}{379\xspace}
 \newcommand{\numSampleRevisedTen}{96\xspace}
 \newcommand{\numSpecFiles}{470{,}795\xspace}
+\newcommand{\numTopOnePctRepos}{61\xspace}
 \newcommand{\numTopReposOut}{10\xspace}
 \newcommand{\numTypeEdited}{12{,}487\xspace}
 \newcommand{\numTypeMergeOnly}{14{,}697\xspace}
@@ -194,7 +203,11 @@
 \newcommand{\pctEditNinetyHumanCreated}{17.5\%\xspace}
 \newcommand{\pctEditNinetyNotArchive}{30.0\%\xspace}
 \newcommand{\pctEditedActive}{75\%\xspace}
+\newcommand{\pctEditedCapThree}{13.9\%\xspace}
+\newcommand{\pctEditedDropTopOnePct}{15.7\%\xspace}
+\newcommand{\pctEditedDropTopTen}{16.4\%\xspace}
 \newcommand{\pctEditedLong}{44\%\xspace}
+\newcommand{\pctEditedRepoMean}{13.6\%\xspace}
 \newcommand{\pctEditsByAgent}{33.9\%\xspace}
 \newcommand{\pctFilledByAgent}{30.6\%\xspace}
 \newcommand{\pctFilledByHuman}{69.4\%\xspace}
@@ -213,8 +226,12 @@
 \newcommand{\pctFossilAgent}{24.8\%\xspace}
 \newcommand{\pctFossilArchiveCommit}{94.6\%\xspace}
 \newcommand{\pctFossilBulkTen}{26.1\%\xspace}
+\newcommand{\pctFossilCapThree}{21.3\%\xspace}
+\newcommand{\pctFossilDropTopOnePct}{19.8\%\xspace}
+\newcommand{\pctFossilDropTopTen}{20.0\%\xspace}
 \newcommand{\pctFossilLong}{18\%\xspace}
 \newcommand{\pctFossilOldNinety}{16.8\%\xspace}
+\newcommand{\pctFossilRepoMean}{22.2\%\xspace}
 \newcommand{\pctHistMatchSpecMine}{94.4\%\xspace}
 \newcommand{\pctImplNoneEditedLlm}{9.1\%\xspace}
 \newcommand{\pctImplNoneEditedN}{9.1\%\xspace}
@@ -230,6 +247,10 @@
 \newcommand{\pctImplSubstPlusFossilT}{64.7\%\xspace}
 \newcommand{\pctLivingYoungNinety}{63\%\xspace}
 \newcommand{\pctLivingYoungThirty}{22\%\xspace}
+\newcommand{\pctMergeOnlyCapThree}{15.7\%\xspace}
+\newcommand{\pctMergeOnlyDropTopOnePct}{19.3\%\xspace}
+\newcommand{\pctMergeOnlyDropTopTen}{19.8\%\xspace}
+\newcommand{\pctMergeOnlyRepoMean}{14.8\%\xspace}
 \newcommand{\pctMsgArchiveMerge}{53.2\%\xspace}
 \newcommand{\pctMsgArchiveOther}{18.1\%\xspace}
 \newcommand{\pctNeverNoPhActive}{47.6\%\xspace}
@@ -238,7 +259,11 @@
 \newcommand{\pctNeverNoPhArchiveCommit}{80.3\%\xspace}
 \newcommand{\pctNeverNoPhBulkTen}{23.1\%\xspace}
 \newcommand{\pctNeverRevised}{62.7\%\xspace}
+\newcommand{\pctNeverRevisedCapThree}{70.3\%\xspace}
+\newcommand{\pctNeverRevisedDropTopOnePct}{65.0\%\xspace}
+\newcommand{\pctNeverRevisedDropTopTen}{63.9\%\xspace}
 \newcommand{\pctNeverRevisedOldNinety}{58.0\%\xspace}
+\newcommand{\pctNeverRevisedRepoMean}{71.6\%\xspace}
 \newcommand{\pctNoPlaceholder}{70.8\%\xspace}
 \newcommand{\pctOpenSpecFiles}{58.4\%\xspace}
 \newcommand{\pctPhEdited}{3.4\%\xspace}
@@ -247,7 +272,15 @@
 \newcommand{\pctPilotAgreeImpl}{43\%\xspace}
 \newcommand{\pctPilotSpecOfWorkMax}{10\%\xspace}
 \newcommand{\pctPlaceholder}{29.2\%\xspace}
+\newcommand{\pctPlaceholderCapThree}{29.2\%\xspace}
+\newcommand{\pctPlaceholderDropTopOnePct}{28.6\%\xspace}
+\newcommand{\pctPlaceholderDropTopTen}{29.4\%\xspace}
+\newcommand{\pctPlaceholderRepoMean}{29.8\%\xspace}
 \newcommand{\pctPlaceholderRevised}{9.6\%\xspace}
+\newcommand{\pctPlaceholderRevisedCapThree}{7.9\%\xspace}
+\newcommand{\pctPlaceholderRevisedDropTopOnePct}{8.7\%\xspace}
+\newcommand{\pctPlaceholderRevisedDropTopTen}{9.4\%\xspace}
+\newcommand{\pctPlaceholderRevisedRepoMean}{7.6\%\xspace}
 \newcommand{\pctRecheckAgreeCompleteness}{100\%\xspace}
 \newcommand{\pctRecheckTwoAgreeImpl}{60\%\xspace}
 \newcommand{\pctRecheckTwoAgreeReq}{80\%\xspace}
@@ -269,9 +302,23 @@
 \newcommand{\pctRevBySeven}{26.0\%\xspace}
 \newcommand{\pctRevByThirty}{34.5\%\xspace}
 \newcommand{\pctTopFossilRepo}{0.94\%\xspace}
+\newcommand{\pctTopOnePctSpecs}{13.7\%\xspace}
 \newcommand{\pctTypeEdited}{17.1\%\xspace}
 \newcommand{\pctTypeEditedOldNinety}{20.7\%\xspace}
 \newcommand{\pctTypeMergeOnly}{20.1\%\xspace}
+\newcommand{\ppGapDropTopEdited}{1.4\xspace}
+\newcommand{\ppGapDropTopFossil}{0.4\xspace}
+\newcommand{\ppGapDropTopMax}{2.3\xspace}
+\newcommand{\ppGapDropTopMergeOnly}{0.9\xspace}
+\newcommand{\ppGapDropTopNeverRevised}{2.3\xspace}
+\newcommand{\ppGapDropTopPlaceholder}{0.7\xspace}
+\newcommand{\ppGapDropTopPlaceholderRevised}{0.9\xspace}
+\newcommand{\ppGapRepoWeightEdited}{3.5\xspace}
+\newcommand{\ppGapRepoWeightFossil}{2.6\xspace}
+\newcommand{\ppGapRepoWeightMergeOnly}{5.4\xspace}
+\newcommand{\ppGapRepoWeightNeverRevised}{8.9\xspace}
+\newcommand{\ppGapRepoWeightPlaceholder}{0.8\xspace}
+\newcommand{\ppGapRepoWeightPlaceholderRevised}{2.0\xspace}
 \newcommand{\vCompleteLlm}{0.16\xspace}
 \newcommand{\vCompleteN}{0.16\xspace}
 \newcommand{\vCompleteT}{0.17\xspace}

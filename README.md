@@ -46,7 +46,6 @@ maintained, or written once and forgotten? The full plan is in
 - Decisions of Nov 12 applied: "maintained" = at least one other edit; the dataset DOI; the bootstrap; "34%–67%" dropped.
 
 **Not done yet.**
-- RQ1 robustness runs for repository dominance (per-repository caps, leave-largest-out).
 - Codebook v1 recheck (10 pilot items, `labels/pilot/recheck/`), then double coding with v1. The pilot was coded with v0 on 2026-11-19; agreement was too low (κ ≤ 0.12), and taxonomy B was dropped by its stop rule. See [`labels/README.md`](labels/README.md).
 - Double coding (Cohen's κ) and the LLM labelling pipeline.
 - Cloning repositories to find *fixed* specs and later code changes.
@@ -152,6 +151,7 @@ bash src/run_all.sh ~/specmine_clones     # the argument is where s03 clones rep
 | `s21_codebook_v2_test.py` | Draws the codebook v2 test set (W001–W100, one spec per repository; W001–W060 coded) and counts body lines. Run once; not in `run_all.sh`, as `s20`. | `labels/v2_test/` |
 | `s22_v2_test_agreement.py` | Agreement of the two coders on W001–W060 with codebook v2.0 (κ with bootstrap CI, AC1, linear κ). | `v2_test_double`; `labels/v2_test/disagreements.csv` |
 | `s23_label_analysis.py` | RQ2–RQ4 on the 747 coded specs with codebook v2.0 labels (Step 7). implementation_extent and body_completeness: versions N and T (each coder's labels on W001–W060, LLM on the rest). requirements_extent: the 60 human-labelled specs only, plus a sensitivity analysis with the LLM labels. Shares with Wilson and repository-bootstrap CIs; fossil vs edited by χ², Cramér's V (bootstrap CI), permutation p and rank-biserial; crosstabs with creator, bulk, archive commit, repository activity and code drift. Needs `s13`, `s17`, `s09` and the cb3 runs. | `labels_v2`; `labels/v2_labels.csv`, `results/figures/labels_extent.pdf` |
+| `s24_rq1_robustness.py` | RQ1 robustness to repository dominance: the RQ1 shares with at most 1, 3 or 10 specs per repository (100 seeded draws each), as the mean of per-repository shares (bootstrap CI over repositories), and without the 1, 10 and top-1% largest repositories. Needs `s06`. | `rq1_robustness`; `results/tables/rq1_robustness.csv` |
 | `label_ui.py` | Local web UI for coding a sheet (v0 or v1). Not part of `run_all.sh`. | coder sheets |
 | `s11_llm_label.py` | LLM labelling (export/import for Colab, run, evaluate). Not part of `run_all.sh`; see [`labels/llm/README.md`](labels/llm/README.md). | `llm_dev`, `llm_test`; `labels/llm/` |
 | `make_macros.py` | Turns `numbers.json` into LaTeX macros. | `proposal/numbers.tex`, `report/numbers.tex` |

@@ -15,6 +15,7 @@ $PY src/s06_revision_split.py
 $PY src/s12_rq1_figures.py    # needs s00 and s06; reads numbers.json only
 $PY src/s04_sample_sizes.py    # needs s02 and s06
 $PY src/s07_bootstrap.py
+$PY src/s24_rq1_robustness.py   # needs s06 (RQ1 robustness: repository dominance)
 $PY src/s08_draw_samples.py
 $PY src/s09_pilot_codebook.py   # needs s08 and the two pilot coder sheets
 $PY src/s10_double_agreement.py   # needs the two double-coding sheets
