@@ -12,7 +12,9 @@ Population (all living specs):
   effect size (positive = fossils larger).
 - Fossils split by repository activity: in an active repository (a candidate "forgotten" spec, the project
   moved on) vs an inactive one (finished or abandoned project). Repeated for specs >= 90 days old.
-Sample (double-coded fossils, both coders): body completeness and body length, against the edited sample.
+Sample: body length (body lines, s09) of the coded fossils against the coded edited specs. Body completeness on the
+sample is analysed with codebook v2.0 labels in s23 (section "labels_v2"). The codebook v1 labels of the 200
+double-coded specs are kept here as "complete_v1" (both coders), as a consistency check only.
 Human labels are only read here, never changed.
 
 Writes section "rq3" of results/numbers.json and results/figures/rq3_fossil_traits.pdf/.png.
@@ -66,7 +68,7 @@ def numeric(df, col):
 def sample_part():
     frame = pd.read_csv(LABELS / "sample_frame.csv", dtype=str).set_index("item_id")
     auto = pd.read_csv(LABELS / "auto_features.csv").set_index("item_id")
-    out = {"body_lines": {}, "complete": {}}
+    out = {"body_lines": {}, "complete_v1": {}}
     for g in ("fossil", "edited"):
         ids = frame.index[frame.group == g]
         s = auto.loc[auto.index.intersection(ids), "n_body_lines"]
@@ -75,7 +77,7 @@ def sample_part():
     for coder in ("tran", "nghiep"):
         sheet = pd.read_csv(LABELS / "double" / f"coding_sheet_{coder}.csv", dtype=str).set_index("item_id")
         sheet = sheet.join(frame[["group"]])
-        out["complete"][coder] = {g: wilson(int((v.body_completeness.str.lower() == "complete").sum()), len(v))
+        out["complete_v1"][coder] = {g: wilson(int((v.body_completeness.str.lower() == "complete").sum()), len(v))
                                   for g, v in sheet.groupby("group")}
     return out
 
@@ -158,7 +160,8 @@ def main():
                                          for k, v in res["fossil_by_activity"].items()})
     s = res["sample"]
     print("sample body lines:", s["body_lines"])
-    print("sample complete:", {c: {g: pct(v) for g, v in d.items()} for c, d in s["complete"].items()})
+    print("sample complete (codebook v1, check only):",
+          {c: {g: pct(v) for g, v in d.items()} for c, d in s["complete_v1"].items()})
 
 
 if __name__ == "__main__":

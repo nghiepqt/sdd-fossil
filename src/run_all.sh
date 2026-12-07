@@ -23,4 +23,9 @@ $PY src/s14_rq2_maintenance.py   # needs s13
 $PY src/s15_rq3_fossils.py       # needs s13, s08/s09 (sample frame, auto features) and the double-coding sheets
 $PY src/s16_rq4_compare.py       # needs s13
 $PY src/s17_sample_history.py summarize   # reads data/derived/sample_history.csv (made by: s17 collect <clone_dir>)
+# Codebook v2.0. s20/s21 drew the trial and test sets once; they refuse to overwrite the coder sheets, so they
+# are not re-run here. LLM runs (s11 run) are API calls and are not repeated; their raw outputs are committed.
+$PY src/s22_v2_test_agreement.py   # needs the two v2 test coder sheets
+(cd src && $PY s11_llm_label.py evaluate --run v2_test_cb3_zai_glm-5.3_effort-high_20261206T053027Z)
+$PY src/s23_label_analysis.py      # needs s13, s17 (sample_history.csv), s09 (auto_features) and the cb3 runs
 $PY src/make_macros.py

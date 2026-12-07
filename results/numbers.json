@@ -869,6 +869,3394 @@
     "top_fossil_repo_n": 134,
     "top_fossil_repo_share": 0.00937456275360291
   },
+  "labels_v2": {
+    "body_completeness": {
+      "N": {
+        "binary": {
+          "complete": {
+            "edited": {
+              "ci_hi": 0.9671503165048981,
+              "ci_lo": 0.9218176888954769,
+              "k": 354,
+              "n": 373,
+              "p": 0.9490616621983914
+            },
+            "fossil": {
+              "ci_hi": 1.0,
+              "ci_lo": 0.9898331463342218,
+              "k": 374,
+              "n": 374,
+              "p": 1.0
+            },
+            "test": {
+              "chi2": 19.548146893321153,
+              "cramers_v": 0.1617679552418651,
+              "p_value": 9.809584537904905e-06
+            }
+          }
+        },
+        "crosstabs": {
+          "bulk_class": {
+            "all": {
+              "chi2": 10.138399417021164,
+              "counts": {
+                "1": {
+                  "complete": 185,
+                  "near_empty": 0,
+                  "skeletal": 5
+                },
+                "10+": {
+                  "complete": 142,
+                  "near_empty": 2,
+                  "skeletal": 3
+                },
+                "2-4": {
+                  "complete": 220,
+                  "near_empty": 0,
+                  "skeletal": 7
+                },
+                "5-9": {
+                  "complete": 181,
+                  "near_empty": 0,
+                  "skeletal": 2
+                }
+              },
+              "cramers_v": 0.08237765020741705,
+              "n": 747,
+              "p_value": 0.11894341578109219
+            },
+            "edited": {
+              "chi2": 13.962852268169359,
+              "counts": {
+                "1": {
+                  "complete": 96,
+                  "near_empty": 0,
+                  "skeletal": 5
+                },
+                "10+": {
+                  "complete": 48,
+                  "near_empty": 2,
+                  "skeletal": 3
+                },
+                "2-4": {
+                  "complete": 118,
+                  "near_empty": 0,
+                  "skeletal": 7
+                },
+                "5-9": {
+                  "complete": 92,
+                  "near_empty": 0,
+                  "skeletal": 2
+                }
+              },
+              "cramers_v": 0.13680994168918842,
+              "n": 373,
+              "p_value": 0.030053888508466176
+            },
+            "fossil": {
+              "chi2": null,
+              "counts": {
+                "1": {
+                  "complete": 89
+                },
+                "10+": {
+                  "complete": 94
+                },
+                "2-4": {
+                  "complete": 102
+                },
+                "5-9": {
+                  "complete": 89
+                }
+              },
+              "cramers_v": null,
+              "n": 374,
+              "p_value": null
+            }
+          },
+          "created_in_archive_commit": {
+            "all": {
+              "chi2": 28.594279542522834,
+              "counts": {
+                "no": {
+                  "complete": 108,
+                  "near_empty": 2,
+                  "skeletal": 9
+                },
+                "yes": {
+                  "complete": 620,
+                  "near_empty": 0,
+                  "skeletal": 8
+                }
+              },
+              "cramers_v": 0.19564974148223496,
+              "n": 747,
+              "p_value": 6.177760824598608e-07
+            },
+            "edited": {
+              "chi2": 12.904882368288238,
+              "counts": {
+                "no": {
+                  "complete": 85,
+                  "near_empty": 2,
+                  "skeletal": 9
+                },
+                "yes": {
+                  "complete": 269,
+                  "near_empty": 0,
+                  "skeletal": 8
+                }
+              },
+              "cramers_v": 0.18600413936620488,
+              "n": 373,
+              "p_value": 0.0015766685287147036
+            },
+            "fossil": {
+              "chi2": null,
+              "counts": {
+                "no": {
+                  "complete": 23
+                },
+                "yes": {
+                  "complete": 351
+                }
+              },
+              "cramers_v": null,
+              "n": 374,
+              "p_value": null
+            }
+          },
+          "creator": {
+            "all": {
+              "chi2": 5.414544065660932,
+              "counts": {
+                "agent": {
+                  "complete": 196,
+                  "near_empty": 2,
+                  "skeletal": 5
+                },
+                "human": {
+                  "complete": 531,
+                  "near_empty": 0,
+                  "skeletal": 12
+                }
+              },
+              "cramers_v": 0.0851944949201117,
+              "n": 746,
+              "p_value": 0.06671856474154832
+            },
+            "edited": {
+              "chi2": 5.31365364532078,
+              "counts": {
+                "agent": {
+                  "complete": 96,
+                  "near_empty": 2,
+                  "skeletal": 5
+                },
+                "human": {
+                  "complete": 258,
+                  "near_empty": 0,
+                  "skeletal": 12
+                }
+              },
+              "cramers_v": 0.11935543652780144,
+              "n": 373,
+              "p_value": 0.07017053238584788
+            },
+            "fossil": {
+              "chi2": null,
+              "counts": {
+                "agent": {
+                  "complete": 100
+                },
+                "human": {
+                  "complete": 273
+                }
+              },
+              "cramers_v": null,
+              "n": 373,
+              "p_value": null
+            }
+          },
+          "drift": {
+            "all": {
+              "chi2": 0.7472617940451561,
+              "counts": {
+                "no": {
+                  "complete": 135,
+                  "near_empty": 0,
+                  "skeletal": 6
+                },
+                "yes": {
+                  "complete": 219,
+                  "near_empty": 1,
+                  "skeletal": 8
+                }
+              },
+              "cramers_v": 0.045001107907022705,
+              "n": 369,
+              "p_value": 0.6882308930252574
+            },
+            "edited": {
+              "chi2": 1.8936966305387353,
+              "counts": {
+                "no": {
+                  "complete": 51,
+                  "near_empty": 0,
+                  "skeletal": 6
+                },
+                "yes": {
+                  "complete": 134,
+                  "near_empty": 1,
+                  "skeletal": 8
+                }
+              },
+              "cramers_v": 0.09730613111563771,
+              "n": 200,
+              "p_value": 0.3879618320241598
+            },
+            "fossil": {
+              "chi2": null,
+              "counts": {
+                "no": {
+                  "complete": 84
+                },
+                "yes": {
+                  "complete": 85
+                }
+              },
+              "cramers_v": null,
+              "n": 169,
+              "p_value": null
+            }
+          },
+          "repo_active": {
+            "all": {
+              "chi2": 0.8428774686592678,
+              "counts": {
+                "no": {
+                  "complete": 191,
+                  "near_empty": 0,
+                  "skeletal": 7
+                },
+                "yes": {
+                  "complete": 360,
+                  "near_empty": 1,
+                  "skeletal": 10
+                }
+              },
+              "cramers_v": 0.03848806604484272,
+              "n": 569,
+              "p_value": 0.6561021837023606
+            },
+            "edited": {
+              "chi2": 1.8393374755379936,
+              "counts": {
+                "no": {
+                  "complete": 78,
+                  "near_empty": 0,
+                  "skeletal": 7
+                },
+                "yes": {
+                  "complete": 204,
+                  "near_empty": 1,
+                  "skeletal": 10
+                }
+              },
+              "cramers_v": 0.07830150010351002,
+              "n": 300,
+              "p_value": 0.39865107725925264
+            },
+            "fossil": {
+              "chi2": null,
+              "counts": {
+                "no": {
+                  "complete": 113
+                },
+                "yes": {
+                  "complete": 156
+                }
+              },
+              "cramers_v": null,
+              "n": 269,
+              "p_value": null
+            }
+          }
+        },
+        "n": {
+          "edited": 373,
+          "fossil": 374
+        },
+        "repos": 561,
+        "shares": {
+          "edited": {
+            "complete": {
+              "boot_hi": 0.9709762532981531,
+              "boot_lo": 0.925634328358209,
+              "ci_hi": 0.9671503165048981,
+              "ci_lo": 0.9218176888954769,
+              "k": 354,
+              "n": 373,
+              "p": 0.9490616621983914
+            },
+            "near_empty": {
+              "boot_hi": 0.01381311121654091,
+              "boot_lo": 0.0,
+              "ci_hi": 0.019336707795391848,
+              "ci_lo": 0.0014716683456876614,
+              "k": 2,
+              "n": 373,
+              "p": 0.005361930294906166
+            },
+            "skeletal": {
+              "boot_hi": 0.06857142857142857,
+              "boot_lo": 0.02452316076294278,
+              "ci_hi": 0.07176984637974278,
+              "ci_lo": 0.028647604871818083,
+              "k": 17,
+              "n": 373,
+              "p": 0.045576407506702415
+            }
+          },
+          "fossil": {
+            "complete": {
+              "boot_hi": 1.0,
+              "boot_lo": 1.0,
+              "ci_hi": 1.0,
+              "ci_lo": 0.9898331463342218,
+              "k": 374,
+              "n": 374,
+              "p": 1.0
+            },
+            "near_empty": {
+              "boot_hi": 0.0,
+              "boot_lo": 0.0,
+              "ci_hi": 0.01016685366577812,
+              "ci_lo": 8.673617379884035e-19,
+              "k": 0,
+              "n": 374,
+              "p": 0.0
+            },
+            "skeletal": {
+              "boot_hi": 0.0,
+              "boot_lo": 0.0,
+              "ci_hi": 0.01016685366577812,
+              "ci_lo": 8.673617379884035e-19,
+              "k": 0,
+              "n": 374,
+              "p": 0.0
+            }
+          }
+        },
+        "test": {
+          "chi2": 19.54814689332115,
+          "cramers_v": 0.1617679552418651,
+          "levels_used": [
+            "complete",
+            "skeletal",
+            "near_empty"
+          ],
+          "mann_whitney_p": 9.979903237937398e-06,
+          "min_expected": 0.998661311914324,
+          "p_perm": 9.999000099990002e-05,
+          "p_value": 5.690806729459082e-05,
+          "rank_biserial": -0.05093833780160861,
+          "v_boot_hi": 0.19857086393016687,
+          "v_boot_lo": 0.12102937272900113
+        }
+      },
+      "T": {
+        "binary": {
+          "complete": {
+            "edited": {
+              "ci_hi": 0.9650248520276286,
+              "ci_lo": 0.9186358816987144,
+              "k": 353,
+              "n": 373,
+              "p": 0.9463806970509383
+            },
+            "fossil": {
+              "ci_hi": 1.0,
+              "ci_lo": 0.9898331463342218,
+              "k": 374,
+              "n": 374,
+              "p": 1.0
+            },
+            "test": {
+              "chi2": 20.605300714309426,
+              "cramers_v": 0.16608452838244137,
+              "p_value": 5.643962867672784e-06
+            }
+          }
+        },
+        "crosstabs": {
+          "bulk_class": {
+            "all": {
+              "chi2": 9.195811060958452,
+              "counts": {
+                "1": {
+                  "complete": 185,
+                  "near_empty": 0,
+                  "skeletal": 5
+                },
+                "10+": {
+                  "complete": 142,
+                  "near_empty": 2,
+                  "skeletal": 3
+                },
+                "2-4": {
+                  "complete": 220,
+                  "near_empty": 0,
+                  "skeletal": 7
+                },
+                "5-9": {
+                  "complete": 180,
+                  "near_empty": 0,
+                  "skeletal": 3
+                }
+              },
+              "cramers_v": 0.07845483638831006,
+              "n": 747,
+              "p_value": 0.16286157775894158
+            },
+            "edited": {
+              "chi2": 12.972962714248435,
+              "counts": {
+                "1": {
+                  "complete": 96,
+                  "near_empty": 0,
+                  "skeletal": 5
+                },
+                "10+": {
+                  "complete": 48,
+                  "near_empty": 2,
+                  "skeletal": 3
+                },
+                "2-4": {
+                  "complete": 118,
+                  "near_empty": 0,
+                  "skeletal": 7
+                },
+                "5-9": {
+                  "complete": 91,
+                  "near_empty": 0,
+                  "skeletal": 3
+                }
+              },
+              "cramers_v": 0.13187126467905813,
+              "n": 373,
+              "p_value": 0.04346731589883195
+            },
+            "fossil": {
+              "chi2": null,
+              "counts": {
+                "1": {
+                  "complete": 89
+                },
+                "10+": {
+                  "complete": 94
+                },
+                "2-4": {
+                  "complete": 102
+                },
+                "5-9": {
+                  "complete": 89
+                }
+              },
+              "cramers_v": null,
+              "n": 374,
+              "p_value": null
+            }
+          },
+          "created_in_archive_commit": {
+            "all": {
+              "chi2": 32.45575271961263,
+              "counts": {
+                "no": {
+                  "complete": 107,
+                  "near_empty": 2,
+                  "skeletal": 10
+                },
+                "yes": {
+                  "complete": 620,
+                  "near_empty": 0,
+                  "skeletal": 8
+                }
+              },
+              "cramers_v": 0.20844214899437466,
+              "n": 747,
+              "p_value": 8.960306053373446e-08
+            },
+            "edited": {
+              "chi2": 14.840266106760875,
+              "counts": {
+                "no": {
+                  "complete": 84,
+                  "near_empty": 2,
+                  "skeletal": 10
+                },
+                "yes": {
+                  "complete": 269,
+                  "near_empty": 0,
+                  "skeletal": 8
+                }
+              },
+              "cramers_v": 0.19946487462998383,
+              "n": 373,
+              "p_value": 0.0005990694319982954
+            },
+            "fossil": {
+              "chi2": null,
+              "counts": {
+                "no": {
+                  "complete": 23
+                },
+                "yes": {
+                  "complete": 351
+                }
+              },
+              "cramers_v": null,
+              "n": 374,
+              "p_value": null
+            }
+          },
+          "creator": {
+            "all": {
+              "chi2": 5.369537318757081,
+              "counts": {
+                "agent": {
+                  "complete": 196,
+                  "near_empty": 2,
+                  "skeletal": 5
+                },
+                "human": {
+                  "complete": 530,
+                  "near_empty": 0,
+                  "skeletal": 13
+                }
+              },
+              "cramers_v": 0.08483967942400658,
+              "n": 746,
+              "p_value": 0.06823697815542212
+            },
+            "edited": {
+              "chi2": 5.273886433380339,
+              "counts": {
+                "agent": {
+                  "complete": 96,
+                  "near_empty": 2,
+                  "skeletal": 5
+                },
+                "human": {
+                  "complete": 257,
+                  "near_empty": 0,
+                  "skeletal": 13
+                }
+              },
+              "cramers_v": 0.11890797163991292,
+              "n": 373,
+              "p_value": 0.07157973923124862
+            },
+            "fossil": {
+              "chi2": null,
+              "counts": {
+                "agent": {
+                  "complete": 100
+                },
+                "human": {
+                  "complete": 273
+                }
+              },
+              "cramers_v": null,
+              "n": 373,
+              "p_value": null
+            }
+          },
+          "drift": {
+            "all": {
+              "chi2": 0.6389012432231806,
+              "counts": {
+                "no": {
+                  "complete": 135,
+                  "near_empty": 0,
+                  "skeletal": 6
+                },
+                "yes": {
+                  "complete": 218,
+                  "near_empty": 1,
+                  "skeletal": 9
+                }
+              },
+              "cramers_v": 0.041610571776072185,
+              "n": 369,
+              "p_value": 0.7265480772634154
+            },
+            "edited": {
+              "chi2": 1.427405546398681,
+              "counts": {
+                "no": {
+                  "complete": 51,
+                  "near_empty": 0,
+                  "skeletal": 6
+                },
+                "yes": {
+                  "complete": 133,
+                  "near_empty": 1,
+                  "skeletal": 9
+                }
+              },
+              "cramers_v": 0.08448093117380634,
+              "n": 200,
+              "p_value": 0.4898271166980648
+            },
+            "fossil": {
+              "chi2": null,
+              "counts": {
+                "no": {
+                  "complete": 84
+                },
+                "yes": {
+                  "complete": 85
+                }
+              },
+              "cramers_v": null,
+              "n": 169,
+              "p_value": null
+            }
+          },
+          "repo_active": {
+            "all": {
+              "chi2": 0.6676766411700661,
+              "counts": {
+                "no": {
+                  "complete": 191,
+                  "near_empty": 0,
+                  "skeletal": 7
+                },
+                "yes": {
+                  "complete": 359,
+                  "near_empty": 1,
+                  "skeletal": 11
+                }
+              },
+              "cramers_v": 0.034255235541243274,
+              "n": 569,
+              "p_value": 0.7161695627432147
+            },
+            "edited": {
+              "chi2": 1.4288426617853962,
+              "counts": {
+                "no": {
+                  "complete": 78,
+                  "near_empty": 0,
+                  "skeletal": 7
+                },
+                "yes": {
+                  "complete": 203,
+                  "near_empty": 1,
+                  "skeletal": 11
+                }
+              },
+              "cramers_v": 0.06901310652780375,
+              "n": 300,
+              "p_value": 0.48947527407969516
+            },
+            "fossil": {
+              "chi2": null,
+              "counts": {
+                "no": {
+                  "complete": 113
+                },
+                "yes": {
+                  "complete": 156
+                }
+              },
+              "cramers_v": null,
+              "n": 269,
+              "p_value": null
+            }
+          }
+        },
+        "n": {
+          "edited": 373,
+          "fossil": 374
+        },
+        "repos": 561,
+        "shares": {
+          "edited": {
+            "complete": {
+              "boot_hi": 0.9680248020781792,
+              "boot_lo": 0.920711908348807,
+              "ci_hi": 0.9650248520276286,
+              "ci_lo": 0.9186358816987144,
+              "k": 353,
+              "n": 373,
+              "p": 0.9463806970509383
+            },
+            "near_empty": {
+              "boot_hi": 0.01362490880123881,
+              "boot_lo": 0.0,
+              "ci_hi": 0.019336707795391848,
+              "ci_lo": 0.0014716683456876614,
+              "k": 2,
+              "n": 373,
+              "p": 0.005361930294906166
+            },
+            "skeletal": {
+              "boot_hi": 0.0737753419342322,
+              "boot_lo": 0.02666489361702128,
+              "ci_hi": 0.07498462122232052,
+              "ci_lo": 0.030740101703272415,
+              "k": 18,
+              "n": 373,
+              "p": 0.04825737265415549
+            }
+          },
+          "fossil": {
+            "complete": {
+              "boot_hi": 1.0,
+              "boot_lo": 1.0,
+              "ci_hi": 1.0,
+              "ci_lo": 0.9898331463342218,
+              "k": 374,
+              "n": 374,
+              "p": 1.0
+            },
+            "near_empty": {
+              "boot_hi": 0.0,
+              "boot_lo": 0.0,
+              "ci_hi": 0.01016685366577812,
+              "ci_lo": 8.673617379884035e-19,
+              "k": 0,
+              "n": 374,
+              "p": 0.0
+            },
+            "skeletal": {
+              "boot_hi": 0.0,
+              "boot_lo": 0.0,
+              "ci_hi": 0.01016685366577812,
+              "ci_lo": 8.673617379884035e-19,
+              "k": 0,
+              "n": 374,
+              "p": 0.0
+            }
+          }
+        },
+        "test": {
+          "chi2": 20.605300714309422,
+          "cramers_v": 0.16608452838244137,
+          "levels_used": [
+            "complete",
+            "skeletal",
+            "near_empty"
+          ],
+          "mann_whitney_p": 5.746444480065157e-06,
+          "min_expected": 0.998661311914324,
+          "p_perm": 9.999000099990002e-05,
+          "p_value": 3.3544073493008834e-05,
+          "rank_biserial": -0.0536193029490617,
+          "v_boot_hi": 0.20414077684688123,
+          "v_boot_lo": 0.1267346191649685
+        }
+      },
+      "llm": {
+        "binary": {
+          "complete": {
+            "edited": {
+              "ci_hi": 0.9671503165048981,
+              "ci_lo": 0.9218176888954769,
+              "k": 354,
+              "n": 373,
+              "p": 0.9490616621983914
+            },
+            "fossil": {
+              "ci_hi": 1.0,
+              "ci_lo": 0.9898331463342218,
+              "k": 374,
+              "n": 374,
+              "p": 1.0
+            },
+            "test": {
+              "chi2": 19.548146893321153,
+              "cramers_v": 0.1617679552418651,
+              "p_value": 9.809584537904905e-06
+            }
+          }
+        },
+        "crosstabs": {
+          "bulk_class": {
+            "all": {
+              "chi2": 10.138399417021164,
+              "counts": {
+                "1": {
+                  "complete": 185,
+                  "near_empty": 0,
+                  "skeletal": 5
+                },
+                "10+": {
+                  "complete": 142,
+                  "near_empty": 2,
+                  "skeletal": 3
+                },
+                "2-4": {
+                  "complete": 220,
+                  "near_empty": 0,
+                  "skeletal": 7
+                },
+                "5-9": {
+                  "complete": 181,
+                  "near_empty": 0,
+                  "skeletal": 2
+                }
+              },
+              "cramers_v": 0.08237765020741705,
+              "n": 747,
+              "p_value": 0.11894341578109219
+            },
+            "edited": {
+              "chi2": 13.962852268169359,
+              "counts": {
+                "1": {
+                  "complete": 96,
+                  "near_empty": 0,
+                  "skeletal": 5
+                },
+                "10+": {
+                  "complete": 48,
+                  "near_empty": 2,
+                  "skeletal": 3
+                },
+                "2-4": {
+                  "complete": 118,
+                  "near_empty": 0,
+                  "skeletal": 7
+                },
+                "5-9": {
+                  "complete": 92,
+                  "near_empty": 0,
+                  "skeletal": 2
+                }
+              },
+              "cramers_v": 0.13680994168918842,
+              "n": 373,
+              "p_value": 0.030053888508466176
+            },
+            "fossil": {
+              "chi2": null,
+              "counts": {
+                "1": {
+                  "complete": 89
+                },
+                "10+": {
+                  "complete": 94
+                },
+                "2-4": {
+                  "complete": 102
+                },
+                "5-9": {
+                  "complete": 89
+                }
+              },
+              "cramers_v": null,
+              "n": 374,
+              "p_value": null
+            }
+          },
+          "created_in_archive_commit": {
+            "all": {
+              "chi2": 28.594279542522834,
+              "counts": {
+                "no": {
+                  "complete": 108,
+                  "near_empty": 2,
+                  "skeletal": 9
+                },
+                "yes": {
+                  "complete": 620,
+                  "near_empty": 0,
+                  "skeletal": 8
+                }
+              },
+              "cramers_v": 0.19564974148223496,
+              "n": 747,
+              "p_value": 6.177760824598608e-07
+            },
+            "edited": {
+              "chi2": 12.904882368288238,
+              "counts": {
+                "no": {
+                  "complete": 85,
+                  "near_empty": 2,
+                  "skeletal": 9
+                },
+                "yes": {
+                  "complete": 269,
+                  "near_empty": 0,
+                  "skeletal": 8
+                }
+              },
+              "cramers_v": 0.18600413936620488,
+              "n": 373,
+              "p_value": 0.0015766685287147036
+            },
+            "fossil": {
+              "chi2": null,
+              "counts": {
+                "no": {
+                  "complete": 23
+                },
+                "yes": {
+                  "complete": 351
+                }
+              },
+              "cramers_v": null,
+              "n": 374,
+              "p_value": null
+            }
+          },
+          "creator": {
+            "all": {
+              "chi2": 5.414544065660932,
+              "counts": {
+                "agent": {
+                  "complete": 196,
+                  "near_empty": 2,
+                  "skeletal": 5
+                },
+                "human": {
+                  "complete": 531,
+                  "near_empty": 0,
+                  "skeletal": 12
+                }
+              },
+              "cramers_v": 0.0851944949201117,
+              "n": 746,
+              "p_value": 0.06671856474154832
+            },
+            "edited": {
+              "chi2": 5.31365364532078,
+              "counts": {
+                "agent": {
+                  "complete": 96,
+                  "near_empty": 2,
+                  "skeletal": 5
+                },
+                "human": {
+                  "complete": 258,
+                  "near_empty": 0,
+                  "skeletal": 12
+                }
+              },
+              "cramers_v": 0.11935543652780144,
+              "n": 373,
+              "p_value": 0.07017053238584788
+            },
+            "fossil": {
+              "chi2": null,
+              "counts": {
+                "agent": {
+                  "complete": 100
+                },
+                "human": {
+                  "complete": 273
+                }
+              },
+              "cramers_v": null,
+              "n": 373,
+              "p_value": null
+            }
+          },
+          "drift": {
+            "all": {
+              "chi2": 0.7472617940451561,
+              "counts": {
+                "no": {
+                  "complete": 135,
+                  "near_empty": 0,
+                  "skeletal": 6
+                },
+                "yes": {
+                  "complete": 219,
+                  "near_empty": 1,
+                  "skeletal": 8
+                }
+              },
+              "cramers_v": 0.045001107907022705,
+              "n": 369,
+              "p_value": 0.6882308930252574
+            },
+            "edited": {
+              "chi2": 1.8936966305387353,
+              "counts": {
+                "no": {
+                  "complete": 51,
+                  "near_empty": 0,
+                  "skeletal": 6
+                },
+                "yes": {
+                  "complete": 134,
+                  "near_empty": 1,
+                  "skeletal": 8
+                }
+              },
+              "cramers_v": 0.09730613111563771,
+              "n": 200,
+              "p_value": 0.3879618320241598
+            },
+            "fossil": {
+              "chi2": null,
+              "counts": {
+                "no": {
+                  "complete": 84
+                },
+                "yes": {
+                  "complete": 85
+                }
+              },
+              "cramers_v": null,
+              "n": 169,
+              "p_value": null
+            }
+          },
+          "repo_active": {
+            "all": {
+              "chi2": 0.8428774686592678,
+              "counts": {
+                "no": {
+                  "complete": 191,
+                  "near_empty": 0,
+                  "skeletal": 7
+                },
+                "yes": {
+                  "complete": 360,
+                  "near_empty": 1,
+                  "skeletal": 10
+                }
+              },
+              "cramers_v": 0.03848806604484272,
+              "n": 569,
+              "p_value": 0.6561021837023606
+            },
+            "edited": {
+              "chi2": 1.8393374755379936,
+              "counts": {
+                "no": {
+                  "complete": 78,
+                  "near_empty": 0,
+                  "skeletal": 7
+                },
+                "yes": {
+                  "complete": 204,
+                  "near_empty": 1,
+                  "skeletal": 10
+                }
+              },
+              "cramers_v": 0.07830150010351002,
+              "n": 300,
+              "p_value": 0.39865107725925264
+            },
+            "fossil": {
+              "chi2": null,
+              "counts": {
+                "no": {
+                  "complete": 113
+                },
+                "yes": {
+                  "complete": 156
+                }
+              },
+              "cramers_v": null,
+              "n": 269,
+              "p_value": null
+            }
+          }
+        },
+        "n": {
+          "edited": 373,
+          "fossil": 374
+        },
+        "repos": 561,
+        "shares": {
+          "edited": {
+            "complete": {
+              "boot_hi": 0.9712060681038373,
+              "boot_lo": 0.9248100088932008,
+              "ci_hi": 0.9671503165048981,
+              "ci_lo": 0.9218176888954769,
+              "k": 354,
+              "n": 373,
+              "p": 0.9490616621983914
+            },
+            "near_empty": {
+              "boot_hi": 0.013405726599210119,
+              "boot_lo": 0.0,
+              "ci_hi": 0.019336707795391848,
+              "ci_lo": 0.0014716683456876614,
+              "k": 2,
+              "n": 373,
+              "p": 0.005361930294906166
+            },
+            "skeletal": {
+              "boot_hi": 0.06916592773221016,
+              "boot_lo": 0.02427151754638474,
+              "ci_hi": 0.07176984637974278,
+              "ci_lo": 0.028647604871818083,
+              "k": 17,
+              "n": 373,
+              "p": 0.045576407506702415
+            }
+          },
+          "fossil": {
+            "complete": {
+              "boot_hi": 1.0,
+              "boot_lo": 1.0,
+              "ci_hi": 1.0,
+              "ci_lo": 0.9898331463342218,
+              "k": 374,
+              "n": 374,
+              "p": 1.0
+            },
+            "near_empty": {
+              "boot_hi": 0.0,
+              "boot_lo": 0.0,
+              "ci_hi": 0.01016685366577812,
+              "ci_lo": 8.673617379884035e-19,
+              "k": 0,
+              "n": 374,
+              "p": 0.0
+            },
+            "skeletal": {
+              "boot_hi": 0.0,
+              "boot_lo": 0.0,
+              "ci_hi": 0.01016685366577812,
+              "ci_lo": 8.673617379884035e-19,
+              "k": 0,
+              "n": 374,
+              "p": 0.0
+            }
+          }
+        },
+        "test": {
+          "chi2": 19.54814689332115,
+          "cramers_v": 0.1617679552418651,
+          "levels_used": [
+            "complete",
+            "skeletal",
+            "near_empty"
+          ],
+          "mann_whitney_p": 9.979903237937398e-06,
+          "min_expected": 0.998661311914324,
+          "p_perm": 9.999000099990002e-05,
+          "p_value": 5.690806729459082e-05,
+          "rank_biserial": -0.05093833780160861,
+          "v_boot_hi": 0.19881019210862136,
+          "v_boot_lo": 0.12069516153647578
+        }
+      }
+    },
+    "complete_except_purpose": {
+      "N": {
+        "ci_hi": 1.0,
+        "ci_lo": 0.9898331463342218,
+        "k": 374,
+        "n": 374,
+        "p": 1.0
+      },
+      "T": {
+        "ci_hi": 1.0,
+        "ci_lo": 0.9898331463342218,
+        "k": 374,
+        "n": 374,
+        "p": 1.0
+      },
+      "llm": {
+        "ci_hi": 1.0,
+        "ci_lo": 0.9898331463342218,
+        "k": 374,
+        "n": 374,
+        "p": 1.0
+      }
+    },
+    "definitions": {
+      "bootstrap_b": 2000,
+      "drift": {
+        "lag_days": 30,
+        "min_age_days": 60
+      },
+      "features": [
+        "creator",
+        "bulk_class",
+        "created_in_archive_commit",
+        "repo_active",
+        "drift"
+      ],
+      "main_versions": {
+        "body_completeness": [
+          "N",
+          "T"
+        ],
+        "implementation_extent": [
+          "N",
+          "T"
+        ],
+        "requirements_extent": [
+          "human_N",
+          "human_T"
+        ]
+      },
+      "n_perm": 10000,
+      "runs": {
+        "v2_pilot_double": "v2_pilot_double_cb3_zai_glm-5.3_effort-high_20261206T230800Z",
+        "v2_rest": "v2_rest_cb3_zai_glm-5.3_effort-high_20261206T070601Z",
+        "v2_test": "v2_test_cb3_zai_glm-5.3_effort-high_20261206T053027Z",
+        "v2_trial": "v2_trial_cb3_zai_glm-5.3_effort-high_20261206T045415Z"
+      },
+      "seed": 20261207,
+      "versions": {
+        "body_completeness": [
+          "N",
+          "T",
+          "llm"
+        ],
+        "implementation_extent": [
+          "N",
+          "T",
+          "llm"
+        ],
+        "requirements_extent": [
+          "human_N",
+          "human_T",
+          "N_plus_llm",
+          "T_plus_llm",
+          "llm"
+        ]
+      }
+    },
+    "fossil_archive_placeholder": {
+      "ci_hi": 1.0,
+      "ci_lo": 0.9898331463342218,
+      "k": 374,
+      "n": 374,
+      "p": 1.0
+    },
+    "implementation_extent": {
+      "N": {
+        "binary": {
+          "none": {
+            "edited": {
+              "ci_hi": 0.124678115849774,
+              "ci_lo": 0.0659629538603324,
+              "k": 34,
+              "n": 373,
+              "p": 0.09115281501340483
+            },
+            "fossil": {
+              "ci_hi": 0.24121970770180753,
+              "ci_lo": 0.16064582419248616,
+              "k": 74,
+              "n": 374,
+              "p": 0.19786096256684493
+            },
+            "test": {
+              "chi2": 17.193788629614286,
+              "cramers_v": 0.15171394130434016,
+              "p_value": 3.375381834398463e-05
+            }
+          },
+          "substantial_plus": {
+            "edited": {
+              "ci_hi": 0.7843635962898956,
+              "ci_lo": 0.6959444902100087,
+              "k": 277,
+              "n": 373,
+              "p": 0.7426273458445041
+            },
+            "fossil": {
+              "ci_hi": 0.6912070377191349,
+              "ci_lo": 0.5946271328800522,
+              "k": 241,
+              "n": 374,
+              "p": 0.6443850267379679
+            },
+            "test": {
+              "chi2": 8.478772947397982,
+              "cramers_v": 0.10653840774966547,
+              "p_value": 0.003593143814650473
+            }
+          }
+        },
+        "crosstabs": {
+          "bulk_class": {
+            "all": {
+              "chi2": 17.79816931723815,
+              "counts": {
+                "1": {
+                  "dominant": 41,
+                  "incidental": 35,
+                  "none": 16,
+                  "substantial": 98
+                },
+                "10+": {
+                  "dominant": 31,
+                  "incidental": 25,
+                  "none": 27,
+                  "substantial": 64
+                },
+                "2-4": {
+                  "dominant": 62,
+                  "incidental": 33,
+                  "none": 36,
+                  "substantial": 96
+                },
+                "5-9": {
+                  "dominant": 29,
+                  "incidental": 28,
+                  "none": 29,
+                  "substantial": 97
+                }
+              },
+              "cramers_v": 0.08911826825784473,
+              "n": 747,
+              "p_value": 0.03758866248411605
+            },
+            "edited": {
+              "chi2": 13.833625535190164,
+              "counts": {
+                "1": {
+                  "dominant": 22,
+                  "incidental": 19,
+                  "none": 6,
+                  "substantial": 54
+                },
+                "10+": {
+                  "dominant": 17,
+                  "incidental": 6,
+                  "none": 6,
+                  "substantial": 24
+                },
+                "2-4": {
+                  "dominant": 35,
+                  "incidental": 19,
+                  "none": 14,
+                  "substantial": 57
+                },
+                "5-9": {
+                  "dominant": 12,
+                  "incidental": 18,
+                  "none": 8,
+                  "substantial": 56
+                }
+              },
+              "cramers_v": 0.11118673170656325,
+              "n": 373,
+              "p_value": 0.12836778938042628
+            },
+            "fossil": {
+              "chi2": 12.114393649641167,
+              "counts": {
+                "1": {
+                  "dominant": 19,
+                  "incidental": 16,
+                  "none": 10,
+                  "substantial": 44
+                },
+                "10+": {
+                  "dominant": 14,
+                  "incidental": 19,
+                  "none": 21,
+                  "substantial": 40
+                },
+                "2-4": {
+                  "dominant": 27,
+                  "incidental": 14,
+                  "none": 22,
+                  "substantial": 39
+                },
+                "5-9": {
+                  "dominant": 17,
+                  "incidental": 10,
+                  "none": 21,
+                  "substantial": 41
+                }
+              },
+              "cramers_v": 0.10390929838196758,
+              "n": 374,
+              "p_value": 0.20693691139557044
+            }
+          },
+          "created_in_archive_commit": {
+            "all": {
+              "chi2": 1.9765293494203424,
+              "counts": {
+                "no": {
+                  "dominant": 30,
+                  "incidental": 19,
+                  "none": 13,
+                  "substantial": 57
+                },
+                "yes": {
+                  "dominant": 133,
+                  "incidental": 102,
+                  "none": 95,
+                  "substantial": 298
+                }
+              },
+              "cramers_v": 0.05143885973714835,
+              "n": 747,
+              "p_value": 0.5772923894220754
+            },
+            "edited": {
+              "chi2": 0.7141520395972782,
+              "counts": {
+                "no": {
+                  "dominant": 25,
+                  "incidental": 16,
+                  "none": 8,
+                  "substantial": 47
+                },
+                "yes": {
+                  "dominant": 61,
+                  "incidental": 46,
+                  "none": 26,
+                  "substantial": 144
+                }
+              },
+              "cramers_v": 0.0437563335774701,
+              "n": 373,
+              "p_value": 0.8698703061417046
+            },
+            "fossil": {
+              "chi2": 0.17972896956307277,
+              "counts": {
+                "no": {
+                  "dominant": 5,
+                  "incidental": 3,
+                  "none": 5,
+                  "substantial": 10
+                },
+                "yes": {
+                  "dominant": 72,
+                  "incidental": 56,
+                  "none": 69,
+                  "substantial": 154
+                }
+              },
+              "cramers_v": 0.021921650078113496,
+              "n": 374,
+              "p_value": 0.9807934259442567
+            }
+          },
+          "creator": {
+            "all": {
+              "chi2": 2.923553472140515,
+              "counts": {
+                "agent": {
+                  "dominant": 46,
+                  "incidental": 29,
+                  "none": 24,
+                  "substantial": 104
+                },
+                "human": {
+                  "dominant": 117,
+                  "incidental": 92,
+                  "none": 84,
+                  "substantial": 250
+                }
+              },
+              "cramers_v": 0.062601697123657,
+              "n": 746,
+              "p_value": 0.4035625258850143
+            },
+            "edited": {
+              "chi2": 3.2242468811107767,
+              "counts": {
+                "agent": {
+                  "dominant": 28,
+                  "incidental": 12,
+                  "none": 10,
+                  "substantial": 53
+                },
+                "human": {
+                  "dominant": 58,
+                  "incidental": 50,
+                  "none": 24,
+                  "substantial": 138
+                }
+              },
+              "cramers_v": 0.0929736173064289,
+              "n": 373,
+              "p_value": 0.35832599035524215
+            },
+            "fossil": {
+              "chi2": 4.597625751673196,
+              "counts": {
+                "agent": {
+                  "dominant": 18,
+                  "incidental": 17,
+                  "none": 14,
+                  "substantial": 51
+                },
+                "human": {
+                  "dominant": 59,
+                  "incidental": 42,
+                  "none": 60,
+                  "substantial": 112
+                }
+              },
+              "cramers_v": 0.11102285531037573,
+              "n": 373,
+              "p_value": 0.20374585135837178
+            }
+          },
+          "drift": {
+            "all": {
+              "chi2": 4.74959290538979,
+              "counts": {
+                "no": {
+                  "dominant": 30,
+                  "incidental": 18,
+                  "none": 33,
+                  "substantial": 60
+                },
+                "yes": {
+                  "dominant": 52,
+                  "incidental": 39,
+                  "none": 34,
+                  "substantial": 103
+                }
+              },
+              "cramers_v": 0.1134527456206381,
+              "n": 369,
+              "p_value": 0.19107868117488622
+            },
+            "edited": {
+              "chi2": 5.449132149777043,
+              "counts": {
+                "no": {
+                  "dominant": 11,
+                  "incidental": 9,
+                  "none": 12,
+                  "substantial": 25
+                },
+                "yes": {
+                  "dominant": 35,
+                  "incidental": 24,
+                  "none": 13,
+                  "substantial": 71
+                }
+              },
+              "cramers_v": 0.16506259645626933,
+              "n": 200,
+              "p_value": 0.14171293278369965
+            },
+            "fossil": {
+              "chi2": 1.739583217200646,
+              "counts": {
+                "no": {
+                  "dominant": 19,
+                  "incidental": 9,
+                  "none": 21,
+                  "substantial": 35
+                },
+                "yes": {
+                  "dominant": 17,
+                  "incidental": 15,
+                  "none": 21,
+                  "substantial": 32
+                }
+              },
+              "cramers_v": 0.10145635425026518,
+              "n": 169,
+              "p_value": 0.6281696918347417
+            }
+          },
+          "repo_active": {
+            "all": {
+              "chi2": 2.9832559078171847,
+              "counts": {
+                "no": {
+                  "dominant": 42,
+                  "incidental": 28,
+                  "none": 36,
+                  "substantial": 92
+                },
+                "yes": {
+                  "dominant": 82,
+                  "incidental": 64,
+                  "none": 49,
+                  "substantial": 176
+                }
+              },
+              "cramers_v": 0.0724084284170693,
+              "n": 569,
+              "p_value": 0.3942139970513253
+            },
+            "edited": {
+              "chi2": 1.5289591968978526,
+              "counts": {
+                "no": {
+                  "dominant": 17,
+                  "incidental": 13,
+                  "none": 10,
+                  "substantial": 45
+                },
+                "yes": {
+                  "dominant": 51,
+                  "incidental": 39,
+                  "none": 18,
+                  "substantial": 107
+                }
+              },
+              "cramers_v": 0.07138998988882247,
+              "n": 300,
+              "p_value": 0.6756028712946907
+            },
+            "fossil": {
+              "chi2": 0.9033441243873208,
+              "counts": {
+                "no": {
+                  "dominant": 25,
+                  "incidental": 15,
+                  "none": 26,
+                  "substantial": 47
+                },
+                "yes": {
+                  "dominant": 31,
+                  "incidental": 25,
+                  "none": 31,
+                  "substantial": 69
+                }
+              },
+              "cramers_v": 0.05794960393510376,
+              "n": 269,
+              "p_value": 0.8246207207052653
+            }
+          }
+        },
+        "n": {
+          "edited": 373,
+          "fossil": 374
+        },
+        "repos": 561,
+        "shares": {
+          "edited": {
+            "dominant": {
+              "boot_hi": 0.27247245169117007,
+              "boot_lo": 0.18639682791540227,
+              "ci_hi": 0.27592376842014704,
+              "ci_lo": 0.19069542833962796,
+              "k": 86,
+              "n": 373,
+              "p": 0.23056300268096513
+            },
+            "incidental": {
+              "boot_hi": 0.20526491228070173,
+              "boot_lo": 0.13031161473087818,
+              "ci_hi": 0.2073628799583384,
+              "ci_lo": 0.13188179662466648,
+              "k": 62,
+              "n": 373,
+              "p": 0.16621983914209115
+            },
+            "none": {
+              "boot_hi": 0.12209413278892241,
+              "boot_lo": 0.06318542568542568,
+              "ci_hi": 0.124678115849774,
+              "ci_lo": 0.0659629538603324,
+              "k": 34,
+              "n": 373,
+              "p": 0.09115281501340483
+            },
+            "substantial": {
+              "boot_hi": 0.5663282589458548,
+              "boot_lo": 0.4613213150888844,
+              "ci_hi": 0.5624090700217049,
+              "ci_lo": 0.4614736525114394,
+              "k": 191,
+              "n": 373,
+              "p": 0.5120643431635389
+            }
+          },
+          "fossil": {
+            "dominant": {
+              "boot_hi": 0.24528427672955974,
+              "boot_lo": 0.1661618258934331,
+              "ci_hi": 0.2497525429469983,
+              "ci_lo": 0.1679926650916946,
+              "k": 77,
+              "n": 374,
+              "p": 0.20588235294117646
+            },
+            "incidental": {
+              "boot_hi": 0.1957132557276755,
+              "boot_lo": 0.12222064393939394,
+              "ci_hi": 0.19815177786927088,
+              "ci_lo": 0.12431537330302642,
+              "k": 59,
+              "n": 374,
+              "p": 0.15775401069518716
+            },
+            "none": {
+              "boot_hi": 0.242191308321727,
+              "boot_lo": 0.15658482142857144,
+              "ci_hi": 0.24121970770180753,
+              "ci_lo": 0.16064582419248616,
+              "k": 74,
+              "n": 374,
+              "p": 0.19786096256684493
+            },
+            "substantial": {
+              "boot_hi": 0.49168503039513667,
+              "boot_lo": 0.3845844504021448,
+              "ci_hi": 0.4891644357273618,
+              "ci_lo": 0.38909138049891023,
+              "k": 164,
+              "n": 374,
+              "p": 0.4385026737967914
+            }
+          }
+        },
+        "test": {
+          "chi2": 17.43834118511984,
+          "cramers_v": 0.1527890689102911,
+          "levels_used": [
+            "none",
+            "incidental",
+            "substantial",
+            "dominant"
+          ],
+          "mann_whitney_p": 0.0044722677867898054,
+          "min_expected": 53.9277108433735,
+          "p_perm": 0.0008999100089991,
+          "p_value": 0.0005741867772104353,
+          "rank_biserial": -0.11242849564880786,
+          "v_boot_hi": 0.2321641738922691,
+          "v_boot_lo": 0.09039464586956178
+        }
+      },
+      "T": {
+        "binary": {
+          "none": {
+            "edited": {
+              "ci_hi": 0.124678115849774,
+              "ci_lo": 0.0659629538603324,
+              "k": 34,
+              "n": 373,
+              "p": 0.09115281501340483
+            },
+            "fossil": {
+              "ci_hi": 0.23836989038929593,
+              "ci_lo": 0.15820241612353134,
+              "k": 73,
+              "n": 374,
+              "p": 0.19518716577540107
+            },
+            "test": {
+              "chi2": 16.469894098405547,
+              "cramers_v": 0.14848586128612243,
+              "p_value": 4.942875916809568e-05
+            }
+          },
+          "substantial_plus": {
+            "edited": {
+              "ci_hi": 0.7843635962898956,
+              "ci_lo": 0.6959444902100087,
+              "k": 277,
+              "n": 373,
+              "p": 0.7426273458445041
+            },
+            "fossil": {
+              "ci_hi": 0.6937723840750515,
+              "ci_lo": 0.597355011905602,
+              "k": 242,
+              "n": 374,
+              "p": 0.6470588235294118
+            },
+            "test": {
+              "chi2": 8.04319453748853,
+              "cramers_v": 0.10376573951989396,
+              "p_value": 0.004567491811624362
+            }
+          }
+        },
+        "crosstabs": {
+          "bulk_class": {
+            "all": {
+              "chi2": 16.00051717578866,
+              "counts": {
+                "1": {
+                  "dominant": 41,
+                  "incidental": 35,
+                  "none": 17,
+                  "substantial": 97
+                },
+                "10+": {
+                  "dominant": 31,
+                  "incidental": 25,
+                  "none": 26,
+                  "substantial": 65
+                },
+                "2-4": {
+                  "dominant": 61,
+                  "incidental": 33,
+                  "none": 35,
+                  "substantial": 98
+                },
+                "5-9": {
+                  "dominant": 28,
+                  "incidental": 28,
+                  "none": 29,
+                  "substantial": 98
+                }
+              },
+              "cramers_v": 0.08449793233739131,
+              "n": 747,
+              "p_value": 0.06687078857744153
+            },
+            "edited": {
+              "chi2": 15.18837208671331,
+              "counts": {
+                "1": {
+                  "dominant": 22,
+                  "incidental": 19,
+                  "none": 6,
+                  "substantial": 54
+                },
+                "10+": {
+                  "dominant": 17,
+                  "incidental": 6,
+                  "none": 6,
+                  "substantial": 24
+                },
+                "2-4": {
+                  "dominant": 35,
+                  "incidental": 19,
+                  "none": 14,
+                  "substantial": 57
+                },
+                "5-9": {
+                  "dominant": 11,
+                  "incidental": 18,
+                  "none": 8,
+                  "substantial": 57
+                }
+              },
+              "cramers_v": 0.11650392870489767,
+              "n": 373,
+              "p_value": 0.08588998291308202
+            },
+            "fossil": {
+              "chi2": 9.781925094107626,
+              "counts": {
+                "1": {
+                  "dominant": 19,
+                  "incidental": 16,
+                  "none": 11,
+                  "substantial": 43
+                },
+                "10+": {
+                  "dominant": 14,
+                  "incidental": 19,
+                  "none": 20,
+                  "substantial": 41
+                },
+                "2-4": {
+                  "dominant": 26,
+                  "incidental": 14,
+                  "none": 21,
+                  "substantial": 41
+                },
+                "5-9": {
+                  "dominant": 17,
+                  "incidental": 10,
+                  "none": 21,
+                  "substantial": 41
+                }
+              },
+              "cramers_v": 0.0933718014726949,
+              "n": 374,
+              "p_value": 0.3684265067018707
+            }
+          },
+          "created_in_archive_commit": {
+            "all": {
+              "chi2": 1.6874887067056235,
+              "counts": {
+                "no": {
+                  "dominant": 29,
+                  "incidental": 19,
+                  "none": 13,
+                  "substantial": 58
+                },
+                "yes": {
+                  "dominant": 132,
+                  "incidental": 102,
+                  "none": 94,
+                  "substantial": 300
+                }
+              },
+              "cramers_v": 0.04752915974830276,
+              "n": 747,
+              "p_value": 0.639718915659361
+            },
+            "edited": {
+              "chi2": 0.41898269614122563,
+              "counts": {
+                "no": {
+                  "dominant": 24,
+                  "incidental": 16,
+                  "none": 8,
+                  "substantial": 48
+                },
+                "yes": {
+                  "dominant": 61,
+                  "incidental": 46,
+                  "none": 26,
+                  "substantial": 144
+                }
+              },
+              "cramers_v": 0.033515339857154235,
+              "n": 373,
+              "p_value": 0.9362937928779455
+            },
+            "fossil": {
+              "chi2": 0.20664553237368224,
+              "counts": {
+                "no": {
+                  "dominant": 5,
+                  "incidental": 3,
+                  "none": 5,
+                  "substantial": 10
+                },
+                "yes": {
+                  "dominant": 71,
+                  "incidental": 56,
+                  "none": 68,
+                  "substantial": 156
+                }
+              },
+              "cramers_v": 0.02350591758317377,
+              "n": 374,
+              "p_value": 0.9765094183224631
+            }
+          },
+          "creator": {
+            "all": {
+              "chi2": 3.270464208705253,
+              "counts": {
+                "agent": {
+                  "dominant": 46,
+                  "incidental": 28,
+                  "none": 24,
+                  "substantial": 105
+                },
+                "human": {
+                  "dominant": 115,
+                  "incidental": 93,
+                  "none": 83,
+                  "substantial": 252
+                }
+              },
+              "cramers_v": 0.06621178354164578,
+              "n": 746,
+              "p_value": 0.3517746778758832
+            },
+            "edited": {
+              "chi2": 3.3775959185494733,
+              "counts": {
+                "agent": {
+                  "dominant": 28,
+                  "incidental": 12,
+                  "none": 10,
+                  "substantial": 53
+                },
+                "human": {
+                  "dominant": 57,
+                  "incidental": 50,
+                  "none": 24,
+                  "substantial": 139
+                }
+              },
+              "cramers_v": 0.09515890362867219,
+              "n": 373,
+              "p_value": 0.3369879324348636
+            },
+            "fossil": {
+              "chi2": 4.409827513312244,
+              "counts": {
+                "agent": {
+                  "dominant": 18,
+                  "incidental": 16,
+                  "none": 14,
+                  "substantial": 52
+                },
+                "human": {
+                  "dominant": 58,
+                  "incidental": 43,
+                  "none": 59,
+                  "substantial": 113
+                }
+              },
+              "cramers_v": 0.10873175189184539,
+              "n": 373,
+              "p_value": 0.2204758766027115
+            }
+          },
+          "drift": {
+            "all": {
+              "chi2": 3.629393925635808,
+              "counts": {
+                "no": {
+                  "dominant": 30,
+                  "incidental": 18,
+                  "none": 32,
+                  "substantial": 61
+                },
+                "yes": {
+                  "dominant": 50,
+                  "incidental": 38,
+                  "none": 35,
+                  "substantial": 105
+                }
+              },
+              "cramers_v": 0.0991753794851928,
+              "n": 369,
+              "p_value": 0.3043638356620454
+            },
+            "edited": {
+              "chi2": 5.383861979897524,
+              "counts": {
+                "no": {
+                  "dominant": 11,
+                  "incidental": 9,
+                  "none": 12,
+                  "substantial": 25
+                },
+                "yes": {
+                  "dominant": 33,
+                  "incidental": 24,
+                  "none": 13,
+                  "substantial": 73
+                }
+              },
+              "cramers_v": 0.1640710513755782,
+              "n": 200,
+              "p_value": 0.14575234496693126
+            },
+            "fossil": {
+              "chi2": 1.5227360011921798,
+              "counts": {
+                "no": {
+                  "dominant": 19,
+                  "incidental": 9,
+                  "none": 20,
+                  "substantial": 36
+                },
+                "yes": {
+                  "dominant": 17,
+                  "incidental": 14,
+                  "none": 22,
+                  "substantial": 32
+                }
+              },
+              "cramers_v": 0.09492245359451805,
+              "n": 169,
+              "p_value": 0.6770329020505743
+            }
+          },
+          "repo_active": {
+            "all": {
+              "chi2": 2.4582707808437902,
+              "counts": {
+                "no": {
+                  "dominant": 41,
+                  "incidental": 28,
+                  "none": 35,
+                  "substantial": 94
+                },
+                "yes": {
+                  "dominant": 80,
+                  "incidental": 63,
+                  "none": 49,
+                  "substantial": 179
+                }
+              },
+              "cramers_v": 0.06572925749972656,
+              "n": 569,
+              "p_value": 0.48287971157556775
+            },
+            "edited": {
+              "chi2": 1.3111375628475488,
+              "counts": {
+                "no": {
+                  "dominant": 17,
+                  "incidental": 13,
+                  "none": 10,
+                  "substantial": 45
+                },
+                "yes": {
+                  "dominant": 49,
+                  "incidental": 39,
+                  "none": 18,
+                  "substantial": 109
+                }
+              },
+              "cramers_v": 0.06610944367354155,
+              "n": 300,
+              "p_value": 0.7264900661549349
+            },
+            "fossil": {
+              "chi2": 0.45458137837482504,
+              "counts": {
+                "no": {
+                  "dominant": 24,
+                  "incidental": 15,
+                  "none": 25,
+                  "substantial": 49
+                },
+                "yes": {
+                  "dominant": 31,
+                  "incidental": 24,
+                  "none": 31,
+                  "substantial": 70
+                }
+              },
+              "cramers_v": 0.0411083154593619,
+              "n": 269,
+              "p_value": 0.9287501733996884
+            }
+          }
+        },
+        "n": {
+          "edited": 373,
+          "fossil": 374
+        },
+        "repos": 561,
+        "shares": {
+          "edited": {
+            "dominant": {
+              "boot_hi": 0.2737753832986754,
+              "boot_lo": 0.18360875706214688,
+              "ci_hi": 0.27309789978223026,
+              "ci_lo": 0.18821402530351272,
+              "k": 85,
+              "n": 373,
+              "p": 0.22788203753351208
+            },
+            "incidental": {
+              "boot_hi": 0.20381259830356135,
+              "boot_lo": 0.13019160919215333,
+              "ci_hi": 0.2073628799583384,
+              "ci_lo": 0.13188179662466648,
+              "k": 62,
+              "n": 373,
+              "p": 0.16621983914209115
+            },
+            "none": {
+              "boot_hi": 0.12276214833759591,
+              "boot_lo": 0.06301315931398986,
+              "ci_hi": 0.124678115849774,
+              "ci_lo": 0.0659629538603324,
+              "k": 34,
+              "n": 373,
+              "p": 0.09115281501340483
+            },
+            "substantial": {
+              "boot_hi": 0.5644419693494316,
+              "boot_lo": 0.46315428983417445,
+              "ci_hi": 0.565055520353126,
+              "ci_lo": 0.4641344738540505,
+              "k": 192,
+              "n": 373,
+              "p": 0.514745308310992
+            }
+          },
+          "fossil": {
+            "dominant": {
+              "boot_hi": 0.24285714285714285,
+              "boot_lo": 0.163736316267508,
+              "ci_hi": 0.246910993332284,
+              "ci_lo": 0.16554098932494254,
+              "k": 76,
+              "n": 374,
+              "p": 0.20320855614973263
+            },
+            "incidental": {
+              "boot_hi": 0.19534016320015632,
+              "boot_lo": 0.12181174683321347,
+              "ci_hi": 0.19815177786927088,
+              "ci_lo": 0.12431537330302642,
+              "k": 59,
+              "n": 374,
+              "p": 0.15775401069518716
+            },
+            "none": {
+              "boot_hi": 0.23958548553719008,
+              "boot_lo": 0.15444575454689685,
+              "ci_hi": 0.23836989038929593,
+              "ci_lo": 0.15820241612353134,
+              "k": 73,
+              "n": 374,
+              "p": 0.19518716577540107
+            },
+            "substantial": {
+              "boot_hi": 0.49728369855847476,
+              "boot_lo": 0.3908314538753507,
+              "ci_hi": 0.49452088723502263,
+              "ci_lo": 0.39432137975418224,
+              "k": 166,
+              "n": 374,
+              "p": 0.44385026737967914
+            }
+          }
+        },
+        "test": {
+          "chi2": 16.679398385631153,
+          "cramers_v": 0.1494272796215221,
+          "levels_used": [
+            "none",
+            "incidental",
+            "substantial",
+            "dominant"
+          ],
+          "mann_whitney_p": 0.005278961652321208,
+          "min_expected": 53.42838018741633,
+          "p_perm": 0.000999900009999,
+          "p_value": 0.0008225552456189297,
+          "rank_biserial": -0.11017763186190876,
+          "v_boot_hi": 0.2251969315500622,
+          "v_boot_lo": 0.08520363126749432
+        }
+      },
+      "llm": {
+        "binary": {
+          "none": {
+            "edited": {
+              "ci_hi": 0.124678115849774,
+              "ci_lo": 0.0659629538603324,
+              "k": 34,
+              "n": 373,
+              "p": 0.09115281501340483
+            },
+            "fossil": {
+              "ci_hi": 0.24406672823966288,
+              "ci_lo": 0.16309202903609724,
+              "k": 75,
+              "n": 374,
+              "p": 0.20053475935828877
+            },
+            "test": {
+              "chi2": 17.928548780631303,
+              "cramers_v": 0.15492170489022117,
+              "p_value": 2.2935480311709717e-05
+            }
+          },
+          "substantial_plus": {
+            "edited": {
+              "ci_hi": 0.7793489902784074,
+              "ci_lo": 0.6903445528734327,
+              "k": 275,
+              "n": 373,
+              "p": 0.7372654155495979
+            },
+            "fossil": {
+              "ci_hi": 0.6835012869113336,
+              "ci_lo": 0.5864532075434542,
+              "k": 238,
+              "n": 374,
+              "p": 0.6363636363636364
+            },
+            "test": {
+              "chi2": 8.83823330613227,
+              "cramers_v": 0.10877333140684993,
+              "p_value": 0.0029498456067308188
+            }
+          }
+        },
+        "crosstabs": {
+          "bulk_class": {
+            "all": {
+              "chi2": 18.403899700618403,
+              "counts": {
+                "1": {
+                  "dominant": 41,
+                  "incidental": 36,
+                  "none": 16,
+                  "substantial": 97
+                },
+                "10+": {
+                  "dominant": 29,
+                  "incidental": 26,
+                  "none": 27,
+                  "substantial": 65
+                },
+                "2-4": {
+                  "dominant": 60,
+                  "incidental": 35,
+                  "none": 36,
+                  "substantial": 96
+                },
+                "5-9": {
+                  "dominant": 27,
+                  "incidental": 28,
+                  "none": 30,
+                  "substantial": 98
+                }
+              },
+              "cramers_v": 0.09062207468233968,
+              "n": 747,
+              "p_value": 0.030766447859401223
+            },
+            "edited": {
+              "chi2": 12.177593023149871,
+              "counts": {
+                "1": {
+                  "dominant": 21,
+                  "incidental": 20,
+                  "none": 6,
+                  "substantial": 54
+                },
+                "10+": {
+                  "dominant": 15,
+                  "incidental": 6,
+                  "none": 6,
+                  "substantial": 26
+                },
+                "2-4": {
+                  "dominant": 34,
+                  "incidental": 20,
+                  "none": 14,
+                  "substantial": 57
+                },
+                "5-9": {
+                  "dominant": 12,
+                  "incidental": 18,
+                  "none": 8,
+                  "substantial": 56
+                }
+              },
+              "cramers_v": 0.10431954510849925,
+              "n": 373,
+              "p_value": 0.20348164320658907
+            },
+            "fossil": {
+              "chi2": 12.869985016220742,
+              "counts": {
+                "1": {
+                  "dominant": 20,
+                  "incidental": 16,
+                  "none": 10,
+                  "substantial": 43
+                },
+                "10+": {
+                  "dominant": 14,
+                  "incidental": 20,
+                  "none": 21,
+                  "substantial": 39
+                },
+                "2-4": {
+                  "dominant": 26,
+                  "incidental": 15,
+                  "none": 22,
+                  "substantial": 39
+                },
+                "5-9": {
+                  "dominant": 15,
+                  "incidental": 10,
+                  "none": 22,
+                  "substantial": 42
+                }
+              },
+              "cramers_v": 0.10710076974871445,
+              "n": 374,
+              "p_value": 0.16857809407688726
+            }
+          },
+          "created_in_archive_commit": {
+            "all": {
+              "chi2": 2.146129215781544,
+              "counts": {
+                "no": {
+                  "dominant": 29,
+                  "incidental": 19,
+                  "none": 13,
+                  "substantial": 58
+                },
+                "yes": {
+                  "dominant": 128,
+                  "incidental": 106,
+                  "none": 96,
+                  "substantial": 298
+                }
+              },
+              "cramers_v": 0.053600350852284644,
+              "n": 747,
+              "p_value": 0.5426370238561353
+            },
+            "edited": {
+              "chi2": 0.7156951272872625,
+              "counts": {
+                "no": {
+                  "dominant": 24,
+                  "incidental": 16,
+                  "none": 8,
+                  "substantial": 48
+                },
+                "yes": {
+                  "dominant": 58,
+                  "incidental": 48,
+                  "none": 26,
+                  "substantial": 145
+                }
+              },
+              "cramers_v": 0.04380358081777275,
+              "n": 373,
+              "p_value": 0.8695062345770896
+            },
+            "fossil": {
+              "chi2": 0.2298533658036448,
+              "counts": {
+                "no": {
+                  "dominant": 5,
+                  "incidental": 3,
+                  "none": 5,
+                  "substantial": 10
+                },
+                "yes": {
+                  "dominant": 70,
+                  "incidental": 58,
+                  "none": 70,
+                  "substantial": 153
+                }
+              },
+              "cramers_v": 0.0247907481127205,
+              "n": 374,
+              "p_value": 0.9726318639785665
+            }
+          },
+          "creator": {
+            "all": {
+              "chi2": 3.077434639494935,
+              "counts": {
+                "agent": {
+                  "dominant": 44,
+                  "incidental": 29,
+                  "none": 25,
+                  "substantial": 105
+                },
+                "human": {
+                  "dominant": 113,
+                  "incidental": 96,
+                  "none": 84,
+                  "substantial": 250
+                }
+              },
+              "cramers_v": 0.06422808969621767,
+              "n": 746,
+              "p_value": 0.3798396834121992
+            },
+            "edited": {
+              "chi2": 3.7414715454852887,
+              "counts": {
+                "agent": {
+                  "dominant": 27,
+                  "incidental": 12,
+                  "none": 10,
+                  "substantial": 54
+                },
+                "human": {
+                  "dominant": 55,
+                  "incidental": 52,
+                  "none": 24,
+                  "substantial": 139
+                }
+              },
+              "cramers_v": 0.10015365601730913,
+              "n": 373,
+              "p_value": 0.29076776348786243
+            },
+            "fossil": {
+              "chi2": 4.265309515135742,
+              "counts": {
+                "agent": {
+                  "dominant": 17,
+                  "incidental": 17,
+                  "none": 15,
+                  "substantial": 51
+                },
+                "human": {
+                  "dominant": 58,
+                  "incidental": 44,
+                  "none": 60,
+                  "substantial": 111
+                }
+              },
+              "cramers_v": 0.10693524280226296,
+              "n": 373,
+              "p_value": 0.23420396392833587
+            }
+          },
+          "drift": {
+            "all": {
+              "chi2": 4.911433291597439,
+              "counts": {
+                "no": {
+                  "dominant": 29,
+                  "incidental": 18,
+                  "none": 33,
+                  "substantial": 61
+                },
+                "yes": {
+                  "dominant": 49,
+                  "incidental": 40,
+                  "none": 34,
+                  "substantial": 105
+                }
+              },
+              "cramers_v": 0.11536948175926888,
+              "n": 369,
+              "p_value": 0.17839850290926104
+            },
+            "edited": {
+              "chi2": 5.343430008375547,
+              "counts": {
+                "no": {
+                  "dominant": 11,
+                  "incidental": 9,
+                  "none": 12,
+                  "substantial": 25
+                },
+                "yes": {
+                  "dominant": 32,
+                  "incidental": 25,
+                  "none": 13,
+                  "substantial": 73
+                }
+              },
+              "cramers_v": 0.1634538162352832,
+              "n": 200,
+              "p_value": 0.14830897854956354
+            },
+            "fossil": {
+              "chi2": 1.7580099392698267,
+              "counts": {
+                "no": {
+                  "dominant": 18,
+                  "incidental": 9,
+                  "none": 21,
+                  "substantial": 36
+                },
+                "yes": {
+                  "dominant": 17,
+                  "incidental": 15,
+                  "none": 21,
+                  "substantial": 32
+                }
+              },
+              "cramers_v": 0.10199228243427451,
+              "n": 169,
+              "p_value": 0.6241147864616787
+            }
+          },
+          "repo_active": {
+            "all": {
+              "chi2": 3.0044252051027756,
+              "counts": {
+                "no": {
+                  "dominant": 40,
+                  "incidental": 28,
+                  "none": 36,
+                  "substantial": 94
+                },
+                "yes": {
+                  "dominant": 79,
+                  "incidental": 66,
+                  "none": 50,
+                  "substantial": 176
+                }
+              },
+              "cramers_v": 0.07266488075220705,
+              "n": 569,
+              "p_value": 0.3909433997695609
+            },
+            "edited": {
+              "chi2": 1.3922323686345568,
+              "counts": {
+                "no": {
+                  "dominant": 17,
+                  "incidental": 13,
+                  "none": 10,
+                  "substantial": 45
+                },
+                "yes": {
+                  "dominant": 47,
+                  "incidental": 41,
+                  "none": 18,
+                  "substantial": 109
+                }
+              },
+              "cramers_v": 0.06812323070814529,
+              "n": 300,
+              "p_value": 0.7073565132504616
+            },
+            "fossil": {
+              "chi2": 0.5263643201219487,
+              "counts": {
+                "no": {
+                  "dominant": 23,
+                  "incidental": 15,
+                  "none": 26,
+                  "substantial": 49
+                },
+                "yes": {
+                  "dominant": 32,
+                  "incidental": 25,
+                  "none": 32,
+                  "substantial": 67
+                }
+              },
+              "cramers_v": 0.04423510692276227,
+              "n": 269,
+              "p_value": 0.9130622610765606
+            }
+          }
+        },
+        "n": {
+          "edited": 373,
+          "fossil": 374
+        },
+        "repos": 561,
+        "shares": {
+          "edited": {
+            "dominant": {
+              "boot_hi": 0.2650175120772946,
+              "boot_lo": 0.1756336455530392,
+              "ci_hi": 0.26460566726079576,
+              "ci_lo": 0.18078444280285094,
+              "k": 82,
+              "n": 373,
+              "p": 0.21983914209115282
+            },
+            "incidental": {
+              "boot_hi": 0.21052631578947367,
+              "boot_lo": 0.13520235797021513,
+              "ci_hi": 0.21314183800668718,
+              "ci_lo": 0.13671738192438188,
+              "k": 64,
+              "n": 373,
+              "p": 0.17158176943699732
+            },
+            "none": {
+              "boot_hi": 0.1215488278333582,
+              "boot_lo": 0.06201150803164709,
+              "ci_hi": 0.124678115849774,
+              "ci_lo": 0.0659629538603324,
+              "k": 34,
+              "n": 373,
+              "p": 0.09115281501340483
+            },
+            "substantial": {
+              "boot_hi": 0.5694541433891992,
+              "boot_lo": 0.46647938309874887,
+              "ci_hi": 0.5677005322325658,
+              "ci_lo": 0.4667967336486429,
+              "k": 193,
+              "n": 373,
+              "p": 0.517426273458445
+            }
+          },
+          "fossil": {
+            "dominant": {
+              "boot_hi": 0.2414702225689281,
+              "boot_lo": 0.16358715258865222,
+              "ci_hi": 0.24406672823966288,
+              "ci_lo": 0.16309202903609724,
+              "k": 75,
+              "n": 374,
+              "p": 0.20053475935828877
+            },
+            "incidental": {
+              "boot_hi": 0.20228715728715727,
+              "boot_lo": 0.12722147720239324,
+              "ci_hi": 0.203936721029925,
+              "ci_lo": 0.12911688090530515,
+              "k": 61,
+              "n": 374,
+              "p": 0.16310160427807488
+            },
+            "none": {
+              "boot_hi": 0.24685826167520772,
+              "boot_lo": 0.15775072890325967,
+              "ci_hi": 0.24406672823966288,
+              "ci_lo": 0.16309202903609724,
+              "k": 75,
+              "n": 374,
+              "p": 0.20053475935828877
+            },
+            "substantial": {
+              "boot_hi": 0.4883131984294775,
+              "boot_lo": 0.3806884407857861,
+              "ci_hi": 0.48648402178557837,
+              "ci_lo": 0.3864785690592273,
+              "k": 163,
+              "n": 374,
+              "p": 0.4358288770053476
+            }
+          }
+        },
+        "test": {
+          "chi2": 18.33290431314398,
+          "cramers_v": 0.15665899457051513,
+          "levels_used": [
+            "none",
+            "incidental",
+            "substantial",
+            "dominant"
+          ],
+          "mann_whitney_p": 0.004442073026123888,
+          "min_expected": 54.427041499330656,
+          "p_perm": 0.0005999400059994001,
+          "p_value": 0.00037550475214237055,
+          "rank_biserial": -0.11249301085289098,
+          "v_boot_hi": 0.23679574373983356,
+          "v_boot_lo": 0.0958678117971312
+        }
+      }
+    },
+    "is_spec_false": {
+      "N": 0,
+      "T": 0,
+      "llm": 0
+    },
+    "n": {
+      "edited": 373,
+      "fossil": 374
+    },
+    "requirements_extent": {
+      "N_plus_llm": {
+        "binary": {
+          "dominant": {
+            "edited": {
+              "ci_hi": 0.8340059947664846,
+              "ci_lo": 0.7524475252140612,
+              "k": 297,
+              "n": 373,
+              "p": 0.7962466487935657
+            },
+            "fossil": {
+              "ci_hi": 0.8588193419558359,
+              "ci_lo": 0.7816609292016017,
+              "k": 308,
+              "n": 374,
+              "p": 0.8235294117647058
+            },
+            "test": {
+              "chi2": 0.9028882820802613,
+              "cramers_v": 0.034766158630446235,
+              "p_value": 0.3420084353565517
+            }
+          }
+        },
+        "n": {
+          "edited": 373,
+          "fossil": 374
+        },
+        "repos": 561,
+        "shares": {
+          "edited": {
+            "dominant": {
+              "boot_hi": 0.8406768514771347,
+              "boot_lo": 0.7533339156351605,
+              "ci_hi": 0.8340059947664846,
+              "ci_lo": 0.7524475252140612,
+              "k": 297,
+              "n": 373,
+              "p": 0.7962466487935657
+            },
+            "incidental": {
+              "boot_hi": 0.03599436705791698,
+              "boot_lo": 0.005390835579514825,
+              "ci_hi": 0.03822503082709019,
+              "ci_lo": 0.009119703684149766,
+              "k": 7,
+              "n": 373,
+              "p": 0.01876675603217158
+            },
+            "none": {
+              "boot_hi": 0.04456952456151894,
+              "boot_lo": 0.007874015748031496,
+              "ci_hi": 0.04521419318451636,
+              "ci_lo": 0.012745084674787768,
+              "k": 9,
+              "n": 373,
+              "p": 0.024128686327077747
+            },
+            "substantial": {
+              "boot_hi": 0.1979243713017751,
+              "boot_lo": 0.1239193083573487,
+              "ci_hi": 0.20157016589854454,
+              "ci_lo": 0.12705996733639613,
+              "k": 60,
+              "n": 373,
+              "p": 0.16085790884718498
+            }
+          },
+          "fossil": {
+            "dominant": {
+              "boot_hi": 0.8614189795272267,
+              "boot_lo": 0.7824933687002652,
+              "ci_hi": 0.8588193419558359,
+              "ci_lo": 0.7816609292016017,
+              "k": 308,
+              "n": 374,
+              "p": 0.8235294117647058
+            },
+            "incidental": {
+              "boot_hi": 0.03390070581456762,
+              "boot_lo": 0.005864247668065969,
+              "ci_hi": 0.03812418956174734,
+              "ci_lo": 0.009095241774295763,
+              "k": 7,
+              "n": 374,
+              "p": 0.01871657754010695
+            },
+            "none": {
+              "boot_hi": 0.022901310177387953,
+              "boot_lo": 0.002570529299321073,
+              "ci_hi": 0.027172963770288695,
+              "ci_lo": 0.004166791421355126,
+              "k": 4,
+              "n": 374,
+              "p": 0.0106951871657754
+            },
+            "substantial": {
+              "boot_hi": 0.18508543073460199,
+              "boot_lo": 0.11224365355898457,
+              "ci_hi": 0.18653765341299158,
+              "ci_lo": 0.11475659623344,
+              "k": 55,
+              "n": 374,
+              "p": 0.14705882352941177
+            }
+          }
+        },
+        "test": {
+          "chi2": 2.339133731267397,
+          "cramers_v": 0.0559586495266871,
+          "levels_used": [
+            "none",
+            "incidental",
+            "substantial",
+            "dominant"
+          ],
+          "mann_whitney_p": 0.3127641664809149,
+          "min_expected": 6.491298527443106,
+          "p_perm": 0.5025497450254974,
+          "p_value": 0.5050654049264185,
+          "rank_biserial": 0.02911069375349462,
+          "v_boot_hi": 0.13824306768511646,
+          "v_boot_lo": 0.025200158678994743
+        }
+      },
+      "T_plus_llm": {
+        "binary": {
+          "dominant": {
+            "edited": {
+              "ci_hi": 0.8340059947664846,
+              "ci_lo": 0.7524475252140612,
+              "k": 297,
+              "n": 373,
+              "p": 0.7962466487935657
+            },
+            "fossil": {
+              "ci_hi": 0.8539711224498159,
+              "ci_lo": 0.7759226979446889,
+              "k": 306,
+              "n": 374,
+              "p": 0.8181818181818182
+            },
+            "test": {
+              "chi2": 0.5774351493810495,
+              "cramers_v": 0.02780297744355762,
+              "p_value": 0.44731942020123794
+            }
+          }
+        },
+        "n": {
+          "edited": 373,
+          "fossil": 374
+        },
+        "repos": 561,
+        "shares": {
+          "edited": {
+            "dominant": {
+              "boot_hi": 0.8395423134088228,
+              "boot_lo": 0.7518141132814092,
+              "ci_hi": 0.8340059947664846,
+              "ci_lo": 0.7524475252140612,
+              "k": 297,
+              "n": 373,
+              "p": 0.7962466487935657
+            },
+            "incidental": {
+              "boot_hi": 0.03703949307397582,
+              "boot_lo": 0.005347237076648841,
+              "ci_hi": 0.03822503082709019,
+              "ci_lo": 0.009119703684149766,
+              "k": 7,
+              "n": 373,
+              "p": 0.01876675603217158
+            },
+            "none": {
+              "boot_hi": 0.04619565217391304,
+              "boot_lo": 0.007772020725388601,
+              "ci_hi": 0.04521419318451636,
+              "ci_lo": 0.012745084674787768,
+              "k": 9,
+              "n": 373,
+              "p": 0.024128686327077747
+            },
+            "substantial": {
+              "boot_hi": 0.19945373602580532,
+              "boot_lo": 0.12299121466768526,
+              "ci_hi": 0.20157016589854454,
+              "ci_lo": 0.12705996733639613,
+              "k": 60,
+              "n": 373,
+              "p": 0.16085790884718498
+            }
+          },
+          "fossil": {
+            "dominant": {
+              "boot_hi": 0.8579629010695187,
+              "boot_lo": 0.7758620689655172,
+              "ci_hi": 0.8539711224498159,
+              "ci_lo": 0.7759226979446889,
+              "k": 306,
+              "n": 374,
+              "p": 0.8181818181818182
+            },
+            "incidental": {
+              "boot_hi": 0.033337988826815615,
+              "boot_lo": 0.005600689029074233,
+              "ci_hi": 0.03812418956174734,
+              "ci_lo": 0.009095241774295763,
+              "k": 7,
+              "n": 374,
+              "p": 0.01871657754010695
+            },
+            "none": {
+              "boot_hi": 0.017685879412683486,
+              "boot_lo": 0.0,
+              "ci_hi": 0.023314857984006156,
+              "ci_lo": 0.0027316718261712492,
+              "k": 3,
+              "n": 374,
+              "p": 0.008021390374331552
+            },
+            "substantial": {
+              "boot_hi": 0.19338613058219106,
+              "boot_lo": 0.11716258913560205,
+              "ci_hi": 0.1952538906755596,
+              "ci_lo": 0.12192003511527127,
+              "k": 58,
+              "n": 374,
+              "p": 0.15508021390374332
+            }
+          }
+        },
+        "test": {
+          "chi2": 3.1668936505531367,
+          "cramers_v": 0.06511131083458983,
+          "levels_used": [
+            "none",
+            "incidental",
+            "substantial",
+            "dominant"
+          ],
+          "mann_whitney_p": 0.39641360590706076,
+          "min_expected": 5.991967871485944,
+          "p_perm": 0.36026397360263973,
+          "p_value": 0.3666023047625963,
+          "rank_biserial": 0.02458746111166854,
+          "v_boot_hi": 0.1461029663276786,
+          "v_boot_lo": 0.027970861700137347
+        }
+      },
+      "human_N": {
+        "binary": {
+          "dominant": {
+            "edited": {
+              "ci_hi": 0.8732350508070669,
+              "ci_lo": 0.5664432968100103,
+              "k": 21,
+              "n": 28,
+              "p": 0.75
+            },
+            "fossil": {
+              "ci_hi": 0.9111045531043405,
+              "ci_lo": 0.6469084479862404,
+              "k": 26,
+              "n": 32,
+              "p": 0.8125
+            },
+            "test": {
+              "chi2": 0.3436988543371524,
+              "cramers_v": 0.07568562769081419,
+              "p_value": 0.5577019146705957
+            }
+          }
+        },
+        "n": {
+          "edited": 28,
+          "fossil": 32
+        },
+        "repos": 60,
+        "shares": {
+          "edited": {
+            "dominant": {
+              "boot_hi": 0.9,
+              "boot_lo": 0.5714285714285714,
+              "ci_hi": 0.8732350508070669,
+              "ci_lo": 0.5664432968100103,
+              "k": 21,
+              "n": 28,
+              "p": 0.75
+            },
+            "incidental": {
+              "boot_hi": 0.0,
+              "boot_lo": 0.0,
+              "ci_hi": 0.12064330476584569,
+              "ci_lo": 1.3877787807814457e-17,
+              "k": 0,
+              "n": 28,
+              "p": 0.0
+            },
+            "none": {
+              "boot_hi": 0.0,
+              "boot_lo": 0.0,
+              "ci_hi": 0.12064330476584569,
+              "ci_lo": 1.3877787807814457e-17,
+              "k": 0,
+              "n": 28,
+              "p": 0.0
+            },
+            "substantial": {
+              "boot_hi": 0.42857142857142855,
+              "boot_lo": 0.1,
+              "ci_hi": 0.43355670318998973,
+              "ci_lo": 0.12676494919293316,
+              "k": 7,
+              "n": 28,
+              "p": 0.25
+            }
+          },
+          "fossil": {
+            "dominant": {
+              "boot_hi": 0.9375,
+              "boot_lo": 0.6666666666666666,
+              "ci_hi": 0.9111045531043405,
+              "ci_lo": 0.6469084479862404,
+              "k": 26,
+              "n": 32,
+              "p": 0.8125
+            },
+            "incidental": {
+              "boot_hi": 0.0,
+              "boot_lo": 0.0,
+              "ci_hi": 0.10717919825507066,
+              "ci_lo": 0.0,
+              "k": 0,
+              "n": 32,
+              "p": 0.0
+            },
+            "none": {
+              "boot_hi": 0.10344827586206896,
+              "boot_lo": 0.0,
+              "ci_hi": 0.1574426382001256,
+              "ci_lo": 0.005537860164003122,
+              "k": 1,
+              "n": 32,
+              "p": 0.03125
+            },
+            "substantial": {
+              "boot_hi": 0.2903225806451613,
+              "boot_lo": 0.03571428571428571,
+              "ci_hi": 0.317541495975304,
+              "ci_lo": 0.0686442028250571,
+              "k": 5,
+              "n": 32,
+              "p": 0.15625
+            }
+          }
+        },
+        "test": {
+          "chi2": 1.6057180851063833,
+          "cramers_v": 0.16359085575027227,
+          "levels_used": [
+            "none",
+            "substantial",
+            "dominant"
+          ],
+          "mann_whitney_p": 0.6190161801767022,
+          "min_expected": 0.4666666666666667,
+          "p_perm": 0.5243475652434757,
+          "p_value": 0.44804614817493704,
+          "rank_biserial": 0.0546875,
+          "v_boot_hi": 0.3856261844722982,
+          "v_boot_lo": 0.014815296786397317
+        }
+      },
+      "human_T": {
+        "binary": {
+          "dominant": {
+            "edited": {
+              "ci_hi": 0.8732350508070669,
+              "ci_lo": 0.5664432968100103,
+              "k": 21,
+              "n": 28,
+              "p": 0.75
+            },
+            "fossil": {
+              "ci_hi": 0.8674759908149097,
+              "ci_lo": 0.5789344100575551,
+              "k": 24,
+              "n": 32,
+              "p": 0.75
+            },
+            "test": {
+              "chi2": 0.0,
+              "cramers_v": 0.0,
+              "p_value": 1.0
+            }
+          }
+        },
+        "n": {
+          "edited": 28,
+          "fossil": 32
+        },
+        "repos": 60,
+        "shares": {
+          "edited": {
+            "dominant": {
+              "boot_hi": 0.90326420890937,
+              "boot_lo": 0.5862068965517241,
+              "ci_hi": 0.8732350508070669,
+              "ci_lo": 0.5664432968100103,
+              "k": 21,
+              "n": 28,
+              "p": 0.75
+            },
+            "incidental": {
+              "boot_hi": 0.0,
+              "boot_lo": 0.0,
+              "ci_hi": 0.12064330476584569,
+              "ci_lo": 1.3877787807814457e-17,
+              "k": 0,
+              "n": 28,
+              "p": 0.0
+            },
+            "none": {
+              "boot_hi": 0.0,
+              "boot_lo": 0.0,
+              "ci_hi": 0.12064330476584569,
+              "ci_lo": 1.3877787807814457e-17,
+              "k": 0,
+              "n": 28,
+              "p": 0.0
+            },
+            "substantial": {
+              "boot_hi": 0.41379310344827586,
+              "boot_lo": 0.0967357910906298,
+              "ci_hi": 0.43355670318998973,
+              "ci_lo": 0.12676494919293316,
+              "k": 7,
+              "n": 28,
+              "p": 0.25
+            }
+          },
+          "fossil": {
+            "dominant": {
+              "boot_hi": 0.8974358974358975,
+              "boot_lo": 0.5925925925925926,
+              "ci_hi": 0.8674759908149097,
+              "ci_lo": 0.5789344100575551,
+              "k": 24,
+              "n": 32,
+              "p": 0.75
+            },
+            "incidental": {
+              "boot_hi": 0.0,
+              "boot_lo": 0.0,
+              "ci_hi": 0.10717919825507066,
+              "ci_lo": 0.0,
+              "k": 0,
+              "n": 32,
+              "p": 0.0
+            },
+            "none": {
+              "boot_hi": 0.0,
+              "boot_lo": 0.0,
+              "ci_hi": 0.10717919825507066,
+              "ci_lo": 0.0,
+              "k": 0,
+              "n": 32,
+              "p": 0.0
+            },
+            "substantial": {
+              "boot_hi": 0.4074074074074074,
+              "boot_lo": 0.10256410256410256,
+              "ci_hi": 0.4210655899424449,
+              "ci_lo": 0.1325240091850904,
+              "k": 8,
+              "n": 32,
+              "p": 0.25
+            }
+          }
+        },
+        "test": {
+          "chi2": 0.0,
+          "cramers_v": 0.0,
+          "levels_used": [
+            "substantial",
+            "dominant"
+          ],
+          "mann_whitney_p": 1.0,
+          "min_expected": 7.0,
+          "p_perm": 1.0,
+          "p_value": 1.0,
+          "rank_biserial": 0.0,
+          "v_boot_hi": 0.2916176783664674,
+          "v_boot_lo": 0.002952945359605908
+        }
+      },
+      "llm": {
+        "binary": {
+          "dominant": {
+            "edited": {
+              "ci_hi": 0.8315475166100129,
+              "ci_lo": 0.7495987316965008,
+              "k": 296,
+              "n": 373,
+              "p": 0.7935656836461126
+            },
+            "fossil": {
+              "ci_hi": 0.8636548197617033,
+              "ci_lo": 0.7874119021586672,
+              "k": 310,
+              "n": 374,
+              "p": 0.8288770053475936
+            },
+            "test": {
+              "chi2": 1.5206779406176638,
+              "cramers_v": 0.045118881205712974,
+              "p_value": 0.21751692944710915
+            }
+          }
+        },
+        "n": {
+          "edited": 373,
+          "fossil": 374
+        },
+        "repos": 561,
+        "shares": {
+          "edited": {
+            "dominant": {
+              "boot_hi": 0.8384677419354839,
+              "boot_lo": 0.7465930671590816,
+              "ci_hi": 0.8315475166100129,
+              "ci_lo": 0.7495987316965008,
+              "k": 296,
+              "n": 373,
+              "p": 0.7935656836461126
+            },
+            "incidental": {
+              "boot_hi": 0.03552400468384072,
+              "boot_lo": 0.005305039787798408,
+              "ci_hi": 0.03822503082709019,
+              "ci_lo": 0.009119703684149766,
+              "k": 7,
+              "n": 373,
+              "p": 0.01876675603217158
+            },
+            "none": {
+              "boot_hi": 0.04473684210526316,
+              "boot_lo": 0.008085709938266239,
+              "ci_hi": 0.04521419318451636,
+              "ci_lo": 0.012745084674787768,
+              "k": 9,
+              "n": 373,
+              "p": 0.024128686327077747
+            },
+            "substantial": {
+              "boot_hi": 0.20391199930365422,
+              "boot_lo": 0.1263655462184874,
+              "ci_hi": 0.20446827546421564,
+              "ci_lo": 0.12946912944475714,
+              "k": 61,
+              "n": 373,
+              "p": 0.16353887399463807
+            }
+          },
+          "fossil": {
+            "dominant": {
+              "boot_hi": 0.8664965095986039,
+              "boot_lo": 0.7890808661069377,
+              "ci_hi": 0.8636548197617033,
+              "ci_lo": 0.7874119021586672,
+              "k": 310,
+              "n": 374,
+              "p": 0.8288770053475936
+            },
+            "incidental": {
+              "boot_hi": 0.03305785123966942,
+              "boot_lo": 0.005713474025974026,
+              "ci_hi": 0.03812418956174734,
+              "ci_lo": 0.009095241774295763,
+              "k": 7,
+              "n": 374,
+              "p": 0.01871657754010695
+            },
+            "none": {
+              "boot_hi": 0.017911404515882124,
+              "boot_lo": 0.0,
+              "ci_hi": 0.023314857984006156,
+              "ci_lo": 0.0027316718261712492,
+              "k": 3,
+              "n": 374,
+              "p": 0.008021390374331552
+            },
+            "substantial": {
+              "boot_hi": 0.18207282913165265,
+              "boot_lo": 0.10904128500202911,
+              "ci_hi": 0.1836244424207435,
+              "ci_lo": 0.11237658184422167,
+              "k": 54,
+              "n": 374,
+              "p": 0.1443850267379679
+            }
+          }
+        },
+        "test": {
+          "chi2": 3.7481873287436387,
+          "cramers_v": 0.07083539877681923,
+          "levels_used": [
+            "none",
+            "incidental",
+            "substantial",
+            "dominant"
+          ],
+          "mann_whitney_p": 0.19298636927509805,
+          "min_expected": 5.991967871485944,
+          "p_perm": 0.2893710628937106,
+          "p_value": 0.2899706072318734,
+          "rank_biserial": 0.03743315508021383,
+          "v_boot_hi": 0.14991528645969532,
+          "v_boot_lo": 0.03359383218714624
+        }
+      }
+    }
+  },
   "llm_dev": {
     "criterion": {
       "implementation_extent": {
@@ -2879,7 +6267,7 @@
           "p75": 42.0
         }
       },
-      "complete": {
+      "complete_v1": {
         "nghiep": {
           "edited": {
             "ci_hi": 0.9784563208456319,

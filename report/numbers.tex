@@ -11,6 +11,12 @@
 \newcommand{\bciTypeEdited}{[15.7, 18.5]\%\xspace}
 \newcommand{\bciTypeMergeOnly}{[19.1, 21.0]\%\xspace}
 \newcommand{\ciArchiveMerges}{[67.7, 68.3]\%\xspace}
+\newcommand{\ciCompleteEditedLlm}{[92.2, 96.7]\%\xspace}
+\newcommand{\ciCompleteEditedN}{[92.2, 96.7]\%\xspace}
+\newcommand{\ciCompleteEditedT}{[91.9, 96.5]\%\xspace}
+\newcommand{\ciCompleteFossilLlm}{[99.0, 100.0]\%\xspace}
+\newcommand{\ciCompleteFossilN}{[99.0, 100.0]\%\xspace}
+\newcommand{\ciCompleteFossilT}{[99.0, 100.0]\%\xspace}
 \newcommand{\ciDriftEdited}{[64.9, 77.3]\%\xspace}
 \newcommand{\ciDriftFossil}{[42.8, 57.7]\%\xspace}
 \newcommand{\ciEditByNinety}{[18.2, 18.8]\%\xspace}
@@ -19,10 +25,19 @@
 \newcommand{\ciEditByThirty}{[14.7, 15.2]\%\xspace}
 \newcommand{\ciEditsByAgent}{[33.3, 34.5]\%\xspace}
 \newcommand{\ciFossil}{[19.3, 19.9]\%\xspace}
+\newcommand{\ciImplNoneEditedLlm}{[6.6, 12.5]\%\xspace}
+\newcommand{\ciImplNoneEditedN}{[6.6, 12.5]\%\xspace}
+\newcommand{\ciImplNoneEditedT}{[6.6, 12.5]\%\xspace}
+\newcommand{\ciImplNoneFossilLlm}{[16.3, 24.4]\%\xspace}
+\newcommand{\ciImplNoneFossilN}{[16.1, 24.1]\%\xspace}
+\newcommand{\ciImplNoneFossilT}{[15.8, 23.8]\%\xspace}
 \newcommand{\ciNeverRevised}{[62.4, 63.1]\%\xspace}
 \newcommand{\ciPhMergeOnly}{[6.1, 6.5]\%\xspace}
 \newcommand{\ciPlaceholder}{[28.9, 29.6]\%\xspace}
 \newcommand{\ciTypeEdited}{[16.8, 17.4]\%\xspace}
+\newcommand{\ciVImplLlm}{[0.10, 0.24]\xspace}
+\newcommand{\ciVImplN}{[0.09, 0.23]\xspace}
+\newcommand{\ciVImplT}{[0.09, 0.23]\xspace}
 \newcommand{\kappaDoubleCompleteness}{0.76\xspace}
 \newcommand{\kappaDoubleImpl}{0.60\xspace}
 \newcommand{\kappaDoubleImplLin}{0.70\xspace}
@@ -52,6 +67,7 @@
 \newcommand{\numBodyLinesEdited}{49\xspace}
 \newcommand{\numBodyLinesFossil}{24\xspace}
 \newcommand{\numBootB}{1{,}000\xspace}
+\newcommand{\numBootLabels}{2{,}000\xspace}
 \newcommand{\numBootRepos}{6{,}085\xspace}
 \newcommand{\numCapDraws}{20\xspace}
 \newcommand{\numCohortCommits}{735{,}667\xspace}
@@ -80,6 +96,8 @@
 \newcommand{\numHistItemsOk}{680\xspace}
 \newcommand{\numHistRepos}{561\xspace}
 \newcommand{\numHistReposOk}{515\xspace}
+\newcommand{\numLabelEdited}{373\xspace}
+\newcommand{\numLabelFossil}{374\xspace}
 \newcommand{\numLiving}{72{,}971\xspace}
 \newcommand{\numLivingOldNinety}{26{,}887\xspace}
 \newcommand{\numLivingRepos}{6{,}085\xspace}
@@ -99,6 +117,7 @@
 \newcommand{\numOrphanCommits}{41{,}170\xspace}
 \newcommand{\numOtherEdits}{22{,}850\xspace}
 \newcommand{\numPNinetyOtherEdits}{3\xspace}
+\newcommand{\numPermLabels}{10{,}000\xspace}
 \newcommand{\numPhEdited}{2{,}449\xspace}
 \newcommand{\numPhMergeOnly}{4{,}582\xspace}
 \newcommand{\numPilot}{30\xspace}
@@ -111,6 +130,8 @@
 \newcommand{\numRepoK}{3\xspace}
 \newcommand{\numRepos}{73{,}030\xspace}
 \newcommand{\numReposK}{4{,}618\xspace}
+\newcommand{\numReqHumanEdited}{28\xspace}
+\newcommand{\numReqHumanFossil}{32\xspace}
 \newcommand{\numRevised}{27{,}184\xspace}
 \newcommand{\numRevisions}{71{,}407\xspace}
 \newcommand{\numSampleCap}{3\xspace}
@@ -126,6 +147,14 @@
 \newcommand{\numTopReposOut}{10\xspace}
 \newcommand{\numTypeEdited}{12{,}487\xspace}
 \newcommand{\numTypeMergeOnly}{14{,}697\xspace}
+\newcommand{\pPermImplLlm}{0.001\xspace}
+\newcommand{\pPermImplN}{0.001\xspace}
+\newcommand{\pPermImplT}{0.001\xspace}
+\newcommand{\pPermReqHumanN}{0.52\xspace}
+\newcommand{\pPermReqHumanT}{1.00\xspace}
+\newcommand{\pPermReqLlm}{0.29\xspace}
+\newcommand{\pPermReqNPlusLlm}{0.50\xspace}
+\newcommand{\pPermReqTPlusLlm}{0.36\xspace}
 \newcommand{\pctAgentCommitRows}{27.8\%\xspace}
 \newcommand{\pctAgentFirstEditAgentCreator}{82.9\%\xspace}
 \newcommand{\pctAgentFirstEditHumanCreator}{9.7\%\xspace}
@@ -133,10 +162,19 @@
 \newcommand{\pctAnyCodeAfterFossil}{91.7\%\xspace}
 \newcommand{\pctArchiveMerges}{68.0\%\xspace}
 \newcommand{\pctArchivedNeverRevised}{96.7\%\xspace}
-\newcommand{\pctCompleteEditedN}{95\%\xspace}
-\newcommand{\pctCompleteEditedT}{95\%\xspace}
-\newcommand{\pctCompleteFossilN}{99\%\xspace}
-\newcommand{\pctCompleteFossilT}{98\%\xspace}
+\newcommand{\pctCompleteEditedLlm}{94.9\%\xspace}
+\newcommand{\pctCompleteEditedN}{94.9\%\xspace}
+\newcommand{\pctCompleteEditedT}{94.6\%\xspace}
+\newcommand{\pctCompleteExceptPurposeLlm}{100.0\%\xspace}
+\newcommand{\pctCompleteExceptPurposeN}{100.0\%\xspace}
+\newcommand{\pctCompleteExceptPurposeT}{100.0\%\xspace}
+\newcommand{\pctCompleteFossilLlm}{100.0\%\xspace}
+\newcommand{\pctCompleteFossilN}{100.0\%\xspace}
+\newcommand{\pctCompleteFossilT}{100.0\%\xspace}
+\newcommand{\pctCompleteVoneEditedN}{95\%\xspace}
+\newcommand{\pctCompleteVoneEditedT}{95\%\xspace}
+\newcommand{\pctCompleteVoneFossilN}{99\%\xspace}
+\newcommand{\pctCompleteVoneFossilT}{98\%\xspace}
 \newcommand{\pctConfSample}{95\%\xspace}
 \newcommand{\pctCreatorUnlinked}{9.4\%\xspace}
 \newcommand{\pctDeltaNeverRevised}{89.7\%\xspace}
@@ -178,6 +216,18 @@
 \newcommand{\pctFossilLong}{18\%\xspace}
 \newcommand{\pctFossilOldNinety}{16.8\%\xspace}
 \newcommand{\pctHistMatchSpecMine}{94.4\%\xspace}
+\newcommand{\pctImplNoneEditedLlm}{9.1\%\xspace}
+\newcommand{\pctImplNoneEditedN}{9.1\%\xspace}
+\newcommand{\pctImplNoneEditedT}{9.1\%\xspace}
+\newcommand{\pctImplNoneFossilLlm}{20.1\%\xspace}
+\newcommand{\pctImplNoneFossilN}{19.8\%\xspace}
+\newcommand{\pctImplNoneFossilT}{19.5\%\xspace}
+\newcommand{\pctImplSubstPlusEditedLlm}{73.7\%\xspace}
+\newcommand{\pctImplSubstPlusEditedN}{74.3\%\xspace}
+\newcommand{\pctImplSubstPlusEditedT}{74.3\%\xspace}
+\newcommand{\pctImplSubstPlusFossilLlm}{63.6\%\xspace}
+\newcommand{\pctImplSubstPlusFossilN}{64.4\%\xspace}
+\newcommand{\pctImplSubstPlusFossilT}{64.7\%\xspace}
 \newcommand{\pctLivingYoungNinety}{63\%\xspace}
 \newcommand{\pctLivingYoungThirty}{22\%\xspace}
 \newcommand{\pctMsgArchiveMerge}{53.2\%\xspace}
@@ -204,6 +254,16 @@
 \newcommand{\pctReposAllFossil}{7\%\xspace}
 \newcommand{\pctReposExtreme}{70\%\xspace}
 \newcommand{\pctReposZeroFossil}{56\%\xspace}
+\newcommand{\pctReqDominantEditedHumanN}{75\%\xspace}
+\newcommand{\pctReqDominantEditedHumanT}{75\%\xspace}
+\newcommand{\pctReqDominantEditedLlm}{79.4\%\xspace}
+\newcommand{\pctReqDominantEditedNPlusLlm}{79.6\%\xspace}
+\newcommand{\pctReqDominantEditedTPlusLlm}{79.6\%\xspace}
+\newcommand{\pctReqDominantFossilHumanN}{81\%\xspace}
+\newcommand{\pctReqDominantFossilHumanT}{75\%\xspace}
+\newcommand{\pctReqDominantFossilLlm}{82.9\%\xspace}
+\newcommand{\pctReqDominantFossilNPlusLlm}{82.4\%\xspace}
+\newcommand{\pctReqDominantFossilTPlusLlm}{81.8\%\xspace}
 \newcommand{\pctRevByNinety}{39.7\%\xspace}
 \newcommand{\pctRevByOneEighty}{42.0\%\xspace}
 \newcommand{\pctRevBySeven}{26.0\%\xspace}
@@ -212,6 +272,9 @@
 \newcommand{\pctTypeEdited}{17.1\%\xspace}
 \newcommand{\pctTypeEditedOldNinety}{20.7\%\xspace}
 \newcommand{\pctTypeMergeOnly}{20.1\%\xspace}
+\newcommand{\vCompleteLlm}{0.16\xspace}
+\newcommand{\vCompleteN}{0.16\xspace}
+\newcommand{\vCompleteT}{0.17\xspace}
 \newcommand{\vDrift}{0.22\xspace}
 \newcommand{\vFourActive}{0.23\xspace}
 \newcommand{\vFourActiveMax}{0.29\xspace}
@@ -234,6 +297,9 @@
 \newcommand{\vFourSize}{0.32\xspace}
 \newcommand{\vFourSizeMax}{0.33\xspace}
 \newcommand{\vFourSizeMin}{0.29\xspace}
+\newcommand{\vImplLlm}{0.16\xspace}
+\newcommand{\vImplN}{0.15\xspace}
+\newcommand{\vImplT}{0.15\xspace}
 \newcommand{\vMaxRankBiserial}{0.05\xspace}
 \newcommand{\vNaiveActive}{0.18\xspace}
 \newcommand{\vNaiveAgent}{0.05\xspace}
@@ -242,6 +308,11 @@
 \newcommand{\vNaiveBulk}{0.10\xspace}
 \newcommand{\vNaiveRepoSize}{0.14\xspace}
 \newcommand{\vNaiveSize}{0.31\xspace}
+\newcommand{\vReqHumanN}{0.16\xspace}
+\newcommand{\vReqHumanT}{0.00\xspace}
+\newcommand{\vReqLlm}{0.07\xspace}
+\newcommand{\vReqNPlusLlm}{0.06\xspace}
+\newcommand{\vReqTPlusLlm}{0.07\xspace}
 \newcommand{\vThreeActive}{0.05\xspace}
 \newcommand{\vThreeActiveOld}{0.02\xspace}
 \newcommand{\vThreeAgent}{0.02\xspace}

@@ -199,10 +199,11 @@ def build(n):
               "vMaxRankBiserial": v2(max(abs(r["rank_biserial"]) for r in nu.values())),
               "numNeverNoPh": i(q["n"]["never_no_placeholder"]),
               "numFossilActivityUndefined": i(q["fossil_by_activity"]["undefined_younger_than_30d"]),
-              "pctCompleteFossilT": pct(s["complete"]["tran"]["fossil"]["p"], 0),
-              "pctCompleteFossilN": pct(s["complete"]["nghiep"]["fossil"]["p"], 0),
-              "pctCompleteEditedT": pct(s["complete"]["tran"]["edited"]["p"], 0),
-              "pctCompleteEditedN": pct(s["complete"]["nghiep"]["edited"]["p"], 0),
+              # codebook v1 labels of the 200 double-coded specs: a consistency check only (v2 in labels_v2)
+              "pctCompleteVoneFossilT": pct(s["complete_v1"]["tran"]["fossil"]["p"], 0),
+              "pctCompleteVoneFossilN": pct(s["complete_v1"]["nghiep"]["fossil"]["p"], 0),
+              "pctCompleteVoneEditedT": pct(s["complete_v1"]["tran"]["edited"]["p"], 0),
+              "pctCompleteVoneEditedN": pct(s["complete_v1"]["nghiep"]["edited"]["p"], 0),
               "numBodyLinesFossil": i(s["body_lines"]["fossil"]["median"]),
               "numBodyLinesEdited": i(s["body_lines"]["edited"]["median"])}
     if "rq4" in n:   # s16_rq4_compare.py
@@ -245,6 +246,35 @@ def build(n):
               "pctAnyCodeAfterEdited": pw(q["any_code_after_creation"]["edited"]),
               "numMedCodeAfterLagFossil": i(q["code_commits_after_lag_median"]["fossil"]),
               "numMedCodeAfterLagEdited": i(q["code_commits_after_lag_median"]["edited"])}
+    if "labels_v2" in n:   # s23_label_analysis.py (codebook v2.0 labels on the 747 coded specs)
+        q = n["labels_v2"]
+        vci = lambda t: f"[{t['v_boot_lo']:.2f}, {t['v_boot_hi']:.2f}]"
+        p2 = lambda x: f"{x:.2f}" if x >= 0.01 else f"{x:.3f}"
+        G = {"fossil": "Fossil", "edited": "Edited"}
+        m |= {"numLabelFossil": i(q["n"]["fossil"]), "numLabelEdited": i(q["n"]["edited"]),
+              "numBootLabels": i(q["definitions"]["bootstrap_b"]), "numPermLabels": i(q["definitions"]["n_perm"])}
+        # implementation_extent and body_completeness: versions N and T (human on W001-W060, LLM on the rest)
+        for v, cw in (("N", "N"), ("T", "T"), ("llm", "Llm")):
+            im, bc = q["implementation_extent"][v], q["body_completeness"][v]
+            m |= {f"vImpl{cw}": v2(im["test"]["cramers_v"]), f"ciVImpl{cw}": vci(im["test"]),
+                  f"pPermImpl{cw}": p2(im["test"]["p_perm"]),
+                  f"vComplete{cw}": v2(bc["test"]["cramers_v"]),
+                  f"pctCompleteExceptPurpose{cw}": pct(q["complete_except_purpose"][v]["p"])}
+            for g, gw in G.items():
+                b = im["binary"]
+                m |= {f"pctImplNone{gw}{cw}": pct(b["none"][g]["p"]), f"ciImplNone{gw}{cw}": ci(b["none"][g]),
+                      f"pctImplSubstPlus{gw}{cw}": pct(b["substantial_plus"][g]["p"]),
+                      f"pctComplete{gw}{cw}": pct(bc["binary"]["complete"][g]["p"]),
+                      f"ciComplete{gw}{cw}": ci(bc["binary"]["complete"][g])}
+        # requirements_extent: main from the human labels only; sensitivity with the LLM labels added
+        for v, cw in (("human_N", "HumanN"), ("human_T", "HumanT"), ("N_plus_llm", "NPlusLlm"),
+                      ("T_plus_llm", "TPlusLlm"), ("llm", "Llm")):
+            r = q["requirements_extent"][v]
+            m |= {f"vReq{cw}": v2(r["test"]["cramers_v"]), f"pPermReq{cw}": p2(r["test"]["p_perm"])}
+            for g, gw in G.items():
+                m |= {f"pctReqDominant{gw}{cw}": pct(r["binary"]["dominant"][g]["p"], 0 if "Human" in cw else 1)}
+        m |= {"numReqHumanFossil": i(q["requirements_extent"]["human_N"]["n"]["fossil"]),
+              "numReqHumanEdited": i(q["requirements_extent"]["human_N"]["n"]["edited"])}
     if "placeholder_flag" in n:
         p = n["placeholder_flag"]
         m |= {"pctFlagPrecision": pct(p["flag_vs_archive_any"]["precision"]),
