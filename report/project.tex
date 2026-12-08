@@ -1,92 +1,419 @@
 \documentclass[10pt, conference]{IEEEtran}
 \usepackage[english]{babel}
+\usepackage[T1]{fontenc}
 \usepackage[usenames]{color}
 \usepackage{colortbl}
 \usepackage{comment}
 \usepackage{graphicx}
-\usepackage{epsfig}
-\usepackage{array, colortbl}
+\usepackage{amsmath}
+\usepackage{array}
 \usepackage{listings}
-\usepackage{epstopdf}
 \usepackage{multirow}
-\usepackage{rotating}
-%\usepackage{subfigure}
-\usepackage{subfig}
+\usepackage{booktabs}
 \usepackage{float}
 \usepackage[obeyspaces,hyphens,spaces]{url}
 \usepackage{balance}
 \usepackage{fancybox}
-\usepackage{scalefnt}
 \usepackage[normalem]{ulem}
-%\pagestyle{plain}
+\usepackage{xspace}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\lstset{basicstyle=\ttfamily\scriptsize, breaklines=true, columns=fullflexible,
+  frame=single, framerule=0.4pt, xleftmargin=2pt, xrightmargin=2pt, showstringspaces=false}
 \pagenumbering{arabic}
 \pagestyle{empty}
 \clubpenalty = 10000
 \widowpenalty = 10000
 \displaywidowpenalty = 10000
 \usepackage{hyperref}
+\usepackage{cleveref}
+\crefname{figure}{Fig.}{Figs.}
+\crefname{table}{Table}{Tables}
+\crefname{section}{Section}{Sections}
 
 \makeatletter
-\renewcommand{\paragraph}[1]{\noindent\textsf{#1}.}
+\renewcommand{\paragraph}[1]{\noindent\textbf{#1}.}
+\makeatother
 
-\title{My Project Title}
-\author{John Doe
-    \\
-    \emph{Dep. of Computer and Software Engineering, Polytechnique Montréal}
-    \\
-    \emph{Montréal, Canada}
-    \\
-    \emph{john.doe@polymtl.ca}}
+% Every study number comes from results/numbers.json via src/make_macros.py.
+\input{numbers.tex}
+\newcommand{\fp}[1]{\texttt{#1}}
+\newcommand{\rqbox}[1]{\vspace{4pt}\noindent\fbox{\parbox{0.965\columnwidth}{#1}}\vspace{2pt}}
+
+\title{The Myth of the ``Living'' Document:\\An Empirical Study of OpenSpec Living Specifications}
+% TODO(team): add e-mail addresses.
+\author{\IEEEauthorblockN{Tran Vo \quad Thanh Nghiep Quan}
+\IEEEauthorblockA{\emph{Dep. of Computer and Software Engineering, Polytechnique Montr\'eal}, Montr\'eal, Canada}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam nibh nisi, ultricies a placerat id, pharetra quis arcu. Donec ut rhoncus odio, in luctus turpis. Praesent in tellus in tellus volutpat sagittis non in felis. Praesent commodo, nisl ac ornare porta, quam libero consectetur mi, sed facilisis elit enim non ipsum. Ut consequat eros id ultricies iaculis. Ut pellentesque rhoncus neque. Integer vestibulum ac diam vitae faucibus. Sed sit amet viverra enim. Suspendisse eu nulla vel turpis auctor posuere sit amet non metus.
+In spec-driven development (SDD), developers write a Markdown specification and an AI coding agent implements it. OpenSpec, the SDD tool with the most specification files in the SpecMine corpus, maintains one \emph{living spec} per capability under \fp{openspec/specs/} and describes it as the source of truth for subsequent changes. We investigate whether these living specs are actually maintained in practice. Across \numLiving OpenSpec living specs, \pctNeverRevised were never revised after creation, and only \pctTypeEdited (\numTypeEdited specs) received an edit outside OpenSpec's automated archive step. Moreover, \pctFossil (\numFossils specs) are \emph{fossils}: they still contain a tool-generated TBD placeholder in their Purpose section and have zero revisions. Using survival analysis, repository mining, and human plus LLM content coding on a stratified sample of \numHistItems specs, we characterize maintained specs and fossils. Our findings suggest that fossils are typically structurally complete except for their Purpose section, yet roughly half sit in repositories where application code changed later. Maintained specs tend to be edited soon after creation, and AI agents account for at least \pctEditsByAgent of the edits outside the archive step. These observations point to a gap between prescribed SDD workflows and repository practice, with implications for SDD tool builders and agent context management.
 \end{abstract}
-
 
 \section{Introduction}
 \label{sec:introduction}
 
-Introduce the problem that is studied and explain why this project is important. This should lead up to the research questions, which should be mentioned at the end of the introduction.
+Spec-driven development (SDD) has emerged alongside AI coding agents as a structured alternative to ad-hoc prompting~\cite{specmine_paper,boeckeler2025}. Rather than relying solely on ephemeral chat sessions, developers write persistent Markdown specifications (\emph{specs}) before or alongside code to guide agent implementation. OpenSpec~\cite{openspec}, which accounts for \pctOpenSpecFiles of all spec files in the SpecMine corpus~\cite{specmine_dataset}, organizes each project into three folders (\cref{fig:workflow}). Transient proposals live under \fp{changes/<name>/}, completed changes move to \fp{changes/archive/}, and current system capabilities reside under \fp{openspec/specs/}.
 
-\dots You can cite papers like this~\cite{humble10}.
+OpenSpec refers to the files in \fp{openspec/specs/} as \emph{living specs}~\cite{openspec}. Each living spec describes how a single capability currently behaves and is intended to be updated whenever an archived change affects that capability. Because AI coding agents read these specs as context before implementing future changes, stale or incomplete living specs can provide misleading input to downstream agent runs.
 
-\section{Related Work}
+Before OpenSpec v1.7.0, archiving a change that introduced a new capability automatically wrote a placeholder into the new living spec's Purpose section: ``\texttt{TBD - created by archiving change <name>. Update Purpose after archive.}''~\cite{openspec_pr1431}. Because OpenSpec's fix (PR~\#1431) was released on July 29, 2026, after SpecMine's July 11, 2026 snapshot, every spec in our dataset predates the fix. This tool-generated marker offers an observable signal of unfinished documentation. When a living spec still holds this placeholder and has zero revisions after creation, we call it a \emph{fossil} (\cref{fig:example}).
+
+From a DevOps perspective, living specs function as versioned configuration artifacts for AI coding agents. Their staleness parallels configuration drift, where documented system state diverges from deployed reality. OpenSpec later introduced a validation rule to flag unfilled placeholders (PR~\#1671)~\cite{openspec_pr1671}, functioning much like a continuous integration (CI) gate. Measuring how often living specs remain unrevised or hold placeholders helps estimate how frequently such a gate would trigger on real repositories.
+
+In this study, we conduct an empirical characterization of OpenSpec living specs in SpecMine v1.0~\cite{specmine_dataset}. We address four research questions:
+\begin{itemize}
+    \item \textbf{RQ1:} What portion of living specs get revised, and how many become fossils?
+    \item \textbf{RQ2:} What characterizes maintained living specs?
+    \item \textbf{RQ3:} What characterizes fossils?
+    \item \textbf{RQ4:} How do maintained living specs and fossils differ?
+\end{itemize}
+
+Our contributions are fourfold. First, we quantify revision activity across \numLiving living specs, separating automated archive merges from other edits. Second, we measure the prevalence of fossils and show that fossils cluster strongly at the repository level. Third, we analyze maintenance timing, agent participation, and placeholder repair using survival analysis and git history mining. Fourth, we compare maintained specs and fossils across automatic features, creation-time file size, and content dimensions using a validated codebook.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >={Stealth[length=2mm]},
+  stage/.style={draw, rounded corners=2pt, fill=black!10, align=center, text width=40mm,
+    minimum height=9mm},
+  folder/.style={draw, align=center, text width=42mm, minimum height=13mm},
+  lab/.style={font=\scriptsize, align=center},
+  note/.style={align=left, font=\scriptsize, text width=60mm}]
+\node[stage] (P) at (0,0) {\textbf{1. Propose}\\a developer and the agent write a change};
+\node[stage] (A) at (6,0) {\textbf{2. Apply}\\the agent implements the tasks};
+\node[stage] (R) at (12,0) {\textbf{3. Archive}\\the change is closed};
+\draw[->] (P) -- (A); \draw[->] (A) -- (R);
+\node[folder] (C) at (0,-2.5) {\fp{changes/<name>/}\\proposal, delta specs,\\design, tasks
+  \quad\emph{(transient)}};
+\node[folder] (H) at (6,-2.5) {\fp{changes/archive/}\\past changes\\\emph{(frozen by design)}};
+\node[folder, very thick] (S) at (12,-2.5) {\fp{openspec/specs/}\\\fp{<capability>/spec.md}\\
+  living specs \emph{(the current system)}};
+\draw[->] (P) -- node[lab, left] {creates} (C);
+\draw[->, dashed] (S.north west) -- node[lab, left=6pt, pos=0.5] {read as\\context} (A.south east);
+\draw[->] (C) -- node[lab, above] {moved at\\archive} (H);
+\draw[->, very thick] (C.south) -- ++(0,-0.8) -| node[pos=0.25, below, lab]
+  {delta specs merged at archive: an \textbf{archive merge} (a revision)} (S.south);
+\draw[->] (R.south) -- node[lab, right] {other edits\\(person\\or agent)} (S.north);
+\node[note, anchor=north west] (N) at (9.6,-4.25) {\textbf{Placeholder.} For a new capability,
+  archiving before v1.7.0 wrote \fp{TBD - created by archiving change <name>. Update Purpose
+  after archive.} into the new living spec's Purpose section.};
+\draw[dotted, thick] (S.south east) -- (S.south east |- N.north);
+\end{tikzpicture}
+\caption{The OpenSpec workflow and its three folders. A revision of a living spec is either an automated archive merge or another edit. A fossil is a living spec that still holds the archive placeholder and has zero revisions.}
+\label{fig:workflow}
+\end{figure*}
+
+\begin{figure}[t]
+\lstinputlisting{../results/example_fossil_spec.md}
+\caption{An anonymized fossil spec from SpecMine selected with a fixed seed by \fp{src/s05\_example\_fossil.py}. The Purpose section retains the archive placeholder, while the requirements and scenarios are complete.}
+\label{fig:example}
+\end{figure}
+
+\section{Background and Related Work}
 \label{sec:related-work}
-Discuss existing studies related to the project. Do NOT simply provide an organized list of existing studies. Instead, you should categorize them and use summarizing language (with examples) to provide an overview of each category of studies. Explain how your work is related to and/or different from these studies, highlighting the novelty of your work.
 
-\section{Approach}
+\paragraph{Spec-driven development and agentic context}
+SDD frameworks prescribe writing structured specifications before code generation so that AI coding agents operate against explicit requirements~\cite{boeckeler2025}. Agarwal et al.~\cite{specmine_paper} introduced the SpecMine corpus and examined SDD through practitioner interviews and 266 repositories. They noted that practitioners mix implementation details into specs, argued that such detail may help agents while making specs prone to decay, and listed spec lifecycle and quality signals such as unfilled placeholders as open questions. Our study directly measures that lifecycle across all \numLiving OpenSpec living specs in SpecMine.
+
+Recent empirical work has also examined repository-level agent manifests such as \fp{CLAUDE.md} and \fp{AGENTS.md}. Chatlatanagulchai et al.~\cite{chatlatanagulchai2025} analyzed \fp{CLAUDE.md} manifests and found that they commonly combine architectural rules with operational commands. Lulla et al.~\cite{lulla2026} reported that the presence of an \fp{AGENTS.md} file is associated with lower median agent runtime and output token use. In contrast, Gloaguen et al.~\cite{gloaguen2026} found that context files do not generally improve task success rates while increasing inference cost by over 20\%. While those studies evaluate root-level manifest files, we investigate capability-level living specs that evolve alongside application code.
+
+\paragraph{Documentation staleness}
+Software documentation frequently falls out of sync with code. Lethbridge et al.~\cite{lethbridge2003} showed that developers distrust documentation when it lags behind implementation. Aghajani et al.~\cite{aghajani2019} categorized 878 documentation artifacts and identified up-to-dateness as a primary content issue. Tan et al.~\cite{tan2024} developed automated methods to detect outdated code references in READMEs and wikis. Our work complements this line of research by studying artifacts that an SDD tool explicitly designates as current and reads as agent context.
+
+\paragraph{Self-admitted technical debt}
+Potdar and Shihab~\cite{potdar2014} and Bavota and Russo~\cite{bavota2016} studied self-admitted technical debt (SATD), where developers leave comments such as TODO or FIXME to mark unfinished work, and showed that much of this debt persists for long periods. In OpenSpec, the tool itself inserts the TBD placeholder during archiving. We examine whether developers or agents subsequently resolve this tool-generated debt.
+
+\section{Study Design}
 \label{sec:approach}
 
-Explain the approach used for addressing the research questions. This should include the subject data or systems you selected, data collection, approach/experiment design, and data analysis used to address the research questions.
+\subsection{Dataset and Cohort Construction}
+We use SpecMine v1.0 (July 2026 snapshot)~\cite{specmine_dataset,specmine_paper}, which contains \numSpecFiles spec files from \numRepos GitHub repositories. We query three Parquet tables with DuckDB: \fp{spec\_files} (tool and lifecycle role), \fp{spec\_file\_commits} (per-file commit history), and \fp{spec\_content\_features} (the snapshot placeholder flag), alongside snapshot file contents from \fp{specs.jsonl.gz}.
 
+Our cohort retains the \numCohortSpecs specs (\numCohortCommits commits) that have both a fetched commit history and fetched content. We exclude \numDroppedSpecs files that lack commit history (\numNoHistory), snapshot content (\numNoContent), or both (\numNoBoth). In SpecMine, OpenSpec accounts for \numOpenSpecFiles files (\pctOpenSpecFiles) in \numOpenSpecRepos repositories; our cohort keeps \numOpenSpecFilesCohort of them (\pctOpenSpecFilesCohort of the cohort), including \numLiving living specs under \fp{openspec/specs/}, \numDelta delta specs under \fp{changes/}, and \numArchived archived specs under \fp{changes/archive/}.
+
+\subsection{Operational Definitions}
+We use consistent definitions throughout the paper:
+\begin{itemize}
+    \item \textbf{Spec:} A Markdown file written before or alongside code that describes what a system should do.
+    \item \textbf{Living spec:} An OpenSpec file in \fp{openspec/specs/} describing how one capability currently behaves.
+    \item \textbf{Revision:} A commit touching a spec file after its creation commit.
+    \item \textbf{Archive merge:} A revision written by OpenSpec's archive step, identified as a commit that also creates a file under \fp{changes/archive/}. Because it occurs automatically when closing a change, it does not necessarily reflect deliberate spec maintenance.
+    \item \textbf{Other edit:} Any revision that is not an archive merge. A living spec with at least one other edit is \emph{edited}; we use edited specs as the maintained living specs of RQ2 and RQ4.
+    \item \textbf{Placeholder:} The archive text ``\texttt{TBD - created by archiving change <name>. Update Purpose after archive.}'', tracked at the snapshot via SpecMine's \fp{has\_unfilled\_placeholder} flag.
+    \item \textbf{Fossil:} A living spec whose snapshot holds an unfilled placeholder and that has zero revisions.
+    \item \textbf{Fixed spec:} A living spec whose initial version contained the placeholder but whose snapshot version does not.
+\end{itemize}
+
+For group comparisons (RQ3 and RQ4), we partition the \numLiving living specs into four mutually exclusive groups: \emph{fossil}, \emph{never\_no\_placeholder} (zero revisions and no placeholder, used as the RQ3 baseline), \emph{merge\_only} (revised only by archive merges), and \emph{edited} (at least one other edit, representing maintained specs).
+
+\subsection{Data Validation Checks}
+Before running the main analyses, we checked three potential data caveats:
+\begin{enumerate}
+    \item \textbf{Placeholder flag validity:} Across all \numLiving living specs, SpecMine's flag catches all \numArchivePlaceholder specs containing the exact OpenSpec archive text (\pctFlagRecall recall). Among all flagged specs, \pctFlagPrecision hold the exact archive text and \pctFlagPurposeTbd hold some form of TBD Purpose.
+    \item \textbf{Rename handling:} On a random sample of \numRenameChecked specs cloned from GitHub, SpecMine's commit count matched a path-only \fp{git log} on \numRenamePlainMatch files. Among \numRenameLivingChecked living specs checked, \numRenameLivingTrue had been renamed. Revision counts in SpecMine should therefore be interpreted as lower bounds.
+    \item \textbf{Tool version cutoff:} OpenSpec PR~\#1431 shipped on July 29, 2026, after the July 11, 2026 SpecMine snapshot. All specs in our cohort predate the fix, so no tool-version split is required.
+\end{enumerate}
+
+\subsection{Research Questions and Analytical Methods}
+\textbf{RQ1 (Prevalence of revisions and fossils).}
+We compute revision shares across living specs and compare them against archived specs (frozen by design) and delta specs. We report both 95\% Wilson confidence intervals (CIs) and 95\% repository-cluster bootstrap CIs ($B=\numBootB$), as fossils cluster by repository. To test robustness, we filter out specs younger than 90 days (since \pctLivingYoungThirty of living specs are under 30 days old) and apply per-repository caps, equal repository weighting, and leave-largest-out exclusions. We also bound the outcomes among specs born with the placeholder by combining population counts with the fixed-spec rate observed on our cloned edited sample.
+
+\textbf{RQ2 (Characteristics of maintained living specs).}
+We use Kaplan--Meier survival analysis (censored at the July 11, 2026 snapshot) to estimate time to the first other edit, contrasting it against a baseline that counts archive merges. We classify commit actors as \emph{agent} (via \fp{Co-authored-by} trailers or known agent names/accounts such as Claude, Copilot, Cursor, Codex, Gemini, Devin, and Kilo Code), \emph{bot}, or \emph{human}. Because agents that leave no commit trace are counted as human, our agent shares represent lower bounds. On the cloned sample, we also identify fixed specs and record who filled the placeholder.
+
+\textbf{RQ3 (Characteristics of fossils).}
+We compare fossils against \emph{never\_no\_placeholder} specs across repository activity (pushed at least \numActiveDays days after spec creation), creator type, bulk creation (specs created in the same commit), archive-commit creation, and structural counts. We report $\chi^2$ tests, Cram\'er's~$V$, and rank-biserial correlation~$r$. On cloned sample repositories, we measure \emph{code drift}: whether any non-spec code commit occurred more than \numDriftLagDays days after spec creation (for specs at least \numDriftMinAgeDays days old).
+
+\textbf{RQ4 (Comparing maintained specs and fossils).}
+We compare \emph{edited} specs and \emph{fossils} across eight automatic features using $\chi^2$ tests and Cram\'er's~$V$, reporting \emph{merge\_only} shares alongside them and contrasting against a naive revised-versus-unrevised split. To separate growth caused by editing from initial size differences, we fetch the first version of edited specs from GitHub and compare creation-time size against snapshot size. We also compare spec content using human and LLM labels.
+
+\subsection{Sampling, Coding, and LLM Labelling}
+We draw a stratified random sample with a fixed seed, capping each group at \numSampleCap specs per repository: \numSampleFossilsCoded fossils (drawn from the \numFossilsCodedPop holding the exact archive text) and \numSampleEdited edited specs (\pctConfSample confidence, $\pm$5\% margin). Coders are blinded to group assignment and skip the Purpose section.
+
+Following an initial pilot on \numPilot specs where an existing kind-of-work taxonomy failed to fit living specs (at most \pctPilotSpecOfWorkMax rated as specs of work), we iteratively refined our classification criteria. After double-coding \numDoubleCoded specs under codebook~v1 ($\kappa = \kappaDoubleReq$ for requirements extent and $\kappa = \kappaDoubleImpl$ for implementation extent) and holding a calibration session, we froze \textbf{codebook~v2.0} on December 3, 2026 (\cref{tab:codebook}). It judges each body line on two questions (does the line state observable behavior? does it name internal code elements?), aggregates the line shares into two four-level extents, and adds a body-completeness label.
+
+Both authors independently coded \numVtwoTest randomly ordered test specs (W001--W060; \numVtwoTestFossil fossils, \numVtwoTestEdited edited) under codebook~v2.0. Agreement reached $\kappa = \kappaVtwoReq$ (\pctVtwoAgreeReq raw agreement, AC1~$= \acVtwoReq$) for requirements extent, $\kappa = \kappaVtwoImpl$ (\pctVtwoAgreeImpl agreement, AC1~$= \acVtwoImpl$) for implementation extent, and \pctVtwoAgreeComplete agreement (AC1~$= \acVtwoComplete$) for body completeness. We kept both coders' labels instead of a consensus: results that use them are reported twice, as versions N and T.
+
+\begin{table}[t]
+\centering
+\caption{Codebook v2.0 classification criteria (frozen Dec.\ 3, 2026)}
+\label{tab:codebook}
+\footnotesize
+\begin{tabular}{@{}lp{5.8cm}@{}}
+\toprule
+Dimension & Operational Rule (excluding \fp{\#\# Purpose}) \\
+\midrule
+\emph{Requirements extent} & Share of body lines stating observable behavior, constraints, or user-facing interfaces (\emph{none}: 0; \emph{incidental}: $<10\%$; \emph{substantial}: $10\text{--}50\%$ or dedicated section; \emph{dominant}: $>50\%$). \\
+\emph{Implementation extent} & Share of body lines naming internal code elements, files, schemas, frameworks, or architecture (same 4-level scale; black-box test for ambiguous lines). \\
+\emph{Body completeness} & \emph{complete}: all requirements have a body and $\ge 1$ scenario; \emph{skeletal}: at least one lacks a body or scenario; \emph{near\_empty}: no requirement bodies. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We evaluated GLM-5.3 through the z.ai API (prompt \fp{cb3} containing the codebook, JSON output, greedy decoding, reasoning effort high; test run of \llmRunDate) as a third coder against four criteria fixed before the run, on W001--W060: (C1) mean $\kappa \ge \kappaLlmFloor$, (C2) mean $\kappa \ge \kappa_{\text{human}} - \kappaLlmDelta$, (C3) level shares within 10 percentage points of human means, and (C4) raw agreement difference between fossils and edited specs $\le 0.15$. For implementation extent, GLM-5.3 passed all four criteria (mean $\kappa = \kappaLlmImpl \ge \kappaLlmCtwoImpl$). For requirements extent, it passed C1, C3, and C4 (mean $\kappa = \kappaLlmReq$, AC1~$= \acLlmReqMin\text{--}\acLlmReqMax$) but failed C2 ($\kappaLlmReq < \kappaLlmCtwoReq$). Following this rule, main results for requirements extent rely on the \numVtwoTest human-labelled specs only, while all \numHistItems specs with LLM labels are used in a sensitivity analysis. For implementation extent and body completeness, we report both versions N and T (each coder on W001--W060, LLM on the remaining \numLlmOnlyLabels specs). The prompt, its hash, the run settings and every raw response are in the replication package.
+% TODO(team): [VERIFY] the z.ai API data-use terms (labels/llm/README.md) and state them here if relevant.
 
 \section{Results}
 \label{sec:results}
 
-Present the results for your research questions. For each one, provide a short motivation (why is this question important to answer?), a brief overview of analyses used (refer to those discussed in \autoref{sec:approach}), and your detailed results. For each individual result of a research question, put a first sentence in bold, then use the rest of the paragraph and possibly follow-up paragraphs to explain the result. Do this for each result of a question, and all questions.
+\subsection{RQ1: Prevalence of Revisions and Fossils}
+\emph{Motivation:} If living specs act as the source of truth, changes affecting a capability should revise its spec. Measuring revision and placeholder rates reveals how often specs remain static.
+\emph{Approach:} We compute revision splits, Wilson and repository-cluster bootstrap CIs, age and repository-dominance checks, and repository-level fossil rates across all \numLiving living specs.
 
+\textbf{Nearly two-thirds of living specs are never revised, and \pctFossil are fossils.}
+\Cref{fig:rq1_roles} compares revision rates across OpenSpec roles. While archived specs (\pctArchivedNeverRevised never revised) and delta specs (\pctDeltaNeverRevised) are rarely revised as expected, \pctNeverRevised \ciNeverRevised (cluster bootstrap \bciNeverRevised) of living specs also have zero revisions. Breaking down all \numLiving living specs (\cref{fig:rq1_comp}), \pctFossil (\numFossils specs; Wilson \ciFossil, cluster \bciFossil) are fossils. Another \pctPlaceholderRevised (\numPlaceholderRevised specs) retained the placeholder through at least one revision.
+
+\textbf{Most revisions are automated archive merges rather than other edits.}
+Of the \numRevisions revisions to living specs, \pctArchiveMerges (\numArchiveMerges, \ciArchiveMerges) are archive merges, whereas \numOtherEdits are other edits. At the file level, only \pctTypeEdited (\numTypeEdited specs, \ciTypeEdited) received at least one other edit (\emph{edited}), while \pctTypeMergeOnly (\numTypeMergeOnly specs) were revised solely through archive merges (\emph{merge\_only}).
+
+\textbf{The direction of the findings holds under file-age filters and repository-dominance checks, but the levels move.}
+Excluding specs younger than 90 days (\numLivingOldNinety specs remaining) lowers the never-revised share to \pctNeverRevisedOldNinety and fossils to \pctFossilOldNinety (\bciFossilOldNinety), and raises edited specs to \pctTypeEditedOldNinety: part of the never-revised share reflects specs that had little time to be revised. As shown in \cref{tab:rq1_robustness}, dropping the 1, 10, or \numTopOnePctRepos (top 1\%) largest repositories changes every share by at most \ppGapDropTopMax percentage points. Weighting every repository equally raises the never-revised share to \pctNeverRevisedRepoMean and fossils to \pctFossilRepoMean: smaller repositories revise their specs less often.
+
+\textbf{Among specs born with the placeholder, fossils account for \pctBornFossilLower to \pctBornFossilUpper.}
+The snapshot flag cannot tell a spec born without the placeholder from a fixed one. In our cloned edited sample, \pctFixedRateEdited (\ciFixedRateEdited) of the edited specs without the placeholder at the snapshot were born with it. Combining this rate with the population counts bounds the number of specs born with the placeholder at \numBornMin to \numBornMax; the bound is wide because the \numMergeOnlyNoPh merge-only specs without the placeholder were not sampled. Within this group, fossils represent \pctBornFossilLower to \pctBornFossilUpper, \pctBornKeptLower to \pctBornKept kept the placeholder through a revision, and \pctBornFixed to \pctBornFixedMax were fixed.
+
+\textbf{Fossils cluster strongly by repository.}
+Fossils appear in \numFossilRepos repositories, with the single largest repository holding \pctTopFossilRepo of all fossils. Among the \numReposK repositories with at least \numRepoK living specs (\cref{fig:repo_fossil}), \pctReposExtreme have a fossil rate at or below 10\% (\pctReposZeroFossil at 0\%) or at or above 90\% (\pctReposAllFossil at 100\%).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{../results/figures/rq1_never_revised_by_role.pdf}
+\caption{Share of OpenSpec specs never revised after creation by lifecycle role, with 95\% Wilson CIs.}
+\label{fig:rq1_roles}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{../results/figures/rq1_living_composition.pdf}
+\caption{Composition of the \numLiving OpenSpec living specs by revision type and snapshot placeholder status.}
+\label{fig:rq1_comp}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\columnwidth]{../results/figures/repo_fossil_rate.pdf}
+\caption{Distribution of fossil rates per repository ($\ge$\numRepoK living specs; \numReposK repositories).}
+\label{fig:repo_fossil}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{RQ1 robustness checks for repository dominance}
+\label{tab:rq1_robustness}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Variant & Specs & Never rev. & Fossil & Edited \\
+\midrule
+Main (all living specs) & \numLiving & \pctNeverRevised & \pctFossil & \pctTypeEdited \\
+At most 1 per repo$^{a}$ & \numSpecsCapOne & \pctNeverRevisedCapOne & \pctFossilCapOne & \pctEditedCapOne \\
+At most 3 per repo$^{a}$ & \numSpecsCapThree & \pctNeverRevisedCapThree & \pctFossilCapThree & \pctEditedCapThree \\
+Mean of per-repo shares & \numLiving & \pctNeverRevisedRepoMean & \pctFossilRepoMean & \pctEditedRepoMean \\
+Drop top 10 repos & \numSpecsDropTopTen & \pctNeverRevisedDropTopTen & \pctFossilDropTopTen & \pctEditedDropTopTen \\
+Drop top 1\% (\numTopOnePctRepos) repos & \numSpecsDropTopOnePct & \pctNeverRevisedDropTopOnePct & \pctFossilDropTopOnePct & \pctEditedDropTopOnePct \\
+\bottomrule
+\multicolumn{5}{@{}l}{\scriptsize $^{a}$Median of \numRobustCapDraws seeded random draws.}
+\end{tabular}
+\end{table}
+
+\rqbox{\textbf{RQ1 Answer:} \pctNeverRevised of OpenSpec living specs are never revised, and \pctFossil (\numFossils specs) are fossils. Only \pctTypeEdited receive an other edit outside automated archive merges, and fossils cluster heavily by repository.}
+
+\subsection{RQ2: Characteristics of Maintained Living Specs}
+\emph{Motivation:} Examining maintained (\emph{edited}) specs clarifies when and by whom living specs are actually updated.
+\emph{Approach:} We apply Kaplan--Meier survival curves for time to first other edit, classify commit actors, and inspect git histories of cloned sample specs to track placeholder fixes.
+
+\textbf{The first other edit comes early, if it comes at all.}
+\Cref{fig:rq2_km} shows the Kaplan--Meier cumulative incidence of first other edits compared with the baseline that counts archive merges. Overall, \pctEditBySeven \ciEditBySeven of living specs receive an other edit within 7 days, \pctEditByThirty within 30 days, \pctEditByNinety within 90 days, and \pctEditByOneEighty within 180 days: \pctThirtyOfOneEighty of the 180-day incidence is reached by day 30, and the curve gains only \ppEditThirtyToOneEighty points between days 30 and 180. When archive merges are included, the 90-day revision rate rises to \pctRevByNinety. Among edited specs, the median number of other edits is \numMedianOtherEdits (90th percentile: \numPNinetyOtherEdits). By 90 days, specs not created in an archive commit are edited more often than archive-created specs (\pctEditNinetyNotArchive vs \pctEditNinetyArchive), and single-spec creations are edited more often than bulk creations of 10 or more specs (\pctEditNinetyBulkOne vs \pctEditNinetyBulkTen).
+
+\textbf{AI coding agents author at least one-third of other edits.}
+Across all \numOtherEdits other edits, \pctEditsByAgent \ciEditsByAgent carry an AI agent attribution, and \pctFirstEditAgent of first other edits are authored by agents. Agent-created specs are also slightly more likely to receive an edit within 90 days than human-created specs (\pctEditNinetyAgentCreated vs \pctEditNinetyHumanCreated).
+
+\textbf{Humans fill most fixed placeholders, though agents contribute nearly a third.}
+Git history was successfully retrieved for \numHistItemsOk of \numHistItems sampled specs (\numHistReposOk of \numHistRepos repositories; \numHistCloneFailed specs failed due to deleted or private repositories, and \numHistShaMissing lacked the snapshot commit). On the edited sample, \pctFirstPlaceholderEdited of specs began with the archive placeholder, and \pctFixedAmongFirstPh of those (\numFixed specs) were subsequently fixed. Humans filled \numFilledByHuman of these \numFixed placeholders (\pctFilledByHuman, \ciFilledByHuman), AI agents filled \pctFilledByAgent, and \pctFilledInArchiveCommit were filled during an archive commit. With \numFixed fixed specs, these shares are imprecise.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{../results/figures/rq2_time_to_first_edit.pdf}
+\caption{Kaplan--Meier cumulative share of living specs receiving a first other edit versus any revision (including archive merges).}
+\label{fig:rq2_km}
+\end{figure}
+
+\rqbox{\textbf{RQ2 Answer:} Few living specs receive an other edit (\pctEditByOneEighty within 180 days), and those that do mostly receive it early (\pctEditByThirty within 30 days). AI agents author at least \pctEditsByAgent of other edits. Among sampled edited specs born with the placeholder, \pctFixedAmongFirstPh were fixed, mostly by humans (\numFilledByHuman of \numFixed).}
+
+\subsection{RQ3: Characteristics of Fossils}
+\emph{Motivation:} A fossil could represent a completed capability that never needed updates, or a forgotten spec whose underlying code evolved without it.
+\emph{Approach:} We compare fossils against \emph{never\_no\_placeholder} specs on automatic traits, measure code drift on cloned repositories, and examine body completeness from codebook~v2.0.
+
+\textbf{Fossils closely resemble other unrevised specs on automatic traits.}
+As illustrated in \cref{fig:rq3_traits}, fossils differ little from \emph{never\_no\_placeholder} specs across automatic features. The largest difference is creation in an archive commit (\pctFossilArchiveCommit for fossils vs \pctNeverNoPhArchiveCommit for the baseline, $V = \vThreeArchiveCommit$), which reflects how the archive step generates the placeholder. Differences in repository activity (\pctFossilActive vs \pctNeverNoPhActive, $V = \vThreeActive$), agent creation (\pctFossilAgent vs \pctNeverNoPhAgent, $V = \vThreeAgent$), bulk creation of 10+ specs ($V = \vThreeBulkTen$), and size or structural counts ($|r| \le \vMaxRankBiserial$) are small.
+
+\textbf{Roughly half of fossils sit in repositories with subsequent code drift.}
+On the coded sample (specs at least \numDriftMinAgeDays days old), \pctDriftFossil \ciDriftFossil of fossils (\numDriftFossil specs) experienced at least one non-spec code commit more than \numDriftLagDays days after creation, compared with \pctDriftEdited \ciDriftEdited of edited specs (\numDriftEdited specs, $V = \vDrift$). The median number of post-lag code commits is \numMedCodeAfterLagFossil for fossils versus \numMedCodeAfterLagEdited for edited specs. Thus, while fossils experience less code churn than edited specs, roughly half are not simply in abandoned repositories.
+
+\textbf{All coded fossils are structurally complete except for their Purpose section.}
+Under codebook~v2.0, \pctCompleteFossilN of the \numLabelFossil coded fossils are rated \emph{complete} in body completeness (excluding the Purpose section). Every requirement has a description and at least one scenario, indicating that fossils are generally well-formed specifications aside from the unedited Purpose placeholder.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{../results/figures/rq3_fossil_traits.pdf}
+\caption{Comparison of fossils against never-revised specs without a placeholder across automatic features.}
+\label{fig:rq3_traits}
+\end{figure}
+
+\rqbox{\textbf{RQ3 Answer:} Fossils differ little from other unrevised specs on structural traits and are \pctCompleteFossilN complete aside from their Purpose section. However, \pctDriftFossil of aged coded fossils sit in repositories with later code commits, indicating partial code drift rather than universal abandonment.}
+
+\subsection{RQ4: Comparing Maintained Specs and Fossils}
+\emph{Motivation:} Contrasting maintained (\emph{edited}) specs with fossils highlights which repository and specification traits accompany ongoing maintenance.
+\emph{Approach:} We compare both groups across eight automatic features, creation-time file sizes, and codebook~v2.0 content ratings.
+
+\textbf{Repository activity separates edited specs from fossils; size at creation does so only weakly.}
+\Cref{tab:rq4} and \cref{fig:rq4_effects} summarize the group differences on the \numFeaturesFour automatic features. Edited specs are much more likely to sit in repositories still active \numActiveDays days after creation ($V = \vFourActive$, robustness range \vFourActiveMin--\vFourActiveMax; \pctFourActiveYesEdited vs \pctFourActiveYesFossil). Creation in an archive commit shows a similar association ($V = \vFourArchiveCommit$, range \vFourArchiveCommitMin--\vFourArchiveCommitMax), but it is close to the fossil definition: the archive step is what writes the placeholder, so nearly all fossils (\pctFourArchiveYesFossil) were created by an archive commit. A naive split between revised and unrevised specs hides this association ($V = \vNaiveArchiveCommit$) because it pools archive merges with other edits. Creator, bulk creation and repository authors differ little ($V \le \vFourBulk$). Repository size gives an unstable association ($V = \vFourRepoSize$, range \vFourRepoSizeMin--\vFourRepoSizeMax over the checks), so we do not interpret it.
+
+\textbf{Size at the snapshot is largely a consequence of editing.}
+Spec size at the snapshot shows the largest association ($V = \vFourSize$, range \vFourSizeMin--\vFourSizeMax), but edits change size, so this comparison partly measures the outcome. We therefore fetched the creation-time version of \numEditedFetched of \numTypeEdited edited specs (\pctEditedFetched; the remaining repositories were deleted or private); a fossil has zero revisions, so its creation size is its snapshot size (checked on \numValidationEqual of \numValidationFossils fetched fossils). \pctEditedGrew of edited specs grew after creation, from a median of \numMedianLinesEditedCreation lines at creation to \numMedianLinesEditedSnapshot at the snapshot (fossils: \numMedianLinesFossil). Measured at creation on the same fetched specs, Cram\'er's~$V$ for size drops from \vFourSizeSnapSameSpecs to \vFourSizeCreation (robustness range \vFourSizeCreationMin--\vFourSizeCreationMax). Edited specs start somewhat larger, but most of the snapshot difference arises after creation.
+
+\textbf{At the snapshot, edited specs contain more implementation detail and are slightly less often complete than fossils.}
+\Cref{fig:labels_extent} and \cref{tab:labels_v2} present the codebook~v2.0 comparison across all \numHistItems coded specs. Like size, these labels describe the snapshot content, so differences may arise from the edits themselves. Fossils contain no implementation detail (\emph{none}) about twice as often as edited specs (\pctImplNoneFossilN vs \pctImplNoneEditedN under version~N; \pctImplNoneFossilT vs \pctImplNoneEditedT under version~T; $V = \vImplN$ and \vImplT, $p_{\text{perm}}$ \pRelImplN), although most specs in both groups have at least \emph{substantial} implementation content (\pctImplSubstPlusFossilN of fossils, \pctImplSubstPlusEditedN of edited specs). Edited specs are slightly less often rated \emph{complete} (\pctCompleteEditedN vs \pctCompleteFossilN, $V = \vCompleteN$, $p_{\text{perm}}$ \pRelCompleteN). We did not test why; one possible reason is that edited specs are longer and hold more requirements, so one of them is more likely to lack a scenario. For requirements extent on the \numVtwoTest human-labelled specs, we observe no statistically significant difference ($V = \vReqHumanN$, $p = \pPermReqHumanN$ for coder~N; $V = \vReqHumanT$, $p = \pPermReqHumanT$ for coder~T), with roughly three-quarters of both groups rated \emph{dominant}. Adding the \numLlmOnlyLabels LLM labels in the sensitivity analysis yields the same substantive conclusion ($V = \vReqNPlusLlm$--$\vReqTPlusLlm$, $p = \pPermReqTPlusLlm$--$\pPermReqNPlusLlm$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{../results/figures/rq4_effect_sizes.pdf}
+\caption{Cram\'er's~$V$ effect sizes comparing edited specs and fossils across automatic features and robustness checks.}
+\label{fig:rq4_effects}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{RQ4 comparison of edited specs and fossils on selected levels of six of the \numFeaturesFour automatic features (all features: \cref{fig:rq4_effects}; \fp{results/tables/rq4.csv})}
+\label{tab:rq4}
+\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Feature & Level & Edited & Fossil & Merge-only & $V$ \\
+\midrule
+Creator & Human & \pctFourCreatorHumanEdited & \pctFourCreatorHumanFossil & \pctFourCreatorHumanMergeOnly & \vFourAgent \\
+ & Agent & \pctFourCreatorAgentEdited & \pctFourCreatorAgentFossil & \pctFourCreatorAgentMergeOnly & \\
+\midrule
+Archive creation & Yes & \pctFourArchiveYesEdited & \pctFourArchiveYesFossil & \pctFourArchiveYesMergeOnly & \vFourArchiveCommit \\
+\midrule
+Repo active & Yes & \pctFourActiveYesEdited & \pctFourActiveYesFossil & \pctFourActiveYesMergeOnly & \vFourActive \\
+\midrule
+Snapshot size & $<\numShortLines$ lines & \pctFourSizeShortEdited & \pctFourSizeShortFossil & \pctFourSizeShortMergeOnly & \vFourSize \\
+ & $\ge \numLongLines$ lines & \pctFourSizeLongEdited & \pctFourSizeLongFossil & \pctFourSizeLongMergeOnly & \\
+\midrule
+Creation size & $<\numShortLines$ lines & \pctFourSizeCreationShortEdited & \pctFourSizeCreationShortFossil & --- & \vFourSizeCreation \\
+ & $\ge \numLongLines$ lines & \pctFourSizeCreationLongEdited & \pctFourSizeCreationLongFossil & --- & \\
+\midrule
+Repo authors & $2+$ & \pctFourAuthorsTwoEdited & \pctFourAuthorsTwoFossil & \pctFourAuthorsTwoMergeOnly & \vFourAuthors \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{../results/figures/labels_extent.pdf}
+\caption{Distribution of implementation and requirements extents across fossils and edited specs under codebook~v2.0.}
+\label{fig:labels_extent}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{RQ4 content comparison under codebook~v2.0 (\fp{results/tables/labels\_v2.csv})}
+\label{tab:labels_v2}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Dimension (Ver.) & Level / Stat & Fossil & Edited & $V$ & $p_{\text{perm}}$ \\
+\midrule
+Impl. extent (N) & \emph{none} & \pctImplNoneFossilN & \pctImplNoneEditedN & \vImplN & \pPermImplTabN \\
+ & \emph{substantial}+ & \pctImplSubstPlusFossilN & \pctImplSubstPlusEditedN & & \\
+Impl. extent (T) & \emph{none} & \pctImplNoneFossilT & \pctImplNoneEditedT & \vImplT & \pPermImplTabT \\
+\midrule
+Req. extent (N, \numVtwoTest) & \emph{dominant} & \pctReqDominantFossilHumanN & \pctReqDominantEditedHumanN & \vReqHumanN & \pPermReqHumanN \\
+Req. extent (T, \numVtwoTest) & \emph{dominant} & \pctReqDominantFossilHumanT & \pctReqDominantEditedHumanT & \vReqHumanT & \pPermReqHumanT \\
+Req. sens. (N+LLM) & \emph{dominant} & \pctReqDominantFossilNPlusLlm & \pctReqDominantEditedNPlusLlm & \vReqNPlusLlm & \pPermReqNPlusLlm \\
+\midrule
+Completeness (N) & \emph{complete} & \pctCompleteFossilN & \pctCompleteEditedN & \vCompleteN & \pPermCompleteN \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\rqbox{\textbf{RQ4 Answer:} Edited specs sit in active repositories more often than fossils ($V = \vFourActive$). At creation, they are only slightly larger ($V = \vFourSizeCreation$, against \vFourSizeSnapSameSpecs at the snapshot): most of the size difference comes after creation. At the snapshot, edited specs carry more implementation detail ($V = \vImplN$), while requirements content shows no significant difference.}
 
 \section{Discussion}
 \label{sec:disc}
 
-Discuss here the interesting findings across the different research questions or anything that did not fit under a specific research question. 
+\paragraph{Are fossils harmless?}
+At first glance, finding that \pctCompleteFossilN of coded fossils have complete requirements and scenarios suggests that the archive placeholder may be benign: a missing Purpose sentence alone does not break the requirements. Two findings temper this view. First, \pctDriftFossil of aged coded fossils sit in repositories where non-spec code changed more than \numDriftLagDays days after spec creation, so their requirements may no longer describe the code, while nothing in the spec signals it. Second, the placeholder removes the one section that states the capability's intent, which an agent reading \fp{openspec/specs/} as context cannot recover from the requirements alone. Less implementation detail in fossils (\pctImplNoneFossilN with none, against \pctImplNoneEditedN of edited specs) is not clearly a harm: SpecMine's authors argue that implementation detail may help agents but makes specs prone to decay~\cite{specmine_paper}, and most fossils still carry substantial implementation content.
+
+\paragraph{Implications for SDD tool builders}
+OpenSpec's repository-level clustering (\pctReposExtreme of multi-spec repositories at $\le 10\%$ or $\ge 90\%$ fossil rates) indicates that specification maintenance is largely a project-level habit rather than a random per-file accident. Tool fixes such as PR~\#1431~\cite{openspec_pr1431} (preserving delta Purpose text during archive) and PR~\#1671~\cite{openspec_pr1671} (validating against placeholder text) address the symptom directly. A validation gate that rejects the archive placeholder would have fired on the \numArchivePlaceholder living specs (\pctArchivePlaceholderLiving) that hold its exact text in our snapshot.
+
+\paragraph{Implications for practitioners and AI agents}
+Prior work shows that the presence of an \fp{AGENTS.md} file is associated with lower agent runtime and token use~\cite{lulla2026}, whereas context files in general do not improve task success and raise inference cost~\cite{gloaguen2026}: what an agent reads as context matters. Because \pctNeverRevised of living specs are never revised and \pctArchiveMerges of revisions are automated archive merges, teams should not assume that files under \fp{openspec/specs/} stay current without explicit review. Linking spec validation to code-change CI checks may help prevent silent spec-to-code drift.
 
 \section{Threats to Validity}
 \label{sec:thre-valid}
 
-Discuss the threats to the validity of your design, implementation, and reporting of the work (e.g., any limitations in the data that you have used or the analyses that you were able to do). Explain how you have mitigated these limitations.
+\paragraph{Construct validity}
+Our fossil definition relies on SpecMine's snapshot \fp{has\_unfilled\_placeholder} flag, which cannot distinguish specs that never had a placeholder from specs whose placeholder was filled. We mitigated this by checking flag precision (\pctFlagPrecision) and recall (\pctFlagRecall) against snapshot text, and by using git history on our cloned sample to bound outcomes among specs born with the placeholder. Furthermore, SpecMine histories do not follow file renames (\numRenamePlainMatch of \numRenameChecked matched path-only \fp{git log}), meaning our revision counts are conservative lower bounds. Agent attribution is likewise a lower bound because agents leaving no commit-message or author trace are counted as human. Code drift counts any non-spec commit more than \numDriftLagDays days after creation, which does not prove that the commit changed the capability the spec describes. The content labels describe the snapshot, not the first version: for edited specs, differences in implementation detail and completeness may result from the edits, as the size comparison shows for size. Two coders' labels were kept as two versions (N and T) instead of a resolved consensus, and the LLM provides \numLlmOnlyLabels of the \numHistItems implementation-extent labels in both versions.
 
+\paragraph{Internal validity}
+Because this is an observational characterization study, we report statistical associations rather than causal claims. Our LLM judge passed all criteria for implementation extent but failed C2 on requirements extent; we therefore restrict the main requirements-extent claims to the \numVtwoTest human-labelled specs and use the full sample only as a sensitivity check. File age limits what we can observe: \pctLivingYoungNinety of living specs were younger than 90 days at the snapshot. Kaplan--Meier handles this censoring for RQ2, and RQ1 and RQ4 report specs at least 90 days old as a check. Missing data may bias some comparisons: the git history of \numHistFailed of \numHistItems sample specs could not be retrieved (deleted, private, or rewritten repositories), and the first version of \numEditedNotFetched edited specs (\pctEditedNotFetched) could not be fetched; those specs are smaller at the snapshot (median \numMedianLinesEditedNotFetched lines, against \numMedianLinesEditedSnapshot for fetched ones). The fixed-spec analysis rests on \numFixed specs, so its shares carry wide intervals.
+
+\paragraph{External validity}
+Our cohort is drawn from public GitHub repositories in SpecMine v1.0 as of July 11, 2026. Private enterprise repositories and projects adopting OpenSpec after v1.7.0 (July 29, 2026) may exhibit different placeholder and maintenance patterns. Our findings apply specifically to OpenSpec and may not generalize directly to other SDD tools such as Spec Kit~\cite{speckit}.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-What can you conclude based on the research questions, and in general? How can practitioners/researchers benefit from your study?
-
+We presented an empirical characterization of \numLiving OpenSpec living specs in SpecMine v1.0. Although OpenSpec describes living specs as the source of truth for a system, \pctNeverRevised are never revised after creation, and \pctFossil (\numFossils specs) are fossils that retain an archive-generated TBD placeholder. Other edits, outside automated archive merges, reach only \pctTypeEdited of living specs and usually come within the first 30 days, with AI coding agents authoring at least \pctEditsByAgent of those edits. While coded fossils are structurally complete aside from their Purpose section, roughly half reside in repositories with subsequent code drift, and at the snapshot they contain less implementation detail than edited specs. Our results underscore the value of automated validation gates and highlight the need for workflows that keep living specifications aligned with evolving code.
 
 \balance
 \bibliographystyle{IEEEtran}
-\bibliography{project.bib}
+\bibliography{project}
 \end{document}

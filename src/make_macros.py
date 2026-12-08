@@ -32,6 +32,8 @@ def build(n):
         "numOrphanCommits": i(c["commit_rows_for_files_not_in_spec_files"]),
         "numOpenSpecFiles": i(h["openspec_files"]), "numOpenSpecRepos": i(h["openspec_repos"]),
         "pctOpenSpecFiles": pct(h["openspec_share_of_files"]),
+        "numOpenSpecFilesCohort": i(sum(h["openspec_roles_cohort"].values())),
+        "pctOpenSpecFilesCohort": pct(sum(h["openspec_roles_cohort"].values()) / c["cohort_specs"]),
         "numLiving": i(h["living"]), "numLivingRepos": i(h["living_repos"]),
         "numDelta": i(h["openspec_roles_cohort"]["change_proposal"]),
         "numArchived": i(h["openspec_roles_cohort"]["archived"]),
@@ -184,7 +186,10 @@ def build(n):
               "ciEditsByAgent": ci(w["other_edits_by_actor"]["agent"]),
               "pctFirstEditAgent": pct(w["first_edit_actor"]["agent"]["p"]),
               "pctAgentFirstEditAgentCreator": pct(w["agent_first_edit_by_creator"]["agent"]["p"]),
-              "pctAgentFirstEditHumanCreator": pct(w["agent_first_edit_by_creator"]["human"]["p"])}
+              "pctAgentFirstEditHumanCreator": pct(w["agent_first_edit_by_creator"]["human"]["p"]),
+              # share of the 180-day first-edit incidence already reached at 30 days
+              "pctThirtyOfOneEighty": pct(ke["d30"]["p"] / ke["d180"]["p"], 0),
+              "ppEditThirtyToOneEighty": f"{100 * (ke['d180']['p'] - ke['d30']['p']):.1f}"}
     if "rq3" in n:   # s15_rq3_fossils.py
         q = n["rq3"]
         old = [k for k in q if k.startswith("repo_active_min_age_")][0]
@@ -224,7 +229,23 @@ def build(n):
               "pctEditedLong": pct(sh["size_class"]["shares"]["edited"][top_size], 0),
               "pctFossilLong": pct(sh["size_class"]["shares"]["fossil"][top_size], 0),
               "numLongLines": top_size.replace("≥ ", ""),
-              "numCapDraws": i(q["definitions"]["draws"]), "numTopReposOut": i(q["definitions"]["top_repos_left_out"])}
+              "numCapDraws": i(q["definitions"]["draws"]), "numTopReposOut": i(q["definitions"]["top_repos_left_out"]),
+              "numFeaturesFour": i(len(sh)),
+              "numShortLines": q["definitions"]["levels"]["size_class"][0].replace("< ", "")}
+        # Table IV of the report: shares per group for selected levels (pctFour<Feature><Level><Group>)
+        lv = {("creator", "human"): "CreatorHuman", ("creator", "agent"): "CreatorAgent",
+              ("created_in_archive_commit", "yes"): "ArchiveYes", ("repo_active", "yes"): "ActiveYes",
+              ("size_class", top_size): "SizeLong", ("size_class", q["definitions"]["levels"]["size_class"][0]): "SizeShort",
+              ("size_class_creation", top_size): "SizeCreationLong",
+              ("size_class_creation", q["definitions"]["levels"]["size_class"][0]): "SizeCreationShort",
+              ("repo_authors", "2+"): "AuthorsTwo"}
+        for (f, level), word in lv.items():
+            if f not in sh:
+                continue
+            for g, gw in (("edited", "Edited"), ("fossil", "Fossil"), ("merge_only", "MergeOnly")):
+                s = sh[f]["shares"].get(g)
+                if s is not None and level in s and s[level] == s[level]:   # skip NaN (no merge-only creation size)
+                    m[f"pctFour{word}{gw}"] = pct(s[level])
         if "size_creation" in q:   # size at creation (s26 fetch)
             r, sc = sh["size_class_creation"], q["size_creation"]
             vs = [r["test"]["cramers_v"], r["robust_old"]["cramers_v"], r["robust_cap"]["median"],
@@ -237,7 +258,12 @@ def build(n):
                   "pctEditedGrew": pct(sc["edited_grew"], 0),
                   "numMedianLinesFossil": i(sc["median_lines"]["fossil"]),
                   "numMedianLinesEditedCreation": i(sc["median_lines"]["edited_creation"]),
-                  "numMedianLinesEditedSnapshot": i(sc["median_lines"]["edited_snapshot"])}
+                  "numMedianLinesEditedSnapshot": i(sc["median_lines"]["edited_snapshot"]),
+                  "numMedianLinesEditedNotFetched": i(sc["median_lines"]["edited_not_fetched_snapshot"]),
+                  "numEditedNotFetched": i(sc["edited_fetched"]["n"] - sc["edited_fetched"]["k"]),
+                  "pctEditedNotFetched": pct(1 - sc["edited_fetched"]["k"] / sc["edited_fetched"]["n"]),
+                  "numValidationFossils": i(sc["validation"]["n"]),
+                  "numValidationEqual": i(sc["validation"]["n_lines_equal"])}
     if "sample_history" in n:   # s17_sample_history.py
         q = n["sample_history"]
         pw = lambda r, d=1: r"\textbf{n/a}" if r is None else pct(r["p"], d)
@@ -258,7 +284,12 @@ def build(n):
               "pctAnyCodeAfterFossil": pw(q["any_code_after_creation"]["fossil"]),
               "pctAnyCodeAfterEdited": pw(q["any_code_after_creation"]["edited"]),
               "numMedCodeAfterLagFossil": i(q["code_commits_after_lag_median"]["fossil"]),
-              "numMedCodeAfterLagEdited": i(q["code_commits_after_lag_median"]["edited"])}
+              "numMedCodeAfterLagEdited": i(q["code_commits_after_lag_median"]["edited"]),
+              "numHistFailed": i(q["items"] - q["status"].get("ok", 0)),
+              "numHistCloneFailed": i(q["status"].get("clone_failed", 0)),
+              "numHistShaMissing": i(q["status"].get("snapshot_sha_missing", 0)),
+              "numFilledByHuman": i(q["filled_actor"]["human"]["k"]),
+              "ciFilledByHuman": ci(q["filled_actor"]["human"])}
     if "rq1_robustness" in n:   # s24_rq1_robustness.py (repository dominance)
         q = n["rq1_robustness"]
         va, pp = q["variants"], lambda x: f"{x:.1f}"
@@ -266,6 +297,12 @@ def build(n):
         words = {"never_revised": "NeverRevised", "fossil": "Fossil", "placeholder": "Placeholder",
                  "edited": "Edited", "merge_only": "MergeOnly", "placeholder_revised": "PlaceholderRevised"}
         top_pct = va["drop_top_1pct"]
+        for key, w in words.items():   # Table II of the report: at most 1 spec per repository
+            m[f"pct{w}CapOne"] = pct(va["cap_1"]["shares"][key]["median"])
+        m |= {"numSpecsCapOne": i(va["cap_1"]["specs"]), "numSpecsCapThree": i(va["cap_3"]["specs"]),
+              "numSpecsDropTopOne": i(va["drop_top_1"]["specs"]),
+              "numSpecsDropTopTen": i(va["drop_top_10"]["specs"]),
+              "numSpecsDropTopOnePct": i(top_pct["specs"])}
         m |= {"numTopOnePctRepos": i(top_pct["repos_dropped"]), "pctTopOnePctSpecs": pct(top_pct["specs_dropped_share"]),
               "numLargestRepoSpecs": i(q["n"]["largest_repo_specs"]),
               "numRobustCapDraws": i(q["definitions"]["draws"])}
@@ -321,6 +358,41 @@ def build(n):
                 m |= {f"pctReqDominant{gw}{cw}": pct(r["binary"]["dominant"][g]["p"], 0 if "Human" in cw else 1)}
         m |= {"numReqHumanFossil": i(q["requirements_extent"]["human_N"]["n"]["fossil"]),
               "numReqHumanEdited": i(q["requirements_extent"]["human_N"]["n"]["edited"])}
+        # permutation p-values with their relation sign, e.g. "$= 0.52$" or "$< 0.001$" (the smallest attainable
+        # p is 1/(n_perm + 1), so a p below 0.001 is reported as a bound)
+        prel = lambda x: "$<$\\,0.001" if x < 0.001 else f"$=$\\,{p2(x)}"
+        for v, cw in (("N", "N"), ("T", "T")):
+            m |= {f"pRelImpl{cw}": prel(q["implementation_extent"][v]["test"]["p_perm"]),
+                  f"pRelComplete{cw}": prel(q["body_completeness"][v]["test"]["p_perm"]),
+                  f"pPermComplete{cw}": prel(q["body_completeness"][v]["test"]["p_perm"]).replace("$=$\\,", "")}
+            m[f"pPermImplTab{cw}"] = m[f"pRelImpl{cw}"].replace("$=$\\,", "")
+    if "v2_test_double" in n:   # s22_v2_test_agreement.py (codebook v2.0, W001-W060)
+        q = n["v2_test_double"]
+        fd, k2 = q["fields"], lambda x: f"{x:.2f}"
+        m |= {"numVtwoTest": i(q["items"]),
+              "numVtwoTestFossil": i(q["items_by_group"]["fossil"]),
+              "numVtwoTestEdited": i(q["items_by_group"]["edited"])}
+        for f, w in (("requirements_extent", "Req"), ("implementation_extent", "Impl"),
+                     ("body_completeness", "Complete")):
+            a = fd[f]["all"]
+            m |= {f"pctVtwoAgree{w}": pct(a["agreement"], 0), f"acVtwo{w}": k2(a["ac1"])}
+            if a.get("kappa") and f != "body_completeness":
+                m[f"kappaVtwo{w}"] = k2(a["kappa"])
+        if "labels_v2" in n:
+            m["numLlmOnlyLabels"] = i(sum(n["labels_v2"]["n"].values()) - q["items"])
+    if "llm_v2_test" in n:   # s11_llm_label.py evaluate (GLM-5.3, cb3, on W001-W060)
+        q = n["llm_v2_test"]
+        cr, k2 = q["criterion"], lambda x: f"{x:.2f}"
+        for f, w in (("requirements_extent", "Req"), ("implementation_extent", "Impl")):
+            c = cr[f]
+            m |= {f"kappaLlm{w}": k2(c["mean_kappa_llm"]),
+                  f"kappaLlmCtwo{w}": k2(c["kappa_human"] - c["delta"]),
+                  f"acLlm{w}Min": k2(min(q["pairs"][p][f]["ac1"] for p in ("llm_vs_nghiep", "llm_vs_tran"))),
+                  f"acLlm{w}Max": k2(max(q["pairs"][p][f]["ac1"] for p in ("llm_vs_nghiep", "llm_vs_tran")))}
+        m |= {"kappaLlmFloor": k2(cr["implementation_extent"]["floor"]),
+              "kappaLlmDelta": k2(cr["implementation_extent"]["delta"]),
+              "llmRunDate": "{}-{}-{}".format(q["run"].split("_")[-1][:4], q["run"].split("_")[-1][4:6],
+                                              q["run"].split("_")[-1][6:8])}
     if "placeholder_flag" in n:
         p = n["placeholder_flag"]
         m |= {"pctFlagPrecision": pct(p["flag_vs_archive_any"]["precision"]),
@@ -328,7 +400,8 @@ def build(n):
               "numArchivePlaceholder": i(p["n_archive_any"]),
               "numFlagOnly": i(p["flag_vs_archive_any"]["fp"]),
               "numFossilsArchiveText": i(p["fossils_by_archive_text"]),
-              "pctFlagPurposeTbd": pct(p["flag_vs_purpose_tbd"]["precision"])}
+              "pctFlagPurposeTbd": pct(p["flag_vs_purpose_tbd"]["precision"]),
+              "pctArchivePlaceholderLiving": pct(p["n_archive_any"] / n["headline"]["living"])}
     else:   # not computed yet: render a visible marker instead of a number
         m |= {k: r"\textbf{??}" for k in ("pctFlagPrecision", "pctFlagRecall", "numArchivePlaceholder",
                                             "numFlagOnly", "numFossilsArchiveText", "pctFlagPurposeTbd")}

@@ -22,7 +22,7 @@ maintained, or written once and forgotten? The full plan is in
 Every number below comes from [`results/numbers.json`](results/numbers.json) (LaTeX macros in `report/numbers.tex`).
 
 **Data.**
-- SpecMine v1.0 has 470,795 spec files in 73,030 repositories. Our cohort keeps the 468,163 specs that have both a commit history and content (735,667 commits); the 2,632 dropped files lack one or both. OpenSpec accounts for 274,955 files (58.4%) in 8,926 repositories.
+- SpecMine v1.0 has 470,795 spec files in 73,030 repositories. Our cohort keeps the 468,163 specs that have both a commit history and content (735,667 commits); the 2,632 dropped files lack one or both. In SpecMine, OpenSpec accounts for 274,955 files (58.4%) in 8,926 repositories; the cohort keeps 273,884 of them (58.5% of the cohort).
 - The placeholder flag catches all 19,651 specs that hold the archive text (recall 100.0%), and 92.2% of flagged specs hold that text.
 - SpecMine histories do not follow renames (29 of 30 sampled specs match a path-only `git log`), so revision counts are lower bounds.
 - OpenSpec's fix (PR #1431) shipped in v1.7.0 on 2026-07-29, after the snapshot (2026-07-11): every spec in the cohort predates it, so no tool-version split is needed.
