@@ -22,7 +22,7 @@ $PY src/s10_double_agreement.py   # needs the two double-coding sheets
 $PY src/s13_living_features.py   # needs s06 (living_revisions.parquet)
 $PY src/s14_rq2_maintenance.py   # needs s13
 $PY src/s15_rq3_fossils.py       # needs s13, s08/s09 (sample frame, auto features) and the double-coding sheets
-$PY src/s16_rq4_compare.py       # needs s13
+$PY src/s16_rq4_compare.py       # needs s13 and data/derived/creation_size.csv (made by: s26_creation_size.py collect; network, not re-run here)
 $PY src/s17_sample_history.py summarize   # reads data/derived/sample_history.csv (made by: s17 collect <clone_dir>)
 $PY src/s25_rq1_born_placeholder.py   # needs s06 and s17 (RQ1 among specs born with the placeholder)
 # Codebook v2.0. s20/s21 drew the trial and test sets once; they refuse to overwrite the coder sheets, so they

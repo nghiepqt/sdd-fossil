@@ -225,6 +225,19 @@ def build(n):
               "pctFossilLong": pct(sh["size_class"]["shares"]["fossil"][top_size], 0),
               "numLongLines": top_size.replace("≥ ", ""),
               "numCapDraws": i(q["definitions"]["draws"]), "numTopReposOut": i(q["definitions"]["top_repos_left_out"])}
+        if "size_creation" in q:   # size at creation (s26 fetch)
+            r, sc = sh["size_class_creation"], q["size_creation"]
+            vs = [r["test"]["cramers_v"], r["robust_old"]["cramers_v"], r["robust_cap"]["median"],
+                  r["robust_drop_top"]["cramers_v"]]
+            m |= {"vFourSizeCreation": v2(r["test"]["cramers_v"]), "vFourSizeCreationMin": v2(min(vs)),
+                  "vFourSizeCreationMax": v2(max(vs)), "vFourSizeSnapSameSpecs": v2(sc["v_snapshot_same_specs"]),
+                  "pctEditedLongCreation": pct(r["shares"]["edited"][top_size], 0),
+                  "numEditedFetched": i(sc["edited_fetched"]["k"]),
+                  "pctEditedFetched": pct(sc["edited_fetched"]["k"] / sc["edited_fetched"]["n"]),
+                  "pctEditedGrew": pct(sc["edited_grew"], 0),
+                  "numMedianLinesFossil": i(sc["median_lines"]["fossil"]),
+                  "numMedianLinesEditedCreation": i(sc["median_lines"]["edited_creation"]),
+                  "numMedianLinesEditedSnapshot": i(sc["median_lines"]["edited_snapshot"])}
     if "sample_history" in n:   # s17_sample_history.py
         q = n["sample_history"]
         pw = lambda r, d=1: r"\textbf{n/a}" if r is None else pct(r["p"], d)

@@ -13,6 +13,11 @@ Features (all fixed at creation unless noted):
 - created_in_archive_commit: close to the fossil definition (the placeholder is written by the archive step);
 - repo_active: repository pushed >= 30 days after creation (specs >= 30 days old only);
 - size_class: lines of the spec AT THE SNAPSHOT, quartiles of all living specs (edits can change it);
+- size_class_creation: lines of the spec's FIRST VERSION, binned with the same cutoffs as size_class. A fossil was
+  never revised, so its first version is its snapshot; edited specs' first versions come from s26
+  (data/derived/creation_size.csv, fetched from GitHub; specs whose fetch failed are left out of this feature).
+  No naive baseline (merge_only specs were not fetched). Section "size_creation" adds fetch coverage, the s26
+  validation check, medians, and the snapshot-size V on the same specs, so the two V differ only in the measure;
 - repo_size_class: living specs in the repository, quartiles over all living specs;
 - repo_authors: 1 vs 2+ authors of spec commits in the repository.
 
@@ -35,10 +40,12 @@ from common import DERIVED, FIGURES, RESULTS, update_numbers
 SEED = 20261126
 CAP, N_DRAWS, TOP_REPOS, OLD_DAYS = 3, 20, 10, 90
 FEATURES = ("creator", "bulk_class", "created_in_archive_commit", "repo_active", "size_class",
-            "repo_size_class", "repo_authors")
+            "size_class_creation", "repo_size_class", "repo_authors")
+NO_NAIVE = {"size_class_creation"}
+CREATION = DERIVED / "creation_size.csv"
 LABELS = {"creator": "Created by an AI agent", "bulk_class": "Bulk creation", "created_in_archive_commit":
           "Created by an archive commit", "repo_active": "Repository still active", "size_class":
-          "Spec size (snapshot)", "repo_size_class": "Repository size", "repo_authors": "Spec authors in repo"}
+          "Spec size (snapshot)", "size_class_creation": "Spec size (creation)", "repo_size_class": "Repository size", "repo_authors": "Spec authors in repo"}
 COLOR, INK, INK2, GRID = "#2a78d6", "#0b0b0b", "#52514e", "#e4e3df"
 MARKERS = {"main": ("o", COLOR, "All specs"), "old": ("s", "#52514e", f"Specs ≥ {OLD_DAYS} d old"),
            "cap": ("^", "#8a8984", f"≤ {CAP} specs per repo"),
@@ -58,11 +65,16 @@ def prepare(df):
     df["created_in_archive_commit"] = df.created_in_archive_commit.map({True: "yes", False: "no"})
     df["repo_active"] = df.repo_active.map({True: "yes", False: "no"})
     df["size_class"], size_levels = quartile_bins(df.n_lines, df.n_lines)
+    cr = pd.read_csv(CREATION, dtype={"file_url_sha16": str})
+    cr = cr[(cr.role == "edited") & (cr.status == "ok")].set_index("file_url_sha16").n_lines_creation
+    df["n_lines_creation"] = np.where(df.revisions == 0, df.n_lines, df.file_url_sha16.map(cr))
+    df["size_class_creation"] = quartile_bins(df.n_lines_creation, df.n_lines)[0]
+    df["size_class_creation"] = df.size_class_creation.where(df.n_lines_creation.notna())
     df["repo_size_class"], repo_levels = quartile_bins(df.repo_n_living, df.repo_n_living)
     df["repo_authors"] = np.where(df.repo_n_spec_authors >= 2, "2+", "1")
     levels = {"creator": ["human", "agent"], "bulk_class": ["1", "2-4", "5-9", "10+"],
               "created_in_archive_commit": ["no", "yes"], "repo_active": ["no", "yes"],
-              "size_class": size_levels, "repo_size_class": repo_levels, "repo_authors": ["1", "2+"]}
+              "size_class": size_levels, "size_class_creation": size_levels, "repo_size_class": repo_levels, "repo_authors": ["1", "2+"]}
     return df, levels
 
 
@@ -113,7 +125,7 @@ def main():
         rec = {
             "shares": shares(df, f, levels[f]),
             "test": main_v,
-            "naive_baseline": cramers_v(df, f, "revised", "never_revised", col="naive"),
+            "naive_baseline": None if f in NO_NAIVE else cramers_v(df, f, "revised", "never_revised", col="naive"),
             "robust_old": cramers_v(old, f, "edited", "fossil"),
             "robust_cap": {"median": float(np.median(cap_vs)), "min": float(min(cap_vs)), "max": float(max(cap_vs))},
             "robust_drop_top": cramers_v(two[~two.repo_name.isin(top)], f, "edited", "fossil"),
@@ -123,10 +135,11 @@ def main():
             rows.append({"feature": f, "level": lv,
                          **{f"share_{g}": round(rec["shares"][g][lv], 4) for g in ("edited", "fossil", "merge_only")},
                          "cramers_v": round(main_v["cramers_v"], 4),
-                         "v_naive": round(rec["naive_baseline"]["cramers_v"], 4),
+                         "v_naive": None if rec["naive_baseline"] is None else round(rec["naive_baseline"]["cramers_v"], 4),
                          "v_age90": round(rec["robust_old"]["cramers_v"], 4),
                          "v_cap_median": round(rec["robust_cap"]["median"], 4),
                          "v_drop_top": round(rec["robust_drop_top"]["cramers_v"], 4)})
+    res["size_creation"] = size_creation(raw, df, two)
     update_numbers("rq4", res)
     (RESULTS / "tables").mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).to_csv(RESULTS / "tables" / "rq4.csv", index=False)
@@ -137,9 +150,35 @@ def main():
     for f, r in res["features"].items():
         sh = " ".join(f"{lv}:{100 * r['shares']['edited'][lv]:.0f}|{100 * r['shares']['fossil'][lv]:.0f}"
                       for lv in levels[f])
-        print(f"{f:<27}{r['test']['cramers_v']:7.3f}{r['naive_baseline']['cramers_v']:8.3f}"
+        naive = r["naive_baseline"]["cramers_v"] if r["naive_baseline"] else float("nan")
+        print(f"{f:<27}{r['test']['cramers_v']:7.3f}{naive:8.3f}"
               f"{r['robust_old']['cramers_v']:8.3f}{r['robust_cap']['median']:8.3f}"
               f"{r['robust_drop_top']['cramers_v']:8.3f}   {sh}")
+    print("size at creation:", {k: v for k, v in res["size_creation"].items() if k != "fetch_status"})
+
+
+def size_creation(raw, df, two):
+    """Fetch coverage, the s26 check on fossils, medians, and snapshot vs creation V on the same specs."""
+    cr = pd.read_csv(CREATION, dtype={"file_url_sha16": str})
+    ed = cr[cr.role == "edited"]
+    val = cr[(cr.role == "validate") & (cr.status == "ok")].merge(
+        raw[["file_url_sha16", "n_lines"]], on="file_url_sha16")
+    both = two[two.size_class_creation.notna()]
+    snap_same = cramers_v(both, "size_class", "edited", "fossil")
+    ok_ed = two[(two["group"] == "edited") & two.n_lines_creation.notna()]
+    miss_ed = two[(two["group"] == "edited") & two.n_lines_creation.isna()]
+    med = lambda s: float(s.median())
+    return {
+        "fetch_status": ed.status.value_counts().to_dict(),
+        "edited_fetched": {"k": int((ed.status == "ok").sum()), "n": int(len(ed))},
+        "validation": {"n": int(len(val)), "n_lines_equal": int((val.n_lines_creation == val.n_lines).sum())},
+        "median_lines": {"fossil": med(two.loc[two["group"] == "fossil", "n_lines"]),
+                         "edited_creation": med(ok_ed.n_lines_creation), "edited_snapshot": med(ok_ed.n_lines),
+                         "edited_not_fetched_snapshot": med(miss_ed.n_lines) if len(miss_ed) else None},
+        "edited_grew": float((ok_ed.n_lines > ok_ed.n_lines_creation).mean()),
+        "v_snapshot_same_specs": snap_same["cramers_v"],
+        "v_creation": cramers_v(both, "size_class_creation", "edited", "fossil")["cramers_v"],
+    }
 
 
 def figure(res):
