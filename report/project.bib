@@ -1,4 +1,8 @@
-% Verified entries from proposal/proposal.bib plus arXiv API-verified agentic context studies (2026-12-07).
+% Verified entries from proposal/proposal.bib plus literature review summaries (2026-12-13).
+
+@IEEEtranBSTCTL{IEEEexample:BSTcontrol,
+  CTLdash_repeated_names = "no"
+}
 
 @misc{specmine_paper,
   author       = {Agarwal, Shyam and Singhal, Anmol and Macvean, Andrew and Vasilescu, Bogdan and Breaux, Travis},
@@ -15,52 +19,6 @@
   note         = {Version 1.0 (July 2026 snapshot), record 22102780},
   month        = aug,
   year         = {2026}
-}
-
-@misc{openspec,
-  author = {{Fission-AI}},
-  title  = {{OpenSpec}: Repository {README} and {Concepts} documentation},
-  year   = {2026},
-  url    = {https://github.com/Fission-AI/OpenSpec},
-  note   = {Accessed: Oct. 18, 2026}
-}
-
-@misc{openspec_pr1431,
-  author       = {{Fission-AI/OpenSpec}},
-  title        = {fix(archive): keep the delta spec's {Purpose} in a new main spec},
-  howpublished = {GitHub pull request \#1431},
-  month        = jul,
-  year         = {2026},
-  url          = {https://github.com/Fission-AI/OpenSpec/pull/1431},
-  note         = {Released in v1.7.0}
-}
-
-@misc{openspec_pr1671,
-  author       = {{Fission-AI/OpenSpec}},
-  title        = {fix(validate): report a {Purpose} left as the archive placeholder},
-  howpublished = {GitHub pull request \#1671},
-  month        = aug,
-  year         = {2026},
-  url          = {https://github.com/Fission-AI/OpenSpec/pull/1671},
-  note         = {Released in v1.12.0}
-}
-
-@misc{speckit,
-  author = {{GitHub}},
-  title  = {{Spec Kit}},
-  year   = {2025},
-  url    = {https://github.com/github/spec-kit},
-  note   = {Accessed: Oct. 18, 2026}
-}
-
-@misc{boeckeler2025,
-  author       = {B{\"o}ckeler, Birgitta},
-  title        = {Understanding spec-driven-development: {Kiro}, spec-kit, and {Tessl}},
-  howpublished = {martinfowler.com},
-  month        = oct,
-  year         = {2025},
-  url          = {https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html},
-  note         = {Accessed: Oct. 18, 2026}
 }
 
 @article{lethbridge2003,
@@ -107,32 +65,136 @@
 @inproceedings{bavota2016,
   author    = {Bavota, Gabriele and Russo, Barbara},
   title     = {A large-scale empirical study on self-admitted technical debt},
-  booktitle = {Proc. 13th Int. Conf. on Mining Software Repositories (MSR)},
+  booktitle = {Proc. 13th Working Conf. on Mining Software Repositories (MSR)},
   pages     = {315--326},
   year      = {2016},
   doi       = {10.1145/2901739.2901742}
 }
 
-@misc{chatlatanagulchai2025,
-  author       = {Chatlatanagulchai, Worawalan and Thonglek, Kundjanasith and Reid, Brittany and Kashiwa, Yutaro and Leelaprute, Pattara and Rungsawang, Arnon and Manaskasemsak, Bundit and Iida, Hajimu},
-  title        = {On the Use of Agentic Coding Manifests: An Empirical Study of {Claude Code}},
-  howpublished = {arXiv:2509.14744 [cs.SE]},
-  month        = sep,
-  year         = {2025}
+@article{chatlatanagulchai2026,
+  author  = {Chatlatanagulchai, Worawalan and Li, Hao and Kashiwa, Yutaro and Reid, Brittany and Thonglek, Kundjanasith and Leelaprute, Pattara and Rungsawang, Arnon and Manaskasemsak, Bundit and Adams, Bram and Hassan, Ahmed E. and Iida, Hajimu},
+  title   = {Agent {READMEs}: An Empirical Study of Context Files for Agentic Coding},
+  journal = {ACM Transactions on Software Engineering and Methodology},
+  year    = {2026},
+  doi     = {10.1145/3840295},
+  note    = {arXiv:2511.12884v2}
 }
 
-@misc{lulla2026,
-  author       = {Lulla, Jai Lal and Mohsenimofidi, Seyedmoein and Galster, Matthias and Zhang, Jie M. and Baltes, Sebastian and Treude, Christoph},
-  title        = {On the Impact of {AGENTS.md} Files on the Efficiency of {AI} Coding Agents},
-  howpublished = {arXiv:2601.20404 [cs.SE]},
-  month        = jan,
-  year         = {2026}
+@inproceedings{mohsenimofidi2026,
+  author    = {Mohsenimofidi, Seyedmoein and Galster, Matthias and Treude, Christoph and Baltes, Sebastian},
+  title     = {Context Engineering for {AI} Agents in Open-Source Software},
+  booktitle = {Proc. 23rd Int. Conf. on Mining Software Repositories (MSR)},
+  year      = {2026},
+  doi       = {10.1145/3793302.3793350},
+  note      = {arXiv:2510.21413v4}
+}
+
+@inproceedings{jiang2026,
+  author    = {Jiang, Shaokang and Nam, Daye},
+  title     = {Beyond the Prompt: An Empirical Study of Cursor Rules},
+  booktitle = {Proc. 23rd Int. Conf. on Mining Software Repositories (MSR)},
+  year      = {2026},
+  doi       = {10.1145/3793302.3793367},
+  note      = {arXiv:2512.18925v3}
+}
+
+@inproceedings{agarwal2026_agents,
+  author    = {Agarwal, Shyam and He, Hao and Vasilescu, Bogdan},
+  title     = {{AI} {IDEs} or Autonomous Agents? Measuring the Impact of Coding Agents on Software Development},
+  booktitle = {Proc. 23rd Int. Conf. on Mining Software Repositories (MSR)},
+  year      = {2026},
+  doi       = {10.1145/3793302.3793589},
+  note      = {arXiv:2601.13597v2}
+}
+
+@inproceedings{he2026,
+  author    = {He, Hao and Miller, Courtney and Agarwal, Shyam and K{\"a}stner, Christian and Vasilescu, Bogdan},
+  title     = {Speed at the Cost of Quality: How Cursor {AI} Increases Short-Term Velocity and Long-Term Complexity in Open-Source Projects},
+  booktitle = {Proc. 23rd Int. Conf. on Mining Software Repositories (MSR)},
+  year      = {2026},
+  doi       = {10.1145/3793302.3793349},
+  note      = {arXiv:2511.04427v3}
+}
+
+@inproceedings{tan2023_docer,
+  author    = {Tan, Wen Siang and Wagner, Markus and Treude, Christoph},
+  title     = {Wait, wasn't that code here before? Detecting Outdated Software Documentation},
+  booktitle = {Proc. IEEE Int. Conf. on Software Maintenance and Evolution (ICSME)},
+  pages     = {553--557},
+  year      = {2023},
+  doi       = {10.1109/ICSME58846.2023.00071}
+}
+
+@inproceedings{rong2025,
+  author    = {Rong, Guoping and Yu, Yongda and Liu, Song and Tan, Xin and Zhang, Tianyi and Shen, Haifeng and Hu, Jidong},
+  title     = {Code Comment Inconsistency Detection and Rectification Using a Large Language Model},
+  booktitle = {Proc. IEEE/ACM 47th Int. Conf. on Software Engineering (ICSE)},
+  pages     = {1832--1843},
+  year      = {2025},
+  doi       = {10.1109/ICSE55347.2025.00035}
+}
+
+@article{xu2024,
+  author  = {Xu, Zhengkang and Guo, Shikai and Wang, Yumiao and Chen, Rong and Li, Hui and Li, Xiaochen and Jiang, He},
+  title   = {Code Comment Inconsistency Detection Based on Confidence Learning},
+  journal = {IEEE Transactions on Software Engineering},
+  volume  = {50},
+  number  = {3},
+  pages   = {598--617},
+  month   = mar,
+  year    = {2024},
+  doi     = {10.1109/TSE.2024.3358489}
+}
+
+@article{bhatia2026,
+  author  = {Bhatia, Aaditya and Khomh, Foutse and Adams, Bram and Hassan, Ahmed E.},
+  title   = {An Empirical Study of Self-Admitted Technical Debt in Machine Learning Software},
+  journal = {ACM Transactions on Software Engineering and Methodology},
+  year    = {2026},
+  doi     = {10.1145/3785001},
+  note    = {arXiv:2311.12019v3}
+}
+
+@inproceedings{mastropaolo2023,
+  author    = {Mastropaolo, Antonio and Di Penta, Massimiliano and Bavota, Gabriele},
+  title     = {Towards Automatically Addressing Self-Admitted Technical Debt: How Far Are We?},
+  booktitle = {Proc. IEEE/ACM 38th Int. Conf. on Automated Software Engineering (ASE)},
+  year      = {2023},
+  doi       = {10.1109/ASE56229.2023.00103},
+  note      = {arXiv:2308.08943v1}
+}
+
+@inproceedings{selvanayagam2026,
+  author    = {Selvanayagam, Niruthiha and Ghaleb, Taher A. and Abdellatif, Manel},
+  title     = {Self-Admitted Technical Debt in {LLM} Software: An Empirical Comparison with {ML} and Non-{ML} Software},
+  booktitle = {Proc. IEEE Int. Conf. on Software Analysis, Evolution and Reengineering (SANER)},
+  year      = {2026},
+  doi       = {10.1109/SANER67736.2026.00010},
+  note      = {arXiv:2601.06266v3}
+}
+
+@inproceedings{almujahid2026,
+  author    = {Al Mujahid, Abdullah and Imran, Mia Mohammad},
+  title     = {{``TODO: Fix the Mess Gemini Created''}: Towards Understanding {GenAI}-Induced Self-Admitted Technical Debt},
+  booktitle = {Proc. Int. Conf. on Technical Debt (TechDebt)},
+  year      = {2026},
+  doi       = {10.1145/3794915.3795777},
+  note      = {arXiv:2601.07786v1}
+}
+
+@inproceedings{lulla2026,
+  author    = {Lulla, Jai Lal and Mohsenimofidi, Seyedmoein and Galster, Matthias and Zhang, Jie M. and Baltes, Sebastian and Treude, Christoph},
+  title     = {On the Impact of {AGENTS.md} Files on the Efficiency of {AI} Coding Agents},
+  booktitle = {Proc. Int. Conf. on Software Engineering: Journal Ahead Workshop (ICSE JAWs)},
+  month     = mar,
+  year      = {2026},
+  note      = {arXiv:2601.20404v2}
 }
 
 @misc{gloaguen2026,
   author       = {Gloaguen, Thibaud and M{\"u}ndler-Sasahara, Niels and M{\"u}ller, Mark Niklas and Raychev, Veselin and Vechev, Martin},
   title        = {Evaluating {AGENTS.md}: Are Repository-Level Context Files Helpful for Coding Agents?},
-  howpublished = {arXiv:2602.11988 [cs.SE]},
-  month        = feb,
+  howpublished = {arXiv:2602.11988v3 [cs.SE]},
+  month        = sep,
   year         = {2026}
 }

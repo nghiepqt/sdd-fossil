@@ -39,3 +39,6 @@ labels/llm/colab/inputs_*.jsonl
 
 # cron log of src/llm_api_cron.sh
 labels/llm/logs/
+
+# Literature review PDFs and notes
+lit_review/

@@ -163,7 +163,7 @@ Leftover delta headers (`## ADDED Requirements` and similar) are counted by s09 
 
 ## How to code
 
-1. Each coder copies the template to `coding_sheet_<initial>.csv` in the same folder (e.g. `double/coding_sheet_N.csv`) and codes **alone**. Do not look at the other coder's sheet before both are done.
+1. Each coder copies the template to `coding_sheet_<initial>.csv` in the same folder (e.g. `double/coding_sheet_N.csv`; in the report and figures, Coder 1 = `N` and Coder 2 = `T`) and codes **alone**. Do not look at the other coder's sheet before both are done.
 2. Code in row order. Rows with `batch = 1` come first in the double-coding sheet. They are the first 50 + 50 specs, so if we fall back to 50 + 50, the coded part is still a random sample.
 3. For each `specs/<item_id>.md`:
    1. Skim the whole file, skipping the Purpose section. Open the GitHub URL only when the text alone is not enough, and say so in `note`.

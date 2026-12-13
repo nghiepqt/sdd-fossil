@@ -9,8 +9,8 @@ Inputs:
 
 Which labels (team decisions of 2026-12-06, labels/llm/README.md):
 - implementation_extent and body_completeness: the human labels where they exist (W001-W060), the LLM label for the
-  other 687 specs. The two coders' labels are not resolved, so there are two versions: "N" (coder N on W001-W060)
-  and "T" (coder T). A conclusion holds only if it holds in both. "llm" (the LLM label for all 747) is reported
+  other 687 specs. The two coders' labels are not resolved, so there are two versions: "N" (Coder 1 on W001-W060)
+  and "T" (Coder 2 on W001-W060). A conclusion holds only if it holds in both. "llm" (the LLM label for all 747) is reported
   for comparison. body_completeness is outside the LLM criterion (C1-C4 cover the two extents only): its kappa is
   undefined because nearly every spec is `complete`; raw agreement and AC1 are reported instead (s22, s11).
 - requirements_extent: the LLM did not meet the criterion. Main result from the 60 human-labelled specs only
@@ -258,11 +258,11 @@ def crosstabs(df, feats, labels, levels):
 def figure(res):
     plt.rcParams.update({"font.family": "serif", "font.size": 8, "axes.edgecolor": INK2,
                          "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2, "pdf.fonttype": 42})
-    # top: versions N / T (human labels on W001-W060, LLM on the rest); bottom: the human labels only
-    panels = [("implementation_extent", ["N", "T"], "Implementation extent, all coded specs", "version"),
-              ("requirements_extent", ["human_N", "human_T"], "Requirements extent, human-labelled", "coder")]
+    # top: Coder 1 / Coder 2 versions (keys N / T; human labels on W001-W060, LLM on the rest); bottom: human labels only
+    panels = [("implementation_extent", ["N", "T"], "Implementation extent, all coded specs"),
+              ("requirements_extent", ["human_N", "human_T"], "Requirements extent, human-labelled")]
     fig, axes = plt.subplots(2, 1, figsize=(3.4, 2.75), sharex=True)
-    for ax, (field, versions, title, word) in zip(axes, panels):
+    for ax, (field, versions, title) in zip(axes, panels):
         rows = [(gr, v) for gr in GROUPS for v in versions]
         for y, (gr, v) in enumerate(rows):
             r = res[field][v]
@@ -274,9 +274,9 @@ def figure(res):
                     ax.text(left + p / 2, y, f"{p:.0f}", ha="center", va="center", fontsize=6.5,
                             color=SURFACE if x in ("substantial", "dominant") else INK, zorder=3)
                 left += p
-        coder = lambda v: v.split("_")[-1]
+        coder = lambda v: {"N": "1", "T": "2"}[v.split("_")[-1]]
         ax.set_yticks(range(len(rows)),
-                      [f"{'Fossil' if gr == 'fossil' else 'Edited'}, {word} {coder(v)} (n={res[field][v]['n'][gr]})"
+                      [f"{'Fossil' if gr == 'fossil' else 'Edited'}, Coder {coder(v)} (n={res[field][v]['n'][gr]})"
                        for gr, v in rows], fontsize=6.5)
         ax.invert_yaxis()
         ax.set_title(title, fontsize=7, color=INK, pad=3)

@@ -4,8 +4,8 @@ Prepared by `src/s18_calibration.py` (fixed seed). It contains no labels: the co
 
 ## Why
 
-On the 200 double-coded specs, `implementation_extent` agreed on 34% (κ 0.09). The gap is one-sided: N rated
-lower than T on 97 specs and higher on 35, mostly T `substantial`/`dominant` vs N `none`/`incidental`. A gap in
+On the 200 double-coded specs, `implementation_extent` agreed on 34% (κ 0.09). The gap is one-sided: Coder 1 (`N`) rated
+lower than Coder 2 (`T`) on 97 specs and higher on 35, mostly Coder 2 `substantial`/`dominant` vs Coder 1 `none`/`incidental`. A gap in
 one direction points to the two coders applying Rule 4/4a differently, not to random reading errors. The same
 direction appeared in the three small LLMs, which read every SHALL or THEN line as a requirement. Collapsing the
 scale to two levels does not fix it (κ about 0.23), so the rule itself needs sharper wording.
@@ -14,7 +14,7 @@ scale to two levels does not fix it (κ about 0.23), so the rule itself needs sh
 
 | File | Content |
 |---|---|
-| `selection.csv` | 10 specs of at most 60 body lines: 8 where T rated implementation at least 2 levels above N, 2 where N rated it at least 2 levels above T. |
+| `selection.csv` | 10 specs of at most 60 body lines: 8 where Coder 2 (`T`) rated implementation at least 2 levels above Coder 1 (`N`), 2 where Coder 1 (`N`) rated it at least 2 levels above Coder 2 (`T`). |
 | `items/<id>.md` | The spec with its Rule 3 body lines numbered, both coders' labels and notes. `!` marks a line that names a code element (backticks, file path, CamelCase or snake_case name, a call like `f()`, a code block). It is a prompt for discussion, not a label. |
 | `line_sheet.csv` | One row per body line (299 lines, 139 with a signal): `label_T`, `label_N`, `label_agreed` (requirement / implementation / neither) and `rule_note`, all empty. |
 | `decisions.md` | The decision log the session fills in. |
