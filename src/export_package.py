@@ -60,7 +60,7 @@ LEAK_TERMS = re.compile(
     r"nghiep|tran vo|polytechnique|montr[eé]al|log6309|qiaolin|heng li|fall26|sdd-fossil", re.IGNORECASE)
 # Checked only outside third-party content, where specs and LLM outputs may hold them legitimately
 # (Vietnamese owner names, home paths quoted from specs).
-LEAK_LOCAL = re.compile(r"(?<![A-Za-z])tran(?![A-Za-z])|/home/|/mnt/data", re.IGNORECASE)
+LEAK_LOCAL = re.compile(r"(?<![A-Za-z])tran(?![A-Za-z])|(?<![\w.-])/home/|(?<![\w.-])/mnt/data", re.IGNORECASE)
 
 DROP_COLUMNS = {"data/derived/commit_actor_examples.csv": ("author_login", "author_name")}
 # Co-author trailers: keep agent and bot names (they show why a commit counts as agent-authored), replace a
