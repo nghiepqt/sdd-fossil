@@ -9,7 +9,8 @@ repository). On the way it
   * renames the double-coding coders "nghiep" / "tran" to "coder1" / "coder2", in file names and in the text
     of code, configuration and result files (Coder 1 / Coder 2 in the paper; the v2 sheets already use the
     neutral keys N and T);
-  * drops the author_login and author_name columns of data/derived/commit_actor_examples.csv;
+  * drops the author_login and author_name columns of data/derived/commit_actor_examples.csv and replaces
+    the names of human co-authors in its trailers column with <person>;
   * replaces README.md with src/package_readme.md;
   * scans every exported text file for author, institution, course and local-path terms and exits with
     status 1 if any remains.
@@ -62,6 +63,17 @@ LEAK_TERMS = re.compile(
 LEAK_LOCAL = re.compile(r"(?<![A-Za-z])tran(?![A-Za-z])|/home/|/mnt/data", re.IGNORECASE)
 
 DROP_COLUMNS = {"data/derived/commit_actor_examples.csv": ("author_login", "author_name")}
+# Co-author trailers: keep agent and bot names (they show why a commit counts as agent-authored), replace a
+# person's name with <person>.
+TRAILER_COLUMNS = {"data/derived/commit_actor_examples.csv": ("trailers",)}
+NON_PERSON = re.compile(r"claude|anthropic|copilot|cursor|codex|openai|chatgpt|gpt-|gemini|devin|kilo|"
+                        r"\bagents?\b|\[bot\]", re.IGNORECASE)
+TRAILER = re.compile(r"(co-authored-by:\s*)([^|]*?)(\s*(?:\||$))", re.IGNORECASE)
+
+
+def redact_trailers(value):
+    return TRAILER.sub(lambda m: m.group(1) + (m.group(2) if NON_PERSON.search(m.group(2)) else "<person>")
+                       + m.group(3), value)
 
 TEXT_SUFFIXES = {".py", ".sh", ".md", ".txt", ".csv", ".json", ".jsonl", ".tex", ".bib", ".ipynb", ".yml",
                  ".yaml", ".toml", ".cfg", ".ini", ".bst", ".cls", ""}
@@ -94,6 +106,9 @@ def rewrite_text(path, text):
     cols = DROP_COLUMNS.get(path)
     if cols:
         rows = list(csv.DictReader(io.StringIO(text)))
+        for r in rows:
+            for c in TRAILER_COLUMNS.get(path, ()):
+                r[c] = redact_trailers(r[c])
         keep = [c for c in rows[0].keys() if c not in cols] if rows else []
         buf = io.StringIO()
         w = csv.DictWriter(buf, fieldnames=keep, extrasaction="ignore", lineterminator="\n")
