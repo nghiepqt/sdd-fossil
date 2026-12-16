@@ -1,8 +1,7 @@
 # The Myth of the "Living" Document
 
 LOG6309E (Intelligent DevOps of Large-Scale Software Systems), Polytechnique Montréal, Fall 2026.
-An empirical study on the MSR 2027 Mining Challenge dataset (SpecMine), planned to become a
-4-page challenge paper.
+An empirical study on SpecMine, a public corpus of spec-driven development artifacts.
 
 ## What this project is
 
@@ -58,11 +57,10 @@ Every number below comes from [`results/numbers.json`](results/numbers.json) (La
 - s17 read the git history of 681 of the 747 sample specs; 59 failed because the repository is deleted or private, 7 because the snapshot commit is gone (33 fossils, 34 edited).
 
 **Not done yet.**
-- The course report (`report/project.tex` is still the template) and the MSR challenge paper.
 - Optional: a sample of merge-only specs without the placeholder, to narrow the RQ1 bound among specs born with the placeholder.
 - `[VERIFY]` before submission: the data-use terms of the Gemini and z.ai APIs (`labels/llm/README.md`).
 
-**Dates.** The proposal plan (its Fig. 3) has the report and the MSR abstract due on Dec 18 and the MSR paper on Dec 23. `AGENTS.md` gives December 13, 2026 as the hard end date of the course project: confirm which applies.
+**Dates.** The course report is due on December 18, 2026.
 
 ## Setup
 

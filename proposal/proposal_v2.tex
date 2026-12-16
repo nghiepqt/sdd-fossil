@@ -46,7 +46,7 @@
 \begin{abstract}
 In spec-driven development (SDD), developers describe what to build in a Markdown
 specification and an AI coding agent implements it. OpenSpec, the SDD tool with the most
-spec files in SpecMine (the MSR 2027 Mining Challenge dataset), keeps one \emph{living} spec
+spec files in SpecMine (a public corpus of SDD artifacts), keeps one \emph{living} spec
 per capability and calls it the source of truth.
 We ask whether living specs are actually maintained. In a preliminary analysis of
 \numLiving living specs, \pctNeverRevised were never revised after creation, and
@@ -205,15 +205,14 @@ specs, as only OpenSpec encodes lifecycle roles~\cite{specmine_paper}.
   y unit title=0.42cm, hgrid, vgrid={*{6}{draw=none}, dotted},
   title label font=\tiny, bar label font=\footnotesize, milestone label font=\footnotesize,
   bar height=0.55, bar/.append style={fill=black!35, draw=black!70},
-  milestone/.append style={fill=black!80, draw=black}]{2026-11-09}{2026-12-23}
+  milestone/.append style={fill=black!80, draw=black}]{2026-11-09}{2026-12-20}
 \gantttitlecalendar{month=name, day} \\
 \ganttbar{RQ1; samples; pilot (30 specs)}{2026-11-09}{2026-11-15} \\
 \ganttbar{Double coding ($\kappa$)}{2026-11-16}{2026-11-18} \\
 \ganttbar{LLM labelling; RQ2--RQ4}{2026-11-19}{2026-11-22} \\
 \ganttmilestone{Numbers frozen}{2026-11-22} \\
 \ganttmilestone{Presentation}{2026-11-26} \\
-\ganttmilestone{Report; MSR abstract}{2026-12-18} \\
-\ganttmilestone{MSR paper}{2026-12-23}
+\ganttmilestone{Report}{2026-12-18}
 \end{ganttchart}
 \caption{Plan from November 9, 2026 (dotted lines separate weeks, Monday to Sunday).}
 \label{fig:gantt}
@@ -291,8 +290,7 @@ removed. In our setting the tool writes the debt marker, and we ask whether anyo
 \section{Time Planning of Project}
 \label{sec:schedule}
 \Cref{fig:gantt} shows the plan from November 9, 2026. Numbers are frozen on November 22;
-the course report and the MSR 2027 Mining Challenge abstract are due on December 18, and the
-challenge paper (4 pages plus references, double-blind) on December 23.
+the course report is due on December 18.
 
 
 \balance

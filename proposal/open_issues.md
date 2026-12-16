@@ -28,7 +28,7 @@ The third group is about twice the fossil group. It is neither maintained nor a 
 
 ### A2. The schedule in Fig. 2
 
-> **Update (2026-11-09): answered by the team.** The team gave the actual plan with dates: numbers frozen on Nov 22, the course presentation on Nov 26, the course report and the MSR 2027 Mining Challenge abstract on Dec 18, and the MSR paper on Dec 23. It is now Fig. 3 of `proposal_v2.pdf`. The text below is kept for the record.
+> **Update (2026-11-09): answered by the team.** The team gave the actual plan with dates: numbers frozen on Nov 22, the course presentation on Nov 26, and the course report on Dec 18. It is now Fig. 3 of `proposal_v2.pdf`. The text below is kept for the record.
 
 The bars were relabelled to the new RQs, but the dates were **not** changed:
 
@@ -68,7 +68,7 @@ If the team confirms this was the intended definition, we can add it to a script
 | `proposal.bib` (`specmine_dataset`, shown as [12] in v2) | 10.5281/zenodo.**22102780** |
 | `data/raw/docs/README.md` (SpecMine citation block) | 10.5281/zenodo.**22102779** |
 | The team's earlier internal project plan | 10.5281/zenodo.**22102779** |
-| MSR 2027 call for papers (per the brief) | 10.5281/zenodo.**22102779** |
+| The project brief | 10.5281/zenodo.**22102779** |
 
 v2 keeps **22102780**, as instructed. Evidence on both sides:
 
@@ -105,7 +105,7 @@ v2 keeps **22102780**, as instructed. Evidence on both sides:
 
 ## D. For the final report (comment 1.8)
 
-> **Update (2026-11-09):** both figures are now in `proposal_v2.pdf` (Figs. 1 and 2). The example spec is chosen by `src/s05_example_fossil.py` (fixed seed) and written to `results/example_fossil_spec.md`. The repository owner and name, the change name, paths and package names are masked. The requirement sentences are kept verbatim, so a GitHub code search on a full sentence may still find the source: **paraphrase them before any publication** (MSR paper, public report or public repository) and keep calling the excerpt "lightly edited".
+> **Update (2026-11-09):** both figures are now in `proposal_v2.pdf` (Figs. 1 and 2). The example spec is chosen by `src/s05_example_fossil.py` (fixed seed) and written to `results/example_fossil_spec.md`. The repository owner and name, the change name, paths and package names are masked. The requirement sentences are kept verbatim, so a GitHub code search on a full sentence may still find the source: **paraphrase them before any publication** (public report or public repository) and keep calling the excerpt "lightly edited".
 
 1. **An example spec from the dataset.** A suggestion: one fossil living spec showing the tool-written `TBD - created by archiving change <name>. Update Purpose after archive.` Purpose above its requirements and scenarios. Possibly put it next to the same capability's spec in a repository where the Purpose was filled. Source: `data/derived/living_content.parquet`. **Anonymize the repository** (the SpecMine README asks users to avoid deanonymization) and shorten long scenario blocks.
 2. **A workflow figure.** Show propose → apply → archive:
