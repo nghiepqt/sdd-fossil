@@ -1,0 +1,78 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 24,\n  \"requirement_lines_estimate\": 24,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 24 content lines across the four Requirements and their WHEN/THEN scenarios specify externally observable REST API endpoints, validation rules, HTTP status codes, and response payloads, making requirements dominant. Although a few endpoint lines mention field names like room.status or end_date IS NULL, their main content"
+      },
+      {
+       "text": " is observable API behavior and there is no dedicated implementation section, so implementation extent is none.\"\n}",
+       "thought_signature": "EsM1CsA1AVjVB3vOtvecx2EeWIUsM8etbWRsotSH5xepMEelpZeVDQrFEvxOG8AJH2dYpCS9pHY7MC4qwqB_1hhK4YaDZm1zBwM27nYtxYs4wIO0TrYq4h2VvbGvml4ZOM_7G1Wb1m4_usQ6QbLaxtDmBT6eEN__M0MYHk7mcDLXwLJpUrfq8qrx4LWqu2hpYNgYZbuEoi0k-93LQzXAGx-QQ63iGbCX5Q3-i--4U4ERmgVm8xE-4jTVTe6_O4X92cyug-fF-DQpQlvCfyCFBl1SCG-M5hJ-DJRy6Q1NQT0OOwUOwNmNSAU3KFYvKRRmrGwSaLZF5BKh2Xp3jlj5VQFVBiIfm8CzWAd--3VGYcrkpEF3jyau01YTCft1aye50oCprmIF8h8tix0MArKXUTGNIBGn2jrNGewHFjF2Wuz2tskceVeIzJ5T4fi9p4WdBPduSmhBMB3aCqhI4FcYRZzwrRZavegV6U9jSYB8SH-HRwCcyD1guQKe0pZ5gQw5UPuTprhxXki7oWyatpx7grRpMPYQZJA_q3GPV2bk9iVLjDXH7evAG7YydTicwixZtWOvU3UGT8yA5lTW30qfdGsWQKVMDm2tg9V8RWSAmj88eibkWocOlOeSZigNLd-sWaRmYwHHWcv9w5X1zOEXiv0l1r8b0F-rikR14VlS8lWMbJ31JyCOwNoI0xXWgTdiq3FMlcBmBn_AY8XjJK2S4ACeh46nnzt1ZByzjqkFY75XSeiSVBdp_2iEz_jNFxNVN1PrPWR9p7iKG0drpRIyCfvzbCMxJ1ggavaA5MI3iWjeMqPfXkXqh_BOFV6sm9Bf2EOM-w1D6qbBkKU0YK4Pg2CRj8rYKor-3OB4qJdbbVPlkEfDpOh9FIsBQxulNGrqDWHFlZh58CpLxC53f7B86Uvb_3RignoeteWYR-AoS93RbkDjX-ZeoSFUAEUS0O7Jvln_QaWCvrYoJ-OGrt4CFWxfYE5MVnabwLO3sTpnCpGXGIvVBvopONL9KY1EktkbX-P45xEODXHc8lP6MddOEzyPPHoEgxBNAXDhEKvVdL1D16UwW8kBrg5j20FwNYWeOnN4HVNkNAyXeGUnR2Cq6jqnk6qy1duiirPx5aP7Sxyyp2OiTXkM7ryLXD6_1s4OXTlTnvslk2m9iybbUzPP24YpOJCrjpUntVjP4sOWyAN2_MRslTbJkhJZljh-IkarIekYupf7TO_qVSC4edFweSyz4HVEu6V4Uba9Lkq_jR-h2QrqiULvWz72WLTm50LbDC64uBz-abDGpfNkFi4C4osfso2Ez9GYwjntrtaxuD4wzrvzK1ZrS90NYvRC-Uf8jAdekR1NiHmO5LSYSASTQRUqtETIacI84voCltTUBeV7SmAf3qR2SPbJbErrr5Oh6_epzr7ksWcjbP_grXOqkRQ2Ua7EI68vOTsFapi_dGnno4f4FBusL-n6-80xpw25vt5m-59KWTbFi-kl6hUanZO4tZvcNNpZx0VcCIW2g7RBXNk6b6sq_tYtiXrt7z8JNqn5gdgyBeDNRWMaBVQoK9C5ZpIEkId144LJo208HMJLeS_NeYwHCT51vFSFchkRFqZ-yYuV3d-1i8h1O-M9V8uCSVrw30txg4gB3BQ4dCf8CuLy4rV35_k54CFcd7fr9eLPKNbo86wtrkiUVI0ZuBg6y5X6b1KeAdurLaTwPXZv0mxBFhoGK7J6pflJf258Lp3z8pIXZcifbJZysW7iZPoufMPvkm6R6ZL-oU0MNfWCx-8KSCyObgyGTIxtzb3LySXkjYFchL1_vA7qrQiJ6n0HNbS1UmRYIQrx9UP1iGAgvlMK0BD3XJ31XMn0ZbfUVq0X8__N9mbbe2A481oxiYRcqeBacedcLe2mM_Tm98uMA2p_LmMlk11VSQKBpYZEP-eMl8NQJRR6c9aq9_SCfU9zzxJPOyEZ-_AOEACEawt0ToBpRj854osmcN4wr1T_QQjD_-sJw-cw8SEGmClhS4FUvfSSww-M7mtu7bx3m1Ga4QiPAAAZeLsBUlRH_3s-SXSIKnmt9nWRcmlMeO1Yqoi1dLSwk7GOyn_z8BkaDWRexSXB-MBuJuA8-ixnS_IfU9rqcuWcoWwVhPpWGTrWwpYR3ccVt9C-9P31gngRQjegLbCMZvD3NH8xPNM6-BrQX25VQzqjZwT7a9PuHLJqNLsxkDorUoNYE1pH971ZIl_aOCCY924jmrJyENsbouCHQwBg9zHjpkz3HpCXG-XkUw7erqbsKSFNfk48VBGqvwf0t0PolfiuD-OUO0Bwt9mZwIiDtgDE4S30KFa6FR8ng6-Th91FTco__fFTo8RVYwKj681ZTFeazeuFZQgLeLXBL6tQJm_XcyupHrbdkr96h4szaqNnLCzbacjsv0Zju5rTNIbp_24ZNcmOTIrfjt36qe_jfzbLSDz2QUaFY2VywJIWlTj34lHPNh5lhBTyxpLLYAoD0M4iIXowONItB9CLHi_sg3790tqwdbNcNzkUnSjfWBM2abCX8DE1xDmUTPffCeBSG5yrtieiT6IqyFC6u7Jfs-_uH8UlzredzzVMQoVbTXSjE4-eINkhHlwAgWCIPqbXD-fHsYdJ3ctu_oD85Q2IYS2ob7-E-m-YWSJz0dzLO3lnCBgaAO0VKAJObB9-mdnjIcNIcyZyja55Fu0CldX_a-bOMxBqFjFQa4YezDZv-VxSmt9lLVcvAo403iarZ7wA0nTyLyC9UxUKkJwZyq8JPUTnH3t1FvIww9sgEhxkDzDXo8-krNoTZ35kBGtKi9Jb_NpmHL_PFDBbPCGNfBEKX_Q70wwoPbW4dGHN4pLmzm1D4Z7XynVu4IQH0lxrvzKZimi0i3cknEKWtBIfWstt9nDTOrmtYBN-7CJCab53--0YKaXMUC5P8nPVFnuGSt6ACLsw5Z4aMYx3Z4ZsG05yoLAaVWKA8-UB7Qg7yXCSE3gjo7GsoIj3shXGnVXNDUqemob0d0_ZAAEXJH6OyewCaojtnPPi8sFyUMauN9gdfhJdPSTm-qafWpflKRcDOrVAeivcoxv5BIac0booXIkCaqi21y5NDGysxlC6DZYwOEzxEJhkjC7W982BhJth-7GjxtiGd3bKTtKu6wQ8MmDtTgnBNGBqxzaCj8NP9TT05npdeY_dxrB1oxaz155ub1c8y6AU4e3CvihLA6o4BjlvJv7ZxtTUyNW_dKmulyrAwnwoZ1AfnB7tKnP_dDfIfo-QQacGZQuXGJ6DxviPffR1cmzeIgLBbPLu_BZKEnaPN_0l0K__jChpkqPXiXXo9a9zSG-xYKs7hiFqhWq5UylPoVx4B0eYCSaNagyV3vu5eDEpR2JC1Sn-BJS7TEvvN_FAke-AY_X1Mq2wIVDV8_UrVmiQ0GSAqEHRB_6cVoGVXi1VWhohGNtYslechc2zsYl9OcBv_RDGG48f0L1nwWMNhIiXEMWDPlE8z30xZXsvtxkIJMkRUWbJhpPbRE2p-RnWIEdjyd7LWLfuPC2yon7ULOzhnvT9_JLZzoZ8ilA7Sq1YXpZ6zmzL4snPURulHwWwQn1yCV9aGRAhO7O-V0tEgHcte9gRew_FvQri4DMHZcQY-gftOxzpX8WYC-x02SMDDOxMxlor1UohNs4Ik5YB4CxYMMEI5kvtP7ZPMBI1hkUCYI9PkvcFfMiLQ7CEO5ZeNi5-cX2eWsWnLopf5JkwxrnxDtJYc1UU2R2aUwyrVzZ90SCFnqD3CYacJEUOO841yDqVpPvq_PqxFKRawewGuZHl5D-O1o67LfcCpIWO33psCVT6xhUA9oknreHnRCBLYKHdmKYUGMKDmOBkeUYWZXOqhYsLsYw_9Uqw4EmhVitLfK-1N3-DbpuVJsKm4ui8l8xaqmVxekYr-Fx5bwQIfolG5TojX2LYLSlryj2BF2vFKUhsebkArPE8B594QRM_YJdDlD7jbotHZbIwVPhqhjcZwm74PPRpWeB2awkwYDs4117yASfhWnwYt1GmEC0fJZUt7m1Fm1lwbZO2FjlRHxagY8dY_6FdTvr86FrBOrDAer8w9FVjdA7E9cIi8zyLUjy78_jrlseQW3XsZZq7xru7gzWlrJnhHBmoa8s2QKo7s4Be9qEOnl0AfLAhAEWsb89LVDodaJ9fC4qvUZ2hMwUpUloKsdZ7ah4iqMvaafRalR595DmcTBxoTt7GLSrLuewTAam32NyRDwp2eX0_sqKZjpl5hNcmjYHWFSevWQ4jlp8Zaxmdm6FkfvAIoRwf0TKwezsSI_JB-Y9cc08cLV9zyM0kg0GCWxrgnfl-TlQPQbXHIQCk-aSpxNjx15lDRroUzusq7mG3E9VyJzgIBUba841RddKAQGNTEOQXUbA-ID6UX0Zk4-Bj34Ur9PXSMqlMbtjGaLshenleE8Pjwg983s1KXW8cLgjPtKxFAS3Tlr4IZWzx2_pjATxziGjzDneb5h_iD_apV56yCMEvow1_7Pcd2OXmWM6QJK7KOci9xVB3vEWM6UlB2gbA9cK2o-sJ1DqjMYVI_UZAkzBM4YHzfC5EX9PLQdN6uOcytYV38A51RjJCLFopFfv1K3I20gJA3ju52Ft6_2dayHBaGaG6nVWjBM35tBGEdJ-qtrmzXUIaPosvG1BnlxGAORtLT5gg2Q9hSHah2o7HVPGsyeRbQ_Xdo5keyfvpIZnoGshU1lXnc7WhMUs79ofbWXPG_aKwQf8XP3GgJiqj0-z5ktSCc-MrOPlgAm3K7zxe-VyMaqiJagFLA8kxsEX51f0LY3bbJUx6s537IosE4mYt2F-ki5RGqrJ_FmQ7iOzLN_eUufExoVcbs-spO7cwIM0qeIe25kdX_59Gz1FVIXNutm5rYY-Du-_16okoMz2jXAQuiMaMnluRIwcBUSat62XtJKeS5uEEsraS1WhQncxCTJJaI8VIAkxuMNMhAbmM7m8XpBOhw3iqZ42qp9tf--LOZkj_OnkSJSWCbDYF0AURTx-Pmvdl3LSJglon44jlL3lBZCGLt0soOa9Cd2_IXK2pFav1fKJNoB1-EhqBlBYyyEib4sq_CUl9GpNb0b4bM_UjbQoh2OnuyLkXJLnMtZB2I48hlx2tCJ3e8yFETV12zzdhEHseit-Tt_4CDDB2dOoN85NvTy37qQVnFFpOIsCDxqq3kacaWRW8Lpvn5fEvkGlx565_G-TOrbEIX8fInaBg8ebrIr6priL8bWWIRMKz7NEpLcCI9I8RTjop7dVGKjx8D31eHXJpdVyg_boc_V3S7J6HMSw4Ns527XG7MNwcF2yeT1cSNei70Ops2_2AukfKUuZovuPkzNoeBhIeYqPMB5SEysT1RxzsoyienKlcQ4aJv8xH0drVH8gEWxmS-VTcwYEvoswZTXUVtcrdkUizCDby5wIZnm2acLplendH-XsyU468ewu1V4jQW5iR8ZDEgUUELrA8NWeXoKDxz2Tx9Z_xIB_ljUjlDzxANn2APsqg21HAGT2XvJgrzGe-RLYGoC3z7holfJpKK3LrHVMpV9Ui1p7w9_tjO6UaXrHNrcynCVCJSkWQ2jyghMdEjlj8nPn-EByuFgd4sfDqYE_4tJHxGAKyPInc7ospYuHN1fE9x7o63_LiuLL3ppcJKbzwoUXPmsah0VEc0BDHDgUoXyHUOGr6mnC_ymmdY7F5Sg-CuR8nycrNQRRZ9XTwx-55tp4gByisLq-DcCZSEVc7C_1w9ZCNkg-ygkTjvjB5FaAXL-EIL-2Jq8TuHjSmNIZKfT09FIKpGqKsAdeptnFShozsdkWeRxRbJ8AVJww0FQ9PrVoI_iurQM3-sKVlyIFXpz6z6VBk38cVVctUT61ZUpIAoJe5H5BFYGRl00uE7XSOzwQAZC53zk_2lZ87MX6eCRNatBUuZbGCZUXViZkS-Rht0MugpI6NCIJiDtmFLCA46krxxG7LS8O2wHX2JW_UDHEmOISf8LZoQ_HU262vp3-zGqg8MePUWdW6sYpWk9a-ATkDRrrmeV5GlM54X3oYOJfbolZ6TZf0fYad-aabwRjIlPw5VKguhuPUKXMSlTjgP5f161F67l-nzLYZzPPwlwMmQft6E_lA0n2oPBmGJf5alfLZZoGCGnvsg8LR9h644xqY3HYVMc_MUZYXAQrpP-qsGBQaBVQl67Vl45D4adjnBuIUgzW6jWJ7IzzIvs8mKzs4XeEc_DLzkzX7xlRzhlNIFMQlAA_MWeNQ1mquJIjgFUsgfxObyeBzdMi3QEqFp6GhoCuGL1TL1d2IBSZOKDsTn2hVjLuWL3sXtcBhwyy2NhNeQUFpqhD6qtTlTQoH6KI6NPGlBd3Tt3RuHiVLBXRTE0n2D7Kx391AQklIWNHNNxZFXsiQeyODYn969SenbktqPLkiROOWE3DfXNG5v7hPOWdZnMa8Cg4GywI91vKFlwpweOhNokSVyoLqQXh9mE4wrwnkqtAi_68FQp7VpPlyF2srKSlvvgPgSH6r3bY_nIhtQt5sTdaZxedQAIXGSCfmX8LlukyH-onyKuFg13IgD7kCi0plk7y9heTvxjKB9BNEINbnuO9mOc9ezCZDUTjsGlUEZXf1DEvO37iCDDS3F8BzxAbny0LijQpjaWo7zt3DxFwjzFWpngULYNvx1XyOtiPDwofLv4HHikiXII5aMSRTb9FZDKKeXbtXQ1v3irMKHvUZmItMDnHuPneX6I9r_T7xbip0LTOaChDwlG26-zix5xi5mKDYftOCnjl2kiOqcRQIRiuBcMGFO8KwIE9GsfewGe_JMtCLjijzlleYKqlwRT0fNf4BfTDRcgGzHQI6w-FFeSXe5K4uqNN6Nmqnezxq1OIMWAXovgQrL9Qj_3QGb1-AgonMIupqqBaFzYyj5TNrOVoOBjD_FKoqNCPHKEJdVNRSIwB6MceCRcKBfoAYruXjMg0AS09lgp-PnqepjUFjduJBxiKuHGYPN9E2ln4TFwkNN3gRtJkV2l9VUaTV8IgpkJJqEojfcjqzTocICC5NVyPh0tOaR76EF0dBrW5x3sfb8WdL7haqHgRjkYKKWWURgz3FtGAK-hrzZMBrkPfwt7MtnRasHjApEHa0H6RCr4gi2Z7ytWZsMfs4fYbKNyeJqLlQxAoWsSRCjiwyR9ZCALi3c3dZYfm1ydl8Na-BMfkG-b94781HZyG9S8GFpPLHK_88MTS9sB60RHX1aSlJAdF4LI8okXQgrWZfcBFfmjHKhPZR81vDlr6TB2Zfq6RpBLhPZ4K2tT7K-Y7od6YWZ_M_31MYVN5m4R8CzlKgXL35tJqEkLctfVlLW0YSRjR3Z9XjBAQaTdUPE8_Fxg2QZL8qWCPdi3k-Ng1hst78htWKJMBqox_JiIPs55qlbbRbyzMPEbnOJI5AijwCU4HM_VVBe7e_Tym9YgIttExvMRwdsP707eOnZxb0kC3xoMYGfZNMCZTGNY3qJObqhr3qdl92S5g-tvQVrYHFMaS0Z90CZWNpDbvkA77819Y7nZfF9FDob_hTw9VzwLxlr_6p9PkKkFoP3fmR7TuHzNMFRlXSDCxiXb7mNV5z43WMh0JI1DXi66-w7dFXX1a-iWyqdvzyyG1at6GBMooudL0ZEsC31_8CJZbyEUdjW8XBVjZA1dD-FTJ7grubJvpupzIjaNhTkqz2vUe1hsM3TaL39e8WXE1CWoXdTyfBTlMiigYTkUhauMiqiGvS6Y5-HsFTI3C98cO60myWKj5F8hMQ8JydJDnLO8-vt_uTOYQWn5POehxrlCUwyT5-BwNmYG5okF0dO5lIcje3q84dGPY-t-PPlETUwJqmTkcV5Pds8YpquGeO_LO-T7FENg2JrdsA0dvxMdmWsaRm8118CacXLtsYI6eutROazJAnzsV_SdvmQO6drX-nS6s6wqQAOF9dx9TB0CE8cD3LEI7bTq8X1liXEPstW-1nJ8P80RrbsTebRWkDikKMa7rLRKjjvSd5CzBDUNxgxZulzB8yloh5UM5k5QKSW65-utTmWfA3OSHA2qSMI1bz3Tk3qevpEvuBOPTz-HUS6q8I3ChUTpfQiBV3uhzEozYU6LRJtKmAUp_mX6sL9iqY49pBtu4TqpCj76vUXaHg_y7buRcsBb55982toG9xqRzB5hfPB1Mxe-MnWzMGkGK-j0AcWlP_vsQ48iJ4LrhC3sjawelAlXyumwUF8SMFEP1RqZjKG86PHBFPjYZ7rYiWFebPS92_4LV7k5W87tglzKlC6KwidIQJUtEMnSO9S_9t7TCMc5Hn7Eif7_Wcp9Guku0KZ6dNwhQXCQJHEj-SouRF-42cHOj2-zOI-PbQvZxbI0u0ID0y27fyrf5TdRyIvKds9AWWvgeLNf9nrwb7AmdSZcqEAK97gjlghfrKqlBMg2N8lMXSppw-YyfHpE0vEY64Mfc9-xx4zYgJwx0CIBpqRQcURAFit-CPvtiMFXiZBIx6J86aDqRcoOPhbwtJgD-xDcc_FhcQIRZL50rEiDKf_6WtboBdIuR_coeosr8ATlquxASwGCZwjsFkLNX6JZRU1eRl7ai1pVqScyUzIR0vJ2Zlxr8dFj4BRcAIB3VOZmLNETXvgjQ17yqDuniIavuaGHhOMT4gBO1ihuZUqGySLY9JxAy6ebrZHY-y3iunALTGzEPCx3L_gI02wqNaINXbx6j0mY89z7w2m9ormhLDIhV32JPlsQferO31m5--H9YeICJ_hjVUvDjBr0k42ISz7BxbniWdNDHjYoz5SfGVaTrU029uvMOBXj2XU50oSoA8_hW1lvHfwpU4aanc0zOd_ou6GJkhuP-zci_R2HlOzkC-8JHeD9FJBlD9zUnj0BY7cvwkkB9K967cEalyHABozk44M9mrviL88PGSY_Y9Hw2HnUrJ4ZIagoGlDXVCD5IkmQ89fTNjxqPq3y9uHku_oCfEj1EGfBmBgfwi-DcMWnlS2kA9TkY_oIaT9nBOBJBrI0aLL6PTNUQHhdyEgGEl-GHY4JkbzjlTl-JHltkxM6incJ0V3nM92ODcaKROKUlflTHWsx51BYJhA6Vq_6buq6CTBSRFvOX_Ygjs47tWC1GaaRWCpKMIchLb4ykTsN6D12SEQdX9rg-O5i2si75MW3Nl9xpMmz0M4VqklGw="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "WTUNa6eCCMWF1sgPno7GOQ",
+  "usage_metadata": {
+   "candidates_token_count": 190,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 190
+    }
+   ],
+   "prompt_token_count": 3152,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 3152
+    }
+   ],
+   "thoughts_token_count": 1764,
+   "total_token_count": 5106
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 24,
+   "requirement_lines_estimate": 24,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 24 content lines across the four Requirements and their WHEN/THEN scenarios specify externally observable REST API endpoints, validation rules, HTTP status codes, and response payloads, making requirements dominant. Although a few endpoint lines mention field names like room.status or end_date IS NULL, their main content is observable API behavior and there is no dedicated implementation section, so implementation extent is none."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 190,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 190
+   }
+  ],
+  "prompt_token_count": 3152,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 3152
+   }
+  ],
+  "thoughts_token_count": 1764,
+  "total_token_count": 5106
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 24,\n  \"requirement_lines_estimate\": 24,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 24 content lines across the four Requirements and their WHEN/THEN scenarios specify externally observable REST API endpoints, validation rules, HTTP status codes, and response payloads, making requirements dominant. Although a few endpoint lines mention field names like room.status or end_date IS NULL, their main content is observable API behavior and there is no dedicated implementation section, so implementation extent is none.\"\n}",
+ "status": "ok",
+ "item_id": "D073",
+ "called_utc": "2026-11-30T08:36:32+00:00"
+}

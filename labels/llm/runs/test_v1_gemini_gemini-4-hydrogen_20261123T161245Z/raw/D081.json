@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 30,\n  \"requirement_lines_estimate\": 30,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 30 content lines across the three requirements (Request-Level Cost Calculation, Immutable Billing Snapshot, and Upstream Multiplier Application) describe externally observable billing, UI display, and configuration behaviors using MUST/SHALL and WHEN/THEN statements. There are no internal file paths, database schemas, classes, or code-level implementation details, and every requirement has both a body and complete scenarios.\"\n}",
+       "thought_signature": "EsAkCr0kAVjVB3ujnx2nEjKruzpfKE_9HRLiFKSuhH_aP0Lj1Twtp1IP7MZZCNbxMrA7JQaW95xJBnW0qHNnTBPFOCDraaYRbH_fWjVp6adg4qiN1XjIcUUYFxQNlTCvhuKbmEIzMWBEDIWV-jcW-mLtLiATpTvMUCASdKZ1fw7_M7UIV_F7ZjuZfNPNUf4mi6ED76m6XWhqFuXQg-N_JwYPFHlqvpXLGni0qAzMAeeC249LsWRt8Z_N-sJOhavfGO5DcFSLtyviWK7S0lwHri-1cg3sxbHBu47YgLpM4xnQgXwXAIsPWHLbK4Z3Borvd_VTHWo1uuvKgmCZh3eSN2uJVKAJN5rSy3cgY_ey2nXs2igayQruZ_0dTmUaCIFOFVmig6gfhEBNjjW_fujsnuIck0WEyiWSqZ2K24ctte3bt6xq5xTDmW2xhc2sn1WMGtSYL6JtzhFv1GwuVLTf1vvILW82SRCvN9Zm6gE6rh3PK8HwyyTCvOIoh_VYfygkK-xd-eW0J3URkQt5C89-rbqWSZrSc4JL8Wl9q5OBmNghKreEoycq5E5a3Em5oOdrTg9FCaQmRKIPdLJYIcUMmvW_PM5SK5axLsIkJakARTfL0xbDY7L8INAkutoatqor17n6r-Z4WXRU8eYAyJAzIJaNp25hCT4K3u8sKfY_1hgMM2bjlReWwDJO4tA2AJA2lPiwJIA2wJYQFndSWGiYwnG6Zt-9tRy_MpbcjTBrq2gxzFPFThVA2tdHYZOpWhnBdQUogQM5pA7_giLveSY8osaQAX5fEd54h9S7Xw-oRjvcnAEEIwZ4R-eb15N8a4WZlbMBMw7BSsPbQiWRMNynmS4WcjzBeU3SJtD4tV6LBB8D_ARGIdLakEKBYlEbd6hFKb7XL66KJAk6AYsoWnTM-UI0JgTrv5_AjresHdfTT79mNtnlYrb4Z4ED2cVsLJoKZL7PwFpbr0J-Eod5bgBj2LQKiqI7_wK0RXDtoNo9gdvNOysLwwu1-fTe_efs6lPrMCP3eo2fpnbQ6PWLVwL1Ge03BEBFauHcvh6oAY61qhxM69dUvxPmx3XDUbbxKa3nmaN6jThq506diCDJfpuwL8jvXNK_GU7YjS7wpR6drRSGPpYbEbJiujso4u0qDZMUpulRgM1CWcsUwlwqXn54ueaAH71ulpfUHss9v5bF4ooeFPH9OxK32kbuQ7DEUEf5kxDwubHJ4E44sTeutAIX0YwfLkLUp8EKE7kcC4Bm_oTK-7iXDZSxoUGJr69K1GMiscxN3wTLrmHE2nB5fE_jvILmRngH8CQOTRF3sOSjrCCzK0wAm18_c4CqCfN8vDgFItmCyqoOfeckcnChzuPp9sHRLY2Bsd3OJGSdhXqrP38d0dI0nboTsviTMqA5-64DpQJaFjmJSvEXau4H8aketOrr4bHaZu5CBX3OOLcUp-ni-6ifCK1BzQegOcixbl0jQR1kHRCBXbi7MPGMI3OVO0oYc8SgwPiSfGSopEmPTEohauJSbZhtGU5304tA9xizNrBnsCgzpgRdmdCSZp-poaGCsq276yovFUq8y-Ok5jeupwYOUP8lwWf6UcLskiG9MEQoCIqdtTsYOWiEvuUzSnGU-qckUem8_P4BAA8_KCFF0TJCkk8xBoX5iGq_WGy6OhIpYaD2XYruwe-Fc1IiRfLkMFIjvYkqJSv8Mge9F4KF6TvUKNgkSiWamyrL3f2epjE7-eYF_cFLXv8nGcnKrNs8oFJA-rgv1eTWraMdEZYIMfkgw_Jf-9yKJS6MpYMjWYvmoGXJiiy185dfjMhDmWO85eo6-7US3hHWIJAFaa8vTZ1VHKZ0zXBgevpuI6RZYPwacC_y62ptAqqX-mqJsQ5LlgDJDaLwjujxzxXAz-aohXYs6XOCLjm-luqrvKktqQR17GV8eCPkv3d82ZzoEWy3bUOi3VPuxmSHRKwozyqVE1jHP_I57lzqZKj_QmSZZf5i_2ZYpa_uqBug-lZVINPgTUOt_nhno96KqDqgaHLFUv343ZC3gag9HSz_uy_GWMgVNqj8q9T2WgqHcZ_YL0pDifiTIrLkQ5NJKLzaTOnodgw_i9UdiaIhp26UYXOV8dq_u1BkHZrY8sMEdqti_De20I2lrArngzQVacfVzYITFtLP7e-5_JjlSCsQ1OLfQzym8_cHdS8aMGJpJ89yJHRf49-vO25iPXlEB3Q29HlmxVK3s0Rjwuq42LLIKrja_MY4XsZE58TgyOH_OIcPV8XvKZrAABdZLN8enEh6MEJpWDnpP27pqT7VTM_CUeEBD-CAE3KzjK75JRj1-FskkO4brzJme-rYZRqTnFALNyHVeBxHdda89nWF1BpyXXeg4oxe0Klyn57aMdsZ6LoX5oc9j-0bL18XRUn1yTylaxUKMXsgzB_mZ6sVTfBnwndHyeAjoQ7Vi9K0IFTAmc4BOoZXEAL2tV9XNxw5UJxpIENyxIrDG00puTjL7ZLRqTyoFu3Uef0WLsSoZZ49Dtm1Lo9fMZkOBfQ94FaQB2fKLKO8ZwDK7gqMa6evoI8YOsSnm_iKiqNkExINouDSI0am1J9fVDU7ouIM-aC-J6jY5WUEFkNX36HqnG3MF5OtoOe0DEFGVPNXS_vgm0ga7C6ga7nikSHZXiuE-hl3Av_tjPHyoC4zyK3Go6NxrT3wyKBefTeM4Gno0yxAimUtgP2fNHeQPJlnGIqj7-P4O51pwkbvPhs5RRBk7BOZBLazwoyvrQ5JqQYMacNP9YT7fbstr6YYokqJTvNZ2ikeg4mqTskZDIfZcE9qZW8upkt4bEU0boDJMZkzN6jTLGjQ2nZxGnH1CH2SFePtWrTmiD6sRAoJGWpEQLEAD7mXZr2laYYLp21pgm2rjRjCUN6J6_5g_mK_xx5mtExPAhEKdgxyORRqc4vd1UCegK_OQFaZIEDr8vZpygb5d03g-ncVtr87WhY194vc5RiypZcyfbQvnk6g4TZdoI_Rqb3oBRBJ0U6G6iiswOHnu8yqnwpav6L-xku798mB2B6qvch4qV_s1jUOiwfJbTKBff12Ce0zU89iQHLDw_yslxA7B2KEkxaFEQIIGKSnI0i1SRYltHMiht4_gTG6PcBTPjMSZBHEpeaYVhKmAfLvTV3vp1HN8LFak8N1soVZGS5FQ3X3stJB5QiIsgzJh7JkaTPHD7XVWFsUzqMOI8eOEzD0q055BCA1wit6Zmql8lnP_dy4izfLCdzAdG3hc-1IbkHg3WKXN5C7H4kEvi4xhzMmjAqHmIcsc-QKTVVtDxmD_YsB4RQYpU8HlF3q1IZ7hqCVIrzBj_hZf1EqpSdvQP8gcbPRUHAn6Ca-L3-NDgNxy_QLXUO2y6Oj_wImJoOKZZ5aQmKHCp2boTYVD5D28HMQBNmmZVbiRiVsUhV_vLfJW-VaDRTkSOwbUIR6zxrW_mjwCzmM15hzcfm8NXfVOSmgIBvwawPLciguxI7WGmZFfUJw6JL1SenKC65hH79wbff6cdQ2eRNQ40y8n6J-D89KCL0ZqS4YBOYVLvvFaTyiF9JlA2UCgizGS8ifL_OS_lgF3mKokHh2SrCgEcT7ZdGvop8b7W5W5OUw7lqlheFAsEop-5_rm2tbetVg7_7a1mjg2-lOdbs6k3ldaQQbhbINQdzTidH4yVHjRorIPTUmz7LENZB0HbrUMWtFMW_uvmpLAL3kXR7Cf1Fwfw0rGQhaGo6Q8g9Uey1bUKefwn7hnY6cNhqTyeTgBSpRYO3Fmkzn6zWbx_7iNUhB1-jBRfC3K5vFX9yKeAPTje_b8aMcD3YYWItd9b5l55MInRWdH6wAvP4Rrb1LX8ldte3xASsxBhY2ytf05o25WdRlyc69k8zSG2AXPlqB750WFHTGKhg_B1cN757flCH_QMY-tIxcfv0oMNd0bLxBJLWSYH5e_P8v5ZkE_LU6wyXj5hEdfb6iCVZN_XWEsGTvxp152XbWNldx73NbVN1Fcez1KXD1g_9eKw6SJ1bgLNG7mXvfCh3pcB-bZYXTCYHqYktc2SI83qD8yNpJMJucltoMFjzqJHRbG8WEEcc8ff9NEAJu0JgeTvmZlkicLPu4YExgz33ihoQXK6Pgs5PQg-UY8sPDjPKJWOwB0t4TFarkRgQp9QSFtqO2rYmnM0-Nr7kbsXUGRIrdpnOZjAjB5d2QYLsQWB-N4RcL7L8Y1xWowIRiqfwg6EuNLj83t5uq-4kNN7LqihdnyJXDeRW5i3-TdIuLXeT3qB8yNaZNjYd4TGILv0nKJbKfcUI2YLe0Xm_7miNMf5ghuOaTf_mYM7Yz-V6OQYOijmT03svdyrzwlD8HhKo8FqWWAnYWlXa90SyavtFGJJSGf-JZsFzfst2AvvxgYYbe2vpS2IHFJJBFbHbKS3fjYgjLQxtgb4y8zSClZoyU8FEehjq7IYfp8fcPtIMQTlGqgMdhbqAcJDea0orDKSfDjJSqlMeCrFb5QTGX00eo43Lead6z3_9OzXnpgRwEg-c2FpXNgCE_G8G47POT8OsmHfZYzhLN3lwguu-O3Wwn8yGVwDItqmw8BaYXr7ZJVBnQVytymgmK6iKZ7Lb3v2dtcDeB6EPJpXGP5SHghoODktT14NhnvDTygpXWBKk2glh6VsRd-xcRY8OMu5N6JaWTyodHLstCFACX15CxOqnsmF5NsBEGLzUd6YxGjJAgdO1o6qFBMZsu-R-lQdRk5DrCKGKh1xNWoSj-bQjFUJXSHmu7y8ShkIvLulvEW6MAVNe9PiJZkaW5A_ABUN9mqrenj_Yo4VnZwuO9nSv59xasfXZECsM0KPoxBSDnpgHXCUrFuTsWvabjM-uXivfdsd_r84we2y8JIy9kGIUMHdMZjAggdg7xnee95LluIGJQRSIqXPckPAHHoe6blG_h509MEY_40rK7MyKLRrwN6q1WgfSyx7pv7Fz8Hia-IprlwacFX4cpB8e8RDzNm6AV2xVZuCG4bW3H-9elIPrRycr2Lut-SIyvuC45581D5zdPdHjqMaPtCweQDpLiUfWf4GygSC7m3Invp4KUiyKa5UCk5G9BZsPxbGKS4FSxSPsNzQte_1tGFybb3h1aW_1RfZPXV7CN9Y8H3mfMJXDv_iauYWlGHwCNTijH9n4m-0F-Yl902hqBqenf1_hcnpil3L35mLTjWATKEjFkyaV759nyoe_ZA8PyrD6qPygDRM8TAGz3WS6c2j-KP4gZTTVzQohI5Kc3PZqDCgRhuDqSgZRvr2YNCdoYMKOmxaaDzBHzVhKp4InPLT_pIEiS9ye2NC__V2Tpf1fd0XFl_sFD33Z1IvcpqvTnIW7M6hP9bxFbazbRe-Phramp7w6rtQ8O3gIUtKEsXAiHmn0WyA-XLBioys_HcwWZWqkmIOqQHnmDSzvADuv2sXj0BuTeIR3rV-EJr644yWV7gB_wJLeQbktkDfmS7a4ApNlPYyeBqzOXAYC3vN4t-1wKon1sKA9dGFF2SQnCLU2jZbjI6k-R6y8aEfbue04v9zlSmi854-VoCSxzNZdTPD0_j0KDiNbTDELGLCAQI05uP9SKVsCY_nqUapSFZoCNkMJwWGyA4vSnCMuYhAeR4Wj_9PP6lWzve4wkxozCF10VTCmvgBTXTnDKh4wuJsZmuwrbnDlwTezT3TJv7PiPQNfQ5tq5Zcj7avtSF0gD-YgjCNg-O96LYIyYEmmNJn_Y79A9ImsuC-OtnTBcOmm2tRIvIi0CVUm21I9W_YqMxXaiSFG1de57vGW8pxcfxPL-VVjqIiFPX8Pq5Tyb_WMCYolqxlcgdak7AJ3YOIxy-32xo12uz1EknxJFl959ErB8s-9GsauyeRMoPsprpMUh1MmsxK5kroKTfm2CB0fh5tQ3Zia0ja71w_ZPpggU59EV2rE3UOPHySr314psbN7QfeOL6l7JTPT_EM1a-0YjNbu_52Ev_tjOuE-HNqCZiTBayV5C8WK1FQ4UAcF4IPqHcSSN_Q_NT3gyA8mtT-tLL_VXm7651iQ67Dk97K85SQEiudAOFtVNEIMXr0_W6oy95hbDvqcB5qNPSmc_wJGs3LYgJI9a80NOnrHsQEdDsUj-9E9Rk6i6e58AHAX7gLrik27vq09sDrplBXC5j18mPaCdk_fua6qt4XwUeEurjEIR27K1-zSgEgZH2TGPHd-NYp1IelHBgqPmwHphRVxKjGqWvw4NAq56fBJw4g0jCx-4ir3ITw=="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "jpAOa5OXFKLiytMP2u_90AI",
+  "usage_metadata": {
+   "candidates_token_count": 188,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 188
+    }
+   ],
+   "prompt_token_count": 3056,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 3056
+    }
+   ],
+   "thoughts_token_count": 1176,
+   "total_token_count": 4420
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 30,
+   "requirement_lines_estimate": 30,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 30 content lines across the three requirements (Request-Level Cost Calculation, Immutable Billing Snapshot, and Upstream Multiplier Application) describe externally observable billing, UI display, and configuration behaviors using MUST/SHALL and WHEN/THEN statements. There are no internal file paths, database schemas, classes, or code-level implementation details, and every requirement has both a body and complete scenarios."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 188,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 188
+   }
+  ],
+  "prompt_token_count": 3056,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 3056
+   }
+  ],
+  "thoughts_token_count": 1176,
+  "total_token_count": 4420
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 30,\n  \"requirement_lines_estimate\": 30,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 30 content lines across the three requirements (Request-Level Cost Calculation, Immutable Billing Snapshot, and Upstream Multiplier Application) describe externally observable billing, UI display, and configuration behaviors using MUST/SHALL and WHEN/THEN statements. There are no internal file paths, database schemas, classes, or code-level implementation details, and every requirement has both a body and complete scenarios.\"\n}",
+ "status": "ok",
+ "item_id": "D081",
+ "called_utc": "2026-12-01T09:17:09+00:00"
+}

@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\"is_spec\": true, \"body_lines_estimate\": 25, \"requirement_lines_estimate\": 25, \"implementation_lines_estimate\": 0, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"complete\", \"rationale\": \"All 25 content lines across the four Requirement sections and six Scenarios describe observable commit parsing inputs, MUST behaviors, and formatted changelog output lines. There are no implementation details or dedicated implementation sections, and every requirement has a MUST statement and at least one WHEN/THEN scenario.\"}",
+       "thought_signature": "EtQhCtEhAVjVB3snhSLLmygKHxzvqRjSxQpMIAw9AWVFiGlon-I4a53ckO-EYLSbr97sYEPb-uXAKOEyAZOh6-hng01rZkyHujRs_ZsrpNijS9WaB3-0tDMC6koo98Ope0SNDoUoieYFM6wQ2ffRuypOZJn64ttdoegoCsvGJk1cWvW41gehjNgeCoXhayhwxLSxyxmAVTFBF6VnuUK0bHg-9Qi0EmAsQoAT2XV3vDtNBPCqz7K_JPkljjv-eoOMtXzeuHX0_u4vjNDiUpLT_fkAPaQr1sN1E49uDS9sXsT-friIXKGrgR5eDWkBijGhzcSLH9oZsBcaoTeynsgWd84JNQqNLQqHqfFEbupL2yrD0o3NP19DOUZnW61efCbetft0dcbEXk_d3khN2H7pw1lQH-JO0pa92s46SvWS3P_Vu9JGg0SoUR05jSEtf3GOemfgKyVhN5ZyjeyWKaSNW3i_woDttIuMLHU0NzHGxOORFscDMOAq4_P90vtFX6N0IGxWeFCyh0EhwKOyjWg39uaLAfyTxz59vHroM0YCn7wuuPr1Lb9ibm_sh0TPl8m1NsNIOaJUeWMB7AV6O4dys_RQ7zenvsnXTImMzz7fimVUyd9N8NijLqU84x6mWfKhQ4ooOFnTlKh4NfLB74vPlw9DDmoAegP26g3z8oibeLTrcCdWcf6l6sMACeDQbh3fLcuHLhxrol4w0A6xOQfZod1p3AuwIYEu9Qhy-Dy02NjagOwZOgJ641vXhPL_oeMziMmsye_zthSCksluy8jxbe-k-55ynQ56IZ9qFdjd0nSLQgKoOe5ISt-p0RuMxlS-VTAm0jXtQZYKDvjBrl7581qwsMgsg8KqvxJ4BwKHZpNK0opIrU-630zg6T9b6Wqb8O0etmUq_yunPJAXCZ1UrlAD04s5VurenRWMwqh-5bUa03DEXlnr3eLtyaP-aW8tCB3XBPbtAspziWXOB0PDcDp_jq4F5a_JEHMHg4NPn1bJawE1jJZdy2WTJTJeIP_VyyHMkEMKgNN2AfFmvDUq5_BseEvzRir_bjkChOLjXZhb6fWlu_-wx-mft37ftbTF3oMLhaZHLIvnv2dM8uy7fhxZhkrbAu2ehdxinvznapOAptHzm-5UUjsnQhuzAhO-fBM5bb1ZdFxXS9bkl0IWUrjSxaB7m9Kqbw7o7oH1JeVzXpXmhSWcWoN3nSTn21mzdNIfN1kLdCiZ6QJV8IYaLJcUJQnttJZkBdNaf09mRO4ikUbxFVWQTMiVgEr-CJiniy6sK85gnK4SJSgEQKJI4Cv9pCiyyw0_MB29JCQcrVotS9K3RI7wKFToGpOBLBZCDLGBQgqD-6o-h8qX8j84nC7DTmOSWyTJGYXZkSZ23uj2YkJrrewRlQPh5xic_1fCdr8Qk3SoRWaSWj9vXpWBbGdaZKTwVu21cyxSgu9IgUNoDdjefVwNv3lpz-UXsR_DUl35wSvUTtXpJqQ921xaghY0LMw8pG0Q_SIrAYGeY9BPKBzezQbufUmVLppW9hzCzAR3G7Vlrmd88Q67gjbp96RbYyCFpHFIdujM1ww3zosaRIAzf_3FCffnIPIARPEcdnrY16mj05XStAt2qbSdbt6VFVkxRe2HUcami4434R2OcCoJkZfGOrBc1gAJAdy5lKWRgn-g7Fsoko1_sBRKbzsbaODqmJrH9QhYum6JomGoJ7meSwtCbS1aCiKXF5nogR0UIyhZK_y2WRWrmkuAIvpPJ_AMC7fBQqM9m3YkiTpVWvksuvaqU39ZFuEj2CEGsGLaG_zfCXUPP4m7wO5OnjmpRrSnFNEh23oDhBjc8GljaMRKjIHwSbd8UzqzZtnG_UcAnVtSg0UoCVj2W4LEkueVkKbJfD2StJf-TxoigSilMiZJzS3usP0_iohRRU8K7jZ8OoyAF8WJ8ncrws_rPyOmBSO4F_6lXKLWXfHKUfSP9QCeSi6Bf19jJ-ftWtd60VeASqr6eEvkghjd3FFKNI5p3LInvZ5DmoS1YOwxZi1VWzc4xFp93t64A0UpJILL6BYduCuJsqnxkZ2jhbYpd07DC9ABunxivbYxM3-bPmIys5JwaBxvkMfBn406lz51jAaZ9lEUcNET6oy8AMtOTId75RipxZTQTSiUBPntK4Z_ILpxn5aVMXgAEMUdArZpv39xpd4HlNn4CJdvVdE2gM1Jxwq1B_5VNclMaVUt5bwcf8rGURqWi34S4HlTS5z6AmwXWqwG8NjjFxb53AQJR7iALGpfyrK77TW3fGY47ui16yJy281Ahds2vEOF8CvzMX1_sx6qgxxljDSVR4OZYEXB-HloFv36npXMmqVoD4zCc3ckKYuK7D_K09ZBKbodE3JTXzYf7G7KVpK3atb3Gh4qeKXIrLetllI9iy0DGJc3EgL8NHjeVSuiJ4LpKLY-P4S8XJRdumflLQj1ocN5L9GlpNA0qsnc6hy604S7QskyGYYQYFURBUwRhzsU_U36xbBiBIxrYlEqNggVr8CCd9SuC_q2UamTb88fE7VQ44j7hBmMYfZ9Y4MGEkSyGQXgBP3Wx6KjyjadW1O9ukEZ3zgoDDVE_ylpe5z0BCT3nS8qgGY7Qpguz9uYhhvlLRyB2UV_GxAgOlvmZOvmpEZ9lHEVGJaCVqCam7jeAujj0ZCb-zdv6OXDB1zj37-JHNQJzoaPyOAFLopQ7OhRWLUN-s_-GLkzjQoP0QXXSCx6oxHrcv-cD1eTpm-T6uTQXuU9lh1SicdOpDXjcrUFzkex9VhBuemMWmfzQMs3XAdWdPP-P5oQzLAH2lJ_gvnwztbhyqblq_nJooP4dEBMvrgeWILONhbzlf3Y3uachdtxDPKPBi3Lgu488xA7ad2JL3WYUgL_mOCjuMyMT39L4j1YK2zxTXC8BaxmZEzqJkfLGQ_o0GtGZWycGhAUdCLUIo4tcFCUfMbEXEkUi9OcKGA3sI89lP9HeBZFMD4R6f8EZBOvNlYVmCjGf_WPpiZ10XBmy55lMsG6TsJxynjiNnmYcrDoTDKLMI6pBI6g6_CdFPmkVOOd8tEzgItFo_xrlYwlqlTB14JvSuxwMpVFEKHgmtqrzYaxCAvC4p1QrKElO9wZ74tP3ggedDFJWa0aNu1X-WbTCLUJ18_uUgc1WfjKqeXv01Mv0SthmqcAvG6bf7CKsNeNylNj2qDvZdMYvFsRw-7eS_8XiTKQvwiBYFDQMBkJA0XyxzYlMx9BaMauwNb4sFCN0TtDG_WG_IqnLes0DjrA3eRJtx8j78z5IxcKxzlwpzxp0RdwnNVD6jA6cKX2N_uWle5EzlHe5U7NEkuoyTILj66qr8s2evsFFD1kyEQlTZEo_EFm0w4LAxlVBv6MzzTDR4DZy7I6L7ohl2e5CeUr4yd0E-Ynx6A-oyAk_-HQgL_Zp5fl2VUOkGKXuw68jcUX2SaFJq4yl3tAOhU4mF3CgE2mw7JYVNLdsd2AqqA_a0ieHolgXIVo8l_rNfB7Bze9ovUSgLSPuk0KbYb0hjGVZMRg_WIE3VF1X4_vLoDUK9OM40M893UJzJXasIgYd8yDbIVeN_62_x508X_3sTLfIXnpTCPd3DVTLfJmAYMryNo4HGPguiFz2vnkme4laAQiGAWVJp72NhbI2wX5rf-UaCs4G5e5f2mX-3hprbs4pcOemHp-G6CzS956lvt2YPMcWPDjru8BFDbKjs7yQjvXPZnqd4I8XxmQY2Q2Xfb2Qhy3ZuP7--OJnf9jTDlz_BZ18w2HOZ_TqMOi8v0XNkyEe-fvyAuNlEprPi1KwxMxij_BVRye-ByPJsjZrfnFgdJoAqUlSYuMjRpKD0qdjbMXf2298E-yFq0Sm4CgpfdSKAn9y830y-Yn1Ih0X-MWuzLCJadEd2rEwvfl6atUVhEptJ6lUA_cbuhjLTPpmp-ZzzCLwINBeaEtWKWFHH0XdGMJ5GEctXUx7Nj3gKvoyzU8jmv8NQIHaaDXXUdDGC9enpmw-e9oal2lHxYVpPPe1ZNdtwOKwibE08OV12Mes0Ub1DicWrylSJo-365RGTYXFsYoKrA4XDUkn8xr7gcBQhBmN3oVHYqlK0A1DHr2HOy_zY6OsyZsoqdP7X_IrCBeq65-K1r-UttwV4dfdZMTaQasz0E_BfPDICA2J09NwA45GSMMFgMiRzywbdvhltgctnWlbmpEcLXKvqVJzPuwvOtSoSG5Im0LC1emqjfHzVtuX95Wy0cmILBTZfVm8vP3CjBGkLEPBv5YfJqyhojt_yS5dZTozCVWCMmPrqm4hsrzr3Q0f4QZpdTbkrMlod8LBE0HHy9qFN1HnFfeQwwpDGWzXy4slN88YuiWiaK5RBYkl26ErsKMdyBlTdGYvb_3BG2ghftshXA_xxsFdJj2cRIuklA1YLGKhbeVqIQeyg-dixJqln_-Rvw1kg0EPg5-qXUCHbwApwOJL2fDrD2Fe99xg6JmrhZvYFBtiD_fc00H3_n_rfyZ0M-nuS_iHK9DfJ1CY8RJEDVzF2PZGVGUsQiav80GbdLzZRMFnpYc2t5vxP4_qxYp3hq6eXYWOXWr8NgYnwJYjYxbAe0VdA4UN4JHkDghP4aHbywTNB9v0qrAcaiBB3-z6sed1sH2n_CPcTPl0U-yqGJxEz9hLE9Y63i-K1Cq1s15wpWPxHLHC6w7N3p9qJCcbi1ywZc09crOgUqxz24E0ox2-meLnveRXr_0gXxCkz7no1FpGx5WyZj-11maGaRbLTxyVqPPdGbGXoue69ptjAB379y_YurNXERXEWFfdYd2jmddk3inS1zw7Ja2Gja-VUC_d-0LTCNyQcCpK6R6J8Ert2KUJR70rqc62zlTL7UmKxI_fbtBLyubur4Bx-SDtnTIgRK8200BknDIaidWBw2Tn48DKOJrqmehWVRY5pHq0WFRZmdJNgZDEjBXRja59gkRu9MBbf7V882xuB4oUC3_NZN3jbYwz3XAlEn0p9tCk0syPFw8hYntytNEP37LnRrUncIq92cpCFg1OdZOhjdLUErZqW0aOsb3UsdZ1nNHx_heVcXvZeUUJ_Pi-B1GCeJomgy-0iCSSJNjg7HZza9OA-vhwtlMadXcUtQxi-qo2EXd5kk2eupHj2JWXM9UV7zdBm2FriU_V-4YguEQC4pHKriZLosDvKL5Bo68YEC6xObg8wiE5KRi78eqFrCik7xrDwLL3yR9o-O0t6corB8Ehojxo2tC4MQ_82scGP5Kv7QrcZTCYvhZWXWssROzjwURCVjLzIcEj8JN6ZE_87ue7Hj3X2uJmEO8omRbazUHuSIk1C1_TGHRk75jQZhUerBKWt5K7XvaUjCDRnUXjQH69vWbPIY31mV9a9oX--WzJY_I6CZDpDjHYL_LiNEhk9dE49ecZWe4F4SQznHgPJYF7ISGcZNNF8h6hcw9dAoEimLibC81R8AaibxKzbzkmLVOWXtirLIN-fkI9JEZQSBi7u3tVzG6fL1ZdA8sN4rhUPWDjEJ850HPSf7qhIhpS404bX1XABNI-F1SiSEKLW9fUVUVMNEUd6-kWfckid8sHF43xTW4sNWLLml9xtS1bOQeFucu0KK1P_TpszrlGV8qmqJNVTIjiJq0pn81ZGG7WUMarGo3YXqfwwV8OrfAv0NkAp2a-_LZi3txvjBOgM43zENl17gtTOfOW4RpiVSo1Sv8yoJn0qJ0ZhHQnDDpqiLQt_4bo-58sErZWfE41TX0gaUYNBlZ0gwam3zr"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "BR0Ua7bSE4-jxdIP77bn-A4",
+  "usage_metadata": {
+   "candidates_token_count": 145,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 145
+    }
+   ],
+   "prompt_token_count": 2954,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 2954
+    }
+   ],
+   "thoughts_token_count": 1152,
+   "total_token_count": 4251
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 25,
+   "requirement_lines_estimate": 25,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 25 content lines across the four Requirement sections and six Scenarios describe observable commit parsing inputs, MUST behaviors, and formatted changelog output lines. There are no implementation details or dedicated implementation sections, and every requirement has a MUST statement and at least one WHEN/THEN scenario."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 145,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 145
+   }
+  ],
+  "prompt_token_count": 2954,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2954
+   }
+  ],
+  "thoughts_token_count": 1152,
+  "total_token_count": 4251
+ },
+ "text": "{\"is_spec\": true, \"body_lines_estimate\": 25, \"requirement_lines_estimate\": 25, \"implementation_lines_estimate\": 0, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"complete\", \"rationale\": \"All 25 content lines across the four Requirement sections and six Scenarios describe observable commit parsing inputs, MUST behaviors, and formatted changelog output lines. There are no implementation details or dedicated implementation sections, and every requirement has a MUST statement and at least one WHEN/THEN scenario.\"}",
+ "status": "ok",
+ "item_id": "D151",
+ "called_utc": "2026-12-05T14:18:39+00:00"
+}

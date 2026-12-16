@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 19,\n  \"requirement_lines_estimate\": 18,\n  \"implementation_lines_estimate\": 1,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"incidental\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"Out of 19 body lines across the three requirements and five scenarios, 18 describe externally observable detection and UI behavior, making requirements dominant. Only the single AND line under Detection within 2 seconds ('detection MUST use Windows IMMNotificationClient callbacks (not polling)') specifies internal implementation details, making implementation incidental.\"\n}",
+       "thought_signature": "EokjCoYjAVjVB3vYW_PYlBoW1dHBg-0Zqxcv_0I54gw36UqCCiN7OnGJfR20wVfOJI-FRtJyJw0wKTRLXni3V8eCWrRq4lt_pCPoE3Mp_MwR7zVqG0pLSGChKtTNuMrUqvj-eydU2-DHW0x5NKEM6cMpNtI8jOPEze5vT4xz7omS2MUgvaTJqV-M0z-UMeqMCYRqeaWiXgHTioVpcZWcLB6_WPptnMLs1TpcZjQOxLXLtyhu25vf2xe4PfU-tCndMYOBLHuJBk_NfALLParE0CpKiB7bjhC2p810RaerEDVPhGUR83vuz7QZELVd4nBy9mA0TUdE885aJdGY1iFWK4S3s649v7B5Bb53gaIUNMqCIFLZvWOtEoT2YnuIEXpMHkIkvXs2d8LP8ahj1n_SdlUk48x4IgoLJmyGclYOjBwHNhk92oINe4PaBjnZZiszQ2tkEq2DA7kxGJkzS6L_0iVyPEt3DMMPUO2kjmsalyTireo3WK5a29WMSQ4Msa5exkOBSh4DJysUlaVy0ol4FQf11bgouzJU-Ad3iwnY7wOTEeqmyr_xnA9qa_1SDSvudB-rd17vHtVu_TTU2ZHYA_wy7ZwJYJbIecZLuIh_TDE2ot-H92boLTDClTrzEEfHr9xYkdzmDfdaRMd4sQmtMqN-44F7HBRG5Hi6H9WHRQ7czVf7zdIoDwhf10VbD6qaOWuNqu5qfqv5fTWqDo_egp5x5CiZPuDEInjgjLoV3Cb1NvzGE9_PGVv1QokqcOm6O9t4jEdPip2ty3_8zl8GKIrCHARpqdXj8nEMvJ_m74V4a8aqwEG1x5k_E42Dz-WiV-YzCliRFhxdM5IMdgtj3pLX7dzxZBjrTI31WRoXM_7pgXhetGsjuBaBsekKGQE34XHQvGB0oA5ntlg9fuTyPtoXhUogit4YO_9ocWpahMZox-xK04doobUccTGNtZ8qv5o1ccYOYSwK1Q8BT9taM8RVlMJlk9M7nVJ2kLu1TnF6uWScdeoc4u4fhOYF4_aHeujHCQD7CWlFoZFOOaZqPOMKy79CrK-_Lp98JTo-Mava9NkY1nOD27C9ThHHhea19Y2Fo0Rke2iBl29bBU2wRG9C-O81pV3gTAEGBRc5aJ9w9j9sPPWf1asexZVAjhh85Ne7guHGA4gnvTQlZ5v8WNGwn3QWgARAtnxWqTk3Z7qUAyGued1gtfOM5YEyurhyepNgvvIn4hynUhiuVDRE6fq63_evlqN_7jVUM5amU4l2IU8tYeIOc_Q6gP6PuNnllCZrmjBccqxSUDyH6eNfEuFfzs5UzOi5D3xQnXY5Wfw3Lj_5ky69YNT0-OdLAsYwdWc1fWW5a6g5YSGJZrzJZjl97LVgps9unLsvElV_aHGhDfb2OmUJeNtGQluvwjihnuhfa0Pr3EO8Siknm_fxqD8Z_-wvbmJ3sLt_OodJW6usjsrodrlgHjjYkTluTBNxOCYz2ziFGjm4Y6Bqnv9gdaeA31IJPZ32O56D2HUWPAbMmiv3Dx7pPLX6wAqrYXfFVhFcoTX1FV6KnHg2SCNtSSTQ7pgJSaHkhhWY_jbqM_OiQWYEd4uVXFHiuckOQTBQezZUKgoADrVuZfMDveOO28BBpfSdmIgsbWPhuVqUmpxD1L0onTwuOB1UC3Ihnv4x5fTec7ICbwHB0LcT5W-pFxnznp4XPE0xDseFUNMRJoYdhuXG2MR8b-xpc_k4bcr7gz0NZCs9jHrOICReZ84-uVqVkfcU5fTTrtg83zrBByX-viNXu6VdgOgMfkZiy9_TGjaLniq7sJqfZuGrYh_drPM9DtL6Cjyw6HcVoSmE4LHoEdDcKx5ThJEvxWnxe8pP2O5wNzx_PcsrryeMPksO6xMBhn5dEJ7QL1mO4lVeYPEhnG-kNeiR4I7209c6Tm3afTFm4l_NGMFfYZR1UqbNouHuDFD5G8EzZVoXzWKfB4ufq9hlz0F4Ws2EMz1onv3P_0hATZ7KPGv8jDPoJH82_pvJyRDf5KhqdCNsBwAPfxSMcqGZQ4DVFIV4kVVXCZoG4lHopXIuq1ntWdGfStn3r6at44Oka8iaKDfwkInfe-_1kJ3a9JuoQcpq1dgXU-j1QTP2-x2TccWYuljxM7vxf22B8-HvwNm2gjS6l5CyJM2nZS_ySHfBlsfVjSoySuh-y67jotA3xvOi-ykfk-HSomNKtsrDtScpAcE1LVVxDCW_GKsXzwH3hJZL0p5B5WCRNqULZ3EWGBVypvACXY0hTkfnFTdo2TraZXevDRyNCm2Du2jUi_CG_ejbT7w0nCH1jAFLm1r7FGGa_TtnfjsBwYABye2lKVGdj-GPcWuJZkJPuTfNQqUxTHQbct8LGl5_HeUpY_XjrYcPIPgKSd2YwO928rPDkOGqWE2baLQpQzrA6hqnMZZNJjiUbSvGl9Tw0zsHnE0LnCHUkVM27bzSnKJSuYEbeNLK31xtYHb8VpAb1aqi3mEMbbgVuxcRj0SbVLCssW0itARn5G6RCMHlKRSew7CtbSPteSHCxpllmjvq9VUyFwTxD1Ru0OAlCYb_WPfg-R3yNCuMEQ8NE-SrwkH5K5wa89iQL-2gqXemtmCqW0piBhNYTCp7hUDRb1hese9sFHrYdKHylz-qZDeLsbs1YeI3YL_MUGhKgySyjARYrQXmZ5HBtFyAJiO06E6aoDdelVoqqLpb4TWkxpmfs775qhisqYAeC1hdpkkCSZDpnacVXODo0hyuJrbdCWhbGA-YAIkl-Phy-Ld0L4U-x3DnIVnZPe3eE727WeWttPke3ks6BzLRX4D3sVWqTzRVgCS_gvbRwNd85eHOUOgNemGG93ViZ3HQ09LCpdl2ygi6yuClk0HXYOO5a56G2HSp6Y4J-6kwi5-PxG8yfaFf-0SlSWKIpzkjHls9gGU4TC0VQiqhygXj1G38f05-m3ktSDHAiocOVmxVemcmgxSxE3vdepG5GTX3njeIkAIGHjOSEZkEozQ90T2oLZzBlq0mHlU9g7nP3fl_vUXz3Hvo6z_oMbWwaLWq3Ck301eZ06uLENPQmkGGLhPKhQMr6USVyUfgIxvpWjfmA19V9ZYbw4z53a5r4WFNsKJ0MuWBsGv41ehB7USCgBL0k55TkllU_iSFIbtiDUBKfXVWIP0viGP9VyjcHWnPIotRB4k7Vv-lxHSPC5R8y4Lo31W7zwKB3AWkAVXfMFue3dmIsVS8kdZDLNTgz4w10QAS4z4yEJN8QuPvlUHhBveB4kpimwEXkWFmG_9pCrhHoboDg2K3-8afl31rcSy4A1L1ubh7Dtiaa0jCDwWlsVGkA7JTN9udpGPqt8TIg6oxm9N7TjUDtOeuHF0cn0qz4Kyr5mCAPJBFPn9NbyPh2B2gFfByQo-qybjbsWadaALM2oqQTOLGx3SUzr-W-45uhjHbgRwLdN0in76oXwoLq7iZUrLcdIsBuWtvc1LCPOmOqtrsTMKlfZ3mdIERr80NUZoFQNP3FClPHWre0XUPj_dsHBznViCeUnNm-cKKy-wn7tWS6qEf5tmmJ3Z5GIfYBsOuyGtf87sWFtCEhQHPQYjWOzHUCZrJgwzjtC7cQPYdSEBR96Q3PtuIm2CpgBsqkpSiBHyxJoOHEzmhgGg6xXSdEVLFCmUdgP6iLzdbK091JEOcegDhk0PhjUeE43vU91Ad-0XMQHYhYF6Jc2qBk3SwEUfT5pXng-6i55oFbpxGT_Rt2t2VXbKfabt8rGtPHKrMUkNgSr9onWmg1nER7ZQm84AOfxdkaCGhraYFRGOXC4nuGyJT7Ppcrwnei_QECi67cFFjEmcWV0RLzcpL96otpcCoUAwBOuK71eKtKIq1liX0tNedzxowVIOzvlKpLXSRLcNK9EPj9OBd-LvLyfdqRvSjLwy3Xb5fbOpnor5Mw__ZXeHN0_PNDdWuqL1_8VC8HwcsCQTaeD8d8JVojNv0OH9kIVXw0KbMQ9unz2R7qW0LhKg4yjJeSCwsdZndYU8niQ38rh17c0AwzUqFapitfJo-3nB9XMi-Kx5pYp0kqqtY4I_oASojnUddXldib4X1fmXp-5Vz4qYS4EGISo5cPEsCGfZkX2hKv3gqjMT5_74w-QG-YP1v2r9lIBXy_l01Je8CN0vqKth_czb49hBYcIQBOu9UUDA43097GIb32CiDF1DLmaP03zPB1ddqdlzE4QvFWgmZ9kQlEZAKzOOvJFZF20Q6RMlkmHCDwoLGyynEEtm9KpH7StnE6trjjF6yNVnFMktqVhBxs4T5LeTGthy4OaFLyTpB3TtJM36sCGJeGEL3Oj2gNaMlZZFGMje7EST27SlfsNretTJ5Nr4vi81xi6BUmjMBFjxQvLudaw-SRpTN8Cu68BaIl9WHjlQw-Ts4UQcpfEAC6502he0eX4LHKHTBZI-ewuyWmpsfToeNf5f29zOtaS5rt5zHZBata6Syt_NfnWLY1xo3QVY1vCdOvZcvsSoNvjAowmOiYRY6btcuIyJAov7HQ3PwqsBFVKe9Pm_mN4uIhxIkHUYM_jAIKH3FO1xDSGJy19xTDjMHHRg1CH54qG6p8s5VJaptnRlUQDiUW1DJ0Vgotcvjg4xYSTDAPB61Mrf_lJ6V86go4RwD04nnIbbn3daCuMnIa5kSwwIy9MV9Bs2EjGSJtC1f6TKqK4ci43R1annCapo4kWlImLDKnCx-y7cSp_mpGixLuHERzHKxDoTZpsFL9EFDat4zNWewFaNEsERKOmQ36ffSwPFgcVo33WYOfRihz6uzbmVbykpKv4C5dkMS6izbpVNtuohoJUaoaiq2sHFPiZCHBPAXd2b5TtSDO_0HMTYhlKkyX7LyeYmPg7IS8eS2_r7WGimdcfATTCkOAn-9teNcHBQJV617fyOpS53Stz9J_8nxwKP7a523FR3MIrb82prqUCQ9TySw2hhzzYcO8E1dmIwzRL4abd_t7NHkL5qKW7K5eOPikyRDU4ghkLtI1r7svH12usAQQt9ZAyT2PLrcRc0H9bSSG5djfyCyPNMFzZvknMiYMN3ZH28nK5FJKEH0a7vmyiR4T56rpPfxr7ws4tBc2IYs3Q3LMkwoPGQZxMqy3pM_gE7fDGHbfEJM4VFMGyLeqDGe4OUoBHGgwX3L2s43mL4uouOeMn2cKkoSlv19HOdbDt1bDvcAvLaDZ8k8CBvlgr7quMKC0MPStRIZVScN36GczN1Du8qTl5MsHWy1GiV65_DWrPuwc69xAAqWTRvs3jFKFO4apf1HEQTba643DU6Q_-c4bWDxFF35rB35luLspGlihLhqV7gM7tXhonuKAB53mYqQnT5sqvf24UhR3twxkPmwdfd8f040eh3pLeKQnJqi-Y7X3OhPFFNbi2jxqv95r1s5669EmUgQJQW0F_o5sufSULQxueyfT4DK5--mbTfhXQZi86cyhad_KlsMg5SGk2SLM1V_AzbwnIf2_Kq58fClA5Wd0k2s6ufZXnLdi4NMq6jfhCK7LlLALlrDn0aECvM54gfVCBLW0zdtJMa8KHN63sGfYHzPp3fJ3jAGrjIT_jX5PGZxdevyQW_0FToOZoxYlXR5Y6SP4VgDXNdQ8NOoqKzPWHdVsyKF2Lj7fLwCy6I3B2csr1mT619niNa5gZc9_qAqx1myx6ExHcJLRsJMwq40YN_hXtqgWtzwRZJOTy6gs9eY7wlhBCwv61Y-uqU9mztd8R4Xn4USH3_Ynp-aj4x88W0KOx0N1A1P5bBN0x-8Ifof7w4UDDAqN6TgV2Cl7qDRLqoyQSPrwbCMy7ALg-5PCcpL_GaH1kKsURhktOdWA2dfj8_TbQn-fNHZLqPSz2OiHxZmkyja5esv8bsqOch6RQnYR7_XlAOB4dufmqqPRpbqFkKUVerY7ZStRKoa0hp67GFxtB4DT7x17aJFD4fOkgykhU_2182oglJJpnKLAa7C8zLc6xvzTTDo5yqVPZjII021TfDX-GOhgk3avduoiw=="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "fiURa8eMNL-h5NoPp9_2qAw",
+  "usage_metadata": {
+   "candidates_token_count": 175,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 175
+    }
+   ],
+   "prompt_token_count": 2784,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 2784
+    }
+   ],
+   "thoughts_token_count": 1018,
+   "total_token_count": 3977
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 19,
+   "requirement_lines_estimate": 18,
+   "implementation_lines_estimate": 1,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "incidental",
+   "body_completeness": "complete",
+   "rationale": "Out of 19 body lines across the three requirements and five scenarios, 18 describe externally observable detection and UI behavior, making requirements dominant. Only the single AND line under Detection within 2 seconds ('detection MUST use Windows IMMNotificationClient callbacks (not polling)') specifies internal implementation details, making implementation incidental."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 175,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 175
+   }
+  ],
+  "prompt_token_count": 2784,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2784
+   }
+  ],
+  "thoughts_token_count": 1018,
+  "total_token_count": 3977
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 19,\n  \"requirement_lines_estimate\": 18,\n  \"implementation_lines_estimate\": 1,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"incidental\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"Out of 19 body lines across the three requirements and five scenarios, 18 describe externally observable detection and UI behavior, making requirements dominant. Only the single AND line under Detection within 2 seconds ('detection MUST use Windows IMMNotificationClient callbacks (not polling)') specifies internal implementation details, making implementation incidental.\"\n}",
+ "status": "ok",
+ "item_id": "D102",
+ "called_utc": "2026-12-03T08:17:09+00:00"
+}

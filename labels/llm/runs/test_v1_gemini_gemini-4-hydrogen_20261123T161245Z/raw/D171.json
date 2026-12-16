@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\"is_spec\": true, \"body_lines_estimate\": 11, \"requirement_lines_estimate\": 10, \"implementation_lines_estimate\": 0, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"complete\", \"rationale\": \"Under the Requirements section, the SHALL description line and all nine WHEN/THEN lines across the four scenarios describe externally observable UI behavior and URL formats, making requirements dominant. Although the requirement body names ItemConfigScreen, it passes the Rule 4a black-box test because displaying the URL on the settings screen is observable without reading the code, leaving zero implementation lines.\"}",
+       "thought_signature": "ErosCrcsAVjVB3tu0fzCVk4Z1p7qdMf6JLnuGEHjow0IEAgS7SwYU6ktUoxBMjLzQgyllT9l7D41oO13R_cNmv2Q8lP6Bdh64OuPZE4l5DLRzqK__wb1MVqrT7ZKwOSvsIif39Z2TRSg3tHVHTWyx1Rry6UD6Fz0sy_zKg01nPXqpknppcYUMPNQuSQjWmMIclTAf7zh-Ds92vDSQDM6ciDwRogcMOgI6u2w2dDIPmfEy0OfrH9R8ybXlh0tO73V1Zc6ieqgKQ0hNbG_6qUiDgnX2GyJyRpgAQSeceFOw6TdfVur3d7JqwSbFqr5Xh7q7ROErBgXcQv9kErssgVb53_NBzaIO7wHjdFJ4p9aUdStXHlGeTgWtBwaznzYottgYEAbgX_1ki5l2kbtsZK8Llo38nMzDWDCtH58p_HHMP8GWzg94umhgan3TZCTzZbSbQbzyh5sHzCFBgWzNmF0uMJO5S2kq8Ea7auV2L0KsDMF9nH7bOkFwCIASE8kb5SajLeXhmnYxdSMQa2ZFWWlgL_1Zw4jw_UDpWtIoNE6pMJt3ra0mBR_5XXXpCW8zK9bFkZ7Ye-HxfMmBjhFfsApQbWJyKsNGeN9JtD-H4wUBhx2TUBIfuyHD2emSmqTWPLukaRSz-XBYE5QlwRPezLKwBTdEfcu0dUr1c5nAkgT-1-ziSDFrDlgBtjT0k20ip8wtSoZcaMYHsQF2IidDU3JAAeG2oYmMu8cNyRK0kANxW5akRt-mlSr3lYr3iA875TEz6j47EYBbJsuaClHoFs6qSr8P06JuRvtsWU2qzFKtMd8uqGo6-hiiwGbnrP32NAvBKQ-ABOpsgmDVOcQ0KS6p_Cyk14XrHWRtkdXjQWbeMrh9Q9qi7tUQ0no3kJw5hoWhq3mrC2xpi-L9qSaiGNb7NlDeX9OYTKAQCmVnIlvOt9I6KNQQIVlkXy361QxESly-XaGcLO27JIvrx0UkBrGHSRVLCMqQa5AVwAsSknDnOw98Yzm5KdT-iIL0BDe5lOfqUe9uAQ-B5yKeQ-APZGc1HFTFrzxZNY5ubm8KDhuMxGkNpc5gaU-WvCJfddmOoOazq6qALZSuYz_FeN-0RwfoTqLlaS25egFQcsV6Zbz9XqGqpTfm1k4LLu__vlLf61GvoKShJkZVrVRHH309BoUU2gNg9VNgNiPTZwBkHXTPq1QDnDy5XwXWhXH6O6YonZqNGPrK5A5ZXyZGEo9ckJrZM3u5U2ejpKo-Enr7ozeGaruHyXXvE5Py00KHhk_yyCAo5w_M8Uef17RDkkpO0RB8QR9t0SqjGklG2szuKt-BMvLcNttzfdEpnEDWFzvLx5oOVvEtYHmZmokmSwaLpJZMCRTxfklAk40tXUBeZ3Zh9D1pqdKh5Me9EZu44-3eebCVFhs5C9zT7lKiM94u6NkGfCyzSrJBG6GCo6p9BiLTWkZ4sOqYb_W3p3jS9VIyfGf3obniaO_uzEjRsosuWLgUVPOaKnYN5YsAqKDdNRl8HhGj6RIjuv3pjS7SJhgZNebvngoFl9AAC8agQZP2_lcWxICDU5CR5RQG8lo_LQOdP53jZubsfMdPb3Fy55E0kRC0-LJdiDXAbgymJKQjZ4SWvZBiBLMvzZC7b4TVED-LqqyV63XC1BZpxncU_jd7fzTiSKXetwoBav1AP4jmOMsxwAeFDn1HY6bE8wmMa85PFTbXj2zzXn7gDAg5pl6g_ANBqrPax-IdIvVq4MbB-Uqs7vkrHkZtm0wXdtNbMQAyta_lJxHg0VLy9Wnq7I_59rlHMwv7QGefBy6-x2Yo69xTROfBPZj5FtUIKob544aS2l-7xye8_rojnr6HsQO8g6IRCK4qKlAU0f4xO0gfEKjkOt4ZGVKko_7Dk8IAAupFaRcWUH219wUOwXni-ggHGLvkO4m4_bR032zudiWGpOxlT3ARro28xo9-F62j8IOwWwDR4zQif0vYuQ2Y5WVQebKGNzk6OTyUNfkAAVduyf7HYezDgGiFYHxLngWQvM3-77CfMneAoJdPtD-cn4KqU-30McGdIoj9H_wXe7I8N6MM1xoM64K-GqdsuamiWT485cw_FaQUE4tl3PZ2iBKsrK1OZCObSxWlePnTT7YfT2LCjq9AKjnGU5ODAgNl_2MAOZ1lOJv0vbwKbUejm1RQlogGd07ZpUoJzi3ylj8bM-nMqVTegGA5_gZkcJfRdLCrGpAEJ5uWd76CLIjZkYyqhwO321AEiHqFxQkUlIqZVQtnK7iA5p2hhIl_XOQdvQideMzfW1LLvzOwD2YzGUMlOM-MF9zjiYuipBhMdz8oxjMhD1RKFEcDut2WpO3rxEnoHNrx9mo5BPuyKAG2n21uU1WitDRDeNS-ErJd-FZX1q8yh_sJ9ThyDRAw85fdyEw7W1y2ranYX0TM0LtvdgaEH-At5ZPvHo9Ees3ZxccYEbvwEr8LfbwVfu7ldyunzF3EZgDWzZhcea39LwpI0gjQvnIu0VSrqV-gpWmGvR8RuCJV9E71udBslqCEiSwhxD6JdWb_rtY2HiQdLNk2RjOjM6mt3Y_ugJHPclZE3Jsj9GDwzp9-PvcteEyuGxM_bvdFn9A-QmIG9QkVKbIN4laLda6_j94Bn2UzNaSHZX_6IkOh-hHP6-JSP1aiBfjf1LYw5S2LyYfLeXleAd8zy6C8XqsNtEDkFLmNslGezTb2aulxakcaTn4TAnrwDQ5mjtr-sRWghw7Zxwezq5hwMGWS7UxpY9ux5vY9Iyg6pVEVQbGndUAsfAY-uLDgKXY4VwpPOKtjDU09jgPiBKNUNkJm_PEF2y6rMFfzvKb8NoopV-KEfd2MUpQiwNpLI1vK1YpHqKiygqA8PctKkpPkGkW3josrzzE8Kpx7JFZMS4M6VxM7rkCHbQd6rKcYmj7wRA-okeJv2vQCrunn6V9wJh9cLE4qv-v-ValrgKL_9KSHf0Vof8tMxf2IX10xMjQanpSCZfjhwaQH7ye5P0ePWm1yZlNZC6aOKu1EQhK2iIQk4qp_lls1QYGRvcTyGqkUjgk_2mDH5nCqo6Sk_B-HBoXjurNH2vCul1b5eyyFCX7o9_8S-wGkdaA-uG9qblpofzR9tAto8DUNYpWWZjCS0NQBdU4zvEAp1CE8kzotsqlFQr4Tnr-NgU_bqMlatNFZbG9NzV9HgyBcLA7wUn1mZrNnZrMoHv7pZ9ioHaDMHCFdMVzItFXdwl3uaukbz4dhiFuNkdbsLEptCMgi2GRtWlVAlsDQrOTVOJ1W86NEHDpcEDL5Ct2ZCXkj5BGS21REzvBbaYVqXlbcKhxswnruQymcT2Pq767sqbk_AI4xtFvEpXKdf8xcFUeIWwqsn3aJayjVP75nA_sZTpv0PnbAeghrffk8UuMRga6A8Ey1TgNCoCRygPli2iffE9hweZ4Posv3dVwvSNIWL9aMkit7Wng1uPTI9CUqF5fw_QmriwAGQDaKWXtCkZDaDeJRBBH9JgolFreQWUdc48-GuX_RH2v05ixbnrl3i8Zw2g4CI7oblg5Ei-VIMMs-g2Mv6Acei3bQDNzhafyx6zyhq3MQjea1v0L45VvK__FZYEodJqTfQT9xqIc9q8B4s6YJbCEVwTMmANAMSZj0SmZl8AjcH8MfOJ2_ucbOaB2470KYS8KNiPsH0ASdhcwI68XvyJOb6006IfopzXO_-H0EIU9ohxh3YGosMc9D8vfffvZjxiJo37LiDscS-oQZ68aLo-QcCt4qf36uZwxwSvbDXnidaHTLOwKv4Xu8jz4yjk4HgX1ZYLegWXMHHsTX3HMwVM7Kw3fcNY0BrhNSOELheMPq-S3cCDroY1E38V51plFG4kpUYbpLpaHJOdfnvLygOAApQRy3yG1YFk3uJcm5-3jYNiFf44U3X_luFb1GIS_p7iALK1twNiQ9WRGDKivTzhVBcZwp3uYwgfTHskkdJmdsmyk0waVd5NufMq6IK36Pi_Zc2K20_r9oHoj7EizwjnhYj97qluN7UH4OXTOTPDEXmqbrTZGqSI2U-nGgxVA5UHoWdyGjHmHELbU90wCteGCj992NTac6ZAqH_zmE2lhOTr60IP1Rcy2odgMHnSg9iFUgsG1XMFvvWyBHMri8t28izX3Ss3Et7qdGaT7BFIX0Dfl9yAdZFSM_4728IEFw0bZv4EjpgcPKnYK-Q6KQKIOxaHd75ZagnjeHtpOit4guAcUgwdD7Lt7Oegd_SQm9otSXcTEi_X5B7whiv4-5xuZvGcWwrdjaJExVtfowWc6L0fipwdWNjjX7OG6ILyLd1ilsKXwufaMCJASpVj62Sz8-cDhGAmc6EcQIp8aHSj1KoTmBdEMpDOz0JYakBuZjgyqFzvqU_P9bxIgZTuDCdvdbpQy5PBoHmBgfp3-Q84FNKHcNQJBbyfbZQ2VzMuWuxYsUjCCucoJXg4swlIgMZUrX3xyGrFLWeXYpP02xlfeL-kTXKc02JPDA2dljsyDkj-fWldEsA84SGV05SnJzEHjqQUo_-crktN2CR5sw0Fz4VNcV2DcKMWYfxX14iYDQn_KAvOVM_TCdcQ9O2FUekEogGNNXC2zNJpxLBVDSk9uJDw4Riir-78V6qyDKTaJUt-Mw-nRmt0FXhHLY5F21CPRMI_QvI3KOan_3dZLl9teaI_sHiirbms4BF85jKWtKZqWptwXfrt5fmu-JE2HAUY-6mJklMCcj30Onq9jXj5lEn_M-h00N9-TMcL3dzBfcQcF5aQGKnm1w00fwH--Av8fD1PQQjoWbVZ7rdmh91gSpn_CX70OqvoajZIjkICbvMSwusfz6HFEDT-CQAwrKzmzTwaiK9eJdHylH52hl0yk612J2Do9DiBN18sqbvj7uX_uOpJO1vxsVh5wLF6i4ORZciLzPv8ykEdddiMuGOlFy1IxNxOpcAKFKtG58VCakBN2fpSSRbp_tMcE-nbxrVLG4SuVjb3ZhUf3F65gVv4qpVYXb5tBIyC2r13kt_r6vqkcWxaKaifkMhZ6keGYjh8JkS9IXWqmjEB-G1LlhaLRq4nRygtx13rcQyk2OyXw4NzBzlsVbWsqxF1Xa6-9Ly-w2J_HhGCeFMxgS5rSkykn6x96hpVs2zlFhr_mZvTl4qywq_HIC4OZk-ZEutdVsSSPFjaehHmysUfjpnaVGI_3_caA7a6M28vWXUeAcsYenl_pHqgnpD9GNf1E8-hBxnxs4-QdeCPjnmBM4ycWy5mFt8QcdQwqIVqg0QmeHqfHL3gv77q0k_XiDJ68RkfLA3ClVCNItTC27EIqTmdJatUSysT04gPYpTGRHCy0KNIF9OJQqsR2kQ9nl8dX2PTkOfKGxF4RhRE2b8ZPOmYg3K6I0-6SHhHh-6yrGTqIR5VbjocfbfsQDjtDoFvt0keTJ_FmCu7H_pcYpyBDf6oqVbmnfYgV7UFxrXknHIkhzHujkSzew5MCVACcfmo2likNFU9LA6evq9Qx7_HbbZz6WHlt1NNcp6i9vLed8KLeUMbBj5mIQwD3wgc2tb4BPBR5iEKzJrvLclCf17g9L_H3hP2d6PQIJ9MCMX9nQglQls96PyzVYBwc7P9YeNY7T-iis4SGB9nxcA5ME4EUvtKBV8C-FVIIG5Fzzn35DvS1Y41YQ_p5yuCrkFyr_o_gzB_5pBf5zfqoSuU_vByimSKphCVK9xJJyLdKuqOzc5KdDaxFF8fmto8bxihODjS7YOO8f-BrhVppCJ5RgCyOaNrHwsyMNX3FiWTH9_hDjClCOjOhdq6TI4SGswU8WAfUJcPCQojBG7-IDaHLczo6pKQLurUKqJCoQvKHq4L8iW-MAHLmhIbO5qvLCXY5aOz62zy2s16soVDLt292HVSJ1ilXvnDKXkY6rSEa5Eq0nB1ulswD3x2GiBgUOeXOtnyc8loRaOdixkAxYRKwSY0fqZlAtirJrBJRwPL5CFd7yQBjdSQRwOiiSaE4xAFoA_YDfb1trrrZzTethu3gbAARP1H3SWvUBAsPtRmh8Yq0NnwSBDW41AeUw-O2Jdhjq6ADBtyJ1dY_I7WdKOraAprYxxieTIMhIEWSsSn8qro4jRFNfed1KNlI9BNraQ143SjBX30H4yXhmSemUPbLB0o9bTn9jfDkHDFwGSq4I_6f3vYIU8lzQs8Sc7k53MS41Q6wG__9O-HXE2T_hx9sJ0rQKrMmIMdan59U-6dtZGp0cwvoSxISv6ScvQbrkUbh8vU3i9L0PYqaKC2T6wmILmAr-zJ26pWXF-PnGIECORWhSHhGG-TFho0-r4BONpVdQmVFFV3lviSg32bZFZhjR9Q65Qk9ya9k-RyFm4ZGo29lOrvbtqv9cBKzgHM6JVJ2aL4CpTuAZp2i-F75S2n1Uj_9SgMMISQcIijUSp8T3tf1qSHXPwntnwJ12fIblq5R5VzGxOvRN_Kg8L0PSYFtOpp6NzxhuWOfyrrSl0IrmjcTVQzAOsQkzCoRyEJAC5wSJat7PQMOIn-PJ3_KvZKeX7gyfIVAQKl_tEtiIOODMMz-lmBRf4c3f8bUrIhhwVvKJPJ3nb8PNUpCQd6eUV4nousAclifi-sNAzN-5SQkwr23KBYDDbdtJhtRKS6LxOA5P-nJkZmxL4pUhbjcK-72ZCilzfJHBYpp7Rkqit-ao-LqGZs4LYL1KXIl61Z4g0--QzfO82mhubVzzrFmeIu23SucbpOpHnjHbj81RqIdgflW0Aj0ZuhQlO0RfejSyxsu1aV2Vi4YUr6Xt7mZaLJR_eKhFBuTGfX20mAkGp_w7Zx8sznuq7_OiGZcspqwpimNd0vRzd8xF4MhLofeR8iNCeaNiiFfRKkVt-Vn7OYsZmhsJcPELp71Zo3-bh8EbW9ZPO1NL6RctKM7FyQCqv43-shULiTsR1cDfB8nPvPmi1v1Z89rXKYKTbdv7rKH7eMVwfvvH9Z3hjh0ATA8S9TadG9XIJZZeHXdKd4nhDNtocbMPo5FREVHhqG9HGsWjFKiHSSxFr-W9N4mj-4sge4ZmS3xQ3URtoAUPOULA8UkGcw4ArVSrnX-ciQr7NBCUlNDZaMDTKT8hM9QadNJqPz2YSCtbGafJReV1wcB6XTY1OyiZ1Kn-ZtZ5kOykOaNNVtKsEdwzwYgzi6q5Sas4gzTQ63cRaf81LBl_Qu56S4FeU-zi_z7dXWAqpdJACRLWaWOQuZ6aHMonWtJKp3KqCPDzag7X1w6xpmdkh1-m8i-z3UbTYARa61z41F5cMXp3LSJctZIO5UPyjZoMOfubBmA5-GrXkgk0ysYpjWIdzyxhxXEPsiu2GfJSry-UlD5g9HWV0Hm_eW3P_z0Hhr3cVPfBhQqGawljPYcxyIN_42dKqZX5V-k7X0DHTUolaKZ_o8I3den_f-e7_Sj-_dHoTanGvO2sULX8Zeby8tDSCoVlqLGxdH7k-FLL_JX_NSc7uV5h3hWC0CkittPps3nDjAJ7eLKa_54Pp82yD35wlEg4Ozca--TTNg5Akmr34w2u_cJxfqVHOEYAijWVLJNM8__JJZNtmv-ZavDRjIIVJQfx_wtHEwTIBm0ymDdP3KvatDjSUUq7fLEmsiFhTo="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "jpgVa_mfKrKG1sgPwNKSgQc",
+  "usage_metadata": {
+   "candidates_token_count": 164,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 164
+    }
+   ],
+   "prompt_token_count": 2784,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 2784
+    }
+   ],
+   "thoughts_token_count": 1461,
+   "total_token_count": 4409
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 11,
+   "requirement_lines_estimate": 10,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "Under the Requirements section, the SHALL description line and all nine WHEN/THEN lines across the four scenarios describe externally observable UI behavior and URL formats, making requirements dominant. Although the requirement body names ItemConfigScreen, it passes the Rule 4a black-box test because displaying the URL on the settings screen is observable without reading the code, leaving zero implementation lines."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 164,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 164
+   }
+  ],
+  "prompt_token_count": 2784,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2784
+   }
+  ],
+  "thoughts_token_count": 1461,
+  "total_token_count": 4409
+ },
+ "text": "{\"is_spec\": true, \"body_lines_estimate\": 11, \"requirement_lines_estimate\": 10, \"implementation_lines_estimate\": 0, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"complete\", \"rationale\": \"Under the Requirements section, the SHALL description line and all nine WHEN/THEN lines across the four scenarios describe externally observable UI behavior and URL formats, making requirements dominant. Although the requirement body names ItemConfigScreen, it passes the Rule 4a black-box test because displaying the URL on the settings screen is observable without reading the code, leaving zero implementation lines.\"}",
+ "status": "ok",
+ "item_id": "D171",
+ "called_utc": "2026-12-06T17:17:10+00:00"
+}

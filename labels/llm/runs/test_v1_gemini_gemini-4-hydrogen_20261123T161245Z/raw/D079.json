@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\"is_spec\": true, \"body_lines_estimate\": 14, \"requirement_lines_estimate\": 14, \"implementation_lines_estimate\": 0, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"skeletal\", \"rationale\": \"All 14 body lines across the four requirements (Global Footer, Footer Responsiveness, Donation Options, and Non-Intrusive Design) and their WHEN/THEN scenarios specify observable UI behavior and text, making requirements dominant and implementation none. Body completeness is skeletal because Requirement: Non-Intrusive Design lacks any scenario.\"}",
+       "thought_signature": "Ep8ZCpwZAVjVB3umJ42JZx2Kvj_jz_IQrSNC2ErUXYR-ZnlEAN4t9Iod06U8Yy-k_0JxHMjWfsrvds7lOogKe0Wf1nOwzZWTwGws2AFPJk3gDjFvvT5yQxIzcHFswQFKHw2EH0HP2bbJuj0RUNct2NmTNGy4UjJiOfwKvN8UbEXzaLtZnVjpf1P8UOGSxUzVDVZ3sSIMWEz5f7UJ4Z4_5yTym8fLtOaLhDgfp1c599oWT9VYz2TRmpzeNT2F5zq_k2SrV8UtdoOGuIvl81APZeiRRkWsDTbCrcvFpfTYPLRFEONLiGGUN_z3zloPq0Z_3eGTqY_OU_LaMvjd5bI_-uY795zNo3Ew-eLMr4Vd3RhB-8h3ql_MynxQHMkbqseru3YVenWLVW3rKmAtJ0CG-TryJCVkiCQq6yRbXxzSVr0piNu4GooSzReYm0Y098WohV4dpV7smoS5jOsrMkWaIYxPsSlnD2CHv87m5lAV_0_l0e1wlSpP22lIY62rzS6WusoiXzkIPlyA0eZQri0tJ7siqOD_xmYOikwLwelrYgezfOhFsyw4Za2augIHPM14au25hCwz5KHclhrNg2QtG6qZQgyfN1Gie1Z0VBH2nz6B72rMyN0gzlattjAnQOOB2fGRsrKkdNvW80SvSGSFPC5o1PW6SzV0r2FguQ93gLqT7Ekc2dASZrYhcApm8i0dPmtBwoj_WSd3REFbKLHM61pc4zboB-3Tux8-EoC9qtSHkMp4uPdHl6oFKGjNUz_htYjLjSylP-DwfjXNkLr6bSsK72gSkMVX444c3JfwFF8jrdp8XTz5I95S-Ezt6hQXPQlpSjC5BSqTd5WXeE8_GWB9lPLlgRIv4lbSu61xvTjVDASGuZzYw9x7TOP1ji01ZSH4HKow9GWDf9udKlG8W1II_6FnI77dgrb2sd5HxHOTXKGWbm8KtnTOkiGNxGKzmBb_Al-sO7Oq6KVgl631R-NnNcxAIbvoJVSu3sywW8xUCZZCwnrPR_i2jlrPVvORE_4TBy6-Dh20dDysv1rUtZZj3cFIYf5C7MPLhRqlEaw_bwn13pc6CAZf-fkcTE3TNaGXEp1wa3GxrzMtbeuE4KyujNPkmo5ZLaIergpnpJmw8KS2OFHeMvX2atcM_S6vmKO7rliHZnRIpi78SkLmg66nht5ZxZagnDUR01CuZ3cGXwZKmzl-NgJsvX88el-TOV-P2HEqurPVnUimecnZricK-eMx7jA-nDNlKMFQzE8i7-IJPFsAM5LvstyveFl98L4EDGq4NJ-K5exR53giJATjSaF_Je533PLzz8KIN07uq3XElYhys15kiGqkf3mD0ldF1USCO5fZcnUaCIuehmxgdPL-gGvZovKMqcpkpKraTv43YP8axMkHfRY8WRePb40Vm1tgdTZmv4ZiWmpD02VWprzQqiCvtAjoi8GZvbssd1iA18wXVax4pTu2_a38CqEONgKZOOQU5V_QElP8mql7yDPvYA62GCQBV5pNS-M-Km-fD47QIPv6_IXNVud3BNLNpfn1iWVKDEN1lMCN-qRYNLlgpi4CHIE2tXLWwDhRedpTDbiL3Wty60_IzJhgWiAOn4N0nASLDfp_Axx-9PfcT7GIgPmTDgRcRHEYkJ9HEJ7F2r1yRe7A8_YrUq7WgUH4pHs4yb3BClyYT4NwXnRTCqQSbVMqtlkVNMnxjY5Zo_sJRff4B22GtXBNx4cBeMU3Y0IXZHqeLLCe6DOPY_as3-ZmSSazi3bzUwnHBmro3asMUKzSR1dR9hP765-GBpdq5WMYmDvUMK-9mzU5PVJmjhzh9ODOyfMcBI4lhBbnhCvu8zmoxRdmtKKMS3a6bfPwdQ1FhJzEwi-9jLrSxOr_nlxWVXhmP7t0kSUSy0AC_LiXrgpv9CB6DPniiIxp1qAHvtqmSaoU4F-C-ETZL3g1y5qF8rmI_HvJTeL5-9RrjoWxkmh3BY9zwAvc5yJ7GHo7HnMslQgAd9XR0CZoarUa65nNtTITNzyg9ut8y85FAKRBMgLtaw1kTAkl3-W7chbwJ3dn7HEEf3NkBrrLwJrALTfcMFFEMg52bceBarqh0Igb6FG5GCg4CjlTEyzBoMegehVp4IFVSyN59uHzBbxc7awPeijwRplyJ0rEovg7VxAAxbYcN5zMfK3xlpI5b1DwcC_Fjzb96NvSEUPVnPtAlTHehEcHMsJGnc9ps1LgJ5Y91Aznx0CZz0fHpynXVDNa7c956mRdja0LvNOya_yakyuIOPz-8vZ11cOgiqDH_nKSKDDuDJrdNLSzbmdAiy2JIVUd8a4tnkQ3qPEEXfjTocFLr1CkC0bMuETF80dgF4kLLUQj5VSH0XA_tWwhbMZxKy94blZgOyahyQQuDOjNaN9gUZ6STKnTjXB3qynatEoEJ11jIlU2eLCU2QifAxCGuKBGN8amBFox9Vuo6ZCAqNVI8Ccz9H1mYolzAK9oVeNSKEpTYYyg9qLIxMZpQr73Z1WPpLlelLhEBIPkoCPNevUC0GiXmz-SLCgWzc1XRaYBwv02uGO6cel1vl71ljthDpXTHvUUhdbMr4Te7Si0_zZjQkzwiH-F5sil_q6dXt15ToktjzSV3b5FgP7wdomMWSwqUkoEje0_x4XRErGpYsFPdYqJo-HPdqGzMCrKIvHctXRJp_1P_nqacgnFNNgffGa-VUHJPXN8LDrGKQzveKHdTNDBYVClvnNTFUFB5pLeZoZ5dnm3Vlt9rzkR0_urgtjHzZUYfW9HE-jSbipe9GABZmlH9JZ9eXGxTcZbypoPEXOhu2AgH-N1D3oVgyaDSBkJEWmOQhd_-j8TRLU4uRlpdkFmSrTpnizcJRcr4Nj6233HL8nXp-XMLkFOiIHoGjyYExlkJ0LWAgC7Dbm8KjqO5_7PiyZZTETOJayxjgZGGEHr7xZIOVUy-xLUJ5gpyP5a9ozbmdBYtraLy17WOb0X7y6oHYpf5Yk1H23rtAAlaBZcjI6aZXb8ePVx1oDpzqYAhGT2mokuuAXDxSjBWYMsmSUZUvEzVh7nUNvaODt_RQhHu7YIsCwitPMpCfbcAXaYSTOVMTdeYJgLXrAJjkO6sEqZgNlR7de0kola8Wvi8w2t5HtF-VYN8vYv42GvDxnfFqux1s-IqZtAIQz4nepqpOAS_2-Y7cKasWJu8RxuxG8gMKACTjtqFkj2GYv1DshjYA01IsX0aAi1SaUWA6bRGKlsAoHFbD4M9Oo89qU-9TNY3stGqZZ6ZfkGk7DkixPPQMxEyfNzwv1gewAcL80ivzMCIKOuGZ1YcGyZFz4ipaGbNF57LFaY1MVGJRFsffPBtjgFAObyaqjmy4i2IULzTIKBy3oAVX7aiSu2edVzqqojMKOkYtKxtrvr4kUo905sGRLOrVb3WA42FuBmGDWqHHmK4SkEhJs2GboqYPTRpsDd5eV3SOAJ-NbPjq-fIc8PwApBWvhFpfwGYt6B7lsLhHLBYFuW_lsO5mIxPWebvQ_qVbRsdsui9DkqE0ajJWH-uF7Giq_snuvWMGghHETnjVE5ay81Oz1YJnJzU89hrVeDv6yFDcG4-7U13fAtr8fFWk4HDmy9wR7KFPyd2PDSmKxi_3KAAIA6A3erafVbbewiBwgFGy3eyTwgdWiKu0XobxbyxXvxsnOuO-_vr7_qZ8fBQpZnXqOLdGsNvHtfTfxQBe46cIpvu2VzDmZk6VuLT_sPa_wBcEUPmON7BUyftCvTbOtP-M5EKm30qyUxTXHHmRe61uZEH1z_H0GuWLvQ9o0xeklmUXUKphRl_-XESwsI0Vg-ob-Mpmhzx_YT4ZDsIKaFUCJl_Jtg_N9PDQV6OEdhPyQEim481P_yA2Gg6PjHITk0omn4ZVb0vJUZmDjy1q_dlyA3EnjqgJ7PESbIBTkz_In6qysbSvnRslHCdokIIZyQCCHaadD1QOqNoS_yAzmC744826E1uvRidkoMALPMsBsEQaSHQivuz_LB1WafVaa0BeirUOsbnnFi7mJyeYgqAfxaaqx5f4dL-0A_j54joM1CiO-QlOh9QHADefx6nwEyGKhfTuKqfZCfxNKkR-TZzUuxJNOASOyEb0HgLk8Q18gpcUbB0daxq6NbhK1Q4VrbBVzxTFage9wUtmi0l2YjKWKdQymETSV3NcvpOuKxY_M-9pMkHmtIv-DbiFhszqqLBUMBW8UgTcREnmPj5S-teO45lOQQsae3jt8sZpjDHkjlf3-lHlNKUz3XqOd4W9ZzERITxDxoKLGLv3-X8yeFGoybTnKdTtggdr3E8cA0can7W8HVLxFW"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "q08Na_O6IPjlwbUPnIGHMA",
+  "usage_metadata": {
+   "candidates_token_count": 158,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 158
+    }
+   ],
+   "prompt_token_count": 2753,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 2753
+    }
+   ],
+   "thoughts_token_count": 769,
+   "total_token_count": 3680
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 14,
+   "requirement_lines_estimate": 14,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "skeletal",
+   "rationale": "All 14 body lines across the four requirements (Global Footer, Footer Responsiveness, Donation Options, and Non-Intrusive Design) and their WHEN/THEN scenarios specify observable UI behavior and text, making requirements dominant and implementation none. Body completeness is skeletal because Requirement: Non-Intrusive Design lacks any scenario."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 158,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 158
+   }
+  ],
+  "prompt_token_count": 2753,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2753
+   }
+  ],
+  "thoughts_token_count": 769,
+  "total_token_count": 3680
+ },
+ "text": "{\"is_spec\": true, \"body_lines_estimate\": 14, \"requirement_lines_estimate\": 14, \"implementation_lines_estimate\": 0, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"skeletal\", \"rationale\": \"All 14 body lines across the four requirements (Global Footer, Footer Responsiveness, Donation Options, and Non-Intrusive Design) and their WHEN/THEN scenarios specify observable UI behavior and text, making requirements dominant and implementation none. Body completeness is skeletal because Requirement: Non-Intrusive Design lacks any scenario.\"}",
+ "status": "ok",
+ "item_id": "D079",
+ "called_utc": "2026-11-30T10:28:00+00:00"
+}

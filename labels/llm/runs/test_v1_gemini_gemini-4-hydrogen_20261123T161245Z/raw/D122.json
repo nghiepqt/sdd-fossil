@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 29,\n  \"requirement_lines_estimate\": 29,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 29 body lines across the five Requirement sections and their 12 Scenarios describe observable merge-back, re-verification, conflict resolution, ordering, and event-broadcasting behavior, making requirements dominant and implementation none (aside from a passing mention of a process-local per-repository mutex inside a behavioral requirement line). Every requirement has a SHALL body and multiple WHEN/THEN scenarios, so body_completeness is complete.\"\n}",
+       "thought_signature": "EvE1Cu41AVjVB3sscIWfhDOyrKKBg7Z_y-Gd-vRsFPVaO9VmRwCfx01B9RDv9Ic76tNWzM-G0A8lSfq4CsmdEmgGIFr-fFQzMasIkQbv-LM0WZcPfmYD8Hohc_CUoE6MfuieTVl9LIMmLy6p_W77ggdelPGvtdZFt0mGQV-hGrPsD6mZaSrB61SJvhKEH4nVzUjVPkMGR5kiwfBv8uMBmPd4UFRbqBAfG2AX2HqELKp0JyehLhHHicEoQy9SqDmWVWxodx_47nY1a8ZPuO2u4i7VTgGr10XNk0MhWzw7eXFQDvQY1CtlM5oNBhiRdnp_S3biTNNalJ0MBfydl_7hvyW-u_-cEX2LG5J6Hgtx8DJNeoErrBwKztx6B2hcGQGZxkrZTDNF1aNADRfbuygiq0xfVfkQpdjfOwhSZv4k2JIkdmhLaMpaTdhsGBsKOxgcZdUDflmlIXY6MP0Du7CcCqkBqlWmVZqTkveqHJyVRXawl-xwCj4sVyhXCaodmwjV7MLCP3dvDmb8woVTfaxKIT-X0F-bC4Y3_tP5mny_sQ5JLTfcEG1v012oGK_W_NaLdvOvdOLdgvTSfgfEaqeoPLxBaK6PDIjuSoEo2K34RUcLBScMS80OoG7F2Lz0oNQkZ9Q2thItT9TGuMsXYyTL7h6pIiBEbOr_NN7w2_M-GViz85snIh_L24tXed8dhJQdt7MKfrWMovrDj8AoIohrInn_ifJQLNwXHH4rndmdgQUAezaV9R74loKLZSQZ8-U6TUY761e81ffPYkiMt8b3U2_8XnEvdmyaoigtuEH4BX05aS-lrbZfwh-rSY94XoK2pFWhtmruOS0IDJ0qTODjlKHWdNweas3rYr766w-z7k6T_5DXidTZCgAlcEBBLNvywuVsTjPPO5WW9lf8OsfZImPnfEztltLCNxjArcbM4u983xm8CPFBw2mbB-ukKvKvZ_x1cTcXEmZHWEOpROp21lbHzouINWDZ-7nHa87NSr9a_4mDxhF4Wc3mwFkSiXE3SvxW58XZPmjdaNRhy45xmngykikpu2DrKar_Sjx-N_OL2QC-KLiwGtDm4lTAbn0ofsRcQqbpXWgEEJL2bGfv7F-L3vIvJo-NBTPQJARbEc_XoWectrRjDqzegODgRHy3zq1JQHue8MEdEcPVLC0irL8UInNCDdTNi1nCzVNo8bvOSeJl-GuMYDFxlhKFdm587mcqh2YuuDPFe9hlxtBmTR0wFhU_ssrLSyQJtf64i1C1oKQZmwo4eT4Iz0tKmfUWm0TwxaO_dHjWQZSdlVkw8y7D2FYz3ZPSDFc3iJYWkKSstCt3TuJ0AXgMLu_Lsp2u8Dh7fsk2J4OzdWbf32eRgjLiHplwd6eFplk6r2z0PSWxg4yvAEGwFWNEGaChqkY2cDy0R7WHBeO15uBqqfBmtcj_-98c_8hl32l0Uu_hwJECVvHa_1GpQRgYTw4UYj3KfzUSVl3xqxdskoTTtpz7UQFOmvlYUHA36Zjyz9_jAxmU9tU21nRc4BYfbLKhTo8yiTZ8h0KvmwJRbBPXebF9BRap1tTjNgjkwfxziF749NOTVhwp6MbfmMKc-iunK4jwv5zxvCXKjDTxAM8K42vSkb-UWyLEb-Ul97ZQdmo7G4FjeYXzhMgfhMizjilIroND-v26ggYD14rCZuds4RehstuRiWHkpOWNw0PhrwwlkYZM4wXdv8hjtkjUneaerM8WhGL3EUBFCtTeixdE9J9SuufGynbk7ah9wnHP3vpzT4BnDA_49L2V5AbbseRlmjmuGP0bCua_t3S4CNg5EUax-yBA7kHYY1LL78c6la-vXg4_uu8sW9Fac08iaNgY6LiwJ_6h4R5saz42oMNVjZyO0ESfRhiill2XQVpwIaffYlsHFv8max9cO1-pgjHQqH5dhg5bW4tARUTzIVOgpXKBQVNQ4OH13khW6b25UZjrT9sS9luQ36VEesMMtGNdkQBmGpsyQ3KO-W1MUM0Tag-nZL2VkYZYO_78gg0gBL5d09bDurU4yIhZaqf-UsXTGAgX19CsxLH-lcgSTa0wO2EDn-mqiMx_cUHHm_bBIRRHEmHsZbBzQeKChnnH-hxIGadci6WF4Jjbco59oVKkeYsSEx7cpM7UY7gUERm1i5OHmKmfqSmczl1AqNdN8BJ9e_9ianENT4_AHW2FHyeXh3JK4QnwSbgEM6pR21qVmBAl8dPnk_0E8F8j_IC4U9eJOGSP3tMliKXjjwlZUhcJpJbDiHgMZHgV3FL3hIKU9Gc2D21RRMHKsJ8n4OiYJM4rLjQJ0s8F5QFXjg4CpS8dQbl1SV9EY1uxEejx3Q4b70Ufgvn1CMSGYhGNDgkY6-1va7w0TbX3Tk0uaUnWbZhvjrNML0DMwtVB5ncazCrJW0IXw3tvei6-FfUjH3rvXUYNjDo8ipkphEAIKtRki7QtB_TgetcPKpnP2hX3FDy9NHbmpWgSEw33ZGdhmSvTFce-DFAf25C4PoOVM-l03wp6UPJzV7X4fyo74NACMD-K55lYzLsL-4Nz2s7fl3zXuK8dMQvhD-bF_g9pxwZA-461PICe30HHTL0FFXF3lv3yLJx2F05LxeDmnZPuohe9EVNlyszKLvvkoc7B0xrPWlzB-gC5PWvTgBg-4mFBrMclteBNj4_yA50_mvE6PtfNEDYbTcJJuGOw_YM7Z7PivFltUiJ0zAZrToQee5PqvlQQChI7-GPBP4Dp0rYUHsi0dnG3nlrRVKoeqMstRcGmYp-fCXTTHJOE3FE87U3-GKYDC3iG-nuhb_gQ41Vdt5Q53VBOcIGYQYeARwvKu8E22hmUI0vuD2CpoQtCT7gSahZAP5JVNV-yyHhq-qt8iM08R10XPfX1MgznAR970VuI9ccCE4QN-Di0TRXjzasoH5vSfZTJxRrV9sOT2gfr9JrcC3Orv-IMKlLOAAIWnyXvA8emedoKkRGfjAs_PR-kEB7F7Sg-41TJfT-JaBlEvoCNQ65zi1anLNbWVZmmZK9FCq8UscL1XCs2Ec6M32ohNcVmyl0knY3DdEZxG1OWvLUsOFG72FAstl7il94RWisPexpS8wG5F8SkCghdlbmSajt-jjFYlGDzoZ98b3lwccvKwz9wWqyxXNc9hc1Ux1zXlr4ZS_cp8vlcI8sCMx-V-_u2ebVE9jbztGhuwB7CgKv30-yVmIPArZ9nwhLZrUYdS1FOW1rNHAoM3MQD8wgfDa1EujvgoVSfLgwmkZvhB3bdEIzWt5UlOcHBnL5fFd0YYou6p5TSBmM8pWdP0hutbeLbEbcVBM5klUrvpaEElsyKh5mnYD6m5K8j4MGNpUmFl4uAyj1UxrUu0NZgSOT1or4C66yetds0ucyJWCrL-jNZtQATfAFqmfu9ku0-sA7U1ZVig8r2WMWg2Q0SEqGg8RtfETECYSe4afRYi8i_qMjs2amFRTqVygMofXSbrqN4WAFBuH52WH9NQRoBfle0jrXUXxsKpZQOBsw3-wssPjVcMUozGqBYlRI4_mobVLMZBFmaRObUKZLjcckAkshBaumfVAa4q1fvV3YEossXseiPUw92uGqaycD26jzCgSy5QHBM8lQinghg-E-tTwDVymeYvlgRqflAM8fvgS3IoVSaGMWUyNSsYBybY4Y8vUn5nyVFHzXQtn4bf2O-FRttvKdxQ9khC4U-0VOeYyhb_2jIHorXLKco5DXpdmTwRfTzjHcuZEDVusFev-8UZKQoIzILPX598Yhjh3a4DrGtutwjC6X4UI2qHvZvJ-p1uJIQ6sasQFXIjFTbIzGVd1tIsxmoKNEyguPer0fTCMKDRZ1KebPuun3rr5ucvrxssBgQobyH-3Djl_taxjMpjVfbdFQxHya9j9mvEqoSfvcN9HVsM2KeKUNOm5fti7Cl61UEyW1nla-YmbR5jG5PZwfnIwdNvFjzy6b57Ig6K815ndQNqs9ihPNzu1kMPcV13_M_xPyKrdHcItEyt4EebfSmFW1qjehzebHXNTYy7Pp4zJg_ezClgR_bDDIHLtkQ5m_MN3q1n1aHlLwzZi6WKLdSUENSQQMgnd4Tm0Oa7Dr6XjbULtIxToGlNZUMMGHEAo-52SsQI7gp2nUejnQqF1KcxBo2EwhIXXUUGON59dph0GTBBSKqz4TSQ1yjl4CBkv69l__7d-PI0oR7WUlmQSYE82gAiTsVcoQyVvIakfGGjQHeW3Q2Fb0E7XFJ0w8H8839QnHszHgiwW5zVNizwHY0zDwLo8G5yr7WCWuH-YwFIrzD6NsLwZPYAeisl0sKfH-n2ssIPCC57H8O9Q58V2J-I0FJ4bUCJW-JjVvg5zV7oTb1yowwPIkXSgEE5fJe372muPGQSJyctme2S56u3ErZde0pLJu1Ul2pWgwkTTDXcKXC4TUlmdPWIlJzP8jw2nIWENTut2Opx7zlm6JO36RESGECOs4BIEX3e1xGYc9piSnT2dqT_x3o9r3WLJjWe_xKsYJCFv7JQydIi-NkZnjKEEdqxPMvHzAr62giApt7HLqzxLngXF8rnWaRfMjcTWaczhH3FtVudWeURkRBB9v1ahpRZfE70PxKPFHAddSxQZXtDBDSg8pn1HJtj-CAylsd92CfkmjbarXaAa45ICiJBLPZwt-ehZx-NZPKdLY7TqJz-YW0egKiSyYdMxktSlpJ2NlpJ7bd1JfPEF84Dev93Vii74RxCZg0LJOIMiL_k_EoWCoI8TMFlNPAN_dflDxRawiDCrZVWiwa7bCLl4J-USKyOViIynbppcYrvVXvMJRdHmcpl8WOFp4lrAMhy5KHbjpNmX6RUGaVt5dY1oXjlIYhzVPYEkj3YzyKYx4vP4eBxHf9N_EOxdlonL9h-AeQnEkT0Vfp7j6g67xZiZVVtWYHcEYWwYvi1wPLPP3mPWdqpKOHxK0SgXgzf3RMMgxFVaYnA5aZDKKnKJHeZwtqhDyeRADYSF0dDgnqdU2AaFYPvrdD6G1Mpgsi11W4i3QQFhbmOLZY5QFG1q3e994bwxWZiC-kMLcby0_Mk-F_qjs6UreWnTq473gH5B_XOlY1SkfzWJZV5tQpS7JKQVFijODiHPe-Em30dmWlKHOp4o-jh6kW4IYYB2Y9r1y22FHr4RW6dVdIevIKjsidxBzzJIm8ybwTnoZio8TQr6lQJOikokgM1ih76_T7ru0BqbvjWD9Zj4GNjamVGlm1xHTWLMQydTvVBlR-DzFZPFo6ICwF4Nsh47H83ZDE5A6en47vsofdX5c7FNDvt2WZYdQNXBqgR_hxLRsqOj-EJsQ0X0s-4QoUDrKyMW7cDP10drZH3FmHoPvW9qfl5-TLF-KGFT8Nk_9r5M3z0drGb8J9dQy9dmFnKK_dUC8xpYgpfj2SN9D2kSRupgUEgTbstAKwVONXpIDIXtDK1dti4GwTbEg3bVjNSevoOzGxOc5RxCremYCfkCYaBhmXE80Ams0pN7HcpC25GhDicSvfv5Z1F9MrwJInVnlmJDXFum9KBAjjU14L9_Pd0lmuoPzf8QjZdXODImpwX2MGJu_uqDo-b9rJobln2kXxTmAGyJQMc-b78Kh4KIjjafMbkFplR_P93d2iO26VexFogY8Yfw8NYHAgT09MLTtcb-HcqZ8m3Gdd6qAngiRKPXHhnZ_V4mUptJQmEza5-9LTVwIb3PGvBlv95RTyxG5H431L3_o4AwsCOurrWZEm7X2nz61wT3cCuuDmvASYZOVFgv8sT4zv6as16brd8PbU06OTgvvlF3SKwf5F_kVvfbmefMfRvRmYGYcZ3-TXXKM05Af9D-R0J_4yoTotFaFifKboVDAgnOfF9qvADSSi3u_r7BBD1TEOMHLEknGW4jCArYpWstHdw2ur7AXvIsF_gqOYbbg6xlqJp-v9NQ5aPwwwqpmiDiEhvQxbtJo3-f96EIaCu3zhnrOP8DDlXLyNVmZVbXv3Z1HifcmlC_nO7q9qQNdPYJyZ7SubhpN2dIJ5H5sC5E7JQnJybZyyQT9SEkC1MrLz4ZFGsal4uihgw5U9QXI4CBuXo6obypjDwKnbCjpzYuW1EeIwaF8FVus4hUeiR0I2lPInGWVjD_S2eelx2IiqAsPCa7ol0u-tmOXYoFnwgGyky3aZg6Vs-TSvzgn7-fhh06di0wF2kkGHvoZJfpGtGwNTweyCR6l90wr0rVpV2mqcfgi_7vQ5gQm-hrynsRJdVF0jaqr9JjSaZHzkBpF4iSuGs9hZeXMb5YWzNOyK7k4eWrjnc9A5SJ7nkdLT0ziS3BBlWuedowjnLFBHYu11EvwEbs6To-EScCkx0GYl5azHWzlwwng6LEm1MEX718gPK26TakuY3Dr8pLRMjNcfFckRzeNuJHEtlbJNvNRoSz7l3h7D_W50Fhan2BJEEt_C2PA-iwuRRUxo8lbVUIL8rf1fGNDmXxolhxumSuAgvaFGk6YS77XJf6wsnvexNzWqF4ZgkXe96IfKePiGpokjhhadFEr6ey3AXEbeCdCoYNIc5TFo-IvK3yrEz-TEuBNIqMy0ms36z0iiTTWf9KnWalsDn7fumy8P0_c5KLhn7JJeJ-Ribp6z6GSD_lancuqe51Cs9CsyE3MA3RQa5gkNEZFc1CCNItSRhXHTMrvUmb7zI5IkffANLo3gwuUAFYUy0-J4Pm_APw7ClHcfg58vaMvnchlEbowlKhKQE4Zom16fPGXEJBfXKaGDucg1JsQHpaVLesUSgUaJYeXgmbjL6IzYh_X0NH8nhvoEsr1AZVe7SzUtEjwSr1O_WXgtE3XjS5Lf8hp_0OJsPb7kWVUGb0X4St4jmOAiKSL-eXnoPrH-L7ZfnrM2IV5oIxX5BDkIMHENbVzVK9LS2fk4YASGrf7DEKLw82uT3mJ6dcQHLSM6VUhvq223nhFvYdBMxmcnfBntythXQ0eLZDWEnMmJn1oGeCmKZd1hGvC2DZm6G8Pz3DscaaoOdwC6HbwJFNGh5pD6XfJbyEjwydtN_-QDMxqjm1_xbEjWRgS-ltmkpGFex-MDXfc5FapAMNDSBdCchGy1eDE5K3PVoUokoWSl9i30lXXTFvE8Tegn7PX9KXKDcINCSb8Yx0WeZeo6Usc4nykxLgw1vO-Q5-T_vlxtRARstw8FGQ_Mws9G7xcLiInrBOeC7FcY6uLv-Kuh24j1IwdLeeP3sMIgEJdAaRNPIVcA40xLu6e9czRHn2jLiivNUNBDps8YH6BzDfFENz0bDJWSTkB0JxOEC1GGdk1hAr95Wkmk2LgUp_hAlGXRwfOdEHabpO4C7f2jsuXv4-lvVfPobFyMfNj2Nq37wNaNgLqXrARL5AqSdIBoe7slSbvPr_YzU5iqe3afF7mV7D51jC433xbVe1iuLcxZa8kLkgY9Z6Jb6-oEHFEdW38YxMIhUcAhpZkppuxc7L7Mm2mJJTriAoGoZm8fJxVINB4BG-VhRALaR7d3zSdijOAG2LRIsfwcCN_-4fKQawBz61v1xdlRpX0gUMtEpJf0hSbBTu7pkDJijIOE1vBeWApR5e5VzlZ_yrRMrLChgwdFgBALsAx24vyVPa3ZrXWTY7CuUhJZfvl4mQ2DFt6vcxGOrdOzUoPJbk0-gAw016bXyX7HOu3ZyBHYBLpDdE1GP_p8ShMVfoz_Ls2718Dqc9YKWAq6eI3sV5gKA_uGZCDHQmkivpVXXANtoa5woZn5phRcL4-TSKKIox-070TlLIK0t0tK9MC7J1o-r8RRxi1KR9PkALQQyEitEH1GeljtpJz7YDNlrPjMd59wGJRsqEviUf1MDyA3G2fempP8KjOYM_jxEtiWFug5TEoat-GQsH-XqbL-wtjHRf2uaeRO_ZidoIOlgNr2pGSQBSD4nzM6mmqK8GRWHta_861x0gQWXKRnURMMMAyrYp4qrbYvLdalaK6y1tdLxnsRP2HWpvaPZdv7OOMdLIT_PMPGCtO-p-yLm7QQwQwRvDAUJIkSTJ1MZKbOZNb1j5UY2vC__f4Y2O5uIYppBZGZBwVooriKpVQla7LdcnKdRGItXpZdvJfwKFZRT0TkHYF6kN3IvFUX-delMswKP7M06sHpPmazqttbTuL6oUwAbPjmbUDyH0eD8Ghq8hAfJ-mDWogY9miiW4xyuk6310rE1-Mw8_Q8LJifsbBctNXkh-ePFWcExJ5SHdMc95uBNrC0FgHfNyHOZ-XxYJIXpqPzpOeTQYiDVpC4TSMLQDW7jZy_6vdJl4mqrSxMX34956Y4owqsODdeCPYTXZ3XucSLOrvC9S82NGksjTNiJlzcZZxb6M3mMhYHzEyMoinhUoYPKAJAr-H70wyf1rdCiL6vMZ0VuPrppcGv9O2Z82LT5oMJzW8YJv4XC_8_mwtXntXMLcxlDFa8fZFtAWIEFiGwsOsJHcCWje9znvrbcU-s6NGWRsPSXmAuH9ajuOMDn5Cx0bWd4_91y0DOntHJtZ46Zoe4uY-dacMiMh4d_7DtPrRTejiWb33rqNcvYuk27_FLfFuRQTV8l1mQCTpVNKCBzSFn7O__Vsq1mFU2QRzHILpI6BToS7HH9H4Xhrkm8gEixwCBWd_m0xc_dOZryMiDr-tGoabvee2X96825nS8_x0R5krm7UvAOFZ9qdrbkOTF14PUd7NdFz0vUkpJrlxIqv3Zj4UETViAa6FlndYQmT4Urzz2H0Mq8JfCzdTlJbwCPQisxpKuz6qdW82ooAhB5j0H4LLCq8C-rdaS-qJpednA_LrloyWeM4pujLZFfGqHHPSQ3_NctKw4lQV748fgRT3yVYu1RZ4VnITtYH6WkoB0DBeIgUC7j30K0MgitQba2d2S_gHoN2bolxigXSkuWhxOz6Z_wo6cR6H-owtPbRy8DxteZ3AQkcN6MY6iZ8fmKT8Lan-GDtrHoHM0RkISQ-6PDhdSLV73EmjAhWCQk6yUe1bb1HmeV62ipwOMjZZgQbg-De8nn-W43tJHIirJvlEnnkRsWtXecOPhxAU5OUHzE-DzE5VUYi00oZnvwzdgWxAFHbZlt9tAquwWVwRc2qClTuetRYJ3ceEX4IB9bWGiSZf3BCtGgNbyxNmw1P_RcLXkwZgIUnrqj2aAABpYP6j-xQD70Eue4DHQAwswPmHuWb4bfdIjOJiX90EhQDq7mE14v7U6_Uu-Nn2me3oWTdY3x4y5yg9eTdeoFv9ALEB77_oC4YMG"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "I3kSa6rvIfqq5NoPvdm18Qs",
+  "usage_metadata": {
+   "candidates_token_count": 197,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 197
+    }
+   ],
+   "prompt_token_count": 3467,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 3467
+    }
+   ],
+   "thoughts_token_count": 1633,
+   "total_token_count": 5297
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 29,
+   "requirement_lines_estimate": 29,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 29 body lines across the five Requirement sections and their 12 Scenarios describe observable merge-back, re-verification, conflict resolution, ordering, and event-broadcasting behavior, making requirements dominant and implementation none (aside from a passing mention of a process-local per-repository mutex inside a behavioral requirement line). Every requirement has a SHALL body and multiple WHEN/THEN scenarios, so body_completeness is complete."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 197,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 197
+   }
+  ],
+  "prompt_token_count": 3467,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 3467
+   }
+  ],
+  "thoughts_token_count": 1633,
+  "total_token_count": 5297
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 29,\n  \"requirement_lines_estimate\": 29,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 29 body lines across the five Requirement sections and their 12 Scenarios describe observable merge-back, re-verification, conflict resolution, ordering, and event-broadcasting behavior, making requirements dominant and implementation none (aside from a passing mention of a process-local per-repository mutex inside a behavioral requirement line). Every requirement has a SHALL body and multiple WHEN/THEN scenarios, so body_completeness is complete.\"\n}",
+ "status": "ok",
+ "item_id": "D122",
+ "called_utc": "2026-12-04T08:26:19+00:00"
+}

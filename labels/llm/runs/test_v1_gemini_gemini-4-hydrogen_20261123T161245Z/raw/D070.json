@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 9,\n  \"requirement_lines_estimate\": 9,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 9 body lines across the three Requirement sections and their WHEN/THEN Scenarios state normative governance and documentation constraints observable to contributors and readers, making requirements dominant. No lines reference internal code, file paths, or implementation mechanisms, and there is no dedicated implementation section, making implementation none.\"\n}",
+       "thought_signature": "ErQfCrEfAVjVB3vsPSWvOLy0wkk3PuMY6m4VMf6csb4qsbMNYGBdipwb0A2T61a8fgDv04QTeJHuM9PPyG7w2NQbLCkM7Wl6ZyGjVD2Fz6rPio4VFLwl7pbPJZ9MMsVIdjK3bR6OqqOZYGlA4PK3IrzJ9tT3GflfY6PFq7w890GIYy7yCNA4V5KbDbPUKpKEcKIMHJqCutoEN37UMFOB9rpzZ9k9iBdW9YU4DnV_YQP4ak5UCBPWVCyb0K-a94GEzcyWIdRJGrsKjfYtQjFQDSi36G4p00STGSD07QLawq7bPeNkEBGsRxslJ4LPCUKCzSdyh16jeMc-EAaZ2yJ0JahznBg-jAsMrAUi8638wW9Aa-aKFFSLF3Eozjn_n4dLEwWBvYttvZfvJB287txDVO_9X17VV239WrR3drHKsMNhx7xFh1RD3B9obYNEWqd9gh-ygvR-Dd3kdn8uVxMZtVw2IFSqeZDoiLhTPqwOAgRKPdtCs53zR9VhSvhHArw8PmexJEis8M6QOSIXkutbSHuW_M3niwpOugIPF-JlbfBPRsETta-a9937AOZro19TvB--C5VmxL3xb8jDTYrz3yoVM2tjczGypq3PYGlEZYcMIVgVaW_rVY9EiicWMHdNO3I9SMACyzBKmlooegVSIQguRIuwTyVfZL7y09JAAHVmKVpz9x1U9r119xYVTEI5ot-gu94xWepGETaFxu8APQ939Go1Q5oYyz-kFdzvFVhPYpVxETYlsG0ws2TJuKtnhppzo8wwrjNNZrJl-sfzgRoxQ7hQFT4Gn2Q-iGg-yf20eU-BxxqOQOhV6I-RhgYsC0BvKBqMkX95WApNcvtINLnPshNHgDNTxmnCjSGPHNNkIZIYJTIJaQZ2wg1wJNtTgpqiV6-KKzWBRQktxwCZkHYBgSOjIIDKfcn4z7oh3jGp8Z445ZWwAU4Tvje_vJA2V16-xNe4LKJrgACXqDSE6bkBZrCKmbNMj859fSnsCI6VGE7jHrYtvMIP4t3d3jmD9hdGN8TtD8BQ0llTDtuMgxbjM3yPBPr0m376sjRGpJv4k7KEuXEWfXhhKTjYVtjQLR7CFfMLHSzIQ15JMLQwe5Lz_075uKcys1j38hdPNuef8XWWnNti4NMjK8gIxhB9tClvLL_ODVTlULD-UAy-ZUm7O4aVohBVBG9oVwrbR3R6RDNXcGGQYwcReA_TN81Ca2ThAsb-hX0ohSyjPv7ovQj1Wju2vDeIB5rM2eA8In7nakBon7SEdkdau1kGU_vY-BMf9FQ48LNSLq-upixbJRADtdoqG3-gkix5KiYM_9HW5zEvm1sZxarIR1hgrHNFP5LS3xrwCMQrSmWilOhpB7rAepI_iG1bxlHYYCUvPF-52VjvHc0TgYxJshS1gMTh1PqWfO-waprVVDZ4UfHYz8CLqeGjrZ8CUhTGBlBt8IJof7gOJsfZ6P9bphcyUp6B9tYuzGsMyDMk4NpShttEHN0ejvBLn0pveYuUXZONL9-BKDYr-UEWNpGTlLf2AuknIlwe2TAg_ccfgUWfzh-Rnowy0nduNDwrEPuBEN4s-shb5XYw-WY_3sDFnaWeCHRMT3D4YAG_3JmMtoIdKgCTrTIhUKJIOv78P_CKnAQvtlK9yy_FtO5knFLERnX9DsmsAfuZ1mUuKM_lXWse-2GyQQ9a84hlHY1ph5BWLv3m7VNsvyo9df21sRC8zetkAraUVHl14b6cbZy3iUjO_Akf9_GbwbjZOkYtWTL-ZEHRTipAED3z1AyA6qJTCU3KGQCi3Dfi_u8q5W8YAgtIKgLjwMcxr2SJaUgQ0ylQQ29X69cJ8sLIe_G0EdKtJgba0hA1Erluq2pA8h2BvQJsjHFyEIryHTVWbfGqxX-QTXik-KldlfISXjwheLgqwos7fZIuNNrMegEu6nxL39utI_uZhdvH9fq8AtA1WMzYbgyZk2ZU980a7u-5AJOS90KtZRtkhWhCSAfoxreanATkncSIBXCPPtvKVi7I7rcT5LW2OjEhfg08fHfAOeQpAn-8o2LusSHwaDJRxMTVhrgenrK-8CUpa9dC1GsTz5mbnTNdxDxPoSjZYNKECTTsrxY_wSLNRf7CzybRCpO2yrzQ9zg4nuzz1Jy0UySiEEh4LsiQYOOQqdaUMTzxOFPenjy5sYkYOOL-11Zs0Yry6kHT-060QxwQc2zWL0iQOJuVTy3NefSbjXgV2fu10l_ypadjohBHTNd63h5-CIMqgGwGCzTklu5hrRta4YgI776CjxzQEopseN9-FzbXMT328T4Gqpb8jPigRppaWhbqG0ekFVlqKeE6mZzTwDjq0EJyoL17QkgYeTlAZOUvbeCYxK78xVNJ-sspfO7lZzXvimiwBryoL2paEvHze5HdM92H2YAdetShTsbVolGVO6Swo8xGbnY-cR96tEBjdXLR5KgDlvEiUvooYyagJQWzR-6scjtIzlR--OqPFoS7JDeynh1F6hFnK7yKbDShS_S1jt84jnawU-zMsaX-dZTNFamldBhBTZjsALnZ0aOimDNlKxiZTOwbJ3iYR0O0UFXxReVCRPVfPMuCKdVqO7c9khfjKm4vDlsNg0dOQTzVZBa05UNwEUmq-tvKkirbGvSnMFMgLupmocu9DsTSJxAK60rNKHHS4TecQGmHqu4lxQ31YPjl0grwAQbDKoQweCN204BGTXg034KsZmwq9Xo2Ufe95v73GenahiYMR7cxqtyLPZIsxgwvsjHQo2bjTMDuU4PkKren62PVn_2C7-61E1Okvd0OnQNh1yYCkw2CSHC_rHUC1Sqzt4QppnD37GnYQkYq5pvgprCFJWHOzanxgkCQE23FRoVRNoUOJ_Wd1-VYFEEGjj1U5Xxog5E0QhKAsNYlbHVFhkqxasmpaZMEtNlbqzgQYid2LBmX1KTxUnhPFTxoTC9uRBEwE_ZWlP0AUF5sEJK4YcOal9zsQDPN7VqXwf2hQBTGb3cdETmPwJ64ixHanEtd0iK-bDpq2KtsibpCa3RIw6E8YR__AAMK1Ro7dTNUeFx9_qWvtNv5syh6jUB0YwJy-od_SD2cdr1eShOUl2OIw4TqfTz85_6AApvyUO7HOWrktWUN5ZpZLNbKIrf85qbqU7lyXH1oAXvwxa_tcQRl5Jq5e-h0MRn_ODU7CvGqd0CgC-7O0sr6pEUgFoMPXhRUnI-KaZIbLKb1bDKAKydPxluKKVVUtGqGezPV5rBHERoh67VIYGgQ6iRu5Vjr5X6v_QDyfT_ym9w_VVwqOHzhfmB7P4B9yoqlafAyT54VvBRNB9WBG7XB7eYllgPutSASevDJuE0ZwhKxk331e2rbvw0q6sskYugc8e9KbfeDggm8UR0e5nVfbiYS_1PlrQ_TKSS4bbbNjXkTL5fmuev0FYrFtn2q7AX5VJWfUS9rlHhehI9nJXESmnR44owVAVVtDCBdmf5yAVpzb8tnVi21hgkax_nHHQZXGVsA8u1QJh4daq1dQ-QZB2hFoZLZDPRoOh_tmgVnkDnF7CBnyixIeE0gOBrSHpyqhaAzxIrl-Gp2wFBMJBnPTpuORxQp9c3fNnWpMq0HF4N_vFseRgkfQV1581Pl3fl8DHed6w6_tPJOscCl4nOegurJUfPI5OKEQpajp7-0EOqHQMuEPRT15g5uOJ_kpqPAhKyrfENenFh4KNGM7UQN6aqzcQ8YmsRtSQYEqSbdbdQxPozcBJxHm1baCOyvcBZeWNIf96B8ctp44pvkm4v9ReV_Hx6btgjyoqeEndkO1m9T2Y1cU_GzcvMkcXiJhVySbQLozeilVQn6VMsx6yg-gYkFDJ7aVfajQgTw0Uqvt5By3307TbwhucMacEz5lDzcO5FsRvw6vB1MBUINkDFx6eOdm5OgdvitgocdhwI2ixe1HshSpr0duckJkDG7rR7D4S9IAMUyFazaBCTcFnDkbDKwifJUNLlg-YNyhFzezc3LpcWioEeOsjD9hFOzOJ88tp3GtjZuVKel_QWzyZFdLL7awNaHtv7L61ju4Iz4qVzXh4NObQiM-QHHhpDpqfm45CnbW3UYnW8Ea3Oi6Bppii9n3UVqghcS38y_V9wXb0eFEOkuUyqc43EoDlLy6zCujooMcLeC1YbO3pvBcil0HgBg5-CqwaHoi4WfwMBaPqUaqm--0NYhYvpk25q4JQydLgFOf1kkwn0FqIleDbcYTsEwLp_UIk6YICzT9sXuGcgPEVZUng-aLxhVuWzMomjVqrogZJnTwDl8onRBEkkYl2LONAcqATgB7RKULNkWhzGVjoB3DQ03JxzpRToYHw-QER4hSpb28oOIJNL1CW0snZKllHI6Wy-RIGBkvV8eow5-8HmiT8oA--V_waFDNCtLKU8pEBzD9Xpvz3WiL6w2-R8tODtG2-t-Q2kuhGY9XqWr0pU3bO9xwRNc5RrAYmkADoS2mdYR_USEMBRrRHW0JKmwQrDmgozcAO7wYq0OqxKdp1mRKfRX_bRAxSHJJuk7SHpiymh7piYk_MxpIKE335tXNhAl2dqEpIp72_HkBYKyfIZpLx09pbuOvwikguJjsEtua26SDUnZWfsOHkwSIP32c6AIQEAQfAZSiv_EByrHdDTOWknjUDsTNNbvEPzJFmi4pW-VII7ivtM9jdv6yFyf6Wsf-3g3l1jlkT4wGs8M1gxtm2jElQF2yDxfFytXl81nOuj2B6MaPijOrPBxKpWnHjCxVkqIDninjqa7D8E-XOXkOQlkc2JcoOst-ZbmgQZ-0qX8jjvpnVqxbcuTZnztJkZC7Rq6vQQsSi7fQa0oaWcOIrRdo2DH1fCUq-dRL2eOoaRrdLTwBjKrsJgOuq3TVCDqsfEyaAuAmmPyrNe1En2Sw16yyGqVtcG6eKSYfQVGJlRA8wQ1w5WS22NpQhKjZLpFaifVAv423SW_6zYnV7WgvW_85JjBsz_27B2_fBko6zSzwVPCO3YSmOs1yt3DNErJfq0qGg3IgQQD8Pve_UBl8XoxjgNj6TYcbaX8tRfS1if0gkh9sLzq88Be-mWsxChPTZnB8xfb33K1iMimxgo3TJfu1Lwv6eDRcJSjnXXR7TTMduRauY_BTeHWTIn7br_pXkHJZ5kVJsEHSv6DuET1yeZARPg6gCTfUjQnw0hD2FsKLQBkrs0jjVwjUihnI35LWavrvWkQd3anIMlvtAhg60knXVLvoirYeeMS573GoD8jE4lB_kV2ETQAhC2ZZp9HiJPKysQKho1UHFEgUKTrKvvFsBeDQfWlWXjIZsbLAuzn0MvimkgdZmKj75x4lEqoR_YSMUfty7irpax9RDak_w-GTJceEzbGrlUh95wDnrJFHU_8fxLs91AJ"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "_jANa_GEFKDhytMP1erl4QQ",
+  "usage_metadata": {
+   "candidates_token_count": 169,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 169
+    }
+   ],
+   "prompt_token_count": 2767,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 2767
+    }
+   ],
+   "thoughts_token_count": 850,
+   "total_token_count": 3786
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 9,
+   "requirement_lines_estimate": 9,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 9 body lines across the three Requirement sections and their WHEN/THEN Scenarios state normative governance and documentation constraints observable to contributors and readers, making requirements dominant. No lines reference internal code, file paths, or implementation mechanisms, and there is no dedicated implementation section, making implementation none."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 169,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 169
+   }
+  ],
+  "prompt_token_count": 2767,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2767
+   }
+  ],
+  "thoughts_token_count": 850,
+  "total_token_count": 3786
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 9,\n  \"requirement_lines_estimate\": 9,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 9 body lines across the three Requirement sections and their WHEN/THEN Scenarios state normative governance and documentation constraints observable to contributors and readers, making requirements dominant. No lines reference internal code, file paths, or implementation mechanisms, and there is no dedicated implementation section, making implementation none.\"\n}",
+ "status": "ok",
+ "item_id": "D070",
+ "called_utc": "2026-11-30T08:17:22+00:00"
+}

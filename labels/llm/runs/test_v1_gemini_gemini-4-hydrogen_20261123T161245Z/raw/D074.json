@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\"is_spec\": true, \"body_lines_estimate\": 4, \"requirement_lines_estimate\": 4, \"implementation_lines_estimate\": 0, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"complete\", \"rationale\": \"All 4 content lines under Requirement: Tool architect generates component sources and Scenario: Generated tool extraction describe externally testable behavior (1 SHALL line and 3 GIVEN/WHEN/THEN lines, with named output artifacts passing the Rule 4a black-box test), making requirements dominant and implementation none.\"}",
+       "thought_signature": "EtEwCs4wAVjVB3v1I1I-jL8aqjEyFnIU0G4dmh9PcXUT71DjUQHm6ciw-gWoKPlIwB8eQsYm01vjFi_PN9xzW1Qk0bSjcX0-E7dSsCK5dD3CXCS6op8mWZo73W3CnuB_7bX4cjEml2J7rRHZ_k-dNHxhJXK0IHW-WF1IFiaVsu1jXkHI6LHSzQsxthMyG8FVEIImGjjiX0jlpJpeyKo1eLAYPcBVBQxk6bpkjZUA5_Jr_5Wk1_gnCwu8owVa5Si1uyC00nBxegG8OJk2ILQ9hYhCXvf7swJWTmrMM-aAUOWITk7xokyF-NGYVpz5Ou-KJzHmWA7ATcF2808Yy8Zk5y9-JSQenwvbutXXyHKzUAtRDoAkovaKV55YM8DyVaBgk4SSG81UIzRI0S08sOkDCpybiTQhpkGszuGkZDCMFJ4640mGWReeR9XG8Xy3uY9Ld6gljJ5idAEJUxHaTh4Mx1BxD-VGsEVeumCK2UmLUvtSwQ-pflIIdyCn2zoYdLUCCLRCVSJ1tmKaSd04V8__lq2VjVE4IriTyZ6Ktquli-NKosS4ZZuur-jbnor-Ug80NkXbZhG-s5YxGxuKOPimkOS03YckhK-QFFVcLBApPKvi5OMzsZQeTV1s3Y638dgoomwMc11Zc3iekj2ZzJrTT-uUAkHiZbKAEv3v5CCD5c_vbx0FnxDcIF8vdOKGZfS1Q7-5YQMbwJmQbWCrh6CePCcE6o46UkRQuBmyGNWDxqh9JYFP9hbXVsNzyE2QQfNXXs2LqPhWSo8478OVujTB1iX-sH1iTnB-AYlv4Qdz77NCIVIxmZ2m5X7qBhjDkcN2cJs_xHT6qcFCctpipndCi_RkbqcIzruEDZBEK23BkdvtcbUaO4eiTVxlKdXZlLqgGe21Mtg23PdvbO-2QaTpKe-Cj5ighFvwUKbS3o6gsOXpde_aip6qCPKH0h5yoBx9jOR70y8zpFkO1A-T0bkKogqVPou_Quw6ie87L0HvOphx9y5KRf6kjj5JleYyltHSjVCxJZLvOzUGg1sBEz7jtnLwDn8imMTpDkQdJYXX2IPYVa0eAPrpv9VPbxalr9IouIBIbNk7WHB5mU5uzvTNQoZcNv23elX7r_tXoRRRrc7AyxtP-7_rV12tishmD6_jbPum-YoV6uM5_0sz2eRbn-7l1zCXUPfg5mvT0w_bRE7_0Sf4uFRvQjLJS8MdnyZcvijgcm0_KIEa06y4Hni6fZqRd0fyAluIsSmfVFd8pOUiSK9QwBaM5ZP8NQQYYJi8QATYGVRt9gbLGFr-5Ik8Aq9kcohhs26r-nqgarp9Vi7pwB5gMcQrDXcfe2mrCp1w-mxMtQXEggAtGFmondMPSCjAEDTwmCOxYloXnWPTEYfvRODj6f3sOuDHarRUjtORIjfwFC20vHeHDINmwPcESlHKqam-1dVpmbrB1ewgsbCCOSkbEKNL1QeUy6_84WFgT8Ya-yxIg2mvUifo_waoDKEVIuQOrkd1ThwTaw3maclc6CLDL0XDQVUP_SfKhJsgMJsBNPI2PgmKYGtJpzRz7ETiQOcYygA4EiuzzKomjHffEDChPN6e6mZCKH0JKq4b1_TST6yBxKDiOZNo9OW50nRGM7LZ0cEyfBDEw7AnY3QIEN05i4BIIFoVseGDVrfBPn9e7wE5qnpMvPFSE934izahgvy91R2Dxf5E919AeGz3ZYFSDUtXUSs_ul3MnxkXQnJe10TmvOkJSkU4SUD2iGEGSLcjGmJ4aYzosjS8Dm8oYVqXefETY9hiTx25IM920zxuW1DdEJu5T7u4NkWfH4OcTVOEZLv9mwCqE3QEV0f6vctJesghGUSBsYETE9kFNp9toi5_WQ-COwctRFS5YnsSQn1YgB9gfsMg7RxqJ_pBVXXMMCB620XYtd59aNvDHPvQDjO6ictabwjWnggUZi_DzOUFA537SHRsFPauv4v7as0tc6ALZ9imdJf4xmQVicbCnBSr2tOQeVxLx2emtsYDSugFTprXb5HCBGCH6apjTHgX1lKqiIPogEL_dynugCgBG3OH16zoNYT8UQjVXFkfO5n2VAy0xaP7ekdIyK5OEHhrB3lItbbAR5Lg5MvJFuNrQg3gDQUzS9qLGgZhzX3Uu0O-ptaOE_JpMISEb_F1dA_RI1iBGZ45l6yEpiZKJoTmMNkq-GMekTq_Swlw4OZ5CXR78GZEaHDXpW1Ivpmd2qYuiMEVOTVOuI_IVELeQcyoxeSqSgIO1Ma4y1KZpMtCvkF3BIhR7-dTDnaVmC1-LgdhwQR8JEy-m4b0c60ymhwFsdqfA5SiICbSsWEFYutwVhulfngdaojGQkOeBXgCW9CReZKO2Q0Qe28UCYQMos9oXb_Eg9PArdU0cQ0Q6ouDok1pTOVWGbaIpMmDGn5GJwtfz25qY58qHee-5vXM3jDg-7PQ_qGaeRs1e2ocPFBejFNTEIBwW4xqaOPt7QskzUrCNpxdCF_W5Ses2BrmepQxB39obwDk1BUsIxYpv7EMH1WqB7k5Z8N0mNqCjnZ4_-XmxX1biuBN_WK1Awm3p2Ml3Pl6pzybVBpcijtknsIqwJB1ZqJyStPkYq9G7PABh7AfHV9zayPVtWrWSEUnbr1OMzWKvMad-bUW4oFc9IOJEreZW1qe-y2haZynzmLRet9EZTXZEwtG4_ZW7CAjPKk0VURFreXGSUxeRw2UaEQxRXN_zyjJK3lhsB24Rc8O8IfL7UR0a4BVAyce15DiUoBjYIQT_b_K0JwnOwN_tPsB_t_eaIiLN8YCOVbLsb8d_lIykBZd-d8BaITazPB2W5iSKvGK060-XldcOF_YeVEcsuBoz6g_MexBJECrDXPgBqnh5m4J9wP_R31H3yGWvjlV6owOLDrx84AK2oaGxEyt1oviUY05Xnmy7GoHKnsltSc5LFlteG0UR3IdVJk2AWOhZlfbcEohtxpmOWfRGexgqEatxPYEH-shPWh0VAa9WM83iHgKV9u_ilFzqSy1MXJyuMdwTawFVhboCpplP3XQJeeyD3MFt5o_JNM3pJIuGiDE9UI-AGHf2i89_VitkqGGJBWqjDquzdQ1BzqnkfOQGaunsVCvVwyKmydS6nHfMvhI224ZVPGYoDcb4uUpiRWbae4ZjX9wPJEUyxppRDVd_tjCGNwIuCJier3k4FmzCwkg4Teg6GXYJjMWhFWLwJ1VN5j9Il0lF1_GVE1Ek05uXEWr2VNwSSrgbWYR8st6FV8RNvTtZix3WcP2CUh5vZ9xWj95oAs5-9wmKcSZ8sISp1Byz7dKDvifpyj99r7-0OLzeOlnm2UYWuA_FKiH88ZjTsjYHNbtrQc4jOzlorbAQ3WT-Saa6Eh5ngpVGRW60kxMaKGG2ler6i1BmRGvJpuxRh8mUsLlmyBCBA54PDfr1jM0eYEdaI3h2vR44uNCDAAynF4TQ9yRk4L_BkxH1eKNyAC0Y980xwOWHlJc_yT5oFiWWWmTYIW4s8dda-Ui8A5dLsHJoE-pmQbr-Foi9e0wfvEg1aQeF1fvCDURu1BqZtL9uYKIV0V7axPk9fv0BMnjFeY9gboc8odQTmuVxfzXDsDDVJjItVQYA-jvisf9aCKg_UCFzSopX4UjNCgwAtX6BQ-tCO2HNn3zxoI09wtm8YybUv3AQ8b6u1Nc5KlDjUwU6V1rkVxX4vVMu89-EE1CDJkZFdJX199rnyOT6nYQ95QyDnVOETwc5sO5Xltj2RzXiqBhr_OUJn3w4bVlVQ2eezrimufOmvSSt0a7cfBekiP4EMX8a0K-HkXptdxyJ4YP3myrswi0P7bFT7xZ0QAUjZRA2e2N12JpkJ6qv74XTZCU1QfR0wmxO4FBITM-UiYkFkyznqH1gY6JbASy1b5da1oA1BIBhmC0Ov1SnuseoZ1AmbnZ0gWt1-ZNMnbJFxfjtm-QxpjjSgm3hUVFm1bHl54xYq-ix9do_AZzHGem0EkkT5LzYRUNJ8y-JsA4r_fpOBaNSoSTIpFWzgv1sxtqLJKdwKTjYXtbSywYpI49xdMWSsH31eGKdleDJO4YFByYwZdL4frFrwmF7UsZsP1Rqvy7kIOG0fEA1yVbl9GrJzDenl5KqEFQPqsF4RO1sa37WHuZLKtlRwV_O3ipb0ma3B_jV5W5hE8JwjU-I-v5JMZdi9ZlnxTXni_sZ4uSKRdZZqGLaIfq1s8HpqoPlH-M4MeYAbd-vayB-C2f7_tUMpzlq_CcTMdiOqauz3hwryTpE-mV3jcI30-hCA93bQ4NxOlKxlcw_Xt2eQqwV7cGLVQW2uWbU9HKepSVdf7rSNoqDg7Vnd6URNnGvaQSJ2Zpz_qoT8-pLDqHEgTGMtRMjC6W5yaJ6fsh5X_rDoGYL0Jip0cHwE_ZIw2gsglqwQxqLy2C5qi_uY1KvbIb2ZVvQvuOIUvuHNDFkihzlJeujm9TAIZC_2vGxgYf_T_hCLC_GkUm80vOHDGERc5AwZNVppVbq9YYoqyjEilTLmFDbxXT9E8c7Ribv2re9HxZX-nHsL9YGrJQ9AFse8DIO5nVP9YudCN0AqppI9fpIa_6EFc_ahk2wTa28BGfKWpWdt8nJSfKTJhY8xCCb8nV8Wgl5yTYUlix68113gEUyFIBhjdsGs6fnAGYb43le0-0Ne24t9NQfFlxnG73yt0_h8lzhI3-1glGDfVh0CCCyf992J9hKPDRlX5vj6bBbFFirYAxYXKy70aX0nKlY0Cg9Gc4Vcd8JV8V9Kp1w-EORnFAUwROTRojnMT5ZuIgTc96vG5I9mM4gzyQarXpyFUgXGbAH1X-nMJ7i82kTYVOx3xEl_YcUfcCSZPh4_T8B86_o8aDwuxMsAzp2C7cOwmT9pcXexz8TbIAOTOF8fg8GqwtTLl7l5Jdu3zqKC2A-OyZkR4nv0ZTBg7WMyDWXRc5_Zza_Q9GzFIntPMVslE1AAdYRfgmLgz_ZKxcv5oQXoSwstXaDkkoEU8duN3xL5AmKOLwjfLJWd71572BwC9Bc_VSGpb9qmIfWqLe4f2ZeilDWW9_nnHzePgZpl9JXji5zbYEWFvnusAWuAp3h65Hp91CGNdSmmWn4sh2IvUWjoTv9b3A68DYO6buRfWIUIP-DrmYNIGe6A8ice9zuqjX1B8VSsaJZt8E4C0LbWO6Ow5FCNMnngfOoI6cMr0jwrq12eGPhA3qNY2uY-E80nKTExSfZihrFC5FeD01rRrfuOYGihsmk4vNA5IfXC0XIct7UXcxgnwHZgGZQP_iMVk8pUBNNEkLtY2AjKodSdReCtlUQJG6s-zPkKNjCi0wlq7_JqrpKmeqIPMQAyAgH8Yjye634baIh6XKFr9vAL5vlizXuKFDVxLdQANfQCmqlatu1SAxT3kx0bAmNnirKCcjEsgRPyttDCEj0c0NLCQvFN12Kos3tLc0m_g69boSz5U17rGrNgT9cjAhPm95EkpmYkAGCLlQjREWwBs52PbMoTj8lv8gene9_sWdbef27nyjjMgr03N_pdznxCN5H6xv3dXUxSIZa4vVID2_u2XiVjYvUUXBROFyi1VaACX8NhI0oC-cBhBf-3EZr9PiEoNOU0bPa9Ev8wWm5CXjWcaQQYxDkjJF6vZMTSTDDjNy6N8moKFGLZqUNG-NN1IvsQgHULHsrvxyPEC3obkn_izyrbxRMbDkRLqDVn2b_gQSS5_y3u_DtLdUuhGGK_VYZzEnJ9lZK58ZuW4VrOiYmVo0P3sPCIWLQuHVCHV_IJtWkgLgpHcfxJFP6dNtmxioyGAcGiAese9A-INR1vM_SoZpbjzXQGUoZCJfVmT5RbSqt6t9h3pDVAoBSwenLukMVC0mSE95c3qI9LqMjcTqMuvgutIt7iZlD_GzSGKRi3yja_Vn3ejnxseCxhCwbN4j65JupdfFJafKxGaiVa0R8CeUsss4lhdNHiCCGfmSMIkORfSc3ZkkKa8G47fy4A9W8nxr0_xjNk-Na-EWYJZXccvsdzk8_FATOozJJk8e_lOGRT6_FE1siYfRoiAlFcFAb5obwVcM0C1_Rq7Ny2yGvPHT_YNewJhpkIjmQDcbVJqaPb06Hm4JIaqEkMV0HdyjemiAJwtaU3IdgwAvpaUbUOJ_CdYzcQSbqFoJ11b0yGGQDFmK4t3_GC4mwycooIUst2BaZTak6VOakwDK2xWvxE1vP0qHzm4LRpQBbpZoixSFK6R20mDIuv071hwDMR3cFuLCBR8SgDsqAEUy56dM3P3XjZ24Xp1nez4OnvdqI-JkQ_G5hlkROZmQhWrY1hpGeXCtrP4_tOWP18SqX5_l1LWhN2rtbR8Bw58_7zzfSSG_W92VVhHTyvK6JLoepBYEA16aQQ27w0IsEvcYyB55PXYgL2p0IlaHwvVnzA9_dPjtCZfQZeQBf0u42F9oI7OqTPstEJVZPu_knb5YC4BEtBQASGZdtRxSTZRS71dYR3MFGUZogsc2XlcqMpiX2QOP1fdEA6INn6s9TjRq56TbQaHpn8NqJ_bT2WVWv8LmCeDo3ucooV12JRL-yNd8VM2brWuAbfJabYV5gBT5NVEnBU26YlSCX_l-eKOrvQig0yvkmFoP4hneska7YwUqdKmxjo_PSkC2bIDbkc34LTaKPNwxf3gZMzNDn_w76DiEDjvkoChOgLTrJcx0-WJv0nR75IG1mSUzFbjh-zQ5BrkAdoIvbOGgsQwQFoOkAjFwvcuVlfihWtI1aSE9jL1Q-OV6W7Ayx3vt8C0LCzVAc7zIq4wLSLC8bzMkMkVEfySfXk8Y3DpDruaO2hRUELKouhEvn_-v_6CRh2x5JGLMLaEdts4JZHEYR_CX-5byA3BC9c4eGJoGwy_DhXrWQIyVTkujXlRk8-x-pCePQrdnry6evIdgg8PbMdE6gVQi7uxU4P32zXwr3EAcgsnh-zqtTyIntsFBiIqEiRgUHuaGXLSvVOIVuK1QQEt4Hs3OLFZqB-DtFsyzZioRNTDfeu2cnt0N8OSnaBa0vxoiNw3_H-DjDq7NHtRUt0G-JIvnchConisuDUedhjMs2Lwfe0XCOLDMeKjDhJ_-UICE8EdIBj0G1oh_7tPvJ_r-QRSB_UGm0CNrfTWcte9NTvXhcrgG0tLFKvgABqh-PbWpPfF8F30Lw16K5daOkEf5qwG8B92_HX5jIakwGR3gGTax0Ne44nQEjX0sD6jHTJf4ZuNCvko5XzhKFIbMzqXIlAT1tFHh8tpRrDYwhCgn51JIxtatzTsQCGexIljfBm3R7l42RQPXNe7lSJugfDVUMIyi10lufblquTKConOASeNwZ7sPXhmPX8FLnRddDHh7VL-7IKbcsRIRf7-SmmV-bBXSxqb_zhclQBRPpeSTa9gCB1kq06CXgmLsTffpuViEGbFZp2mCvItSY2BQorjRQ8Q5DJvtuc6GUXFMVY7djGwqc5STY-04tCm2KobTzMKQG3vSnK8Zdv9S4O_odge3pNvQuaqCqGDv5p74I5GB3gMda_GlrZP3IkTRGG2v8QlQEnXceIxm8cX0nCXik3wJLw4fH_UsCd3TQbC_SlOyKWIw77R5w-Org_Dbl2hwMTz6YZkhHPsdMvr0aox5SkN8KERlLX_sIp0rNqCNbCLgQQ71mWzF1t2qUqvT1g0mlkC6tkkr6oqhF0IQcYRAvcxNEK5brjlq0TVR9JAejJZq9liU9vwG1BF_wxdHizpT6bf_eT9xHz8o7qF0V_YI7NII2MLanxmBfVmkL1W1dXqlQQR058Qnl0qSz_i3tPYXNvW4YgT2P5qSbGkcS4Hdolr0ZNWcxJ8CONCssBkMn7gcjws6EGAbBDaPbP8x4kRww966TsHLW8xtB6GSF02fvPxpiv0ETfowPNw2l_Qp1oP7bQR1JpotoWIpum9z_qvG-5vAKdH0vJR6BTcXh8lFqsywFP4ZHxaGEjgZDNAkzm21bZi1ARr9sxMcuhOrJHp1qsbIVylJQjb-Me8EaAnOUQq5Y2zvbFQdc2_Ag5ckmjNQVYhSau4Mni2UNMYJEGar-CQVBv-JP0mKP_ipMcfS47NDQoZGsfIVoe4Z-p4S96SEQc0eAfSvPmfIoXF8O63Bo3joWX6BUhz_3PgnqMsjc7rM8oyBwHkDICqUCgYV6YqdlAxGBPVtcrhFiVzWlV6Qdy56Jcq9DP39CaLObJtOKGtToEaQL-gTU4V3HLBchKtzxLozMNqT67R3jWSaJ9gJhvO_s-KH31mB6RY_iOF-JRH6IkxepgC1UPTJDaz2NmiheuBO09knY7ZZvgB_t5gNsE6GNbcS5TPqplIztRL2iFS0"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "STYNa8vxJJSmxdIPgpquyQM",
+  "usage_metadata": {
+   "candidates_token_count": 150,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 150
+    }
+   ],
+   "prompt_token_count": 2563,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 2563
+    }
+   ],
+   "thoughts_token_count": 1604,
+   "total_token_count": 4317
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 4,
+   "requirement_lines_estimate": 4,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 4 content lines under Requirement: Tool architect generates component sources and Scenario: Generated tool extraction describe externally testable behavior (1 SHALL line and 3 GIVEN/WHEN/THEN lines, with named output artifacts passing the Rule 4a black-box test), making requirements dominant and implementation none."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 150,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 150
+   }
+  ],
+  "prompt_token_count": 2563,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2563
+   }
+  ],
+  "thoughts_token_count": 1604,
+  "total_token_count": 4317
+ },
+ "text": "{\"is_spec\": true, \"body_lines_estimate\": 4, \"requirement_lines_estimate\": 4, \"implementation_lines_estimate\": 0, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"complete\", \"rationale\": \"All 4 content lines under Requirement: Tool architect generates component sources and Scenario: Generated tool extraction describe externally testable behavior (1 SHALL line and 3 GIVEN/WHEN/THEN lines, with named output artifacts passing the Rule 4a black-box test), making requirements dominant and implementation none.\"}",
+ "status": "ok",
+ "item_id": "D074",
+ "called_utc": "2026-11-30T08:40:31+00:00"
+}

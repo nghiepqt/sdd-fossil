@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 19,\n  \"requirement_lines_estimate\": 19,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 19 body lines across the three Requirement sections (createEngine, dispatch, and rendering API) and their eight scenarios specify externally observable SDK API contracts and black-box behavior, making requirements dominant (100%). No internal implementation details or dedicated implementation sections appear in the body (the three 31-line HTML comments are excluded per Rule 4b).\"\n}",
+       "thought_signature": "Eow1Cok1AVjVB3sroyFFDDUDcfxLvas3-0Jeaqbo4aawB9i_rRJKW-8MdgPyvltM-dU_naNZ42__q4lCGU2DYZ9sIBdF_wVenKsTX4u_DjTVsEL48AKiZnrW3lOi_kwWpGhXWkL0H3s72WDanI0jySocy3MUwJStRfj9xBgzlXVE4vGqOfp9n_Oz8SaX4PLpFbErcuHFNkUQBXKwVpdTCNk10QdPMKG3WUvGHW7X6aWKwaGgc7MBBusM_zq2vxBVQrWSrb33FN9deTXqOb696nG_6SCg5Xhoerm2Gvs8qP6R9YFA745jCWnQDpVw71rWX1vx3OydXcT3iSnjmmyX6OomebnmKqeXA_XHtnw7eihZJLfPyiXpJFoXSSN_9zRqMfiQQsc4IjEeo9B4DnS58SkQOnFZga26Ddygjj6B3qmnOpF1aNeEQ4fMSoJ33C2dSpaoHHAeG0Q1DC0lIzmiHtL7FYPWeGfwPw6-S4KXqpyPSYu84D8BRezqakgWzmOrztbF-vZnA6j7lOTOpteA9kCGieB1lMDsCptNd8IL26I_ZOWi51q8CYH9hAYnfv6lPVwJxgbA6Vr5dMSeRQgm9w825gEAOyiAjyZX33sFQKwqTSnrPKH_L6xZUq-F5AuuxFnhtEiP6I8v34iwrO1mLSvaj_tuQMQIYKjMSLrrWBVbkq1h3s5p2dYLB2IPU5S929C40m1728flIZZ3O_c2sKHJ8wF2O9gZ-7j_c7btpSwrF0zRuDFLxihxSr-rWBvKT3buXtpbEhEUnY1rHvxuccDZPMvISX3qdM0DnDen6BYVa7yR0M_y3vcKhKbT8sIhuwLjV6P28gWWUrRD1vyrKsq14amJr6I_noFj4xaDF3NQ4RsgzRXTyhabY6bxA7JgySYKppVi4BdQBUOxUtbEJzvAus5q37xN0XUZil5Sb0EeOiNQ2TbX0uDFox1a0t4wMXRDiwvTQVbi1H4kW7hBPX60lZ9WSjC2Q8ePt2coe9a2BdA-HSif6RDX0vqhJauTuNvbNMF8kbUrufVs3P5DY3-KQnz1n5G0hu3COF2oihc6lb21q_nmdk4gpc1fngpzgVO5ErAFByqw4hvZhU-EnpUhgiX_TPQ3fSvJOe-siKNEWeVEmUDnn3YNEKNHJ1nfcdkP8yMMPljrz7hzoJKFT334dyBoncCueeenF_0R_0M5qdM82CMk8o33b_uVInIf42QugY8k7qc9c3y9Niag1zWnntVP9UfTI61baoTGulUcgp684TpSutOhBL179Xm4484PEzAYPOUiXftLxycJNzVnwKb-iojkkEmxFFFtApeoKVZWlg5dqUVIP_HXuBhVKN3LLPyt0sGq6fI5Y9IGiwGq4NAg-hcYm9iX1BOtc2nxuBEkC2VS2JV68bDrLCT9IKIfEth63oke18DvBdN9oTj-1V4n_YXxS964i2at5QUfA0a8TQ-iCXpeRKgCAaXvLpJQhpVIePplL1jNOxwdnQglM1T33JOfHkPNkfJqSgGA4aNAOPZ6nUT3sMff67uU2TtQsYhFaA1CoPIw2G-ab1BJoopkL1JX5itEjvEAOCFLMhKx09h1L4pwOKj0IWgMC87WbeX0vHEDJfRYH5jEc_KFPOzuztF2BjTi_Fowb3btzyJc7x9XYlpSpZAXGcsDRrgqahn9rivX1rhWrqRxTToQ3yDuUdJSkI1muRc-RQoyxr9dOG-OL5b7lXweNaAkN3EsN3P6PKQYXYyQj9ijeFa2BDuC1m12k52iAljHyirfqlIu_81LMCj6pFrbHY8mjDeloNueIKxQ7bjRHFTZIx6VSeb2HQEPi7we1adBceI7hFVnzPs-lho4my5DE9Qb9mZoMSsJCvOE__O6hTfhg71NjyjVBJuHT6ynhsJIhMLuPOKjmA8JAuKxdLQenkJIBBb1cqhqRYKmAII5fXseXx9Wu1xxosHy2NIftCa3zYigEQMd6gMmSdyG0atEoTi1Zpehjylnye4ZR1OMU4vAzVfCCpxvUCCehMJUULNngnCOwM0CvDWL_YsrWXegcdB_wyAXTeAu5enwpIgSAjVSLM0-tZdtG9gA8tnssxBn-z_eKpCS7iLyuefPQhiCKmVk8hUT0GEhsGvsUdGqL2V_2a5xm_KVLEp7jrLwAB4aCO9rf6pdvqrnQroUbm05EEa7zJMMbf4NYq7RozvXx1nchK0NsrDTiBQo9mV-IgPRXn3JovN_cMsViAd1Z6LUUtWw426eQ9iV9fKwXOXgShuIxd9QauWlv0HRCBKkrz23jfJjJ8Hwkee_9sVBlawDJGCviA4uqnHq6EmNy0npSe1_pOh3bmUdtYG7IXYRO86exo2rIHH1jBPxuu8ChhFcsZUIRHs42Gc7JbwPuZP8_eVk4l-uDLwdADMqPtFeWabOWaUjmeUVDsROF9A23cTywELF7x59L4IuCXXMIo9FAIvMlCNSiXaxOKlKoo-5kKP-ShyC5RyRfYWYFEydsMWx6pERLfU8S863AM6i6-t0OozVIgFPLREaYdubDtxQ-_cA7WRxO7Qo9NnyP12hoCgcQBjV1N5_y70gC-iZaiU9YSp2tAvDyQGYPIXbY-vqdwl48d2bLrsSUOHLsoZmQaGWzeck1pZVE7rntSnUnWkDlmo1gLfFNBhfqEtarSmdeBxvl19nfEVHoLUdFZcnZLXMy24l-UUpkXsb8BOptO_p3D6J2eSA9mK3C7kawjsQEy19046VJypVBMu6QamifkQqaX_HQ8-FcOE_yfPDsejtuynp_gI4l0yKud3nh5apjp2VicIeADDZlGFEu3uFgi5UTOaefQCbCKDIS3Bf-2DCbM5PjosjCT76Dq-HlO-vJcHYsrQI19fWWTDAjLi7SRuFx3RiiHoE5EAM_MhiKJHu_ZKC8HjB8rbB4420uEYoCRdL2solBddLmQPVvmtZPfD7g0dx0Kv3y9N7WbxhfpJPsrIwYpEAbTdfQhqDDRpTKP3iQECBNwFDn85b76WbfZG7kZgH7Advo15P2QVOoQUxONqL1Zl6f9BFMlekDJB4VJ1b-X5QidQzSYIm8qwDXSyYww8MMfVB2lGpdSHr-ne2ajuZUnM-BZ7CbM4muPpyXLvHw6DGKy5RIy8RKwXTqUfGbSLhdMKQjMSPlLGJQRUV9rmQ8PAiwLgZZ9y934dZfMheUulQ023sSrLDW4WilShoB6XKJ1gSAgQw_XyG8EMtf40gFTUT8O4oew9xooUETaEf10BDeWJZiSL_3kgb-9vnb3ZNiPGr5-9icWBGLAktao7xTcV2l5QV6zByFX6BzZ2Cktp01ohyi0eTtjmx4ZdwXnM2JOao65Jz52NBRStpelj5iaFMjdrX_xuCjw4ngJ_Jr9DRWe9Cf_Q9zjsxJQY7ypNLG8NhvhvTY_GqAzfQtGqW5WDmf_phuFYWiHzGWWklLBZ8ulJQhZzLbHGMqVRXuzgsr1cwJbcl9b1ga-lSUFSrMPe0hXYVIQ3jPU5GoQvDkSmW1CB2CVvTPiAIU5DwawnCOAGV2A7PA4VIkdC4AH9B4D4QcpEexdg2y9jy8XYXqhg82qiOj8pDABpScu83W6LE_pknR-GmoPOR3qmxNhzJW2XM2oKjAupUcLQYAOhCTVQ4niUfiat02iUX8sx5JsQq1GFoRmPDh7QeSRL3aaBQY7VkyDu7cwOZ_TsEkQiRN3yZcOYFUUSVfl0IM00h2uv_bezL35EACKqcqxUbNsl0x2GJMkoiDnlcFQGH2L_bJy-eEFxzRi8Mo8wERzNOFu9U6CKyn2ZLqUFk803BhLkEVqjY67sGoI9xL558KU7WGIUdOHznf-7tg_jWKYAE4ZxFkmROWCvKKKA55ZWL0Ewv0uuQ7fLDlRmq_1IBFfFyvAP4BSdZlJBteNDDtHAQf6F0l_Bd7YVo63qpzymcgGc6Zm8vEC21OP_brCyJtjsM9yAmOcueiNgMjplMAE2Zgaoz15wYPDulTpaQuBiPCYM0vGg3GG71L_S8U3GUcbtQKIhua5f8KpbSP8sjghUbPOAhpPDqYC2Y_xRLJMtLl5SmIz75ROV_54aHO6Dt1ZWRpS8flyQKyctVvnKIkiuvDGqdwLHLCeqimdwqV--WAVGRjpA-jMlIrk4F3HlSq9QgiFE8aSTy5S9-KtinHHsH0S_WxXSLP2IjroM3Zww5upB5WmptQozGJJ4syMrsDKfDrjQxgMLkx4GbLMX8oLNhxh4_af2NRwGKGSdAd8lnN2FrPWqTT3MRvx2SZ9MfKlrebBIu34mZODpjR4UCF6ukPREdJwc-v-cPw5IUP7xnMOEeuWObE0I4ecendaBOHJkhDskUOt8024kZ535uKMkVawWTWWpR-voQLJVsarMjRT-yg3XYXbiLJ3zrqpkVnVf3N_t-Kqg-kfJVKEv9DPRM9_Ov8YY7RZnnM2dKdNIJ6-i-ObDvE0P6himbtYtncKZgCSkRz0eIwFDsWayeA6h6WRg4wxQBDL7UtTBnMOK4y8nN24a1qEdST4BnC3sMpuR0rFTLGrTM8klgMkwJB22zcgR-MIfCH-AU3TrCPuJrvHsnzp-a6UEn0eG38LaQ54nob9ly0Eulk9ySlvRff7fWVzFyVVymlYxGBcmhChbYvHvGub2mZCelqfplZtJF5kNHALXKDlX0AmYLPqAGwLYHsrZJCSnkLlAPNo_8_i3_IS8LWwPaohIt7QGp9ocpD6xDRSrB6SzKZmetANBKMbLMB0EZsoxrmODrscThXMuEvnye8ILDEa7mu3ZTDGaxCN38HaTbhpNAhJ7eLnKOhgLwzFBlNBjM7_IwfIKgufv9AUSqe-zdHnZuvla-gYxMKIM5H76HnKhiI5WbPK9E3ir1ZT1R9o7cnz7yG07XKj0o90Fj1D2IlWi8-KQg-x0OSVoW9CM3j2LG5k-FHauG-u7YmdVfQPlqdT5cU3We8tLTFLxQ0PdxJTDL81RM8b-WtE3fLOscSzUmBckA2EzGqMZ4G4ZDKeX1XDeu3lGs07nZ9Sy3y6C5WF-zfccpuq5BL64LWAwv_IxzeMkHTdFkr3_lTwJ2DW_FxnF0GCIVUdPUk27aqyKirFPqnvQNEwTx8YZkHySS0wNz5oFRCRJEl3Q3Rx_rXDxlAclC0UzcU1cra5-ykwIvXYsgO0lUgYEsgpmTFhDE7U_VMQxt0WsjVD1yT_qGv1h3sli4bG08wJK8laROPXKdNqoY2snXfmGIFqLxc_Si9d8SH1KW914F0aehjSYDe2933M1T0489IVXwUYwZldf2sW9qGg5YgLTVLYxQ9UjXQMLp1frTRAHxyQALUAE_Ja8HjPFoPjmOweeCLvz0qjNL6dI1uvbZNRu75PJnjA0eksIH5WyW_ZeZSOBX68iapc0xwUTcPq-BtsLaIxVKLO8ILckF7StXDZ8h5m6ChUXlv6oB5aMqoQcEIhKWPv3MCJLEjP_7AdZmiCJVj6LaBwOsIOQJiRxcPW3xT-mdGqkjI-iji6_oNWAcJEtKP6gqZMdVjNZ6eio_xRnoTZLQ0AGjjSRt-Vg7gUgzT-x9eGXboKcKHCIXW1MmGT-_Ggrna4XOH-Kfhu1_CAa1d4bywy2x_SR2EZ9R6tbbwiOlOmWHv-K3rLQIs677vRE-dO1weF_NokL2UqfAEOv3mIm6vhB-C3DXeU2nyt74peEmnf0XKICNd29j12VGVaCkCovUG1Blc6uwZ67kgPkIK_7jNcvHB3UGcTlYvcArYjf6ctUp6oIvsGoaqcE4ZeBbpnqKRtAJ5gG5eOBG-tmLB-32dNgEVtsz3a6Bd7W1OT_bAnhMk5Utek8WE-QzKchLDSFmV1z_41XXkRBCUaa8Ll4yia2ZfNlD3SDmGCXxwOj86Rh3jbVAOgUiUpZSkSlxTQK7SWUlk3VKjq0S6J5nnpAyEptfloWW1fSRB2FHzmu19lyqyWGn7IfRWMn2XBM95Gg9PTfK1lazj5y_Jo27LLrro_SNpVNfBiuj7ro1TcIZy4fixamipciPABSO94WKcdQ3_Gu80at_-2hdwxRdEq_7bKIWAdP-3kudgTtPHJG_VOHceVu7Ci4QwykeHnsWdli8e8L7LT90xhPGOL9jqmC2me6B8rFdiFU4jBi_kzOyQJEE3a-Bl88GJZbFBL-c-vKfZZwXXuUu7auymG7XyL9hYf4X8o-BxQvRGxt62ffs22h2pAz-sEQnLpmPmlqkKpmj1r44BCYBQdo3W9UaGp0JUyWom3kKlM9Pk31sRgE_g40m6jLQHrIcvFI9XmU57n0qFsuRlt_EnzzNa1tHD9dZRtbbKhjJSAxcxHD6cch9h1BG_V-0WDp76kdbLbevRVNFO1GrR2-ONMEvwnggreEVAWjY517AvMUUtXkXh2WDyT00_VjBslt8oflwoYVvm9kQUoVb9L62AvD_7FvX4-7wFrVMufD8n6i-Vrk6WxyZjSy6ohnomtM_Zoitfx0G9Nu1uOmWiAOTN6aaMrFZ2dSp_SObHJ55TjULMmqopCwrpmqfflHziOsgumCEzA5NPnJCJ5c5as1DjVupDsZDI6BMYrXLRIfAGwpumbvJwbZ_NTasPp9doVCm9cRYLbNXC2lILQ_jbyUVPX8bSYZj_OXxieA6WwEtD-1TThCJJ65XMiJpPzPSdQzU-Mm9hrxDHJnzXkm4OPt1un_lu5PcOqyRnBab7C-SgWwqBpD8Yfp2YDnXaSuIQBB0SbjMy3Hi60-29EUbqwsaRseZ4cc1xKtnVM9acWbpoJuJdwh-zHKXQTrggoW8tW0f1t5iJFjics3w93TZirZWrh3vuOYBioXcjfv380YYTbURf2o9QNcYSGwjclYfGmUjaLctZ1URyFckJsnHqlaGTGIDMTNfLomaK9Qzu0PiVnJlKl9pTb8CQ3V6bz8N5t3UKQA81oA0554N6GCVfptKNEWxOZaZl0nIu7nNPBgOfH7omS0xj24yCFxuAz0mr8BDchj82_ntrJZ1-wcBi6PZ1oKKtXWQv9EZqJBKisNW64j5wvX2c_yjiWGtyxkOwOFzeBQImsF7CwsJn0qQd9TYI4veInUvY1QgxkWlU3Hadf4-WGUesYsa_bgaf_-inY4KuvEp4vAmt_kaefihYU0XCweBcdB0DgDR_Cac0ukGfWaqOVu9qkwwiJI8Y5n6uyeTivesTAqNlC3Vqy1vMVamHBDfH7uujo1GM62AEKYjCpKUWk_GH8V3EmTNa3R9IqXiYI_c23NX7LFBaCO4OKB8oUTkxlI3WJqLK-diFYiGa0pc-KbcjtjbQtcXYjRrDlNfWaYAjHbEV5eglPZGmMJbLfJ4FkHEKMu03YYpkxJuGInmccfLoqxGR0_vCJhIWCL2P_1vd_J-UECUIC1KSJnZf8tdGhMbNaasY0nHsw0v1XDiEoB03KbznneLHIdiVwjfRfHEcTRi1llpaC0RCHN-yGjZX8xqa54SyjSiTzaLX0RpSX9fZYVcnB7RUrcbPnJvOIgTF8H_QQmuFWqxLhB9j0m_IpIA24pgSUDKRLML-qyrUTnbqnGwOAduAxlFhs83lT2KhiGzSp2mZB6DRXv8EOpdgpzHj84cLhZc5-MBcylF_C4CAPTj4wB235_iowHVl8oUuGJBOjMGzqP5r_OViRZuWxMC1AaG1MNeyxYAWg3sJe6o_6pMPY3kouE8EFUxg8ZXQmFUl-ronHbxffs4EoIzsyCJV1XUPmovxo5lUwj5YWsXWxx_a2rYV_y-i3B-HWWBcERquUAsF2gVkZRLwNfAfVY_gh9U8N6oCwlIRfA_j0J7ySe7zPyBdMrUQgFomkgQdNO2g7uTXh2GkwL4gYKbGbNQYRvK7BqCRudshqrH0sjDrprd8j4SqKsRWM35N3t5fbxipzNlFtl-AQ9LknsKaQRmOqSP44qxBGqWKccpniFjlKeizZWCWQd3HVbR7EhMNQcsaGMcC4s6jTLWmofx6jIGaSwiboF2IdgfK6xyksyWtR1V4vJ8mT9y7vj0zpyeosld4Mn_kfUqxv63b8MZ_VVlB3eSjSQ72hgLvWt_hyGhlbk45asXsEhxX3KShHY3rhHovniopVBl8zRfQsMwlBchbvrh4vKwM3g0iqq277lnn10JAtfn3JQNwO5kTNvcSn7PNhSi7Lf3ltF7ODX5Ux-vtsPa18R8YxW2H6DP8L2-XCq3GhsvU6aFeIUFl3w1IxkiMulcNL-NRj62SdzREVoJAGAYi-6qNnVFQZQr84Vf6JH8sezmHKh0UaHXoEPebSFISjRbxnoGeeKT97USGQHNyJwnS5m47Zsr7UH30sAECY029o6ypiI8Q6cjwM-GmbaNoVZGsD7JrCDlGjBUNBLpwVWil27QHeqefKGvHs94Cb2WxcYR0c8lopW4gyh7V6blTja18OnmtWHvVyW8hjPeaChREX4xG4ZTi6puhqodTsBFwu6hCOJSdLxMq3clMO5pRXzSRDKu5vKv_seMJR3VfWH-ZRcOd5LxpfrSUWV9czlOY8PGbbVxH0a42dhglsd0_B1VUc1-5Z6QhiumvADQy4qSn-ECO0K5mowhG4GXKtjWBKJHTLN29rIVPQyCPi1TArdcXhqjLkxRgalyit2Waa9X2J6J_0USp6l3OBlIW7CCdX0kvqkgw9IdqwkfuaBeN6ozEgapzsAnCcr9LYxTutR2Ko19lo6nHryG4I7RJ3r3WP-Z-r7WgqHaSuoPCFzRwO0PHHfVbVPvi5zuuHmHitrg26zpF-8xRMbYrQBETcsP8G69EkFielZV2WB-7iuLl-DEsVLieskmtT-RrnbtnxIdiXvM5NB8uldgfCUI_Mn0qtJN21FFAHYDmz06bK6TBs_JT5IigVfzy5xr6JvHqdS15hWNdj31jBb1XyiayMSDL6OhlMHkkSuUjmZi_pPFndSUtWE59X_Ao04ysiu3MXwb4Mqzf6XHCGhSj8BAg8drK-NUfXa-0nICKX74G9h0xmObYX11F35dGk7dBSM1P73i3wN3XRPlFa3jQXawL6Q8bqsG178B2dgC33i6CTLTmjzxOIE2kvFphFTli0o0WinT3gPoFWNM76cWYg5MTeEo8w=="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "QxwVa7ubLNmEytMP0L-ImAs",
+  "usage_metadata": {
+   "candidates_token_count": 186,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 186
+    }
+   ],
+   "prompt_token_count": 3357,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 3357
+    }
+   ],
+   "thoughts_token_count": 1730,
+   "total_token_count": 5273
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 19,
+   "requirement_lines_estimate": 19,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 19 body lines across the three Requirement sections (createEngine, dispatch, and rendering API) and their eight scenarios specify externally observable SDK API contracts and black-box behavior, making requirements dominant (100%). No internal implementation details or dedicated implementation sections appear in the body (the three 31-line HTML comments are excluded per Rule 4b)."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 186,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 186
+   }
+  ],
+  "prompt_token_count": 3357,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 3357
+   }
+  ],
+  "thoughts_token_count": 1730,
+  "total_token_count": 5273
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 19,\n  \"requirement_lines_estimate\": 19,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 19 body lines across the three Requirement sections (createEngine, dispatch, and rendering API) and their eight scenarios specify externally observable SDK API contracts and black-box behavior, making requirements dominant (100%). No internal implementation details or dedicated implementation sections appear in the body (the three 31-line HTML comments are excluded per Rule 4b).\"\n}",
+ "status": "ok",
+ "item_id": "D156",
+ "called_utc": "2026-12-06T08:26:52+00:00"
+}

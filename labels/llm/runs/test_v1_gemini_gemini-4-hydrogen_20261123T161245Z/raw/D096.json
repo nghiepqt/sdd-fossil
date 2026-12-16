@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 16,\n  \"requirement_lines_estimate\": 16,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 16 body lines across both requirements ('Release PR Generation' and 'Release Publication') and their three scenarios describe externally observable PR, changelog, version, tag, GitHub Release, and registry outcomes, making requirements dominant. Even the line checking the 'package.json' version in the PR passes the Rule 4a black-box test as observable PR output, leaving 0 implementation lines and no dedicated implementation section.\"\n}",
+       "thought_signature": "ErE2Cq42AVjVB3szMok6e0ld_odfZZS0gyYg5y8KYZO6AJkPE9yhDbs-bSQ9_7KfHoYZ4PNbrgjKNtXI11jcawzT3wqa6pC5X9yFM_jKwvB6RJuiOHqPMlNEZs--KA57GNBVuFtjoiO0VoOH6NGqYxgukG7OE8ro__qQiYtSf2CJI11sy8BjSkePn4xc9XLNqsDGF4RIKOExvQpzDfR8Ds4AR_6tBuI7KwGsZWMKcx0Ll1IHn792wOknfmtsB5sFWyO9lJxJ2VlZRmujezV0UiGKRgQH39O1Fg_CR08xTOajkrEL5OUB-nUBNi9smqvaesTslZx7zPxKImMns-1K9StnmPfDGWoZJw8pbX5zlZupGy1ne3MJJYYHFNSav8LkuA39sv5bqVgrJ4MbwLWHf_edmfa3jS7TJQfX3QhqgRk5QfcRKi5lw-yVsigr-6LLO_Ba5bwlZLxo87RN_lsYWal0H2qVKV6Jq-UF6sHgw-eGAwoXxXzhEQGYPyMEG8pADdCoI5_rFWRkYO77ScUO5cmXiglRPiBS_ud7bZt2R6NafQEqWvCtk0aVN9Z0ZMZKuUt4K3NxmOR2aOOFQMXZD3943BENPXm6FcaJFtsSCEqWbCCuqeAZt1a3W4i8kD6-rnBsmyRioa87QXcE0b4ETFBvUfrNfdfRmyZJ4PURZVng5VCKuJkIKQLykXH60i2P8nyGB5YdCCQYc-m5d4Kbzh5cX_4_In-6LVkWP0PwcOPsnLFtazPixwld9CaLWcbAoL6xFFhzj0OwrOQd8DfSrkGtEg-13zUBzJvaz7LzhpSiSwu2Angub_hJg-hu_9nDXAOkMoYRtsdc0nvTyJeZR8m9SMQ3BNx9Hz3brAqMkXJ8DV_V6TEmjnYtZol-vlF4p1patOzPK4_MWTlCyt9WNfepmpXDRacgAPcfc0sf_4e-dbROO520vy0BJzeOb5Qv_5sV0pzj0gEO-tD1vM9ZX9crdl5GiLQyhk-7Z2NyuLyrNCrWUdIxER1vaBrjBsRwojw0118AuM4H3gPvzjwBZikjPM6EULye6LD4MQ95--RpAsbx-I_kdfXXkCKNXxX2idqXUe1rzogv8ThyZTCkk5Lz6n9NBVMLddWenLA0Y-ReewauNSG-WbyQgO3KFaV5b9Ljijx8My-wIZs9dg-BqAj-YiRCZHHfGhViBevyfPBcMuydcTplHFOcL6Xe_d8UkEkA-_GFuBOn_rBIBbn4PGa5wCTuPUR6GlHK4aqOJNBMapXbZXBYrwv-5Eoc-kNSuN64F9lg65Q4jNAKHWZuge-cEvvZEPqXUrvUO7P_Ab09oANXntqtw8zXY20yJom8FJWx5n7WRW3NEx-XaP065DHxi_vGw8Oh1pOB-8qPxW5FjcCyByJ7SLZm0ilx5Lf1v-Ih9aYCWeRDqB2BxL3b-GFQXrcUNvTMwpzUF9HVrX0dCUTe8ufxyOMPMboj5C4DAQTVM5rQVade2-_u1UEB45mjvwpiKC3RQ_n50Y33xxU-wtbXmDlJzcWk0cLXjjyxtfFg7QYEXbvcvoszMpFqkrkufNnOz3yyIISwM1QVaUDmMvOR31Zl76M7EXG5xONMtIjTxyoZk0zbgzkXQrmxGAqi3gEpBbNWntpyN6p2pqSNf46t2eZqnkk3P-OYLlMBEpoJBT6J-JDrfv4S8IyMcZGHgJT_qMOnYoyhvX9rWbBxUT7KRyt9TPs6M7vNeLGO0TvewZH2nE7boR6j5jNHa-PToYAjd_kTDf6Pwxbv39jzhcXjXXWHLF8LkWe_vltqdXJQUefiO6gq4VGRoCDeGqEce9xmJmrpgTqWeL4Hwe-4pNQJPZhJqNPvZ1P1Zcfa_2dNUrX6_xsVij2Tl8_Gef_he_REpbJYPjtMfnBpjAAE51kALPLyLuG482Yyr1QMMySjiDu-CrrGGLX9vi3966j9YNTv7r71DKmzkZC_HzExU58xakj-8cWkuZktD2aBpe6VqoAqwJuT9f0WLQv-t1OSVbcFWwZknr6yynjBxl0_7gOAjIFDKuX1F3qk4VgD0OIiyWx5DRQGhbIcys8i0FS_RiIPpMyv0b759Zo10dPaWXnAFyfexSsN5rcnxlI6MPvxlzctKoLXvE0G0pTK-xPvLgTyeAvqlDHMabBygNnYHu9asxzyLb5w9xfLooLMzUIWX6QsnN3yjhtamsY2lXFO6HEu9kSZOfHUFdF9ZLRAkR4S8rkqSe--M6sj1wiYnxQ70NAMtWqwnveP4ioLmk876LUjpiJkbLKrvBlvLjNuNLHiNd00px0cjMw5kO6sgLBYcf4lzLdiq61b26br9jCqStjKezFbRU6TY1Jl5vUc0v4wzWLfB4IarloVwxqwE4NZcZQGGYxyKPuhNPFrS2H9VovMXZgdtw9HF9nmFnYx1dyDh3Hg-0KWVG9k9F40nv34-fFYzeY0xZvwlA6yKBJdcucIezOlcFS8W3AS6nV0NMAAksswTM2-Gh1wOOeGLAgPW1L4jq2cZdzG6wJOyWrHs7pAuRLnSnmL1jZFcWzNP13qtu2r3jAl1uOTtOciYBzgsr7InYy31M4sWYRGPtalo6Mr2Reto6YOjZUClqwXHtTQ_pXW0R523XeB25fzbuPNAEW8q-1CyxXm9fhmGAwBe7k6zVnb9F3Ah_WDXaWhV5x_Kh9rRjzKzyKgjtwGdlFvjEohAr9J5fV9dGKwIbFVdiYbc-8lY9hPeBUFUJ9aT3QiyPWpSrwZ_o-ujiZyviF_Fn9ZrR5FF-FYZfqVk-ueUlydobp8TcgQvTgC7ZOvBMwUPEh5fG1fgvjgfrX6QQC-1NXvwjwHlypKZt-KA2rEk61kNVR3CoGtZr8R9rM8alO-bg-i2ohOPfGfty-lNIwKfm54mxvu-SfAxaL4VpyRWA0U6x4Xfal4vpuY9Jw2HYABv8AbRUQQ3daaXeizuvFIV3aOPiG4P4okVUwk8BXgcbi5ESIF80QE8E2X_H793PZfheuotth4e1rv5iTBNrY-k6XqPFrANXdHaTIJPB9ClBzSWIIounwLLtNsLQNjU9Z81Ub_1Ri_Qy5boFF54jgVcahYSrvb9tzLv3IVoyCOfu4u9hMwta7UV_lYswlI9CK1h-2YJizFWrhTytvcejFJt4o31ZweWaOSq4f_7O6WoUyhlp0KjiKgKQ3HDKPNcST6JXlc4RBv-zrBIeN2oJzJd67OlM8s_dkBuijH-08LG1MgLruGqFF3IsCfNNW1PyrM7UKKSIHhF2lpMjqTKy3RhwltCl7OhGisFJtXb3otAxqARlKv3Z3cYgutOnK-HlyULh7GbEOSQRS-CXS7s5GMXpqoEvPLg36q33oOxiMUzD6t4C6ak4qEIXpjne7iQylXep4Ox_MIatP4Bx3RAppWeWWrxPcg3edO-1Z9SL-E49jo9hZzPnGhb5Ca5C7gxVSVXk3LUCy3Lsx-9w1ZUyhLspzNSZVxm29lUrRhMQqtnsgWLt2LjDfswuAOQF6N0BtascjLgeYZN4sIxn1tEHSHYsQ16NssCUTUMCh-aU2OWcFPT45pqWWbtR9G1yrLOka3PPOe27hOUm-aKFKIIYuo-RHE2jdPkP0lAQHoStdJM4RJJyPFUyMu2-3ORBj5Xp6TX6onJh4CIg6ztn4LRo_AHMmI8m3YKmrEKw2IhvKLWj99WQJIKo-k_VR2YjEN1kCbXIMp5Wwp-EgnZE56dTUDB0o8dCOLmO0_XUHt0erw-fbDQSZ_KssXMLtmylszfvrAOt65317DixdCMVDyozm7xf5XD_fARhebRFqmN1v9xCGRvSAxEmSrQcNS-pG9pWlXNkgZPh8m_Cq2ubhMn8W72f5ZCQnvo2XyFXQw5JBMlj4t8kr3nrXHP1fIAWIxI8gTFIYGUsa_UUeA-fnpvZv9zcrYbOMd8jjN2RXapA0w_DlcBcwf8fnc7zDC4PXn0PsuZEMlxDCUd1b_71Zr_0cbQCKy9Ztb1n4VNgVuETPmRVdS5eDTj-zQ5744T2g5LHdhhWve9-DEpW8t3rpgT9w5f8AgGokdWru6dq_6UxdsgHpygi7VMB_rDeXank3p40Z_hNv605raG2sPlJJ6j_-jlV23rcra6dH-6r8KtXdNgzBLC3TjyAj0LAHkFcZAXbTarP3ymnjdqWy9UZz7QSCSKucjwCShGg4SmoWTJKj2z1gwS8stjAJ7S0M-m-DjqDjbuZYOG5vc-PscEL6IqfPTb-X7zbLWFY6Gki9XDKcbPKkayITwx7wiRvVFPKgUs891keuMhVnM_cn_XjDSfzBm3LugBhOa4QJbp1ZPgwQca3Kl7qKVnpdEtkrJplFEWsZWaCreUIQ4CrICCn9t_6_0t-sifyD59BWpYSaFXbLo6_O-HZhnKNy2yIAe3-zsk9ARV41aBAAT6gNtI_w3BD61eysKpkL0b7TzsWuLgDUQk-T1YL3Np0DGEystKJGrkhlDR7PrcQIPseNmb74ZL2_iYjNh2PFxWrxeY43gDNFlgsR9l2ITHQ6an16madtX-oMSf098qN_jK0BGstjxqfaMtnuhnITyajuwCYhOlkwGftN6TOzzDUyH6pZa0f5m6KHckDPKesq7JVlu6yNpK_YvYRmC_Bl6tblvsw0fa9pp9J0_rVEhhO8KTYgQulHP91XYhvqrWSxbVxvHaJJNRLAOJUVwRxAVRs0LlOfKZuDiXsr7ZnTwbbF5eV1vRAxDKl4SoyFQfi2Qpb99awRVj8n_wwEs1mCJmE9aVyEN4HDvq1VhUjnX6XI4Q9dTM0RkelSlVaYeDOzTeSEbkenEwbaTjtkinHZZl55Ri8TYpM2fsnEKwmlidwX6NfWNMMs55xLH5kaI8QVfwVrHVY0yA91A0-68DCdu6vpMfpAhkppe-XR4Ic1fufFUF4L85t8bN57ZGmjGK9l3reYI68azUwWzis9_Fd3Cysfxhsuzanzs0FGvjneeNOMDPnqlS2RB9Xars4DT1yfyzoJsz0lzWhmooj_3wWo0JIVqJ8q2XX-Sv8JWFNwrC52kwmFi_BlwA8j2PwIk1jnbXB2KCn_xNpHDppjU4Tb2POPvkdnEtN_CW5P8efKRWjCUTGgtEAQnptIYhw0IDOoKghS7cHprqfMW9LuIs55I7MVMdpBOBHTlwqjXiKEebutUYDHNconvwZCsaf8vHDig9i2cuQDQO882a7kkqgwbjkLOSY-syqgLS6dFpxx30n-rzFui4Di9ZbowzzntAqEa2MugfUm80y2w9zUexPbgLDqMdnnS0tkWyar5b__YuJ51U3cLXEntgWr4BJSrMepS5p92iigXw842Aqe6NdKe_tkD6ZO-y5Ez2ZB8Qxrb75YJJE4EzAQ27EHCCZsPPW8ZIRKwofjQTCq2msCNzlB3ONVOhREqrjNoKpVtqxBZYVQTwwYv9xr6rrBihWbrOJEQ9gumR9yq9RMsiknw8CEI3eJ4FeyTdWuwfFXnqb_R3ALf6jdyPv1VTZZtyMjtuZXVCQOeGeIROlmG-MHFcpB4PbJNW02NOcaQwdpcIu3cvOIdLnJniC92oWAoUKs6DuUP4cmSjiP7JLJyVqwuik9NMl6THRi_4DCOqMmqvgOjtLUUAvsMsikeC83VdvcD7d3z6AjHPJEid2qR6sCb9ELO_btc2Oqb9wa2udyF5D1uP0LYvp23ILwOWBmkiUakwL-VesmM2Y-dDqa2Ll-nSqVHKXb1dzkj5b-mbvImSB8BTi-gUFmYmwtg_3qM6zg4uaowBS0jboOlKzbEpH80Ej8X_D-f4E-qotD737M-E7hfac2hBTNysPpoQ6MkAZTdxTkcMIE1G1ZcfCQUCBd2Bz-Arjq2rtXfcoGlBq86fQUY7QMC0hue4si_4Aff3kM234wTAMbCmrWw0DGzJ-Tc7u1OpR59sSgWeLeCGIbq-RI5myBQ86AKY_Q6KeElSRq05ic_8W4KXvk5DQXW6MjGwN6fMw4KyPYw60OCWA-PDCSg_M5yyRqk2x-l_na-LaeAEPdkcVxzR9ii3bIxUBCIGv148n2b9xxQTHCM9bqLvplWj8jiqfAJEeaoh1WhKQBhqpE3ZTTVu8RF13JzYn-EPRQvbO4vib-PlTTcKyUQ3yAFMM2q2G5_h9Ys1qYd-tUzQDH51Zy9hixaMYbIOBLUvCTvm7Gck6wiDJQhZ_4Dz2li-XsU-JJk0AyklRxjTmpk5VLIBImmKVIfmNzDLV2RsMEWDx7CO2FCVHg5mGsu0SgPCg2Fu1bdLwMIm0H8L-tCARYcVQ_4rk5lcJNIgEKQlthKofpLKEhhlCYMwt1LDxkZb-YACH4eLilK5d4wfWE8jlu-MoWCETraNVThlb7-JL1j_yc53oZd29yco5-WMjNvAfI1mUN-JfveuhlnkHKxNgiJ-6HIPNTh2lPMRvCowQFnTAE_ZMjkKylM2zcwxh_shAYt84-S6vxf7wLturtYtdGrXw-A0aDG36w3W4DQe7ye3ksd_BPy1bgDAREzMINFkFljNGirOKJqnCQ1VbfgWS_jeCkKbOnfiWmvi6s-rMKklMWT49U2f3s5ZHZ1BVMrH-hF0FnGbVOjW-2EV0-Ofe9hqu-tahaYcwREWgFbxwFTwisEqX1C9XCEiSmMuF6zd-kVIk6tSRSwuQdDifb-u9u-pxR65IL8eYfWwPk-eCTtAX5Rjnvoeb1LuWL_43bOVYR4v6yZ0-IE_KU9xmYyFNcXYYkbSjWXXjlYC8PhFI2I_lNkvmb5uTQQDtPjD6DPsKtl7TMP3UcrCGWe8obmbpunRUjwmdigzzsxgef8Azzfc7MWstma9W9NcgHOePelXo_lsQ_VN46ifanePLlU8gO94RDsoZc978ZpMLKL0li3Z3r_Qh7AU0LU1aWuHdb1jZsu5gxYETFNkVOiM5I3zPIlsTv1MdlfzDTcGUlgU2elWIZEpbfpPIb-Ga8xrAL-axJmUEeiJHnTsgv3sjifwQEuSaJbgPJIiFqkiuCRVt_HfIyXmY2kiSaxN-Y_BSOkW2L8xh6tSwOf3fZ_lneBDy4xRQcmQ2ojpRqZp18EsV6OHO6SSDkBkUwN5Q9_fWUGGW4INKtcyJciXRfy5tmAstoyAdcfWsjgZdRFo5iwiCITFQYIMYf3WPPSyzI0spZ_LzxPEado3WoQ5WAGiOPsIjjW_6T8E0GmeGUjZh0WaE26-cqdBbXTrxNaIKHW7I5VrDoRnDcL0IieTy896EafSt6L8SQCAO1OI02zMxtdweVFrQKMejjXKS9fXLXOgPWc-VRObK5CgoerC4KeuVaQ_JZ0fsZtjugIPzlZJZcXWcSDI-Qy0PPXHQjyeYPDz8ijCa6Ca23NTfP-ppvMuRBcs2rSDZv8EFIXdzEvXXuOI0yjUwWpyKKx1xeot4Yn6Wfsq3KZsmDXhUP723as9bsvaNpof_NL9099-A3UtcQlr2sOHuhqYqDZfRCNz8nGwZHC3A0QAfVk4xV2ig_lZs5p95mHSwJowc5bYr7lsy-BAW4-4BstTkz7W2en5o6M2fssCFPP0nCnzpuKpNQmHIHJBzJXx5tg0bxIbT38LriWEYSXPBtmBWlKD0ecR4053D6ztPYZJzE4OLUktWa_XXbf8kcJ59w7OzJ3ivA7MbpuRxCKsbXjqZdmRzWFlPX5QQ7EYAuEZOq8rGdhf2QcU0z1AlypCXPJM8W2mrgqUoQRKSxzxdXU1lSsmbQxZHdQyXJn9OpCu6lHfI1GcBIq3FRUWdYe0Wx4MMPzow0bAENBxTBKSYMxuoOjhQdvA_Uoa2-sw68tPF3A8w_W3-vEF7ozGembjYW2bnkWh1FdxT4Fplib4cf2eNlVKlaltaTzLbtcgO38dUGFNnnIQOsTfEUohzTElCoanNu_TH_kKEKrlCN4S7E9z8-P-zfceUk4q0c7NaaKL3kq0e5UYiYFYV6bD3oPY1pmpKVPC_HV8OzY92ayAwvVLrRg1eeQnrj8D3IvwuGikk6kQhOAHTO84zWBfWRY3dAu05Avt0zJYxDR20_OPegIdjW6p77VCiD2zno4AahU-sDP5wIsvlc4VDZRHE0Z-e6e4LTLGmN4lWEt1qCLi8ywlRFqUKaNWG_Naj1vqjG-4fHRv7dA83OxdekcBYpv6uZu13TVwjpLQnFnnpWOMYLkc5tD03WtCOtjtWeVixRX7b-0bt6Ffj_iBC-NXMTe3AIv9FXEh_HDh9rgflTDr3O9zhmtNzyNszyYLwJQUZZhuGQVuNyiiyF5NBh6GeIPEPoInr0HNa0HB_BHkritXXw5fwptVEZB8gNYroru5k2uag2uPu-eBThYtyODnUnAaoK37byREdoj85UMSX2FQI7PUsYocmj-nXjGpRMMPMqsZhQlknY-X1IDgEEdHFVlphSa8wS1yjs3t43_LKr3GD7NXLIOqbQY-EWsmmKRFNtUOUklK5ZvcNiOx2h3qLi6Er2kJreZ8kjH2L6vFfFP32ybsxQY6Ohn5i5yIbxfCvFeOa20p-4GGQkK55W_7Q5hIrOftvJtZ1K5oHWzAdfcip2ZVMbAwrJ1KRGjxmdHjKINTB-qEXbOyQgFl-tUdALBmFqSdJTITVweeVQVVUJTS-XD5ayCVIKdc8CMtKAFA0i5YmAptkhDBiaAJONT05jjFArU61wvqkAs0b0cNDOXCmRWrP-wAzENftOXYLddF_hdohKnXhlm0gHPacjmkjevbQxtHGUKWsgIchpJ2iDhXhRd2nqe6HnyiqWQ9ojLXfercBvRz0MZm8ZR6Pgddhp0gUxYrlVOOwcmU9c6fSmsHD2AGtLpiCZwiDX0m_scKZsIuARwSMgwd7EGP_aKdPEr9IQgSRsfDfWhEI76GE8xotfnWxJkpwL1qL8j4KPNT89rXCwibi5eWbKdwaFDyJXXPo899IXaUyCFdfplsBCGMV7m-PZbM8tS42W6wgtjSjN0kmFrhce7NEGf-2lnOyZCr_lcmZ7_hXShCzlbMTKvojPhQU3qShFihj1FBmyScw8WOLbyJwWfKR4ru_b_xvK_dsuxs0sZeD2lGkvVvoyhu0mj2Ud7hZrRZm1lAp8rsVkmZyRHJESFRiMFxyGktJPW8cRGfXMEuJlFhGXjoLOB66FWJ6mdpkJcVnylOacvPGOgdgc4SCGaFWkwveHzFs30vkZb8PGJ8pQiWOIoUEB36lIu04vgzcijcfxCjDGEHm3L_jvD1872ZUBc835Vn3MGrxiStsjPRkPA7fAaMqGptcNX2t20iO7pwaFimDiuR3OeBXb4HzutoxiB7UDagkTaT9Mha7itUmQsjg=="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "4IwQa7-OB6DnytMPtJm3kAU",
+  "usage_metadata": {
+   "candidates_token_count": 198,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 198
+    }
+   ],
+   "prompt_token_count": 2813,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 2813
+    }
+   ],
+   "thoughts_token_count": 1796,
+   "total_token_count": 4807
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 16,
+   "requirement_lines_estimate": 16,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 16 body lines across both requirements ('Release PR Generation' and 'Release Publication') and their three scenarios describe externally observable PR, changelog, version, tag, GitHub Release, and registry outcomes, making requirements dominant. Even the line checking the 'package.json' version in the PR passes the Rule 4a black-box test as observable PR output, leaving 0 implementation lines and no dedicated implementation section."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 198,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 198
+   }
+  ],
+  "prompt_token_count": 2813,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2813
+   }
+  ],
+  "thoughts_token_count": 1796,
+  "total_token_count": 4807
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 16,\n  \"requirement_lines_estimate\": 16,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 16 body lines across both requirements ('Release PR Generation' and 'Release Publication') and their three scenarios describe externally observable PR, changelog, version, tag, GitHub Release, and registry outcomes, making requirements dominant. Even the line checking the 'package.json' version in the PR passes the Rule 4a black-box test as observable PR output, leaving 0 implementation lines and no dedicated implementation section.\"\n}",
+ "status": "ok",
+ "item_id": "D096",
+ "called_utc": "2026-12-02T21:25:51+00:00"
+}

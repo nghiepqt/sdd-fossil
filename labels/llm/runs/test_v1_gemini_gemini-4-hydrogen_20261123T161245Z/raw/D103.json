@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 16,\n  \"requirement_lines_estimate\": 16,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 16 content lines inside the single requirement and its five scenarios specify observable branch-review and base-selection behavior, making requirements_extent dominant. There are no lines describing internal code, storage, or architecture, and no dedicated implementation section, so implementation_extent is none.\"\n}",
+       "thought_signature": "ErYcCrMcAVjVB3uaOV1mVg8yLOc9mltWbIjcg0AokDi9qgGiPfhLdwClmLIPQaiH2RZwQlyqPO-UD0dX31vn1OeGIS9tBvpm4Bzzwhp4G3WLV9WzU0D5qFrW3wQikAzowPvmXjfdCf4XmR3TYkTLsQ31aOsgDFqpMeebtZ_PePfYmmkgvs1uOaFtak5UpORdZQyuSRQHa74yzGqbUfI20DnET6pJHB4om1AmKExyH3EoZ7RHG19nZkhEz2P3idaf05SUG_4OGG6qvkvFGxyJN25afe9YjQHN1K33567fFWAnd522xH_5esnUWBxXPi0C5NHGHBaMtAkLL4NGs8xSNDwHQywqr8ndIGcki6iaKsPnogp8dQFGGrr_Y7aonkqwlJH36qtjIrdXzGIcr9m4qbkjCaGA2hywHNVteSNU4XC07HnFIy4PTwFhbKMNwblNThK58uysmzGi2_ie9W04tOJAtmNdVq_rSlVZyLFLRARPO2MYBv46ZNGCs5lyAJUKqqQQuB6bRYLK5O6m0Dm4HolvI1ONA5pSCqGl63obqfD6Eh7iUDFiVwMdL8X4a5l9_S5UJDc2GPDQwnOITvv-hn3wtLSdZiRrXoGs7G_AvvgsYUsvA5HCgbycmZ2P5m-t1gJf6pKQl53B6Gu9zI75RU2GCCoLcXJSwbDK6oNaww7cXMf4fcaiaHB9oy4GSgA7qRPu1k6falyIkKDiNWT5JEdsh4dEv23K8R45ViI1CxRmRoRo5J1ncbHTonm753rWjnSJHnkxprVVu9XyHjO4W4YmBYW8KeFRfMa2QTeoZxFy9ENjEgyh52qJnfRaJiNbTo9wnC-2Z52PbYM8q1uIE6iGAiih_NWeKVqHPlm4IpqkBx-iLanYHNaFFWawXnr9LloCwNZEUJcvCScM-nbDZ_UAtDs1ruhfqFcLU78_ts-tEuhvasVnUleLR0UQK2zeos7HKv6HzBt-B8qEiLyxb4WyMxAGVMK6-I6qyf6nZTEGY9ISIULuoEPf4SGvVZ6H8MJnjWKMrjaigbb4bS8SsiRYw7lSfiQhJmcF73Lsyq_XUi5RS-UISNJpJIm1x8xKbrSI8TcQVhbnM3olLrKW8EKOL9o-vzsgEGLSWjMn5bo1efzuV2f-e7F3a5GGyci43W_r3VfXJ83vzM-9Vii6g0tAoNKwr39flD4sJ7b7J4-h2lClh7U7gORwEUjFLU06h88bJrZRxqa9gWsFC062CaYso3ov7fbOYnpNLX8Y7XC9hmEg-0g8DR3WkuVVPHZtVfPfdq0S7fI4slcMbccZmX4FaGrzfna6biRgVEJ3MIdFO19ShlnjGLNaRewYmgKdXcW-rDN11u_O0q-IlpqknWZga1uoeTDPn5tL5M5gcj0ruWQu3YPjzjget5NfjFtKZqvz6JwM24Z0BzYIFcuaIESHdcDqmIa-Wr9M5Rdr_vz2rM6T_nquG9WDyGpWii7aJSzJVmTvdJRyWUaZ0_UY_nAYlH6wG0GxFH78FzxbO5CCA_fTd-1olRmURXp81zV0Dk88xibij7a8cXz2ep00odsofGFanVy24xELbnkLyYiidB9qVv7c7WCZG57Sx9SaEZK_OXEPm7_vw9F7nIWOVXugDSaPOV0rfHcFJioJ-_69CJ1A5iclB2DCuYWRcgWFaagcV3qihliuLj7cryIYH5rb2BPOlz1hORIX-6MW6VPiU3WvXD_ruh4-ZqD2FywoEPnHihW_BDaJOXAjgOZjcBI9kL9sxi1HoE5AKf_B1XclDTgfhDJ2YZFZQFWrtDAJevGxLiMwleOzIj68_YYbtZrzhsK1UxkRq6CYo0JQa8kiW6xxxXVq4H4NCiYN2J1qNBwQwWJNlSY7Hz6MzDKeKyhXOjtOVoC_AlqA44F2QHnK94IFVLeL85q839jf65N6gAF6UkYEXyKItuHhMIARjTd-peV3uycuYuDiLwECXR_spQd0mIoE_m_kDDmPm8KS_K11d_3YUCuwv_w1ZVLaJKfPROW-tWi7oubIBDetpvgx4mL51KOhxQRTPOqfeVMyvVy_3YiMtbsxPFR11QFwvdhE2ORXoeh0hcS_34ymG8VwCJ_LvZkez0CSfzMK02Sypts9Esyh_fKYZVxVK_iqRZ64qiVb9N4cs2SKSiF7qfm7YLjPBCb7cKY_TJjZwG990gbTFcgZ_Jlaq6AXi--SXcSZzD7lFNVGoWwDATCc_3Jr1OxwHD_dMK7r6aonTIH5bi2_EoCQDb7zYnT-y8h7f4id7GcKt71SWbcV0clSTQdcIEJXs4nC8ArfKRdofnBffIKXO7PgyOBPvdjo5lC81X8E3vTgsmXhRjMu4GHKfDezxqy1kMvSVR-2eHPByleDABAwVTzJPMn3Rg9zb7m7fsbXKf-dd0JJZGyhbmCi89zWDZbfMszrP7XjKs0B7B_7RngTfWaY4RGmayfYyEbtgCcsyc3XzjuoB5XfAHYLZgKR0YYzWjEopJgRlttNPcNhf-o6oI-ESTME4S6-ZTqTgzkuONxr15Ua56q2_pKnndiz88OtxhWGM4okjSLKSSNaRq_F3BJnWZ7vddY8tf7JbF9XFEXIINiG2AEVcjbb3u0Sl5Lla7Fi4qDMbJBzWf9tWAsUojYo5R2eiRjIVkALB62-VgswXW5J4BTCd9ZelPmJP_ZCYVe22gi4K0-3zU0u0H98XWJgCpynWif6reLqMx4xUKhORFm4omuS3XQGvYwSVy9yqMqfErFFFtYON1K-IRgnrD16G289Zr9IneMKEvt85-3yQaGBDbvJGoBpfRJcsjkicEhKRraDZ7rf-Bk7o66qY7pItVj1zBqzQARcCO6-yGyt9nQJR0tgg4t2JQ9Vl-evf1CeEV_O-z1gh17wCrbg-ouhrKr4zwbxkH5snEeBFz0CEm9Ieid0JZtDwKkT8maxi5tLeULPyEC0Nt5KWL2YGG3_Dpr_trSsE8sXRxeZ_HWRJda0pHkzHGPqYQ7ETK6mA64xGRFs0zax_lruR2XBuf4WiqXL09wIvf4qwYZ1KdgXYgRDgCkmTYXxzOkg8rRs8pTzCAL6P79fQ2VCqPyq66m_88fqqk91i_CN8Md21vIm57Xf6OuiG20nPFPwPdVrqXmGWyYxP74b9MkduS-Fe-yViFjuViuuJV9qzwwtWm64n_8KVfCHDPcayKgxivY8cLp70alICZUN9BKPdSAvoYMrVMMfA5aYbN030NgQDSonKCsdCj3VWwHznu7YbNekaU09LObm5zZ7ODBPkBbLSayj-aovx8Es3tCtOfuzQzUFBAk91wfqPlrAm6K4nogc7BAwB3yl9ZoI56CY0QX50CKfnJcmlG5R7S6GY22dSSRdSwjWDjwpgHXg5ytLwMMzazssvVod2wlMCbCaXUsVSbp0C9Ep4aTbOTt93T_UPNunvDP3-Xj3_5xY2AsbxNMwTS-7XXXJ2EWEOaG5TKYnRP-CUPeJqgn2FaVrBu8FlqnBc_sRuk7fFWKsLlg8bHNSEsVXHsSuhqhBQFtRsPHSUlt4lTFaGKwcUJXZ3RnHma-abzClQLaGOulLMrsqU90OREqp5M8ueimgARKIgSqxS0fhEKaJqz_Q_kSUfArO5UQ5nsOv_Hp_NZ1mvYod3QEDnHVvDvD-KUdTueE55gGWQAmdrrO8VWIak3gxjGHPWUymZiwYiowy3Iv3r8kynpW4pLuPlDoNGbS9FjMCCydRq9A2_onfRH-ZjHAloyY5NuiAU135wCD6P6ru1rssgYA9CcIVrvofOJhv5--Tw7PDX0A3siZBOmHBF91wT05SkDXTigwZ421G6Asdv6x--dOAPWeDr6gAt0S0mvU3lUwKe6hZJT_4bQBO5tQAN4q17YUj1zZ-1CXDjiF1MU9Ot5jeGqIIo8DxmXanlWQy_7Vzv4UDFmTD8v1WcyT4KD4Ba6Ajj3hcuub-xsaMIKFQQbQ4_vf8nnJn10HtITDgEzZFZbyFTuOeznYvJAr_vOT5nHmp5EtqKqL8JAn8msYny2LUR01JFzG3Etr27wtcw-zegbPu1V4_NkBuTyoFPPZBwIHw3KUwmWPLuP0yYOxUrJQra5XCed0b1MLPacy0Nc4D192sIHVGq7gFyEEnXjtKLzAas86UBt1yLgDXw4_kJb2AwJ12C8fFCAfhTP5b9Q6O5ky9Xhw_bTOXilnuxfK7Oepd4SJe-NuaDRzPZ2BeigeZ25O28oxFTeLgBnCdyaZ9ilLF5CBWlFkmQg44AUQ5lTtB5DPOWtR9lQN_e4oJzT0oXxHi9cICN_v-hU3EM9ZhV_iYazaTylhYkJw7ufsLjwJDiLL2Ab0Prnv8v7b8fhGk1gRQ6U_sgrP8Pbx_H1BPs0ktCh8VySYfGUh1nLoVF9uwrhHifrDK5cxKbU0-_CzOULXFHPNPJNUWW8Qlmzem5hoIXjcoyRO5s8MJdo8xN2xzbQVB1u0az4192QYLKVHsPrMki3wIcj5tWHCK8oqxHrxdvYTE5oTYcRXh_ydF6aOCQcj5n0w99QdHfTacM-JxPuvZ75djeCrvgvr5mGUMY5k28ncYoTblHiufzk7qJ5MBSe3Y5vToVTmN9vKenxuq2fkuEy30sVT-X71AVsSs3ycMybxezR-Pnbzy83eIencvJ6RF_nggkZG3fP0wUZ7c7-qeorqm8kiamkRBxIw5kbDe_FtEEN4mmRNYmHzOche35xcExkJJaTUy0b2mUhUXz9SrUv4yJix5pZtBprep0BZaeQ6r0MBUE9Yn7qgcZP5UXnixtsM7fDku3Dh4Te6adA1TLZRpgFpkvFxB8DBTNYuEE6lHOUEaqRXgOjfifycGRP_JShJA3knN8I3WIZFPBlMM64U="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "iiURa5umMtWj5NoPnYjHwAc",
+  "usage_metadata": {
+   "candidates_token_count": 168,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 168
+    }
+   ],
+   "prompt_token_count": 2860,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 2860
+    }
+   ],
+   "thoughts_token_count": 870,
+   "total_token_count": 3898
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 16,
+   "requirement_lines_estimate": 16,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 16 content lines inside the single requirement and its five scenarios specify observable branch-review and base-selection behavior, making requirements_extent dominant. There are no lines describing internal code, storage, or architecture, and no dedicated implementation section, so implementation_extent is none."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 168,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 168
+   }
+  ],
+  "prompt_token_count": 2860,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2860
+   }
+  ],
+  "thoughts_token_count": 870,
+  "total_token_count": 3898
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 16,\n  \"requirement_lines_estimate\": 16,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 16 content lines inside the single requirement and its five scenarios specify observable branch-review and base-selection behavior, making requirements_extent dominant. There are no lines describing internal code, storage, or architecture, and no dedicated implementation section, so implementation_extent is none.\"\n}",
+ "status": "ok",
+ "item_id": "D103",
+ "called_utc": "2026-12-03T08:17:21+00:00"
+}

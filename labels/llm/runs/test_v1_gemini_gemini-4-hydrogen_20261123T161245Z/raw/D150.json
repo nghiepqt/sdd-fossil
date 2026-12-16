@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 3,\n  \"requirement_lines_estimate\": 3,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 3 body lines (the SHALL statement under Requirement: Human-in-the-loop plan approval gate and the WHEN/THEN lines under Scenario: Workflow pauses for human approval) describe observable workflow pausing and user approval behavior, making requirements dominant and implementation none.\"\n}",
+       "thought_signature": "EsIzCr8zAVjVB3vefDm1zI_lyBrXf7e1aSBjau8_bD__BoF7bJ07e2R8upX9IexrKwSw489WM8fYxqWaoHsvu1sUEINGLjZ23zqHwmbH8R9eQkyTz2aI5ZZxbovYlAZrgNvZvZnConiIDyzkFHUZ-yQK6FySTatqzEJX_j5s9oCXzORpBvvFxYF3tkn1EFSujc4GfrseF5yhcMt1iVRQ5ddvKL_i3j9Mt5akGZuzt3nkiDlmKEVlnkP5Bgr_mKMWdg7RDbxcxukqpcs7GJBhq2JTz69ppeCflmjlv2ZPZCOTqBPZGMY4NkxYqyUYcFu1eS2MApQR1DKzkFAaKAZ0hMDvkItOxCjt9TqsNR6uoATi14i2zx9EVDopzjFcJ4bSb8mwvKFjWBedesa6sM9F3fdsB_8XZafVLuIeWJNI0ron570LhwuALRZ4nGkpV8LW2XwXmbMwrN1SqHWrMK32zulU_yHJgCiczc7ULnESTrg-Xh37yZ0pbsltg6UlT2W-3Oza2cxlId1GTLAbVbPvxB9Zk5Iwk-iFOJFYjspvHI9cefZEufmIOs0mGtvXq9wDu622V0kFRqgAoZwXjV87kvjEt8kANt4N9VDEtyLvpL0yzuXhqMI1wzXmV8GIXv9PpR5Nz-d56xEIPvtcDUcNmRKtm255lRDo9TbdgLrDvZrN4Hrq9YONpahKra29PRhLAuT4KoCSr7JePGqLOSemwaZPJETR7zwmYydUJ6VFD2uGsLMLg2kTm09uJGMVOC4ZyWldS3O2mMiBrh-33grHJIk6fEBV1C5V5vtCPNEDd1YY6RP4Dctnep7QhbC8wOcTrxMpV4Oh1nZsLJOq1epCsiuUf63B-gU-qeVr6UxGvwPJF2zWH4qLOxAUu9VOfyMrC4mDr6QZWFy1LDdzJsS0HtQEVw6H6wCKW4PhRUgMCm6rqwRyFUAY3p8ey6uou1hyRKdlr66ZwAhsjpZuWjJ5Q2ZW5ZUrXjS3BLXRBPKVZjwcKv1x5SsJgtSLCjziGEVY93894nidMbGgV9kCAjwPmFrdH8Fw6gSLzEu-7QXiNNn8pLiIrraEnRYJ6nUpNLnNeBkGWcOqeFwSUjwdmXJo101IWi33yyMm_Z1RYXwtqQNiJQMEgpZIWUOiRg8eXazUXZmBhSsjP53oF46hKaIg1yWl_-R_ZC7aSKZe3D-TgPYntj781O3XUzody9qVHteJAZ5HfuCmUTAvIcnQXvHzST4GoFlxwqvjcOotJbfQw5iPlCJhUEXhD7Rt63AtJGsRkH3D78XCxepwgpAvTKeW4wW2K3aJMN4idATTMn1_aYrvK_dccLowWnlws6mA0_aZorwcG--i-VrttGduvXsyfkX6n5OVXExcHOgwr1cjiHUSqaI-OvXsCOc3ntDGyDe7oZ7sTGD8Ymjvvh-XPl1SPutAOwtD8kfe3HJYxAVANtWnz8MhIQiI6Yv47a5bRbXUD9wlBL6wq3spjY6oe0L_IUhzcrGpmREk2mbPzX_22ExDKpHxjKKBC0QBiLCvBp3qeWOETBdO6d4FC8qD0J9gwEVrlRsJM8C_a_QHRMl4VhFctHLORq_8RkmSqvvKMnnFxRvxkrK4mjjO_O2AKwYHiOC2Tx7Fhffh28vBcBxKdXNh0KiWPwHI2BdFH83l8xfS1UkUadViyGQkvser4e7BbMC8pKMapxrMos2udx3o5_J4EUpDCZUQWBNWIDxD3ASRWYAjtPM206x5sJzfkIMjJjJPxJ8oEb3qzhonla6G58r4eI6M6N6RWG5wi4r51NFj7YXQ2fEzHweZrkkcwWIpeOdJOucxjt831aObiflb4ADgq37uuvYemCba37dHAIS4Fd4S0aO3MaZDbD2VtKu109Fvto8uE02C74w5dtpdspaccJGhLiq69HH7U4Ab7UkhJ4RVAdYYsWNI5Hk8Oufm4_xqxEwJGsSWfKqK_FW7ApHaM-jBq8iXDIvoQ8C1Im8y3AQgt9ZKFwRrSmdGQUKQ8z2Ku8AJfzbZeDRLQLIDoSx1s63mC8tngqFLFpHbDTnpEWKVIhyb1xxgiaZI_cT4oByrWbiJlEPQEtH1gwCKnWaKnUKGf-ax_nNuWzZwD3mZiCXGHlqaSvsMvGN-qH0gbw1CxDQ-xTklNHDTTfi8fZzLplsXPM_kjOTd7qSDxo9um9eZY_AYOXXtUy6fSOilOxv9vMsTFFRRLtqoOkMIxRjZoTNskyD4SrvPTe4kLCZS8oO0Hy_8-BOpsfjA9KsCmt_iZgOC-DO1INCIoszt50QinMQxEhkzTRH6N1RUJ3z2UjZaKYX5IxSZe13Pl6eMxBMI0D5Vysr8tl1E3BJe7Pqg9_XvT76o6mv906C5pVl-ES4YpUr1skKgsAJeMaNQHpT7Md6ZOvJOeWcKtCqhYkY07n9kpDNoyDab8FUcLWDpSyf87_CTXM0PVnB9WmvVEXnYTl7awJterNvZ00QAJ97mCJwdbsVbiL7fe76Wz2twMf_xY2iO3pNRFMJTAImAQYkUNS89xcogmEjm3bYed6xaN-tLLWBy0IVQtSqkwviXKCznnsSbunzgMhGrXboZq_VTazWgkj-0ECALVcrrnnv2r4RrLqstA6DKJWZwyXI-8a92JQ_d-C0NQk03BRM5hmDWIqncrUzYZmTi9rUTB6aKnGx5Z-WU6vGnTK8CmIGdbZ2ZVmXuOJ8tcc5yCdlFQvrCDlYdu5V7KtzvLS0T6ax6U8zQdfCmdtOS-p2Z-Z0sYe4QFLqVkKIWJ43yxf5TAm8hW7710TkaweliglFe5RcZdMAajKlDCMMx8RLuWXVs5odysQIeQ6k41i_eRxPn_vKQd0lJcM7TLKyRryAI8y7olgWw7uPBhfxlwZP-e2O4dYQWzhuflWSSPG7imVRud6OuGAfy2iGOyUeoEEdTG0go_XdSseUysrvLstsb34LazBOKwPzOyuEzeeRdcrNns6x6RhSM34lG2woSLxwRY4Nsd1J1pQpARRkJ2O781zsVX_RLsB7OLwhug78ndoPoNOhQz_sleK5p0ku_nIAnuFpmSN0OWxkknlbT8KnI2kK0gYL8-ULrbbkcMoFMAutFcMG4P_yB5mjFmub-5ar28CnOY1TyWfi-c6C-daG4VK0QKSMi9Hq19Do2-ligToq72acvWJAL-uwmv6WxsewECZpu2euuGfFgxpG_ocLrvkY8CGC4UW3GqruYK5AC4MVfW72ZFgQyAq8nxFoa7L2xf0zwAMSpA8GdJl2m-H8sc0JdBkEObr0tq0RNG7FZCr35Wla-xst8kX0DgmIURz9WCcxg_0Q1dscvwvU9ao2x7R-J9bdy3pQpZk9JxOs-FwsvmP6Q3kp8726ZB12f3jH882O5etLDkaaAFx3W-6ENOM_VNOxyyYyYsP_GTIHaLE2oM0WLWvedNibJsiFg3hYOx9TFLTekSE8fQzNzQ0zIdLRbIF-wMx2-ikFAAZor51Dw5rEIo4m-_Xc0_3jZBx0hAdnZD5p8jH3A5r1sx3WoSQuzZIRlQctBiYjK9-ZoIpna4-7-psaAue2MKiqHi8XbJEManbtnq7l0I6bNLFjmCMj90wOkmbF9oxZsKq827N54Zz-_231Jx0-t0yWd-glCrpoHAhFsJUfEsPIcxv0bJa6a5_8drpXd1d-6HUJ7ptOaAKjP0DxN3r4qvk7l6peQY9z5fP8bQtYahMwRRTcIhURitEYyKtChN4vpoPghfpAC-Wyvip1zCUuHfVErxbfIj6Pt4OPOBk6R3yqiY1yeaisATtb200hC77k1OWo9yEojmV52937ne783WJ_uPAn76n_EWOBxSNypCo8tQGQABsHJgGc1fKtdUsbbVSIzOpYa4On3TrMJ8GjIaS04JIPbh60J0iXH6j19ZH49wc71SzZ3PnY0OCp7_2E15p9B5WVas3LVyaGH2AAv4OWUI_stqFTLyqqcFDpYed-ErWMRkqYxrbSOARSNYhHlfQpJjqiZTRM9G8djNm8JtGyScyFQjax0NplNMOmIw33Bdi8jQtkCmPBctDB1rbc-vfxnLqq2FTSXgWhsOH7EmWfvl2J2IOWVfV08Ro_yzrRVjQPAoK-tUJ5PKbi6Rdf5txnxlIcBIUkbBNfqAcXMv9vZ_o_WAkz--ucm6B5Zbt1We5XBBo5nW3TNsODWUrn_rsNI8rA_nYCeCA1EanAlJUN66MQ76Yrt5Evjp7R1b-siQoYXydGE2gF5YboZ4nDcbonChEMTtt26B-Czo2hM68gwJi7kN1UT1PU4AdvHlTmsfkvUk6YmbvEy2uBLPwjNt5ga2OuzKDRQ36QbyGk2obnwVv-hh1pg1LWyJee7-vFKktyOFgwrIAuaMFfgIx8c52rhxsFf_EGbUt6ZUyyhxswn7NsLHPiOjy7EU5iJkEFfZpkW7ALhoaZj2wIBD-SY68mBbfBcpDw5XE_BHlsk8At1k4fz0_eNVX4uv21wPwjIxy3WXOz-pfDCVkgOFHvPr3ozkmKLwZuJ93O-_RNzR5ULGBwWYAGHlq1WrxdHsGh7d9sgQI8I8c-V72vN-z8lnTqdPT6mYXaJMsgFnbPR5WWLKJOQDfGtMo1eKHzIQ-Lc2Th8BwXnZE8moHVB46REY5Fk-8OrKZ1DqeGzlffzujAjmo9_kA8r7EZB50ioHT2I2h3Fxk1wtyu5o3-L-E8B_lZEFNX6b1epU9MDdAVtH3_aY1fRFi_8KFO1SrnQWyfN7Ys_DnkEnF-m-pkcQGPv9rEfILFW84CRqq80mp9z7u8HKSpH844VZG8sIMkW4mS1p1oSQhHznr3vqBKc1caqyeNOuKLVTKowi9_jrNTm8IlE0jqnn-dwbsLzn1CDoGVgIoLfIygHJFaEVD2mQ3WEYERT70nf7s6bjlVdeHn-7nMuA-arconMdTzXDQh__AlR6Tbpw9M7IUEACjMEu3AP1LYgHdGqIJCj_ZUc2lRmKFZww2a4Wk7mKauYSZ5qIOQbIVKmgZK7xCFQfRpCqf-xvdHHsudgmCtEBv8nv6LK7cloYUNcpl6-uqvwmbI0m1HHrlqR-r16LsWC9HKkWKChIjVy4zPjmwmvEtLRwTiNFP2lUSew27yHEdXCTDCspSJEqmCu_9OVAtGiF9o89qDkGcoWI0c4oU0kMI_pt35_qW2hZUEKCY6TChc_q_lUi0b4wZsk1uMFxGk7PW_Rd2DD9J92eoUQgthTDjCp0QoBl7WfJsz6TC2DjwvvOYM73nGRIfuDSb2tA8pQKK3WNG_9nDbSyGd4wnIRYhat0CIv6qpRDAj9JgtTyHisSBQN761QpP3UZUlwlsiPw8UEDelpaeTOQFeXm3QOVfTj4c8AfItadDO5YGqnIG5mnb6dl20U9I_OF2jTOPQGf8178q-8lMz0Rv7bWfPvnQjF5DU_IkRr1vhSmMT31uP9fkZatDvXAwGgzhL3SVxLpfr-3naypyw4tmyGxphrp_0B0Z8afQ_VG71TCdpj70JwAADgP-CkRjo8hR8bctl5mO-eEnWyHEOapxK19r2MnAv-xbWPrFzNWgD4cL-MNDb9f7JEaZqtHQFjHaw_vepTQsQw1HdnCGhpEJKdUHizM5koElretPQmRHVis-dqR6ruS9PW0Mw1hQtYJnNfuRTI3_NTz2xCHs1hcXOfkMXlURWV58PfkMDhX_flJTMH548l3DPNAUSzU6MyUq_k-GQgeEn_lkprV-wPltYDg9qxFoU6gN3CHKx2znm2Gry3RFDhMNRQcfdcFv0oUSBTNzS8soPdhgaWQIZ0fR8DYPRjhskTvk3VEuHodlphXp--fyOfntZG1fDFRJd7TCGtf-_CENDbFNr1xTn9HBsTveDOwYrNUI3QicaPbmr0wHz0jC2lX1PreC1xLXV_DXvNKWUGzTGINwzhWgEZyf5jIQfWDlyhtQoDw2Kq4LG0lsHEVd-JvdKmSdp_w-N8uzRGe6Hji6tEmrdsMry3XwiMY9Dg_AQOF1RDj3r0spCd8jvjtV5iSTwwoq3WJw1JGLXXONmaMPRNqwIW9wb52-LLsFdL99sypm8WuXAfl3YayGDMi8kjqVV7GmYLL_U6jjrIaZLGjdE6lTe5pn6CPaEFZjc58A6X8s6fX65_rwZJm3X1MPfVUpcu_PmkaCDTjyByMTXHyMhjnt0elPRJ7GY-felDbRg9gem4Pf54mRsqG4uxHphpDEW1TWCNYNFYuA4HbUCXlvg4aCTNs8Hl_LDq4LzLQio8IbeKyqj6bJlDuj-csssyomN2w4AkQxIpmQErfmYGKFdr0nne4Ysa-GN-HzIVSpc2dQGpwKr_YmndkuoNPl_tMmpku9dHRyK5CANFHIL1Fvt1F6ERj7rPnI4gOKA2MbXmx7ZAGpSyogDuF91byXrj_mhHAV7EJyeJ-wtDaMzGtCni3Xupdt8c7SCIi4FLzuflZbt4i24OX7PEApxHLvbmq5H2zXN3H4ChSNoTVH3Fk_6wLr3S3Zk3Zpn8gPEEurSZD-iBnJP-Vs7e-spJa-lBZK0UREYxHItXUE81z1AF7mU_tGk5Lw0U397LUvuruj-VLN9IA9JY-lWzvklsRRldKeCeh6qydsWHmONG38i9KMtgwWSR98-EzEt-AoiF8krq7nFEeq1YNiTaFzMMXNtozp8aN8Jj_X6AXdtN-L6_tqjp4mLhw5L3pzYeytKjQFvux9Bl06kixRxwomEsc4LEbCAHyeNi97KvoyjiN55sX3gH4895M7dbCMdrM5Vl4U-cALu6ds_U2RzmjVXgSuLlh5ySfS8NZRS27Ykfh6gLj7ETunB1M9T8iiHJzWOGLaIv4UsVCu_RR5z99ph4vZKqSTnCmvK7ucHJl02bznSbgN7_krdWmadogBfJgfGE4euOi1GDFiXk8R1mtxRXs_efGIr4clew5dLBQ33HGXb6hHO_SXdYJTHxlhmq9l0O6dbt5EN8L34uOsQd2SXxGC0cR1tnp_6qySZikz9uhMt0POlg4HVQLHAHeRZWBKBc-r_6HgNgydgCxYicXJGO9rHwrmE2I97hB4ToRa9TsDaIj-b3zEzANWi9SQozHIGE8y567SXrDnfY8-4hXDvnx9QeY3zHOn-tOaFHazkrw6U2kczlCg3cO4B3f8XjYOquzOcusQbX0owxNQ20C2NCzoqOnnhgHO9MNzHycmblgraMsPncr2izA9gM2rOGd1q0C5vjVKDXVOLZ4wIYupBZd7vhFmg4eYiY-a0KwZbveI8ESNKcSEHhg6jl648Hu0KjwgipouNDTC4-UsQ8W0OxlJbymrNbi-kj8zm1piEQg-j_c2g_81-j-h4wSO9Ht5QBj0sSUwHcm-9XctpehoIGVFca4mc_pn7nTCu-4JA5hrwnOzq_wEkcM6cgsrFtxApgNf31F0izTjoQJtpnADKAgZyWjMkIW84k2-UH6RYVKw6-8li6NwAyEmDHF-XbgXB_p5ReoQ0mbEeqGZQweNFK7vRclgoNUoBnh_BHoqxSBNKLtSJZhVTeUNgX-SWOUIaUuYvh7YKkH_riUSwk6naoWYpKxdoHumDAQkplMbiHGr2ISP_mbNY4QSEDw6V2VDzXr4hW8OiV2i165SC1jfIXUwwaCxQqCPVCgEWO2hpmn0F7389g_10-ivjDnQKKobMn5ZG9znKC5fGXwt5iZqt3UX1-hb8RnMqi-h5jWjGY6u1Z1VtyHsq1_j-fHzQZIYc3QJwOWgcqGc-A2uMeKr52vmmCO64bsYh_qslmdv2cQihQyvZXiJEbmE18hwVHKOYwGVm2CLs-BKx9wcgI4Isw8Ck9hBxViaGd9u-nDKgz96OsVxviXazKF6q5YR3jAh3E5PEmGntiGluz5TyuFokYwit_rDcIOhE4eS-50irlQbly4hC1L9elqGrb71uAemIOagbtV2ZEJqpwg2o06vk_1iwHvdExN1F9cVYOhsprwsL69sV4CORhrPx8VhwiGRkbQ-Sx4oE50TlNfPw4bCWh-TJ0wPdTQWxAlkioJtYBEibPGjr3i25HD-O-gcJSjUxyEOimDaEpFjgMzK_eXsgss-Mv-b3ezV_nigbM8wvNO9_hYCJgcn4cXjC7F2aDRU9reZRWpOnENkBPB0nZhhDieCvWmuS9T0zKnbNB8de-AAdVnWnwRD2mqKxq_9jjcP4YyYiokCfUBXmtlDVjFsYyRykyaq2-XPxd4bFbVXSN5CBh1wVFyURBu-bJZgBde6IjaPpL5-b4igAUDBuB6sStDTmTv66y0SCmJMCqh0pTW4r9eRV4IYdNcgrN0u_8_O-tir0rGHoMfFMSNlCWMVKVPnFuZNn6SJMJhM3mRFUT0zc50K5q5K_vCA_gyFMSfCINEAoOjmBh5OvGNFL6tEqnKlBtZSek-Jldlh7ydSEbkDDiOeuK2xokE592X5R5rYgtJyi8Ecl8Do4GK8wShcMG1WfvUw03i-pW1p2nAQ7S9NADLQnYDU324TvuYKsV7J20HLjcgJfX_MdGYvnuL99KQyE_Cv7mqdR8OwhI6d375uXhf3f78YjrwBSm6r19wMymKkrr0lM__Ie7R5RkjR-ThQ57Ej9C31jBv-jn-2YGqyvbB8vhCtqY0p-HRcWhrl33d6CpJzoyvfi4U1XOwy6GZsjIs1Xa_L88st4I8QYOk5XVI4UhRhkoxswdbvCIAa7eOqQ1LibHLccv7mg0kbRxfEuTeFdYPCQvP1RBYtDwuvC5hA0oo9HfhT9zFbHciva92hzMLkmuV8gUFNexHiHHtqZuQZxPEpNqHrX1K7L5D2o8uDEVy49Y-ITgHVr3vuzlQtW_"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "-RwUa46RFPSxytMPt6ewkAs",
+  "usage_metadata": {
+   "candidates_token_count": 162,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 162
+    }
+   ],
+   "prompt_token_count": 2574,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 2574
+    }
+   ],
+   "thoughts_token_count": 1583,
+   "total_token_count": 4319
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 3,
+   "requirement_lines_estimate": 3,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 3 body lines (the SHALL statement under Requirement: Human-in-the-loop plan approval gate and the WHEN/THEN lines under Scenario: Workflow pauses for human approval) describe observable workflow pausing and user approval behavior, making requirements dominant and implementation none."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 162,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 162
+   }
+  ],
+  "prompt_token_count": 2574,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2574
+   }
+  ],
+  "thoughts_token_count": 1583,
+  "total_token_count": 4319
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 3,\n  \"requirement_lines_estimate\": 3,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 3 body lines (the SHALL statement under Requirement: Human-in-the-loop plan approval gate and the WHEN/THEN lines under Scenario: Workflow pauses for human approval) describe observable workflow pausing and user approval behavior, making requirements dominant and implementation none.\"\n}",
+ "status": "ok",
+ "item_id": "D150",
+ "called_utc": "2026-12-05T14:17:39+00:00"
+}

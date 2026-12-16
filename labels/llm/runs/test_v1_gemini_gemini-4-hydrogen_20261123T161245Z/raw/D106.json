@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 12,\n  \"requirement_lines_estimate\": 12,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 12 content lines across the two requirements and five scenarios under Requirements specify observable UI and validation behavior. Although the first requirement line names WizardForm and several lines mention process.cwd(), a black-box tester can verify all of them from form behavior without reading the code (Rule 4a), giving dominant requirements and no implementation.\"\n}",
+       "thought_signature": "EoQqCoEqAVjVB3vr5hMYCgIwtbzZREOjayTqgd9E2FtcOi_HqdAuKFjYaXgmRzY_BY5t2yzC3LsSqQNLFNt5IgkOk9BKINST6BKEwwBac8eXO8W7ltc9Vk3ecUHghlM90wAE-DIztWwV_ZTFb-3yz1V2Dv8RLDUFIGBcE--zYhpNP5BcBQjkawg4Vm8N8jJcn82FCLfI7aAQUJ0UCZkpQFLEhDWFOOmfL5LUdyjJo5EEyp-LZULF4wyLX3VIE34O--dB095oq-F58iKKDHbuC-ogRdxaVNW7CZfGcwl6i1LdOr_rqY1_E3GkgfdCnHf5QfS0fZHyRsmuFddIPniFNM1sKVQ_WMzSY3wSh-R4XscwyRRdY6-lqeAVoE-nuOL61vnb9oZ2znPu08d-QHzvS0XE93qZwED5kGTfVEpO9tEvB-jxeJOY-3CuA25uQiIqILaIw8Mf4xUViF0jwRY3SSSCE3RJQUHTN1KZ_O6xNPmzODzYITmfGzl2piRWv-d0ZQZgCCB-w4K3CQn2TNlmpQV-OH_T7SHLjZ_7YcPr-ghj1EkEnH-ywwNKgZfdDyR1Fi6jIyfxpvS4jR-S1u33ljfOngU2WaVY7sLvLZ8T3BUxD-JVdnZ0cKG1_u8p7fSlCxDDpn9bs0q92wq0Yc5Av4fB-aaznOC1tqNFrMqdz6SlIwcWyiLtCYMInYUpV-y0H439KtnAH1jq9eeZ5YMFYL4hCAttu4dgtFDT6aZY-02GiQogJtfftOVGqxrBJHinv4wib39BOtTGBEvt_3iSrCcUgCW_COF_D9X5VNyFYJJNKfiOINLaud4iWuhOplLN1nHe3TZKN7-k3xn9RufCXsC92baEJw5Y9Mlrp4ea2Pb1zAxR3DoHms76mgqsVO9PDoCFa8jlVC2rJGv6RNCrB0PO3tWESRWmvChGmBba9G07lHw1lRqPDMTvQaG5zvF97srgg0P2EvzMG9iioPbyUGgR5D7biueCGgcse9LbyBOHIF0EKaR-hwY4LpkvCfPoOiLb19hJREKDkYSje1ul0ZOC0EGU9xfxpk800dfWmYWB-f_WvIgwlytSgob7URj2AaN-zQt9d2X_jEKZ2qMn9r3H7sHBumZg1uX9f3UctxGWHrv1Jq98wwaLFJVvPY73lXh7F2f0tKwTL9_7wz9j1pSkaEOB4YOp2dFNV8WITnqNRBfXBbzSUoPTMdNh5NAMAqmLC0A_1xHL9XkNBSZLjngXf4Rh6DZswZH9_Rd3DctUd5oQnp8eckLEZ_psBu22ri3ceuAvvTPA6FDYrDgYVKCzIvYnewTgrVf8Hcf_Q6m7Hz220uQnyBNaAZ4MWgIK-5-MToBxx0n-x-sIWMSnJ-5dfk7ZqGBdBAhCz0d4CLM--woYC5K56YiqpT6_VG_QiV4s_X_PFmzkH4Ia0QlnYHYTHoD1KgGyIZU8j4Buekg5n_BCRmdFSArsb068xBx2ElZFgOxx3YEUY0QVqxKEYfTlP5c3huNJzvs225G4yfd-4jfBJFtVYF8Oe4JthHgFaBeLZy6_doa_KTX-HIywgM3-49t_1PGg3qzIIff-psxhBJ_LwcEZrHKxv2jZPWYkSdztDFjphn-cTkcKkG-X1CQGSxZpUR0bJPmO1RvSb7RCuCyqBhPy_0Tw9IN2-F9jh-sV52WhnS5Ezn0NOGXMJOw7O0NV9p_-LkMS3tooP_5rtbOicpvgkJHZxjvOFn-TgOrUdtp5W-7g_zGXH5OV0RsooAgRuLn-F_cKdXJ8z_D7aChFK-dQ4QZm3KkPO9R5ShUJ5OH8HyFTSmbWetiNRSOoMqbJwxqGf0u3RjKge7vSML_JiKrwjdzsDmMzXGdJuQik1rsLL_YmrCmUxWfcYy3v41IBzoOe-f-svyCwcMaBfqYQ2TEMxKbf-n4QVAPGZpjrKoiduLoINyWhLF1Qtmqg0CdhAO2vUlZEppDLpWe0wZ_kljqUwjFwhQB96cKH8jSlwGuH3feDqxxccZLhTOSkk5097ZilaqVFAsE5YdziTVG1CTaV7pLulNFd8zeF_u4U5TLWGR3mI2LNJR_JunE4ta-PL_n7kdm1cX9NVQYVlNhytBEwsmIMlPHQAjcoKgMmnsFmLRXgl7U83_ORbdDJ2cpu1F1nnP-pimQvTWKQRTke9rr3TazI8OeksI02qbwXldwzbnrwyXfxOHgTrqMsnVYYc5iw7NPvd9tTbaT9836S4Rpkd0RZ4L9HIpbpfA6AC6myYQ47sxqMb_ch1Q27XZ92JB4Gjks_pkyU218NYE4N-aPGMOLECkSj_BR1jsTq6Y0pMsjogA-8NE2qB1LK3UmoX6f0dImro4RLSNbMyRAIuqJSflQiblTkqozmaQxDCIRPeodvWw3GwEz3EKJlGcVm9YexQPAOUQdCPRY1jWtxzZICqqab3wZqFuTKLNKO_oJhnyeVWdMLou41YhaUIwzaRKwrboPl7VRSwwaH6OyfXLR9oMhdmr3MTZjwRxfNMYWfMt0Dg9UPVtOFkOBJB2Y4mLaGZYWuXp4PB0ZDqgfqQ8IZCIueFeE3VEvYn4TCGwabL3lsQ2_zEklZF85g42cMm1AJpA6INIcFXWR_VSnmcpf4LxmlvgOmD8rqdBwlA97h82OR549uJwFgxrNhcokJdETV5g0zAVBTzZz7ClygYN2Zixej8GSpGpqglyRJw_INnMxysK_u6_lY_Yrqzc2N5I0CmYtCO_qd__5Dt0TO3wbMq2i8Af3JWfX1v41nUnyyx2g1dslF45sV2hyk4ZUvZWYRFF5ZZ9FhQe5VLKGmHhPR-ag_06VMJ4RKXwCgfLpRLfrIaOmQoiI5BDtbeeGmPSzEAeU-HvUvi86F1QWkotU1_8mSdWNYCHz1k6kgnagHr-2eJz-fwPAyiyekMRDtb3tQ7bACQxUyeilMuYlwVbzpp5W1vLVSlHsvULYy6hPqyl9z6YqS14ZcOqfQYmAzwQbFtwlqi1jlpHsG2w7azWSzacVJetjjG9-HTt4UVX5sBCdqFfYDStJY0JcIxJV84_plGw6VxozBBbAqspwA74q3xRoUF1nUniCXl3ub8dIaY2zjNI4upOiP0PSCl3ItecH8a4To7HlMO9807uM3EB4cfwsGMt-ZkEmvqdR0-GS8sT1yuoAA9ttuOtyWCtzmeQoPPG7F6ysoa5apD4PmZePGE29HSepUjKPuRB9l9Eg8p5qqI2UstLL5x_kTbPA9e_Mw4PkPBOSofMtk9G7Q6Mq_N3z8aKXKVd-AFhBkE5DtrmQ9MzT71Y2KPW7OCkrGQL0TqtxBnNnHL6XYYHSeTy3PumrXXgFd7AcbB7RuSWlXd5-6W-va3BH-mLXwGDlgdzG9NYgmYTmOphJBtUXa1wBrAzdFHSAs_dBOus-vghQ1-PSY4e7a1QEzQsAxKQ-XmePqak73gi8yYNpeNBHH0LT1jEw5TamMUD3zoNyq6bns8bpYOmTxkpTHabaY9e5gY267csokyriRTALXJC8SctMHPo8RwyE7RrtRLcXdSesGqP2K-fS-m7J8CS1qK1NuFEVQWW_GP5-avXMcpW0CAi1_7wT1uffAw9sm5bMMA9mv30RxaYsqcXxndBYOBvlnaHNZO5eqNcJLOXZta7wP2Lxzwv3KR5CyNNvS4nzkNWZHO5g1aNnCQvr3oL69iUb46vvt3mb6Lx09zUZJz6cqskK8lUyMec8O97pIJSAU0uOsvuJpOx3Z-oMpt2MSEOPVES3Tgzd_24vWgWvgZFAPwUL0jtpE3we08peGgf4rC-2yJWP9oltQ4CW8XaYmwyMWUhn2iJZZSZ_fxBd9CSkNYeiRkpS1eP2tKUck8J9Ov6CaOfZ3OxwTj97qa30kx1_kxVYq9x_xCNF07gGsS0LyNjC5GTUsGh08xBXFbChALbDYrUiwpn22HZp4Oqh8NkJWg5QjdMlO5nOkymVorHsCBiQboZ9BFUvjJ6mAs0ExeLMhbADZhrZKAyUmJd_dMiz4kJjGhNhT9ikyfl2aPi0_KxN1sBa5LkihfuVlLvP_tY4FmZA2G9S4Q8sDGLrRX93ImqS4vRcWiobGrCraz7c720iRXqt6LVu0_K_eSEqZGwn55xabP4dXwPwKG51tsQOaTeVrAwWGTmVg6XhDpJ0bR2KanC5ZNbUz3aI5qu72h4I3D2r23pKexxLGMiftblMpRTzVllyBOXfkfoW34qN4B7TBqWkGkRZVU0sMSWgTyz41tr4BH1k-CM7sysZpW3m9cBM4BKHNGA7e5Ex5jxHhhEdEEQZvixW21CCPoynaQ7PnrEk5Fc7TLtwpky_hO0X6x5GvmiC4kCqU5IlGU2SiUrJ6bWw595gmxT7E8Xza6-TMLQkCI2Iy2N5n93rcyK07tc_6g-ppg9kehTU9N160EiMfkbSHFDQ1-o68m00yu3I83lS6_UB-ljQlMWriRmFN9cmN2d0Rmrtrf5DUHY3Q5r79zplHizD3-yzxKr2bAKe0XUkr1P7J-Yfh5lSLJ2YLipNXG4Q3WrrEnTZNntQUH8vWXiNgx9u3pQ2VJLptcR7Eh6jMGfh_SI2h9j6RZu3yqOYFkNHujur4VnC6jD7G3K99sAEPIkoljba85V8K5lUiUnw8nWBb6M5C-5fLd112G-6waxeRujAl_YeGw_Do5h98nWC7KkdwYlWOEp5LA6EkuJUoHXYbp3EUeQQw6D-nmuUmCnvEEpKd3WepiAfrdwWtd-TuWx2ECBkH91aOyWKI9HUdhBiLh1wwhnfkGAxegQJoXLwrAvhAboCDeBcWWJsvPZhOHrgA4H1l9Np62Ak-ruFW_a9tFlFve46Mtw7aU9dnrbHCqPxvPW9WcILbQQkGQKvV0hq0s5TuYBVqmW8kfpQuwi076kEjYY_mAFlkyoEH_Wt7BOznyLEnamILPKpXdDEWm0guCTN0B1BZtwfrZn1XCZalltX7X-CGcQIsEehTy-ULOhjzhoU-h1-EOiW0NJgA8Gacj00NMWdEv5NFcgMBpZgUYySaw0rpiU6xg2FOQxhl0tEbA0J7C_x356zilMwOJ3ttoOfLv17J3-z73qZQASSWU5-_FI5n7dqg5eXZ2eg-ecA1XAiivxXVaTUOHkwGxSa0LazuyBoMulVxp-Qt8vW1YHYgcwq3r6AMRVWNj_5tv9n0TR5Vf1ib4bF6o8J25zcKW6MM8uidd0-0RLHeCjAFDdkrUb5MeFxnnkvofMs7NLqAt2cs9zzoHdgYbCX0kTWx-oZhqCrdJ1ilxLMW_aKHWABzUVJOaow6rn55_y0y24k_jZystgz6IXTlBWK-1ZZlroO67Rfh1dMI_rEnXLLcoABYqUoYZ75Rr9Pw-k7iP0sr-b2VomQpBIiU1lDKd3R7MojyUYDf0CClpGok1brrIsMp1E81UWFe69WKa5DTyLIlyOXt5X1KJn0Kh3GXHVDxVBBopSD0mfhbx396JNpxNKS-lMNo908kz-W89WLabA-PhRMjAOPl5DISbUJYe_2QvdHFK2eFwkwrg_rA7Lq7cyNp09vMxAVYZnfHv8sTSjHgsnKsdqRHTv8U3waLCLN20e5XQg3xCFkfttiQmTru46O7025aEOvejMwiVjaSeytf9vAY6GU8uXDkrglIoB1P12mCI__1x3imDDARVmflbXI5rwoK_4o1_1-8u1RFHLLwI1yB5KNvZJHAXj9dblA0DrdpZS9Xfxk7_0cQxctzIAb5lKG6TLtK6_hzhtanoPoBrh8csczuA1gBMSb5cueQG_dRjvKuYhIpZrCj3bXp75HXT6mjDX6zwsGmiA3E76xaJ8RI53NtqA0CPR-Mc6S-K_L8PZrKyl7knyBy5A0pTJbHfwAbu1bR8E0VJViS3ViOgAMtjhHbmIb8MQ8o1w7LuWAc1cXEZ_FHdwIDeQZE6L2QTuXENeuMvk2oboWke9yImc-WOH-NVi44nQaRdDEpdLYwdCIo3-5VRHXnTF2Buv0ipf1-4OgqNKmuDNewd7Lp6-xt1mepHjRFGGM5MLuwZb-xja2seIgPuRWTtMhzavw3wCM-JvY9RuNN1PZQreOaqWRlHeezQehSDdIjMFiUyml4v54E9coWN0b8ZdDbPQv1HCRwjcdYU7xLqTMB6FVg9gZBkYj8Y1aphe23dOBh8F7dQZ7JADUcNNL0SDDIO6_KXAi7lrQtl2vlwrI9uZv9c9yPYZnmYHjABAmSqyiuubV5qnLQ-yWO6jv2pGLDKv0T7pvMi2z0G48VxKgwu3OC3FG0SCUGzfKjXnJU9Wb9qaxDcZZhI-0_KMVkj12Ka46PofE25Z4YykQDIV3Ci6O5Clf5Rg2NsxcxrFjH-edjkzGibDqm3BHMY3Q5hJwb_olES_KiX0udk3uv8jHrmJq7DyQiEHwp_DlSB4wVTlPFAcNBws5vlwXwI0mZ7fcrbIvU1lsShiGrEghTTuWGzVHaqUo2QpHhC-racW49zXIASRhHvD_Vmc8xu6FXwC1EBlonnvPR5WLv4S5wCzzOgT4wNzpJlyh5ilIbBI2is5m-nNDbUnkMQB0MQHnUyalzAMhxIohU4x-coh6hup4lMc60P9_N_zbra6gjvvqRRPTe03vZ0gAGJxJDmyPTiYKVlZGTqvKdyKdKd_yLaWqsU1OJibdqDP-RzXgeJG1lqNdnp16BVBhb_ZlvK64A1iAMrPyRDfAImhYNhewseIubJItrIlTU8TcGCZeQ2o5HeCssnNrjjEGRmRHcJIhn_nG9lLWlHdgKy4paBQ37_vvpAW9o8ku-Qb7NFdRQ5tWLr7sAiRderAhV4Stz0AifISx6ZsDl_ulmhGamqJwSRmTDgoGZrQngGAomVIy-ULB9X00EssPtYhD2J9jRgcmkk8PPxej3-u6wQK_VpNOZXyi_NVHgI1tAGfXqZsK7XJMiLt1fnLlonyEQPQPbzplAeKVnxDM5yB5aPyHi0J3ptGw6f27wku5H3ef5UaU16I1Y64qvfi9o4prvqR1IqBHgYXSfs58eCvY_0CeR8blwyjfjyZElbWTlbgyr6T6x5R0DyMC44eBNCU76XJzAshPCGnpMfGOvPsuHOyRvHQ8gmpPukDyfa4zMzxOUWE7JflstKKnPWV5mZouOWAO5xXyQfAsOXeXEr7pyILSVFGF0W0S_uT3GSPTe6lK3FQCfnq69CoEqQNaENXpNLN87sQ=="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "LiYRa8GMA4aIiLMP-vzjiQU",
+  "usage_metadata": {
+   "candidates_token_count": 179,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 179
+    }
+   ],
+   "prompt_token_count": 2812,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 2812
+    }
+   ],
+   "thoughts_token_count": 1339,
+   "total_token_count": 4330
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 12,
+   "requirement_lines_estimate": 12,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 12 content lines across the two requirements and five scenarios under Requirements specify observable UI and validation behavior. Although the first requirement line names WizardForm and several lines mention process.cwd(), a black-box tester can verify all of them from form behavior without reading the code (Rule 4a), giving dominant requirements and no implementation."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 179,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 179
+   }
+  ],
+  "prompt_token_count": 2812,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2812
+   }
+  ],
+  "thoughts_token_count": 1339,
+  "total_token_count": 4330
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 12,\n  \"requirement_lines_estimate\": 12,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 12 content lines across the two requirements and five scenarios under Requirements specify observable UI and validation behavior. Although the first requirement line names WizardForm and several lines mention process.cwd(), a black-box tester can verify all of them from form behavior without reading the code (Rule 4a), giving dominant requirements and no implementation.\"\n}",
+ "status": "ok",
+ "item_id": "D106",
+ "called_utc": "2026-12-03T08:20:06+00:00"
+}

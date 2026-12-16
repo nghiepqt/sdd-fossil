@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\"is_spec\": true, \"body_lines_estimate\": 17, \"requirement_lines_estimate\": 17, \"implementation_lines_estimate\": 0, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"complete\", \"rationale\": \"All 17 content lines across the five requirements and six scenarios under '## Requirements' specify externally observable tool names, parameters, outputs, and validation behavior for 'task_query', with no internal implementation details or dedicated implementation sections.\"}",
+       "thought_signature": "EssWCsgWAVjVB3tWr4CQOpZkrfjnoHj5d7OKbJNUpFRowQzJE5GFqsi-JiPS1zuq4TE7sxdfSjRN-7nYYn9jrA6O4ahPVipmhgDg9u-9sB3sZg-EcZttaWqeV4RLQLoIewwfDTWKNX3_U2Yyljni0J6DB45k3sCYL8zcrszeUVkuqUdFf0WJtvBg6KIxdt-azKVJ3IKk20fIN6G0KXNKHfFjswDLrKbPbsyitrj1sQEWbU5nk0VLq_uRW39D07VMDmUlADSl6xzcZ0I0yGCdxsSklKIYhEHw-GM8EHxywrWKfD1mIPXKMpE80sLJQ15zQBIyx3iNGupdVeDCpokCmICUZQ37pBcJ2m-xdYWYLnqUyxwPlKUtBmUpK-5ysoBufDYeaWbzeSDQGj8BKcewqrDG_rN5OKjkjajKPgWHQL0ntUiRihBGR36v_JB_sVyB-nM1rSfnabXtynopkivxpYctKrtMr3_CTweGmNrtsaRQAVq4ShQ1Z2CXwLEBft5y5xR4c5zsuCNyqh6op9acr5RCBTiWttI9IcvqeFo4f5xsT7gTA5mVxDyB0RHZT6v0me32SY3JeagRQFc--cr5RazrA357zs6jFyHR-cAWOqRCR-87GikVxkzHvdtitaxK1gfm13NS4rtvlOk6FZmcs9nEkgTLcX5K9ZwEARxnmAI1uLsOpISTtPnMa7qX0lCjxb9Kd0NFrZt39AhLtw_1VAC8rUe3nR_UK7Wf_WHmPly6jhTA8xSEUY7TmYziy9E4mHvTHxVaWlbrqJP6fFnwbYaQ2Dl2lIE3IFVOyeAktjXpCydAy3fjO9lhAgYTEug_qcS7zgUv4ct_NyY4L9IO1eP3QJSTqK_4BXEwRn2YpWSxl8gvPvkLKtViyiC1hTYE_9fZBVDjvUvWChUf0H3xDktKk5GNrkGAPLGmtcoRSG6NOQvgy7f7nUCM9rG3ikKHWe1agIUU0NtmkfIX0fVOlKi6XoG9ntBHAQSs7vrwiolAP3wral9B_DYKscw4Qc2PwPGfVzNxJUN5zV_YFjlFmSfFBZP4jkqLHCo9k1QS3j4dAJItPeXiS4ZpDtfPz3neXc8IwQdYXLoJjAYVMLFv71Gzuyf7g9IzEZfDKckVKUORP9rqeALH0YY8Yrna_uWWs24CCryWdy_psrYrqzIkj7DAxjSPw7-twUEw9pHeu2dCXROUUNmvtjAjKgE7mJHoHWbzAI3pxhK94ledIc1YRl8g93v9rksCvIiluOje8x7C5vd7Ymf0k0pU-AlzWI0Bmqu7J01vY8k1frMNMZYoMxbZcWR9hCeZEb-JOCTBaeYnU280YkufVA9gzhhfDFMMmD3uA5ZhyZDbOKdcdQzE50KMhsTwelcbHudhhIPwBLAvHFsn1s83cs69j47V6kpWuiybzDH3jDo-L9y-E7dqQVgYpOVYZt4sd1kNp61zp4Sa6x-sAgyzUEP3xVi5vlIF6FUnekLTFogtC-15soqsObZKRVPSNPzpWOqObz_0zg7DGiEmA64n6mc9c7Ah_4wW0l7g4UaJl840ee3K7uF-vkRPqht5p5BpbOsvhrc7EJA3fNxLCyZi5Fqe73bNuj_z4D92d4D76o6bjOlXfpXfkXUgpYMtW2x4XPFsm3Ate7y6x_iMd5xYKs1IdyrmabWJoGfrvFg_VaIbBpyjbWFMHHTS7LXB5EX243Jb1NxVhS42r0vuC9zWjdtCP_G2xOpYWROQx2LIwHs4o4whMrvQXm53vcJPJ0HOjb31XDNOsybHi9NYXQTJQM3zG9r3n5XAiO5Uls7Xhb-dbs4koZeDY3HhAkSGlx-1K6PhHuzCX34f3N24hjfFEuNgI9F145cmjtjG2ERgOS8us3HGM_eVjVGgag3lZWlyuuIvbGLr4TlDQhBS-o2OsffMP-YLH8QW61UWBoxn_KHByue08BvY7EmPgsmVd9w2j8JI1l517PhWF-k5hjhRm84BR_dAFli-KuGlSZamajb3YPo6F6_mH6SsLiqnGMF7oN_io0XewFE-89Rl0iuXI90d4ehSATu-p_v1VwpE06v9T0e8T6uJGfJH0ybkYakWUAYYWdU2NPGl6St8bX8upgsQx6wjYPEmOzW8qexlUErsltpO2xkQ-PokMgzbGKdKuwdTA4LMokbBT43nYkr03VXiz0CM61vTjOFSLycigof59uwMW4STA4x2Xp3gBXhaKeh5UJHnNN1oaR9cEcipmvFExi56atfKkuNVRoctlnHxLaFiq1yJcFaUEwEP1UEEtW-NZI3nEGzKE5J5KnlWhcdpOVvTDjYdRUhxfnoHu-jQb9SWhrbd__a79gPghkFPzBvSOCUu2k91qrp8KffYsNKmpN8Xmzwa_Uq6Km6JeTlF2ivxJ0RopV4_SIBLJl4sVaPa0becFWdj8kJONW1SL1QFBUynIMvDhZ7GmuKId-HVhoKXPtq74ftjzfIiX0p8Z4l9OQyEf1DfE992zGp8iDov0eJrY5HcqUeodxX48RmlQTifCd6K0QFEmKfU-EYXShrGlI4kXSREB85mtcqXJ6h-as0mQsC_ZlUukygX8sg4-bpDus_s1RtJ96QnMzAZFSfCpHYEsH5LhJpMBwllRx4IvZDF4UoHS5EsxqtdApv4Uol2pHEJ0Ivt1R97UFrV_o_vcurb-MScHvJfw0rplXr6cdYh485yT6Kq3hRXo6fpIcbasVfb4dSzvuLmJ0l1r8V5N2MOAlIFRe2JIHm49H7t39enXGzfjkkM34avvTk6J7UBzZUrhN7GmKQZ6k16VcHXJqD4jLZmD9ucHb826pdDq_ShX_s0hw_tZ7Ss1zLkRlz6uTig3zD_urRhXxrszWc1ezEo8VeGUU3O1GaP9WhLCq4CZMkQi5yZvMos1IPhzOdAejCm_w2KKhq-bt1C9aIQFI-tB0SUKeRQ_FZHLuqRKEmmYK0Tn7lxDBbLJapCKa4ajReN8NxWOp8gFOFNQaU1R3Qny5o6QKiuO--zlpQV7pBkO4eO8yAnkpqsp_a4vywMDhcs8Ys7tTbXs5e3fI4R_NIs-wwyp05otKXEwsxcxpio-8u7cYasOFmXGtvi88GWJajV6OYYPORbxgEMTH6TArzcNB4JD-pIaoEzN_7incCefOOsHMdF6RRLYcMSDfLbYwq0eJON_Z1KPLLRA5nCWHt8M4uW_fAYfEPyuda8U4yuG4HmtjIMLMkV2-LPAr2pm2ath5iZj_uT6ukaneJ2iBgqZrhMQIibFt1YYrHgkjUqj3a-sprDPUfRyJx06rOf5dyYQO-ijWDQlOsRCzAuxD5GF0whlf1aB73oadOpLN5XNocnQj7MtShzeme3IC9-d3UybjAOSjbql3OK5wGtjUz_8vQXbJzD0U9nihCfu9TdkpQy1prxvqX3dBsQY41nUIcR42-uWYx2yxDX0QKd25dJFe6YmUrXmpu0IJH9lzBPFTDQHbSiJ2jWR1mvf8DV5-65qIf84arP9maCn1kfYMdRNpFLmkkPaTxWhIoDA7e21BXnVB_Zt-LLuOil-e74SdSGeZhQCY89Qba12hkgFNJ52TYJAfGFGYtsI-NLgdDvRehhRv0JnvS_tt9OhIMqH-8STQ0f6lmqIUA83m96Q7AV5GJ0GK8VP4ZxUlz5jZ4HYboeKJqgGkbaNyho0S1Cb6hhR04dXP2E1cS6B2V6j1lfDtnkQjm7m4sHthxIvrwV5GxCi2JUO4Ua5017n4nuSc5aBYM0ap87x9llNpXXjBqsSt0805Jl77mbYmqh3coB4VyWOelfKrCkdiSBXLW-mS5LltB6B5PFNprcQDK4FqiR0n-pmuPhisHzTWnddON7YdJ-KUqfd-MzwiPaD6N-p6o="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "DigVa8ftIdHv5NoPx4qCgAs",
+  "usage_metadata": {
+   "candidates_token_count": 137,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 137
+    }
+   ],
+   "prompt_token_count": 3060,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 3060
+    }
+   ],
+   "thoughts_token_count": 745,
+   "total_token_count": 3942
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 17,
+   "requirement_lines_estimate": 17,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 17 content lines across the five requirements and six scenarios under '## Requirements' specify externally observable tool names, parameters, outputs, and validation behavior for 'task_query', with no internal implementation details or dedicated implementation sections."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 137,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 137
+   }
+  ],
+  "prompt_token_count": 3060,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 3060
+   }
+  ],
+  "thoughts_token_count": 745,
+  "total_token_count": 3942
+ },
+ "text": "{\"is_spec\": true, \"body_lines_estimate\": 17, \"requirement_lines_estimate\": 17, \"implementation_lines_estimate\": 0, \"implementation_dedicated_section\": false, \"requirements_extent\": \"dominant\", \"implementation_extent\": \"none\", \"body_completeness\": \"complete\", \"rationale\": \"All 17 content lines across the five requirements and six scenarios under '## Requirements' specify externally observable tool names, parameters, outputs, and validation behavior for 'task_query', with no internal implementation details or dedicated implementation sections.\"}",
+ "status": "ok",
+ "item_id": "D166",
+ "called_utc": "2026-12-06T09:17:18+00:00"
+}

@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 10,\n  \"requirement_lines_estimate\": 10,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 10 content lines across the two requirements and four scenarios under '## Requirements' describe externally observable MCP tool inputs, response JSON fields, error behavior, and LLM-facing tool descriptions, making requirements dominant. No lines describe internal implementation details and there is no dedicated implementation section, so implementation is none.\"\n}",
+       "thought_signature": "EvgcCvUcAVjVB3vhWBqDU6jV4OtSlyjN4deer400bVkK3lZgaeT54mDQtvzRudxa9JbzAKLvzly8MV8-MwUBE3U1AIp-Jw6F0OKMG0KVBtPhd81SATiV2i6DjcUiSuyKpgYQAhp5Ib7ftQUM-Z1QWc9Yw4ycLE4a9WNDN9p_am3q9OkGCCFO6HISotnwkWEPUyG9Byz7-IQVmGxARRkfksg3mCGOH3LpF-VQVwjNhfSP4ZSKliM7GgLASKST4PSwjQLwWsnJNUVtK92nUn_dM9-v65llBpjK3Mx_ImYc1nNs2V_t1aCKMElE0gdIwLdzXY6x2VUMLlAwMnWmCZbOadkGhMm8YHV_gFTCci_xs2Dj3NuPljRcakLUrkQ8rbMGOX9Kt1aXnbShkxq41gke_4bqX9QseI41-jFegvYev6w9LcTD5IKYYEkU2RoQ-9FxTgWbsH6-TSTrGmnicXyW0hYa-AgLTvQZj1i6i1pTvjkKwOLHz2HWt0Dv3ZwFHGL55r_C0jD1jnC8SD6tk__8AuIAFoX5GRwu78aIXY9yTwGBdh0OJXhWat5A-sxqbB8SKWxVvM-M5ZVZJz8j5Zxz5O0gM2mEur4Jm2whBSBkpnDmYXrJxVDMNYwwnupXbCoK2c9FNR44GUEH1maUYqcqzwzXiCNuZ6Jmg09YdtHSN1pwxl6CtSnkSeY4oSotMbU6QGa-L_e-8CtfIKvQOtJ7mIIJblPVP4uB9aWwmKOA_sP_d-Gxu-9DzikqMmPTzz6P1Wy756U4-YfncnIICzQ0YqfO_a5mVtaTv2N3sTnOR3UGQNWbJbJF2cS-gWaqJGuaEzippEwGxWvOEQ0A2bDmG9wFY-ZO3bhDcTWLIa6LZo-QXB7iDVdF5-0plW7xgFs0TFISvgOdVNhrFXb-Sn0Rjfp3sTb9GJEzAM1crJLdVUeSy1WvcgqMlKSV1J8fnshRTwQhr69WJp2axXSXowf6c9svIAW6ofoytzPWBtxtzEcYw7tacRV2KFd9xXvR8keBRdb8E7zm0pX6jxpsp4RjuzEloKJbRf5DBggR2zl-aMZToNpZ_dSUAz-0lugGdS7Tc78irvjGns1mUTS5XUYpy1w-HWb4my6Bwh8xxcuc7C8S5G57VbhUu82TlN8ATQ7eHOhyk2SwzYwDZS64_Jg8IXA6YBY68WD_hMgHvgBSF1ZZi3V_Ow-h1H_igzv_OTuHbOeoMC-ifmxC4ZzbXPpHZZEmipr377iQ3JHeDGRRbSRIzZubhDY8SyGVpEsPoasMfBbcnPsezgzqORwTYOKKBvCxFPy9MJs8n2jfaFmxKKGsgjhfwyYPtR7ebzIPSad25N-t0aSrDSOHvtKoaiO0vOgJ40PrdCfwbf6RuWquHQV85fKrFQQOR1HiHWaZB_WWaQrZuNFYP3cBrVWaFbq1TTvsX-7vca2Bg9EYPTuqAvQc6a1ybN4IAxwIaKLgyt4QDIEm6pdgFJsKTtg64Tam3-ch1_TpbkNLz6ikQQRPeCF7mZy_796d3SUCggaQ72ndTlY97PZslOY1bzyZcC7s3Y4FGsODc40czJn-tTqPLgkQtq2lUXlYrSKiapMzZqWq8UDfYpl7TOeN7ozgXpC4tY7K8fitwbv_osahzr5d8b9NqOtiR9rGGmw0S6m-CQ5dpjeBA-ytuzuGDDhXnMyq7ZGJR-Lf2p8pvqn-lD1P4Y3cUlQuAlw5e53OOzU8uqchfijDnvfRM_1eKnlkragJtnqVGQOMyhrFPmI0wpG9g-riLXUNI3bUOR-xO5qZErtWDPcX9TbiQ4_56CKVJJ1gJDnIQ6IJpLp_msUYvAghXr44ba247YO51pfHQQXSxkyjQQQgeughG8q7lyvMnpPxszWf6dkE4VvEJwFT4lR4h3-h9AEFGJBfZcxU5PO7CGh4Ofr19aeMkZ718S2jl50BL6phMeziwEJGXHFGzPCj1HIjIVRVBzhyvtwJQIADPiOPyC1KXFJaxwfqcyO9hp948cHJhqPe585V6kpJV7oPnqO5zrBrUEoTaIE3aZS6Gm_lNYzGM8Nen_YjemJy9p0Ya9trdqCB2SlepCVbX2-ppTWrx05uK80jCXG_R6SnKTmNTc-G-4AnmwjQdd893myOuDr7h-CYo3_5hIXOEGdA6_o3GKXcNJQRTHb1BEtYN5kDAQh410zzjllpchVXFK5yYKWMbilD2xP0mG8Oa_K_asmYhU-7aFxhvmq6x2iUP8Yj22CXbAesjXIGchOpYI3-5tiX5wg-LG6AIMYuTX6MztaG2ie_jmj29obfE8FChbsQdFAmVLAlAsG_nzj3dCXlcDPBmo3kxy-xIWCZk9cLE8ZuwmI4M9RLTlInCOdqDC10tX9dNIbrpkJwlrHXQjGT0XrbHJ9xsEOEVskRJO51gndpXN27x-dFcpnLBcWamidEuU6IgpIA0G0XwJbVCdfQfw1dZbI0_YRu0tLAY4ohWlfPog-tilDnjdcCzCMLOefJaaDJgBG09bzrmGfc3aBIB9M8_xVot-mP_ZJLyCm2xhIloH-mbBtIIiAKuseoWerzz4LyddZGu0yx0VJ8slWG25CUrkg1IEN9xYRpAXlBFi7kIH14fri8D-9Mx8iceANToT9VAriGkreelRsSIHVG2FDHWzMP-8QeQobAeqqxtx9s29S9KTX2r77I306i9cxatqGWqQjIJWlucIUUmwbzT6qj8CsEW37Wm6uNdRrrong0er-nYs1xa8rQ_Z1FZHolu9DCJSKYfYh16FxLzV-JmHtjjGGFdz7OPLuPTDm09zONluLHgEWywtelBF4MZHPtLFJXVsdwFsngjsfWBxs2yuZSZPrm8FKoH-C2wWBfQifHkmO24VLh6OHTFW5K6KwQ1BAA9hvz9Xeir_CwDuEhUKZrsYcjMnun6VzKnULNLn_WvdSxkmB35ZcFJ6AISHzIDt9LkkvT-pqm7Qebv2O9WXzA5Tn6eKECdiS0Nniu2DTAgFw4kFQ2HYohECG1dq_Lusgjd2jPEe_jKasKcXzBk6nB3VUJYbHItMisJ35WDYmhhh2VLwfWw_LfLPa8oq3Bg9Xv3amn1meERojRxs30HWYdJYFRxsNEfImj5hp7Yul5MqKrJNFGrkM_MOt6t9p0p2SPKAnfk_tpVL2O3MEou3OQ-zKvVHDJuaDMydq-_gL7kOnTJjQBBbo2HC82LmC1bAPfpC2vnxWfcXwtclg74LqB-srM9asKzFK4g8Wak_CtZno3CHx8lYn0DthJPqt4GQ1Cw1TrZ1FeXDuXbS6liCHB5ceUATaO7_32fCqcfnCaYbGifZmH1j7w7UPSSeqPnE-akd1mFmJS9KEqRv8Zo3fi6y1DXDSLwKbOxNqXLEbta70ryHNoeZowsT027lZrBjLvaXizhktDYCNf0sM8XjR132XmOagZLvsgb75Ssw1SqwSE8xKEtiTugjf--dZJVmVuo0jYNmN25PdSnoLYlZ3rvZB0o33yKp6vsCoZQwXTPu_1rhjGjUzY_kviMppWeaHITVyj6P7vDgV86g3HAZmPswWFXkKahMuLsUdaxbGjYoGj-krL-B8Jtl5eworke1PonV3ajygGw4k5Em3KTLu3Mv7V_n-PWm0DBKgWNdPXdx20F71hJoc88nCiAfLIL_Cg2XUI-0xcaXfIzBQgoSB2csekQ0g9PaKOrsp3gUT4SXu-qRPs2sLsdM9VDesfLA5pM2zQws7ZhECpDrIbg8JjAM_EMG-930woMRq6zv-8FNxN1PaW5sgx2fdduWK_a1sNRug7fcbx5k-DVnQ84iGUZhHAuAgXw9ow2hzyFY23dHybjd_A1A-EKkJionxLZjy3h9Q0YfB2HBSz7n6bX1gf1J2jCS3c8XNrFWECoW3ZpCaRsmFW4nRXaScc1CbtZoDPblEj4umXhWVMHcsp0YGAe-DxFBdi0V108Qv4eeJnXrynMWIP9cllTG6oRfQFL0rmZYVNi-YtJ-6S6fQ8GXYoZ-nGg9scjk0-KLjmqUY934BA0V8kScvyrB6gveARLcL1coWegn3COfEA3aLoTQLTYfI13R3ngtei1OeRxviOphcpgDmgcSIzpo5krfrYFvIyejhL8EGup31nSp6DO90PszaoHDmhHWKcSCUu__hlUWIEtIK92_LJAlu7tHLBcZcxmcRVM0ILRnM4Oc6a-iZluKfxnmXRI4UVx1NisovXbRhhvrtLvwDkk7eyV5NP0SwpiJ24bsmH8k57JED5iORG-uAXQBdbXenEI7cBNMDuB0HuWUcjcnBYaiQer286rV8M9ltFbv-Tp9AmoLr972GsQvSdyhRGFo5lViWMFCDUZAfodE74pPqbazljS6gBK-r56WfL00yspGSwaYKMzxiU1-vatCw9VYIvUkDKgqs-cbtGnZ8Do_ZNhH0-KCcu0EDcrjSs0bi1wZdnJdPjOmcES96M_g6XPtI20kngO8uX2qvl26gCoHnNplkuYGSigfDJBTHabZHXP1L6dLZhQCTF8q_rmKLO8y8zhOQFja4YyeIwMR0SZP0QnxRlu30foyR9938_v43_AV2hhfjAeHeK62USkO-cr1vGe9uMJ9g3puvhJOxBsDqdpTSYDGT67QcXoxe3WBneIljSycWc_Jm70hKZDOcGeoH85K9blRDjbGxo5-V3TeHkuQvnzlMwsZOWqVOks9Gpk0AWPLFcaruIT4-BSrmIPQC9RZx5oH35IaU80rJBzKci5HVRHFFscN1upVEBH9zrAsQ07E6QovCkDJoQW8xlmLLYw3Y_mFvyCb-e97gNf06tIbxT5VtcfN-g0EzEWn8rsca4LxWoAMRAUGSzVKKVebiYGCDRrcYcpq07dtEeGF1uohi235htkvOjjau4hffEhfvfU1TL95S_-vap2DjTHCOSgV3DW6PgnH6aM1PwRfJXnJG288HZaL9m01BpRGrUN-c="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "zg4Ua4rZG8HGiLMPxYjcsAY",
+  "usage_metadata": {
+   "candidates_token_count": 173,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 173
+    }
+   ],
+   "prompt_token_count": 2839,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 2839
+    }
+   ],
+   "thoughts_token_count": 865,
+   "total_token_count": 3877
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 10,
+   "requirement_lines_estimate": 10,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 10 content lines across the two requirements and four scenarios under '## Requirements' describe externally observable MCP tool inputs, response JSON fields, error behavior, and LLM-facing tool descriptions, making requirements dominant. No lines describe internal implementation details and there is no dedicated implementation section, so implementation is none."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 173,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 173
+   }
+  ],
+  "prompt_token_count": 2839,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2839
+   }
+  ],
+  "thoughts_token_count": 865,
+  "total_token_count": 3877
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 10,\n  \"requirement_lines_estimate\": 10,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 10 content lines across the two requirements and four scenarios under '## Requirements' describe externally observable MCP tool inputs, response JSON fields, error behavior, and LLM-facing tool descriptions, making requirements dominant. No lines describe internal implementation details and there is no dedicated implementation section, so implementation is none.\"\n}",
+ "status": "ok",
+ "item_id": "D147",
+ "called_utc": "2026-12-05T13:17:07+00:00"
+}

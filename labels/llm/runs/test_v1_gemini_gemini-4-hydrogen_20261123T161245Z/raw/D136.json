@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 19,\n  \"requirement_lines_estimate\": 19,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 19 content lines across the three Requirement sections (LOAD, STORE, ADD) and their Scenarios specify observable ISA instruction behavior (opcodes, effects, cycle counts, and WHEN/AND/THEN assertions), making requirements dominant. There are no implementation details such as files, classes, functions, or dedicated implementation sections, so implementation is none.\"\n}",
+       "thought_signature": "EpQgCpEgAVjVB3t4xKQL6VcjOIj44ublmwT7wDqGXAXpa2eQlQ_HT7Unfj4tIHwtMXh65DL7cdb0lu9x7JDnVDcWgFEIKGRJyOELKvvp6iF31YHg9ZB--9xs0PZpe-2ibsAq-ShhrF9oVVNl78grPaGjc8RUHfMkcLjK4HJYeBCZ-VoV6OqIS7J1sdtgmOSnHqBDaoGOtaiTsjYkWOGqByP5oQGpR0B_qt40MZ0Q7Fab3jFUrOamVDbqWJJqdMXecdjZ6UKfQcLDq2g_yceT_0HcDzc_4S55dqLzPFBs7xSXK1-M3uRoQf_L00Hk-D3JcBKX_uVLezUgSfAljDKrcLxoi4VVZHyx--OjRMwdkjuxBdlZSEqwTbx39TNAeHfbFl8VD_-GK3eCN2tvy5npuGOX8D6azdQ7DlGT7zzR1Cb5YXdh25nHZ_fMWT-9SYCP2StSo5gvFD8bKTd50vY2keKVbqi-x7ZdyDX0A4agpRTZjaDD26NwyNTgIBtJFGsJYoV1l6wfWBOKeUHhjnBf0-lq7TWQBlsEuoc182NkMbo-tI-61HUkjxMd14fDtvkjBi7ejvCye00-Gr_qgiWHk7GYyJioFFBZjLzq6NHi4EHMw9ona1IIi-Fh3yaCTBjhJVe-a65Ccx33jZHXhEpZLeK_ftjg9dXsXXHjaMn3q9irXcoe94WQ17D_eXCheSVZbuXguDGXV2PmSrogkHLvvpdTvlt3YYj6JsVNLfQ9TIwn1cK0imiqpgPGWLhtTUK1OMrbROgWrO2W4Fpyrd9e1uJ3wnYkkmVYPcl2m1PjArL9Je1HzwzHT8te8kpYF-k_Lt_UDb0pHQvxQ9nXde-xaYLkO40ClBbu68TiZVGUFtm7IQ51TqhRHCtLTn5xfxJnPV4NZUhQ0Z6RLZ6TRTlEYaAoC3-F4EDt7AytyxaiziOOhwrs3jKSnq5UZchkVXjfbmpNrlKXdwKRNoNhsirK7Htts_JL7wkpf9rjLm_wk3i-iyzYj6LZlKL03hHlxEIkqQnLiRosDdKDMVJkO3_CikQjsjdURSU3uwQV6mLUn21m6bKBNV_ur6JQLT6waGQW6vij4-_UR2y0hTHrl-vqEP7q1SVt8MTO_3vKlfrFXGWS5h4ONIY1tyqzFYZA3SOebl6QN-mvK-XpfgvoQYLHQnYeR21VQztAUh9kh1uwOv-3O15lNzjKsIn6pEuz_5qYyTm6EQTdyr70jP2MaLGYANVBYWw-999I1M9zCmAqVZofkalrGrp-6ePujfmGoAqgthoIeC5vSo0tOyIse_E_g4dY3J0UUPKhHHj3nRiAbdpBgP4WwTLBFUZjemMPdjrjfu2lPUT0V7gLY1looGooXtie6P0dY6B7MQqZC7uexiBHznNwfkKeUv7gGhNIOYoMnaVmVrgoWfK9GZqQXDKImhx_6r0sUKFZwznCU8fFU4_AYhCK6f3nLKhSl9GPTxZjj-91MBdrA-AZ09MsDDiEo8r-L17mS0AZYdlI6BbWoHkkNlDIyB6-aR7CHQAam547mBDJkPpoitTNvXKi_bn5w1z3lCSHdVHnfjU0tI5mpzappphqyfRxGeJiT477RpZeScEsxpbEnLoLff6xHgJLB-7iTQpv0cgBn9gGR666MrvqljhHQdPyCJWHjjeU3elG5_fIL5NZ7MyZTmFMNG2XtFgUAqNbSC864PWc4d60fDsM49C4wrs_hnpQ3X2UeMmbKE2Re-VoLRc6-l318nAP4OTJZemJbrHpQVdcde2K5GqqnssWfV91TErM0fk89mvghpX7Vh-h2HfeFjjrUWmeggJwo9cZfxSZOscawbqTQQpYpK62l82LR0nXfSTZBLJgueyUXyIrdCXgvtMNWsUGE20524NurQ_q8GZWvsok1bUBr5S2fHmDd7Iy6IwAXCBiyswsAojLaQXcAI85XsmkNEIzL9RHTTLJLU0CK2X_-4I5yu1PdFhWIXkxkEvXjJ910_vtEP6GwNtFXnr_31TAP-jbqOE96XAf1LWQsy1wG6pS0qyg7aoo4XabK6Yxq-Ta7GywYfiwMR1MGm2sOSji9tY1rAzT1nvS2BJard-uG5yGFDlIybOJut4kY_5Q0eD628BmzrqJzNKqPjKiqVS2qiNlDhJy-IBw562neILUpzjUe--ho3XNmW0f283SLouzcjXvdKBhMpTKi8mjfqx9y44PZqzZB1CZgqPxDZMCvtHwo7TjKmTGSrUXYv8hYXzkwNeoOzVvbwckwOuDAXGLqQBevrltIW6bk8pROFUQN06nJwoxBU2ExIRawzzil9vk_EwMNRqJLYKbwQKcxUwUYCAK1vPbaQHseXE3YDU3tjEuAp4o000D6OwKUWev0Dhjn_2LlJj4W-tzWh8LyRvVJnqmZyRl-s26INnaWUTsJojGVwHN0P2ns-Wooa1Q5pik91Wn5XVT0QJG79twg_LWZtxHeTIkSu_4ewCd0g_GVJjqWE46Udlu33qGzPraHWapChQ2ys18cy8mpZvddO62_fpGF7GYVaCW4Zr2-QOG_E3vfhPKU03wyHh6gFNLPuJRB5x22eUoiiauXaRpxcwzFeqhmeLikTW1xOVgsmNripoaVBmBZm7zRpLhzAx5y6rwcDUDFT3MWaZ6YnIZQoFG4fnK82khfwZQTDvUdyGp5uZ6UG2kSOL-7wxowPK60criW_UB7NGgIXegoeSybUiScquqERicuW8lAraG9WzaSpJ5aNKwXmM5LU5tE2ZJvLntnZELgGWuCYC3-l4XJRn68K7sufkMyORJ1RVFWq7Q0dHpij9QHE59_aeJ8wnRCISmru59us0eHQsyCdwTyivTfCBYGxwk3j44lyClxIQyg7agQEjhxHdMx42qrOt-MWu31AkK5V7ekm787-4NFwV7wobYXGuBfcq3m9MEENBPoQuEzIUo1kPAWdiOUgZ03hlevsOtdN2SIGQ0tw8dixe-cA1NQbC7XzB2MD3_ufoc6ljaNsuTU-qvIHmwRR-SfyRl8zzp8uaHSAZe-Qn2293W7mqXZje_7riXq5UKpB0nLIxKgsx4Kt27eDjVLLu0m6tSm2J8sjb_OTUKhqmVGd6MgB-GE_Az3VzPLYE7Nc8vh63hidonXmGmS1SfI4Uo7MmcnoLZUL1vosDf7uXjmu1_eu-1-amRC0mpB8vDDBMhzQjOExa6HmpzhF9sYJHbIdGGI6t5ejkupyYDpzBKjUXqhrifdkBNXRHfbUsYyTWuNSogvk2VHT_bt4MSfVnDeWJfYBvac72LsXtlWS_GyIV-sXeXYX174A5uSe08FQ-Wl6Ory_pey5Hsm5B38XN1AXjXrMDoQ3HOwBX9OpbbhMR88dgKzW12vTlvRBxOlEyvTMfn7Qe2i0VWgj6jwV7yF1kUiDzMKA8jNXE1K2L2yxfG2MCCSEXqD-b3U_QsOy0XHv4cD6rIkSHZ_GK1ssymiimCvR4nyaWH0abxsJRxaes4KhorHD60ZVTfkze0wm74E30h-7p4tJ-SUh6AWdjpq9wO6ZxaojpmL8ml6oVvB0XdW1tPMkHPeGZ73Kq3N7fJeysQRN5SJZNy8TQHfczCWAarnJ7oUoXnIAvZRQUWejw5oWs15z0zUu5BouPIWOpqZLzpxOjnZQ_sn_ppzesL4ITqyzjeo6PDl6ZrohXWX-y4eXF8aiV3I3IDTlXtF5iWdrS8D22OtjSUaHJHid9OxvuTLmXjD2qqCTpLMqFHLtPJlGIUop-RGEMa2XUjcH08FdA30LtwqxpIKL0NdSm7leeusDEnXDPtpcWE6X-Vr8D5j8aq4wjC6JVND-OeqzbW6IWdR3O7xd4OP_5_FW8btyGI6pWk67Xd3eFhPOP027rLP-qVGlB35QNrcmO0HlKFcd835mrEow42_jNPOI6w4jMkbA8z9Ww4YWPeSAO5CNnk9grwEuw3jMZtPe0xLe664GIPKlzJVDe_tTL9D3gnP-6lBK5mD6fnoXey6IDfiLDMrVoDcTxjR2BwJyFMHy_L0401m6WQIq8LVveKeTiO3SieMjdgPu_DcicC_J1zIxJdDcDUsxTXWkBoeVmbpoaiH_R6HgMM2eYOECzpN5OjJtYDAvjm4Xuf_PVTBwzUPb7Ewc3RprOVh0PcmBhM0JHkVyrbo2G2MQMvE8-luseXlK_KMlLYfHVUiRCXXnuRCcM2p7WORsC7uFjbv9QIUxz8kB0EjuwABuyL6nLpCCsr592X-qC56jIrHk6eb0pbKt4xKzX_8eIQjEUnmMXDpcTE86Idh9klcTqHfk7RqEKxrnCw9DNnEQmXfTo-J5hzRbkraB30D0KCd4Nr9Z4YsP6xRGELg4RLwG4oLnupu4_2xcS2GrXQb2EOtR7XvQKdYYVfCXqApSOdCMah-kDIISAFwWTs-C2fGnTEM3crXGJyxQ6QJg-UkDV9vdxmy9KgrC5_-VdpC7pY9dnor7xHdQUFOEqR-1dDt98IMYcmXMYNhMpvoHqRvepBJloqdE7ATdrzf21PjSjYa2_LN97xYjS19sOlnPDjpwIbV2xDiUKxz4tI2YpbGd5tR9f75O1mv-JM8mZpSwMqPbBH-W9hoas0z86CbTeknnzt55BbCVHerBR7N5I5OeQyiJowPMBsmGIN5p7zIjaWQgZz5qmZwklI-aBuzpME5HY7p2D-rrI4MDquLTVGNSKZIgVhYLw6st7zZZJPyXjCv0I6_KzB7rcHf0PhzPtOFpP0QrMBkHOrKav2FeHuwtEWKEKyj68Iw-oQOjx5NYPFYkFpSt6hRl1lOzh3dcW_eSV7JTd5FHyHhFYtGeHy1pRjuwWgBcvgTjsPu4kf-CnvI8wNuS2ZfMCp2wwMa2T_xkrchmp1TsLfOrHqnR64rWsTm4R_a9f6euYxnSiH2s9mrWfu90oYkcfS8kBz6N5dReIrGLHrJiHHcIhep8QVzm2AGyb9SgL73k7wjs_LDEKmDbQzZiYHAKn6owi0biYyGlnkYdwROS515FTDCi7mV8kr-ZiMNyMljDv8F0L3NliwH9vRXLkPjYLplw7c8gT6a40PTU51U-mnZDcZpO_Ll0AqfJeJDX5UnhkheE7fLTeGikzH5smdVA4gCX6ANvHIpXBM68jcQWZ3llWYQq6fXcM3csEgsSGh3UvAtYgV0wZCbVQemtIDgCBbhr3csjI_4kQBBVvoDvk-PhhvUrmW3DFWXRyEsD_6XECTlCBqHPjfQjBUwVzJqwxnO58HKdn9yHaAte3zzQ0bfPtMZMih3_Fr5OQWjgxncwbSFROwqmUMsIwx1dkqbEjDGGYYeJxtPRC5sjl6vnaoEZN-M7c0dcBzBovxsvrkVb6FrtFBFN7xYkw7r7ANWh1QX_EZ0lyrHYLllNbqf_FCG8FXUUI2_TLAcVwwW62BDi7jFkLgZeyB7e05uBdrMfE2r0sMfqGay-_Cw9P3I-hnzMpEkYXuH14FVgjHJcTAI-qR8vHE0kAAz-Tyh8WNsAFgyV0l3yrqS7N8"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "mgIUa5rNO-_j0_gPxOLW6AE",
+  "usage_metadata": {
+   "candidates_token_count": 181,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 181
+    }
+   ],
+   "prompt_token_count": 2858,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 2858
+    }
+   ],
+   "thoughts_token_count": 1077,
+   "total_token_count": 4116
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 19,
+   "requirement_lines_estimate": 19,
+   "implementation_lines_estimate": 0,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "none",
+   "body_completeness": "complete",
+   "rationale": "All 19 content lines across the three Requirement sections (LOAD, STORE, ADD) and their Scenarios specify observable ISA instruction behavior (opcodes, effects, cycle counts, and WHEN/AND/THEN assertions), making requirements dominant. There are no implementation details such as files, classes, functions, or dedicated implementation sections, so implementation is none."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 181,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 181
+   }
+  ],
+  "prompt_token_count": 2858,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2858
+   }
+  ],
+  "thoughts_token_count": 1077,
+  "total_token_count": 4116
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 19,\n  \"requirement_lines_estimate\": 19,\n  \"implementation_lines_estimate\": 0,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"none\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"All 19 content lines across the three Requirement sections (LOAD, STORE, ADD) and their Scenarios specify observable ISA instruction behavior (opcodes, effects, cycle counts, and WHEN/AND/THEN assertions), making requirements dominant. There are no implementation details such as files, classes, functions, or dedicated implementation sections, so implementation is none.\"\n}",
+ "status": "ok",
+ "item_id": "D136",
+ "called_utc": "2026-12-05T12:25:23+00:00"
+}

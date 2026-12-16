@@ -1,0 +1,75 @@
+{
+ "model_version": "gemini-4-hydrogen",
+ "finish_reason": "STOP",
+ "raw": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 22,\n  \"requirement_lines_estimate\": 18,\n  \"implementation_lines_estimate\": 4,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"substantial\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"Out of 22 body lines across three requirements and eight scenarios, 18 lines specify observable behaviour such as the status endpoint responses, error logging, and user isolation, making requirements dominant. Four THEN/AND lines under Asynchronous ingestion pipeline and Per-user vector isolation specify internal implementation details (Celery, 1000/150 recursive splitter, Chroma collection user_<owner_id>, and IngestionJob table states/columns), making implementation substantial (about 18%) with no dedicated implementation section.\"\n}",
+       "thought_signature": "EsUuCsIuAVjVB3v1aS6o5jdrNZb9ddcywR7kk6Sfe4jounB0rsfV3tKqxq_N07kYnJcsDYLoh5PPQP9Mug5v2-L_lIF5d8nNCf2_DHUXT-E3gvfAdKuxosPTGGoNyFBtL7SsblbD3HMSpdQIuvCQeMAV8XBOaTGRMH-aqcoXbQ1MEzBkSxFgQ7sZwv5O9HQknhaMh8vXC6qWk3GwqjRjFLua0-K7q-SGLN_BobCjUN2X7CO3G8EmubAZD2wnWmAG4y2ZEMhDpBn8pyOdKsFVf2BunprrU0J9Dq-qA1wHqzUL9lBlQtatJKsdLfw382oZaaf-sLXu4A7AffqjtYsNO27ONpqHApmroJ2XrLyYO__4zXLSxAVEEWR503__xTGigQbTtwrxlsQOs4MMSYfuSeMllIDC8ObZ0mNRKKUAxX9zCWAahfhrsLPH_wCRSk9oOwHjq1F2SB18JhFcnXsA1hor7Ab0VoJcpbJTyPufgqpvMlYEzHlCt6_b4qyUi9cFo-jUAgjzsaCMJrVo7kNqj39mfVH4BaMA0reQictjQteFKgHZW73o9PXtdU4B_T4eK8LQ0m50Zt4pXGMzFDnfjEwm7M56MCdCo-9wVj_x4y6z1PYwFg9zt-Q4zfDroltTn0vjxSGFv9UJfBJycdveNZ9_LugAR5Lf2gby9KCejFNKR2LJ8mINRqKp9L-WNO6DC6kPCdDc5nwtgLV3sn6h9Ynu5m35QW8Mc0XM1IJb9ilLDD4Guvfut189svy9JwggnGTttb3vJsTYnAY-uvMobmpaeWSxYNj3-kujOWUpYsAMSnPXe_GFUHEYarZkp34hzXZQARHn0I9s3RwNF3l7wPvA5_j5yLHwXETT4n-U01J1teBtWVPoGhu3K_KPyEiNHejPIGYHfX2rfgM6BReEfAZCATA9EU45r8eLKen8xwZk1vKNUl3iuzgfmQ17-oRfaLrjKm0WeIAcJ3QjeDNJ9XuHvncK100DeAq1byENHTM5ZqQB18wqvXb-qVjxUEWpFFPY3h8EsXZWJJj5X_xdf01o2YOF2giuRdHwsYbFuIn0ffmnWQ7LQ11OAtZ1YN07o4KTiL-VicAvthOsiSiZlEgWr1rok6KnNxONyE6BiOSP8s5307b-OIfheYtSxFd0YRoCpqLMpfYc-PWajYfjX-zvhzYAfLAvo9r46gwEl51vS4V01cVbYKZ3tsJVvY6llfSKlmTpu3t_CTOzQuA7Tb0mXhTmuy599c6h8O2Roxy6NcCsEJoqPbtQST28AvVQKx-BUQ8E86dLLgkBliGwS5P8m_oArbyI87eU8vu6B_wNTeiWkAd2FOIIL0ZjvyL9g4MIZwdSZSsEH0Z-I0ZHg1cROHJmMpwzVjM49W456PBCvGW3wFf0X0egO3r1x2xr1RQNsENpjxKNFl6A_r-Sv7g7T6-KPgcGKotqNHH_CEF1MegaK3d3NWyfOYvD1aZ-_A-UbzHdzaie6AFFsvrUi6CH0NaEjL6QISLoTInOhFsZhx5F7vYhzi5bs6c0h9_tkN9NkKxDsY_uUn-vwevi4hzcAfM08Cv_INFW4_9MfBXqax1Cn3UcmHKjCKGrY7QwhSMdSN8j0lU1X1t7NBQxNfe5crDqOGlLNfgIa_mMjJiuSdQncBr9RgyNKnspuAA0MfrdaumyRvfaiz4oaoUBWt4nPYQx87pzVZNTVJQ7KO7LJrgBNq-X1xMU9kWv2_JmZRva8zuS53Kj3agOJ9ZjwJaVHtHFWQVLGEMqQjCS7tX6qyh2taH2GfY47Q9E34ic1pBHSQztmhoIywXGim-HLdFnMRqF5aPh1d8V7Ug8BcI5LWEP5OHb0_tT2WJyqppJz7ZPUO74VBOzK5qYxkPve_t1Y5qO7ZVvieWuad87bl-NVTdxGqV3k56qI_3U9FxXkM5yAADjufPvJhs_VRneMmvQ6u3R8O8DcQyBpZIJhOcjiiJWSLKRdX_ZMwB3pc0WxDxyZWlBW0U1p9-BpzekvNklPQ3KlaScE0bx1hZyVGqfdfZsWXrFQ4Jtn2Ir6gPnKqifTJw5Y9q2l8w_4RrmOjADhohcQGKEsazf-Rz3bk0hfmZrj_1vzsgjpZ6iywOmOaVMUr9-4Id64yyQonc8MM6ElVf4KTY9Vy5S2ayDP1FZ_5E3GBBugNB9P9mS27wSqC_vulD8Bf1Y9uDAO3FZXMx2VwcvLqYp9DFDz447yk5f8gXZez8eZ0i0y5df8AXcd0xsqM3UgnoryjG5YWL3TIwNbLYbU8nWufX1-h3JjEV7lJvIiVfyCWD8gY_GLA0aMr0WrXmU_0YR2YXmEFzNWGJzGQBVdGnVUHOKHZrbKvbAD0ZL19RLD9ITr4B9CXTO4oniDECAMxEvIWzRyvxYQ5CMfj6Z3UHQgMP-DOzY8YGjcMAxlkgR302cO8UDzNRQRHYR_Hxd5xo_wGN_CVc-BLgjq4_YYD7rkXq3F60zEBTeCRKEb5gBFH7l-fNANrrQZiZD9awJsxdKSpCaBgL7g4qi89vIbLdr-Hq_Jp2t9ogZijdAnkK1hWPlAfQgkT_Ang3bf__fTU0246Wcx-qdyymFK9X5mz2N0I8iBMteqddMQu-cQrSzYB3C-Enegem_zyDt15OKFuVaDMHiQPJ-Ytn8Bnwig6lKzqzRzNw9qyjrTA5Cc7q2awL_zFwL11d2DtM3pqkETH3leoSg5i_E0mkB8yvETS-fRi-gGZjlqEJI7V2Ro3RcyOhCMaigE4g9FHwFeL2QM9EtjbPuws513qlS9qKZaZGPbeO1Tbx0UTRRunpsukRfXYc-VvnnJoQVni7MbpV8QvYlRh1Y6bBlVv5icn8UR-N0wPjNsKPGNG8MCbNqGCIiiwKksyDsHEjKFERt-7jxUbeQc0vNKQs6HD3pGJ07OQgl3DJUcuTZ2JmsB30GGq9aFjEOND9F89a5WnlyJJRRcnhcLXQuf7SrIdcPFTqzRtXUc1zLvkgQnTJ5dvyDqW5SeSJPtty4YKLMJmOCoosG1UuQQTMWhqR_tRy1gd3AQOoXbEe6C4oze2i_wcCaOEzNb5RF9iZTg2-1An73nefWaOtGYe3vaIfPmPyQ_OpixEExqop6pnDtgLk_fhQzlk5raR7wige6bcCipxYE7kpFG8Lu8KaEA8hZ0qlZjbkqFg4w_FzdLWxOnssYKC6t-D7AVyIwsK907D8t6fH5FkleVPLzRHIEhbzv24ZVnzyZCesoD_8dq1YOYHPVTdm5362kZMk024cnJC1WI4QXj1BgbJvF23CRjN6ziP4BwhzRZl-Xi6a3dmPGnWdGN1eCppTEtGIX3i2kHWNvrCXG1sfZHeEPDRqoh_ZZ5_FZeVmyaGTaBDRa2LYt6wGxifLUkE2QTIkDHh2LeHhPG3WPAeRXL8jNCQ7Y6suZ1NSCj1Zv8UUKbjZC1EszwEvh2aOCvcj0FdjF6InjrPY29Ike0MtZpuj4VBQyuLsaZu9C6PDZSvCzlMBrlbRpqs8_pQ0MK_s_ZUdY_Yy2iwph-Y5BRTN7luTNDC0E4Wl-Nq_CHFMISB3j1Wh4-4qI7CCTmmFEwcUGavKUbeR54AqcAnKdBtPIWws3_M7_VxgPojhJQyTnIGC2Xv6-0RWhjrE_2kHG15OH-DnpeMa5oow-GRW2ti2YGkTV2OYYWG0M-Fjw7BEtnxaKcA7jscEC1s_7-UPJEdJ39JLRYTNnoo6TKuCekRFBmhN3wpv0OqDuqGMHy_65jT5jxfu_EsuD-ARd6Bwbys0ELWemDCPQWbbD0h0-p4JXHxOOJSQykXgRD0waVTapOGjxAKlAJctwkQPEBgJU_-OTUsZM_-TYfqx0BrWT-lfb07H_Ug8doJOZIqaGdpMn8h-_BTZ9mUSikgpqS9vq_iwCmo8Y9LDnqECvTvJ5GAnwOAUvYkmkQDPgB9YBACdELbiOFdM_2aQH8rcfn0se10Co6LftCAqY3jgzhF8h4Y4veFggcgH-iaQkOtPQVOTU2kkMRskiULHcQ7fMMxWpZ69Kzc5sR7EyM_ZHRY-6RWZEdApeQJxbrqa1cr6n5K8cFu9sAIhjtTil20hA3xWD-ArJh8mRDPzPWDNmcE24GWlmeO9PhS4t5oDBQE1YzDo6Lsn-kPqtN1QvHH0hNGGsNBypKoy1YxvHicrsyKYKIIPWd6Blpu63hS6DWeXxI2v9HaQy215wVYZbx7EC_Ocx_Kp67TA2bLOCyY5w_szoGZ35oKGD-3xnC2SA9kgiJdPcz0QXVuGZykXqWM2WU21XLgVeLP2fgT50iGSgxfhtHFHYwYukN24MsgIxa2oeB8re3JbjSm8Uav4qBs6PcKMaGN3x4iJD9bFbvdl_QmSxFf79WEfUbmZMPdDec9B-TGtfMPHiW3uMsuDFbCmhqYEzTh96KC8wDesMC0dPyilCyItZUGtfptRipcJ4Ozo4LbIR2xICYE4om5kR-sp3nSvHIHuMzK8tlH5sPNFD1otY4I8e8QPRf0GrJiyDsY8TFPmcRlkIJDtl99CRfmeKqh_vFN2VKa_wqVI7ZJdMSstiSKDJGpKb3JyZI_AJTFw87Mm3sf6kJsgMfa3pHtOuLEj0OSCcnx28XgODB9lFGXFfCmJyP3L29uoMvT19KA52rnPgEENR39K4-Gjqt2k1heqzhJY5TpoKsx4P47aHQtsOjSCUZWqJTFacDSYQzWgcw_wLg_6xVIUgcCB7V5RzK0dqG5EoDH5CTpZ5nJJ_uvDFBXpd6DLMEhrwBmtPEGpnZpNolKiozREjD97uWABKcrdQ1FVCYf6L50f8HaOoqsuK10HUViBQhqnwXOase57_xAJM3VTW0R1z3Nc-VvziTw7vujchi-gVpdCTne8Zii4HvilWYw3tQh_Y3ao69YuoT6Gb4E7rSuLECpsYVS-F1gY9O-YB3V0GP1_BWGNmu6H9TIkgwput0UzE4joATTV1a3ReXoy1tZ5vPCOf6IfmpQIhciAr7lEUvm98yy9Q9ZkLfY6tToGa1g_1ojHFE-6fJzEUhPnqlWLs3quVodRnb3GAgox9ZwiH0U1-fAj1hEm-_HeaxWuYdEc1a6ztWhwrJ9M4IIKc6umBBuujzPoNGmOqWo7zDuw1uePsF9xAmLlqySDqeR3onfr53YWeuBtilDnW2g4aMYhWxtAPc-EKeFX02tenxShBXmim7tlq44CmBWTyzp-K0H_dAaG6phfiAt0XeUY2RolQWy0P2NsyRd_udUiefjsPDSYdeJG3C_nHJ8j8IHnMMrSeGuH6nn-zTxxAVD7gBeraW4Fk2kvVOiel2xpPapHhw9NeykLD93xMu4A1cgXmlM4IOqotbyJMYJDsnh4L6WdXqfMfdOK9cyNRy_uNpwy0l8GgqfxuO0Mlov78RtmN0iJ2MU9puqCXENCTVCCGdvRG94Lqb8tYMyvgwTPaF5osdw4rU17waHATCriaRGekO6dfAtfB1KNQ09kLsDyWF0n1U4bOxOiebWPjRdugD9WZr92IDApHWJHu0qJJIT4J3hkOXmt9JSQPcEWDHUcA6t2X659jbmOF7n9I3XhNqq4WOUOxrrFDdS1cTFBmLISGfzRWAHL1E8S0s6nkHQzejBkIwvhWfMtjTfaWQAk7PTH6LbNtUyrHggP2cDh_V1T-DB10ptNWmTjgK93tWaJxOYmOOnNS3sHXKI0PG0k54AsBxKNE-iJPZ1Job6NPqATWx91bNj_B7W2toF3R5gPxu1rUP-VwD2elVHW3YtvR_KdQo0q_OA_eDDnZBt3nmXFvdcuzJGATT4iFG3rLmMG84Ja8cs-a-yMoaMSBjPJt3wBixAU0ecbK4QSWlikwK7KZNR_QW5WaR3lbrfpLYERw5h0uqZ8bBezRvj9bo6SztEMxbZx7HVGXi8oL7ZzKZGjq9Ir-J2BDjDsjPqTZHJr9JzP0ZEruBUGkRPL-v-wW8KUX1HIdsxdSUQ9zFLv4f0ULZ5NMqpdCS050g_QkI5uXsGko1H9urxga5lW4NwSdARS91C_CrKzJuYaR5_-7b3-sx7IXGwkXupg1rAeow4St6frC5iBwuJTElYv0hI0jlVG8E4QsVQT3_wIgb00vhM4aeOZa1BtU7ZheU_Qu0h50sKT4Lffsk7E4GBW1CEJDLYkqJs3uvwICa-MwAXBomE6LTtjxLSiqIcIRyqgQXgjCXO81LfYXBDEo8QpyVMLGLKQ9Wt0_8sksgZCJFjw51Q0oGTtXDr-6rSMvxXueAVP5Ulpj6dsrqa4mQBct2O_qTAkE2c4C3pj_PtQ9eHFPHJSdG7-_T36Prb21FzZaQZzi70_M-bhHl3fP3AhpeZ6ZVgm_Kz66IqWIN9BTrtw9DZnAWlga47A4zQojfWXeu_5ugxyhzsYFeUSNu5rGjFaiho1THj4u3KN39ofPppfN6FzJ03RpI5-YRGwKmeCOrG9AY4XFygcRVWt4-wGYjJ99TEkFwxCJyYr-rUIJdCcuWhgd_ci_GYkb5splCJIkQEjtrKu1G85RG5SasWBOpDEcfIip1OcpcCaLoj99eCDLMY1TsWpfUrvbQTK-FCKuuby1VTRf5-20DccxZNSY4WominKT3Th4fk72hq1lzTX2UefU1iaHO-mFXqaR9GCSdG2zFmG28ZD6wZZbIORp7ZiLH1sAoJtKowd28EKsH7_2--kfDgbLkW4sNn-flZuOw7U76s_F80vVJy8kGfILXI0XcAqbekj35vzcsJaAytnCzgl4f_OTBV0LPl_oQ5RK0lYgnTZR44CAfRuHT0Vi5oEvsk-PePrWGg6hqpsMcnAbpWwlAew4fnzcCsp4Vu90J7-3p-5mWpmEc0Qh-jrwXGK2ey5KXilFnyAAdGh_SsA3ILNoBcu6mNuw-YYnKcoxIm5YEQ1KM_SID2raB-lX7Q7azMhsOxmnYzhnuUJzd1C2Br1my3zGSWkohhM2p6rgn1TgwUj9YT-sHV-fmIerN4175j1OElHJqCXh_MKil9ubKmVlBNayjGqNI7K9uGnIIPDwE_q9olWaVlPTBQg66nLVDDDxxcfD9VK_4LVAPYiuUYrBx_YLdEx3iX-s3viCSueRLkuPz7BTBbAIigFrau2sgwZyQT1cU6XuV6jbv2xIW7YWb7z0sQ2NGqkT624NYMpJ2L2WzQpBExmOdRcxGUnzH0cgu75pe4LU0kgCvtQMbugmwY35fm78rRikOaWFnWEdTJs-d-rzZFNGuBHCY-pV-sylVMDTJWnjPrusbthW2KuNSU5muRQ_yK41a3q5nC6aCvsPLf7THzsO_oQm23n7tm3fQtHSgd35COxG5VSucdpq6cmjh0bfOgnpHJYvDQnogZ91VTj5SwqylX12oToMsEJ8IfxDhMEw4MCe-EX_UD42ASXQjOPAKxFDV_IubVvooD5bt-g9tDk_6QmEn1Dz3AtEs9Dtd0cZxHCkns0MNIBE2fYSvIaAcCWa3VMtN6lD5dxOd7fYJD1IqTWbC38XCXkDAkmkFipA3YRiqrqvogM2n7LfcrGjL69v_OaJ2FpjyBWJMVSB3IsrSAP0WZ1YqN70KW6r_zkm6b6ny_3PAIf28Vhj4QdeUrnGEGS5Zc85h0apXwWIf4GI5IlbCFh4rCxhfvPYF2bqWZRgq0qnw0RPFxYFm5zc-aI8qky1z0xdodCMqZxO7wRhA1nVFiZ6T2QM2WAyLfJWrPaFsktWqLvNpOQho__Yrq15miAGojF1OjKZrNUrxenaeOM6Kpv428tB3h4SIsxqrSYYdAVvi4zaptTGED_Ez0Fhuqnj_K-7YxM7v13gim3LKzP4DCQ7A3Y-JeJEAd6i_zzEdwjdidBCUFz4S7xnglM5yFwBOhE-ue6C5Fc-GK7E9int4u6lHevoMBinsul1fF46mWqwOVHfq10hkA626dzaufrDXJ1YDTQ0nnNZ2GxfGdjl2a3juwQFKQDPZ7ayiLekQT-NmrA="
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-4-hydrogen",
+  "response_id": "KNEQa_j7CP-h5NoP9ceEeA",
+  "usage_metadata": {
+   "candidates_token_count": 216,
+   "candidates_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 216
+    }
+   ],
+   "prompt_token_count": 3062,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 3062
+    }
+   ],
+   "thoughts_token_count": 1514,
+   "total_token_count": 4792
+  },
+  "automatic_function_calling_history": [],
+  "parsed": {
+   "is_spec": true,
+   "body_lines_estimate": 22,
+   "requirement_lines_estimate": 18,
+   "implementation_lines_estimate": 4,
+   "implementation_dedicated_section": false,
+   "requirements_extent": "dominant",
+   "implementation_extent": "substantial",
+   "body_completeness": "complete",
+   "rationale": "Out of 22 body lines across three requirements and eight scenarios, 18 lines specify observable behaviour such as the status endpoint responses, error logging, and user isolation, making requirements dominant. Four THEN/AND lines under Asynchronous ingestion pipeline and Per-user vector isolation specify internal implementation details (Celery, 1000/150 recursive splitter, Chroma collection user_<owner_id>, and IngestionJob table states/columns), making implementation substantial (about 18%) with no dedicated implementation section."
+  }
+ },
+ "usage": {
+  "candidates_token_count": 216,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 216
+   }
+  ],
+  "prompt_token_count": 3062,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 3062
+   }
+  ],
+  "thoughts_token_count": 1514,
+  "total_token_count": 4792
+ },
+ "text": "{\n  \"is_spec\": true,\n  \"body_lines_estimate\": 22,\n  \"requirement_lines_estimate\": 18,\n  \"implementation_lines_estimate\": 4,\n  \"implementation_dedicated_section\": false,\n  \"requirements_extent\": \"dominant\",\n  \"implementation_extent\": \"substantial\",\n  \"body_completeness\": \"complete\",\n  \"rationale\": \"Out of 22 body lines across three requirements and eight scenarios, 18 lines specify observable behaviour such as the status endpoint responses, error logging, and user isolation, making requirements dominant. Four THEN/AND lines under Asynchronous ingestion pipeline and Per-user vector isolation specify internal implementation details (Celery, 1000/150 recursive splitter, Chroma collection user_<owner_id>, and IngestionJob table states/columns), making implementation substantial (about 18%) with no dedicated implementation section.\"\n}",
+ "status": "ok",
+ "item_id": "D100",
+ "called_utc": "2026-12-03T02:17:10+00:00"
+}
