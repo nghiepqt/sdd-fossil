@@ -290,6 +290,27 @@ def build(n):
               "numHistShaMissing": i(q["status"].get("snapshot_sha_missing", 0)),
               "numFilledByHuman": i(q["filled_actor"]["human"]["k"]),
               "ciFilledByHuman": ci(q["filled_actor"]["human"])}
+    if "targeted_drift_link" in n:   # s27_targeted_drift.py link
+        q = n["targeted_drift_link"]
+        m |= {"pctLinkedSampleFossil": pct(q["sample_linked"]["fossil"]["p"]),
+              "pctLinkedSampleEdited": pct(q["sample_linked"]["edited"]["p"]),
+              "pctLinkedPopFossil": pct(q["population_linked"]["fossil"]["p"]),
+              "pctLinkedPopEdited": pct(q["population_linked"]["edited"]["p"]),
+              "numLinkedPathsMedian": i(q["sample_paths_median"]["fossil"])}
+    if "targeted_drift" in n:   # s27_targeted_drift.py summarize
+        q = n["targeted_drift"]
+        pw = lambda r, d=1: r"\textbf{n/a}" if r is None else pct(r["p"], d)
+        m |= {"numTdFossil": i(q["aged_n"]["fossil"]), "numTdEdited": i(q["aged_n"]["edited"]),
+              "pctTdFossil": pw(q["drift"]["fossil"]), "ciTdFossil": ci(q["drift"]["fossil"]),
+              "pctTdEdited": pw(q["drift"]["edited"]), "ciTdEdited": ci(q["drift"]["edited"]),
+              "vTd": r"\textbf{n/a}" if q["drift_test"] is None else v2(q["drift_test"]["cramers_v"]),
+              "pctTdRepoDriftFossil": pw(q["repo_drift_same_specs"]["fossil"]),
+              "pctTdRepoDriftEdited": pw(q["repo_drift_same_specs"]["edited"]),
+              "pctTdGivenRepoFossil": pw(q["drift_given_repo_drift"]["fossil"]),
+              "numTdGivenRepoFossil": i(q["drift_given_repo_drift"]["fossil"]["n"]),
+              "pctTdGoneFossil": pw(q["all_paths_gone_at_snapshot"]["fossil"]),
+              "pctTdGoneEdited": pw(q["all_paths_gone_at_snapshot"]["edited"]),
+              "numTdMedCommitsFossil": i(q["linked_commits_after_lag_median_if_drift"]["fossil"])}
     if "rq1_robustness" in n:   # s24_rq1_robustness.py (repository dominance)
         q = n["rq1_robustness"]
         va, pp = q["variants"], lambda x: f"{x:.1f}"

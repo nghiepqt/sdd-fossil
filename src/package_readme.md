@@ -7,7 +7,7 @@ It is anonymized for double-blind review.
 ## Data
 
 We use **SpecMine v1.0** (July 2026 snapshot; concept DOI 10.5281/zenodo.22102779, files from Zenodo
-record 22102780). The raw tables are not redistributed here. `src/fetch_data.sh` downloads the four Parquet
+record 22102780). The raw tables are not redistributed here. `src/fetch_data.sh` downloads the five Parquet
 tables (Hugging Face mirror, byte-identical to Zenodo) and `specs.jsonl.gz` (range-extracted from the Zenodo
 archive) into `data/raw/`, then checks them against `data/CHECKSUMS.txt`.
 
@@ -25,9 +25,10 @@ bash src/run_all.sh /path/to/scratch_dir_for_git_clones
 tables, and regenerates `report/numbers.tex`, the LaTeX macros that every number in
 `report/msr2027/paper.tex` comes from. Random draws use fixed seeds stored in `results/numbers.json`.
 
-Three steps need the network or a paid API and are **not** re-run by `run_all.sh`; their outputs are included:
+Four steps need the network or a paid API and are **not** re-run by `run_all.sh`; their outputs are included:
 - `s17_sample_history.py collect` clones the sampled repositories (output: `data/derived/sample_history.csv`);
 - `s26_creation_size.py collect` fetches the first version of edited specs (`data/derived/creation_size.csv`);
+- `s27_targeted_drift.py collect` re-reads the cloned repositories for the targeted drift measure (`data/derived/targeted_drift.csv`);
 - `s11_llm_label.py run` calls the LLM (raw responses under `labels/llm/runs/`).
 
 ## Where each result comes from
@@ -42,7 +43,8 @@ Three steps need the network or a paid API and are **not** re-run by `run_all.sh
 | RQ2: Kaplan–Meier, agent attribution | `s13`, `s14` | Fig. 5 (`rq2_time_to_first_edit.pdf`) |
 | RQ2: placeholder fixes | `s17` | `data/derived/sample_history.csv` |
 | RQ3: automatic features, size at creation | `s13`, `s15`, `s16`, `s26` | Table I, `results/tables/rq4.csv` |
-| RQ3: code drift, content labels | `s17`, `s23` | Table I, `results/tables/labels_v2.csv` |
+| RQ3: repository-level code drift, content labels | `s17`, `s23` | Table I, `results/tables/labels_v2.csv` |
+| RQ3: targeted drift on the spec's own code paths | `s27` | `data/derived/targeted_drift*.csv` |
 | Sampling | `s04`, `s08` | `labels/sample_frame.csv` |
 | Coding and agreement | `s09`, `s10`, `s20`–`s22` | `labels/` |
 | LLM labelling and validation | `s11` (`evaluate`) | `labels/llm/` |

@@ -25,6 +25,8 @@ $PY src/s15_rq3_fossils.py       # needs s13, s08/s09 (sample frame, auto featur
 $PY src/s16_rq4_compare.py       # needs s13 and data/derived/creation_size.csv (made by: s26_creation_size.py collect; network, not re-run here)
 $PY src/s17_sample_history.py summarize   # reads data/derived/sample_history.csv (made by: s17 collect <clone_dir>)
 $PY src/s25_rq1_born_placeholder.py   # needs s06 and s17 (RQ1 among specs born with the placeholder)
+$PY src/s27_targeted_drift.py link   # needs s13 (RQ3 targeted drift: code paths linked to each sampled spec)
+$PY src/s27_targeted_drift.py summarize   # reads data/derived/targeted_drift.csv (made by: s27 collect <clone_dir>)
 # Codebook v2.0. s20/s21 drew the trial and test sets once; they refuse to overwrite the coder sheets, so they
 # are not re-run here. LLM runs (s11 run) are API calls and are not repeated; their raw outputs are committed.
 $PY src/s22_v2_test_agreement.py   # needs the two v2 test coder sheets

@@ -7,7 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p data/raw/zenodo
 HF=https://huggingface.co/datasets/ShyAgarwal/specmine/resolve/main/data
-for t in spec_files spec_file_commits spec_content_features repo_trees; do
+for t in spec_files spec_file_commits spec_content_features repo_trees openspec_code_refs; do
   [ -f "data/raw/$t.parquet" ] || curl -fsSL -o "data/raw/$t.parquet" "$HF/$t.parquet"
 done
 ZIP=https://zenodo.org/api/records/22102780/files/specmine.zip/content

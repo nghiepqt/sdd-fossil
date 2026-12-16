@@ -7519,6 +7519,150 @@
     "pilot_per_group": 15,
     "seed": 20261114
   },
+  "targeted_drift": {
+    "aged_n": {
+      "edited": 84,
+      "fossil": 95
+    },
+    "all_paths_gone_at_snapshot": {
+      "edited": {
+        "ci_hi": 0.2194607292318661,
+        "ci_lo": 0.0747222131694305,
+        "k": 11,
+        "n": 84,
+        "p": 0.13095238095238096
+      },
+      "fossil": {
+        "ci_hi": 0.038864853539472985,
+        "ci_lo": 0.0,
+        "k": 0,
+        "n": 95,
+        "p": 0.0
+      }
+    },
+    "definition": {
+      "lag_days": 30,
+      "min_age_days": 60,
+      "rule": "a commit touching a linked code path more than lag_days after the spec's creation (author dates, up to the snapshot commit); specs at least min_age_days old"
+    },
+    "drift": {
+      "edited": {
+        "ci_hi": 0.6938039773845952,
+        "ci_lo": 0.48834236006023146,
+        "k": 50,
+        "n": 84,
+        "p": 0.5952380952380952
+      },
+      "fossil": {
+        "ci_hi": 0.43657390440761407,
+        "ci_lo": 0.249792521484214,
+        "k": 32,
+        "n": 95,
+        "p": 0.3368421052631579
+      }
+    },
+    "drift_given_repo_drift": {
+      "edited": {
+        "ci_hi": 0.8649768059328053,
+        "ci_lo": 0.6656721604337417,
+        "k": 50,
+        "n": 64,
+        "p": 0.78125
+      },
+      "fossil": {
+        "ci_hi": 0.8092015919723277,
+        "ci_lo": 0.5519435355159235,
+        "k": 32,
+        "n": 46,
+        "p": 0.6956521739130435
+      }
+    },
+    "drift_test": {
+      "chi2": 11.99062649079324,
+      "cramers_v": 0.258817967251173,
+      "p_value": 0.0005346881166006008
+    },
+    "items": 362,
+    "linked_commits_after_lag_median_if_drift": {
+      "edited": 6.0,
+      "fossil": 5.0
+    },
+    "repo_drift_same_specs": {
+      "edited": {
+        "ci_hi": 0.8402530910445044,
+        "ci_lo": 0.6606493369287688,
+        "k": 64,
+        "n": 84,
+        "p": 0.7619047619047619
+      },
+      "fossil": {
+        "ci_hi": 0.5833477864776835,
+        "ci_lo": 0.3863005773183,
+        "k": 46,
+        "n": 95,
+        "p": 0.4842105263157895
+      }
+    },
+    "status": {
+      "clone_failed": 6,
+      "ok": 356
+    }
+  },
+  "targeted_drift_link": {
+    "population_linked": {
+      "edited": {
+        "ci_hi": 0.47275932455611314,
+        "ci_lo": 0.45526794222460876,
+        "k": 5794,
+        "n": 12487,
+        "p": 0.46400256266517176
+      },
+      "fossil": {
+        "ci_hi": 0.6041412238070832,
+        "ci_lo": 0.5880556198853394,
+        "k": 8521,
+        "n": 14294,
+        "p": 0.596124247936197
+      }
+    },
+    "population_linked_aged": {
+      "edited": {
+        "ci_hi": 0.4725007534715089,
+        "ci_lo": 0.4502760874222028,
+        "k": 3565,
+        "n": 7727,
+        "p": 0.46136922479616926
+      },
+      "fossil": {
+        "ci_hi": 0.5968508134792028,
+        "ci_lo": 0.5736092915093662,
+        "k": 4039,
+        "n": 6901,
+        "p": 0.5852774960150703
+      }
+    },
+    "rule": "code paths named in tasks.md of archived changes whose delta spec for the same capability was committed no later than the living spec's creation (openspec_code_refs, exists_at_anchor = 1, outside openspec/)",
+    "sample_linked": {
+      "edited": {
+        "ci_hi": 0.5011435562171753,
+        "ci_lo": 0.40067191781323125,
+        "k": 168,
+        "n": 373,
+        "p": 0.450402144772118
+      },
+      "fossil": {
+        "ci_hi": 0.6680467610654905,
+        "ci_lo": 0.5701483811004988,
+        "k": 232,
+        "n": 374,
+        "p": 0.6203208556149733
+      }
+    },
+    "sample_paths_median": {
+      "edited": 5.0,
+      "fossil": 5.0
+    }
+  },
   "v2_test_double": {
     "bootstrap": {
       "n": 2000,
