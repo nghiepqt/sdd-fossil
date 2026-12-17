@@ -27,6 +27,7 @@
 \widowpenalty = 10000
 \displaywidowpenalty = 10000
 \usepackage{hyperref}
+\hypersetup{hidelinks}
 \usepackage{cleveref}
 \crefname{figure}{Fig.}{Figs.}
 \crefname{table}{Table}{Tables}
@@ -75,7 +76,7 @@ In this study, we conduct an empirical characterization of OpenSpec living specs
     \item \textbf{RQ4:} How do maintained living specs and fossils differ?
 \end{itemize}
 
-Our contributions are fourfold. First, we quantify revision activity across \numLiving living specs, separating automated archive merges from other edits. Second, we measure the prevalence of fossils and show that fossils cluster strongly at the repository level. Third, we analyze maintenance timing, agent participation, and placeholder repair using survival analysis and git history mining. Fourth, we compare maintained specs and fossils across automatic features, creation-time file size, and content dimensions using a validated codebook.
+Our contributions are fourfold. First, we quantify revision activity across \numLiving living specs, separating automated archive merges from other edits. Second, we measure the prevalence of fossils and show that fossils cluster strongly at the repository level. Third, we analyze maintenance timing, agent participation, and placeholder repair using survival analysis and git history mining. Fourth, we compare maintained specs and fossils across automatic features, creation-time file size, and content dimensions using a validated codebook. Our replication package, with all scripts, derived tables, the coded sample, both codebooks, and the LLM prompts and raw responses, is publicly available.\footnote{\url{https://github.com/nghiepqt/sdd-fossil}}
 
 \begin{figure*}[t]
 \centering
@@ -111,7 +112,7 @@ Our contributions are fourfold. First, we quantify revision activity across \num
 
 \begin{figure}[t]
 \lstinputlisting{../results/example_fossil_spec.md}
-\caption{An anonymized fossil spec from SpecMine selected with a fixed seed by \fp{src/s05\_example\_fossil.py}. The Purpose section retains the archive placeholder, while the requirements and scenarios are complete.}
+\caption{An anonymized fossil spec from SpecMine, drawn at random with a fixed seed. The Purpose section retains the archive placeholder, while the requirements and scenarios are complete.}
 \label{fig:example}
 \end{figure}
 
@@ -136,7 +137,7 @@ Causal difference-in-differences studies on open-source repositories report that
 \label{sec:approach}
 
 \subsection{Dataset and Cohort Construction}
-We use SpecMine v1.0 (July 2026 snapshot)~\cite{specmine_dataset,specmine_paper}, which contains \numSpecFiles spec files from \numRepos GitHub repositories. We query three Parquet tables with DuckDB: \fp{spec\_files} (tool and lifecycle role), \fp{spec\_file\_commits} (per-file commit history), and \fp{spec\_content\_features} (the snapshot placeholder flag), alongside snapshot file contents from \fp{specs.jsonl.gz}.
+We use SpecMine v1.0 (July 2026 snapshot)~\cite{specmine_dataset,specmine_paper}, which contains \numSpecFiles spec files from \numRepos GitHub repositories. We query three Parquet tables with DuckDB: \fp{spec\_files} (tool and lifecycle role), \fp{spec\_file\_commits} (per-file commit history), and \fp{spec\_content\_features} (the snapshot placeholder flag), alongside the snapshot text of every spec from the Zenodo release.
 
 Our cohort retains the \numCohortSpecs specs (\numCohortCommits commits) that have both a fetched commit history and fetched content. We exclude \numDroppedSpecs files that lack commit history (\numNoHistory), snapshot content (\numNoContent), or both (\numNoBoth). In SpecMine, OpenSpec accounts for \numOpenSpecFiles files (\pctOpenSpecFiles) in \numOpenSpecRepos repositories; our cohort keeps \numOpenSpecFilesCohort of them (\pctOpenSpecFilesCohort of the cohort), including \numLiving living specs under \fp{openspec/specs/}, \numDelta delta specs under \fp{changes/}, and \numArchived archived specs under \fp{changes/archive/}.
 
@@ -333,7 +334,7 @@ Spec size at the snapshot shows the largest association ($V = \vFourSize$, range
 
 \begin{table}[t]
 \centering
-\caption{RQ4 comparison of edited specs and fossils on selected levels of six of the \numFeaturesFour automatic features (all features: \cref{fig:rq4_effects}; \fp{results/tables/rq4.csv})}
+\caption{RQ4 comparison of edited specs and fossils on selected levels of six of the \numFeaturesFour automatic features (all features: \cref{fig:rq4_effects}; full table in the replication package)}
 \label{tab:rq4}
 \footnotesize
 \begin{tabular}{@{}llrrrr@{}}
@@ -367,7 +368,7 @@ Repo authors & $2+$ & \pctFourAuthorsTwoEdited & \pctFourAuthorsTwoFossil & \pct
 
 \begin{table}[t]
 \centering
-\caption{RQ4 content comparison under codebook~v2.0 (C1/C2: Coder~1/Coder~2; \fp{results/tables/labels\_v2.csv})}
+\caption{RQ4 content comparison under codebook~v2.0 (C1/C2: Coder~1/Coder~2)}
 \label{tab:labels_v2}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
