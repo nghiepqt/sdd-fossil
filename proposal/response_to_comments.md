@@ -1,5 +1,7 @@
 # Response to the instructor's comments on the proposal
 
+> **Historical (proposal stage).** This file answers the instructor's comments on the proposal. Some plans described here changed later: for example, the SpecMine kind-of-work taxonomy was dropped after the pilot, and the codebook became our own (v2.0, `labels/codebook_v2.md`). For the current state, see the main [`README.md`](../README.md).
+
 Revised proposal: `proposal/proposal_v2.tex` → `proposal/proposal_v2.pdf` (IEEE conference format). The version answering the comments fitted 2 pages. Since then the proposal has become the team's direction document and is no longer limited to 2 pages (see the last section below).
 The submitted version is `Thanh_Nghiep_Quan_Final_Proposal.pdf`. Line numbers refer to `proposal_v2.tex`.
 

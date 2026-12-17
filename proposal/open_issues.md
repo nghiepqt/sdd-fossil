@@ -1,5 +1,7 @@
 # Open issues: proposal v2
 
+> **Historical (proposal stage).** These issues were raised while revising the proposal; they are kept as a record and not updated. Items marked "no code yet" or "planned" have since been implemented (e.g. Kaplan–Meier in `s14`, the archive-merge split in `s06`, the cluster bootstrap in `s07`). For the current state, see the main [`README.md`](../README.md).
+
 These are the points the agent could not settle without the team. Sections A and B need a decision. C, D and E are for information or later work.
 
 ---

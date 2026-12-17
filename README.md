@@ -17,7 +17,7 @@ maintained, or written once and forgotten? The full plan is in
 
 ## Where we are
 
-**Status on December 7, 2026: all planned analyses have code and results; the report is not written yet.**
+**Status on December 17, 2026: all planned analyses have code and results, and the course report is written ([`report/project.pdf`](report/project.pdf), 9 pages, IEEE format).**
 Every number below comes from [`results/numbers.json`](results/numbers.json) (LaTeX macros in `report/numbers.tex`).
 
 **Data.**
@@ -40,9 +40,10 @@ Every number below comes from [`results/numbers.json`](results/numbers.json) (La
 - AI agents make 33.9% of the other edits and 31.7% of first edits (agent = a Co-authored-by trailer or an agent account; a lower bound).
 - On the edited sample, 25.1% were born with the placeholder and 42.4% of those were fixed; 69.4% of the fills were by humans, 30.6% by agents, 8.3% in an archive commit.
 
-**RQ3: what characterizes fossils?** (`s15`, `s17`, `s23`)
+**RQ3: what characterizes fossils?** (`s15`, `s17`, `s23`, `s27`)
 - Against never-revised specs without a placeholder, every automatic trait differs little (Cramér's V ≤ 0.18, the largest for creation by an archive commit; size and structure: |rank-biserial| ≤ 0.05). 52.6% of fossils sit in a repository still active 30+ days after creation (47.6% of the baseline).
 - On the coded sample, code drift (a code commit more than 30 days after creation, specs ≥ 60 days old): 50.6% of fossils vs 71.5% of edited specs (V 0.21).
+- Targeted drift (`s27`): the same test restricted to the code paths named in the `tasks.md` of the archived changes that created the spec. Paths are linked for 62.0% of sampled fossils and 45.0% of sampled edited specs. Among aged specs with linked paths, 33.7% [25.0, 43.7] of fossils (n = 95) and 59.5% [48.8, 69.4] of edited specs (n = 84) saw a commit on those paths more than 30 days after creation (V 0.26). About two thirds of the repository-level drift among fossils (69.6% of 46) reaches the spec's own code.
 - All coded fossils are complete except the Purpose section (100%, codebook v2 body completeness).
 
 **RQ4: how do edited specs and fossils differ?** (`s16`, `s23`)
@@ -53,7 +54,7 @@ Every number below comes from [`results/numbers.json`](results/numbers.json) (La
 **Coding and LLM labels** (`s08`–`s11`, `s20`–`s23`; details in [`labels/README.md`](labels/README.md) and [`labels/llm/README.md`](labels/llm/README.md)).
 - Sample: 374 fossils and 373 edited specs, at most 3 per repository and group.
 - Codebook v1: κ 0.60 on both extents (200 double-coded specs). After a calibration session, codebook v2.0 (frozen 2026-12-03): κ 0.77 (requirements) and 0.71 (implementation) on W001–W060.
-- LLM (GLM-5.3, prompt `cb3`): meets the pre-registered criterion C1–C4 for implementation_extent and fails C2 for requirements_extent, whose results therefore come from the human labels only. All 747 specs have a cb3 label (USD 17.62 for the cb3 runs, 19.15 for all z.ai runs, as stored in `raw/`).
+- LLM (GLM-5.3, prompt `cb3`): meets the pre-registered criterion C1–C4 (called A1–A4 in the report, where C1/C2 name the coders) for implementation_extent and fails C2 for requirements_extent, whose results therefore come from the human labels only. All 747 specs have a cb3 label (USD 17.62 for the cb3 runs, 19.15 for all z.ai runs, as stored in `raw/`).
 - s17 read the git history of 681 of the 747 sample specs; 59 failed because the repository is deleted or private, 7 because the snapshot commit is gone (33 fossils, 34 edited).
 
 **Not done yet.**
@@ -67,7 +68,7 @@ Every number below comes from [`results/numbers.json`](results/numbers.json) (La
 You need:
 - Python 3.12;
 - `bash`, `curl` and `git` (`git` for the rename check);
-- optionally, a TeX Live installation to compile the proposal (IEEEtran is included in `proposal/`; you also need the `pgfgantt`, `tikz`, `listings`, `cleveref`, `microtype` and `booktabs` packages, which are all in a full TeX Live).
+- optionally, a TeX Live installation to compile the proposal and the report (IEEEtran is included in `proposal/` and `report/`; you also need the `pgfgantt`, `tikz`, `listings`, `cleveref`, `microtype` and `booktabs` packages, which are all in a full TeX Live).
 
 Run all commands from the repository root.
 
@@ -90,7 +91,7 @@ pip install -r requirements.txt
 `requirements.txt` pins every package that the scripts import:
 - duckdb, pandas, numpy, matplotlib, scipy, statsmodels;
 - pyarrow, which pandas uses for Parquet;
-- lifelines, which the planned Kaplan–Meier analysis will use.
+- lifelines, for the Kaplan–Meier analysis (`s14`).
 
 ## Getting the data
 
@@ -160,11 +161,16 @@ bash src/run_all.sh ~/specmine_clones     # the argument is where s03 clones rep
 | `s24_rq1_robustness.py` | RQ1 robustness to repository dominance: the RQ1 shares with at most 1, 3 or 10 specs per repository (100 seeded draws each), as the mean of per-repository shares (bootstrap CI over repositories), and without the 1, 10 and top-1% largest repositories. Needs `s06`. | `rq1_robustness`; `results/tables/rq1_robustness.csv` |
 | `s25_rq1_born_placeholder.py` | RQ1 among living specs born with the placeholder: fossils, kept through a revision, fixed. Combines the population counts of `s06` with the share of edited specs without the placeholder that were born with it (`s17` sample); merge-only specs without the placeholder are unsampled, so the result is a bound. Also checks the archive-commit flag as a proxy (not usable). Needs `s06`, `s17`. | `rq1_born_placeholder` |
 | `s26_creation_size.py` | RQ4: the size of each edited living spec at creation. `collect` **fetches the first version of the 12,487 edited specs from raw.githubusercontent.com** (network, no token, resumable; not in `run_all.sh`), plus 300 fossils to check the line count against SpecMine's `n_lines`. A fossil's size at creation is its snapshot size. | `data/derived/creation_size.csv` |
+| `s27_targeted_drift.py` | RQ3 targeted drift: links each sampled spec to the code paths named in the `tasks.md` of the archived changes that created it (as resolved by SpecMine), then tests code drift on those paths only (same 30-day lag and 60-day minimum age as `s17`). `link` and `summarize` are in `run_all.sh`; `collect <clone_dir>` reuses `s17`'s blobless clones (network, resumable; not in `run_all.sh`). | `targeted_drift`; `data/derived/targeted_drift_links.csv`, `data/derived/targeted_drift.csv` |
+| `s19_slide_figures.py` | Slide version of the RQ2 Kaplan–Meier figure for the presentation (same data as `s14`). Not part of `run_all.sh`. | `results/figures/slides/` |
 | `label_ui.py` | Local web UI for coding a sheet (v0 or v1). Not part of `run_all.sh`. | coder sheets |
-| `s11_llm_label.py` | LLM labelling (export/import for Colab, run, evaluate). Not part of `run_all.sh`; see [`labels/llm/README.md`](labels/llm/README.md). | `llm_dev`, `llm_test`; `labels/llm/` |
+| `adjudicate_ui.py` | Local web UI for resolving double-coding disagreements (codebook v1); never reads the group key. Not part of `run_all.sh`. | resolution columns of a disagreements CSV (default `labels/double/disagreements.csv`) |
+| `s11_llm_label.py` | LLM labelling (export/import for Colab, run, evaluate). `run` is not part of `run_all.sh` (API calls; raw outputs are committed); `evaluate` on the cb3 test run is. See [`labels/llm/README.md`](labels/llm/README.md). | `llm_dev`, `llm_v2_test`; `labels/llm/` |
+| `llm_api_cron.sh` | Hourly cron wrapper that resumed a free-tier API labelling run a few items at a time (used for the Gemini runs). Not part of `run_all.sh`. | `labels/llm/runs/` |
+| `zip_range_extract.py` | Lists a remote zip with HTTP range requests and extracts one member; `fetch_data.sh` uses it for `specs.jsonl.gz`. | `data/raw/zenodo/` |
 | `make_macros.py` | Turns `numbers.json` into LaTeX macros. | `proposal/numbers.tex`, `report/numbers.tex` |
 
-A full run took **about 3 minutes** (wall clock, on 2026-11-15) on the machine it was measured on (20 cores, 16 GB RAM, Linux, data already downloaded). This includes the `s03` clones over the network. Downloading the data adds the transfer time for about 2.1 GB.
+A full run took **about 3 minutes** (wall clock, on 2026-11-15) on the machine it was measured on (20 cores, 16 GB RAM, Linux, data already downloaded). This includes the `s03` clones over the network. It was measured before `s13` and later steps were added and has not been re-measured. Downloading the data adds the transfer time for about 2.1 GB.
 
 After the run, `git diff results/numbers.json` should show only the known differences below. Anything else: tell the team before using any number.
 
@@ -183,17 +189,25 @@ cd proposal
 pdflatex proposal_v2 && bibtex proposal_v2 && pdflatex proposal_v2 && pdflatex proposal_v2
 ```
 
+To compile the report (reads `report/numbers.tex` and the figures in `results/figures/`):
+
+```bash
+cd report
+latexmk -pdf project.tex
+```
+
 ## Repository map
 
 | Path | Content |
 |---|---|
-| `src/` | The pipeline: `run_all.sh`, `fetch_data.sh`, `s00`–`s13`, `make_macros.py`, shared helpers in `common.py`. |
+| `src/` | The pipeline: `run_all.sh`, `fetch_data.sh`, `s00`–`s27`, `make_macros.py`, shared helpers in `common.py`, and the local coding and adjudication UIs. |
 | `data/raw/` | SpecMine tables and the spec text. Not in git; fetched; read-only. |
 | `data/derived/` | Tables derived by the pipeline. The `.parquet` files are not in git (regenerate them with `run_all.sh`); small text outputs are. |
 | `results/` | `numbers.json` (every number we use), `figures/`, `tables/` and the example spec excerpt. |
 | `proposal/` | `proposal_v2.tex/.pdf` (the current direction document), `response_to_comments.md`, `open_issues.md`, `instructor_comments.pdf` (the submitted proposal with the instructor's comments), and the older `proposal.tex`. |
-| `report/` | The course report (IEEE template, not started). |
-| `labels/` | Sample IDs, codebook, human labels and LLM outputs (empty until sampling). |
+| `report/` | The course report: `project.tex`, `project.pdf`, `project.bib`, and the generated `numbers.tex`. |
+| `labels/` | Sample frame, codebooks (v1 in [`labels/README.md`](labels/README.md), v2.0 in `labels/codebook_v2.md`), human coding sheets, and LLM prompts, runs and raw outputs (`labels/llm/`). |
+| `notes/` | Design notes written before a decision, e.g. the LLM agreement threshold. |
 
 ## Rules of the repo
 

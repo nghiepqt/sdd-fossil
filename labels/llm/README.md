@@ -1,9 +1,15 @@
-# LLM labelling (codebook v1)
+# LLM labelling
 
 Produced by `src/s11_llm_label.py`. The LLM is evaluated against **both human coders, N (nghiep) and T (tran)**,
 as a third coder (team decision of 2026-11-28).
 
-## Design
+## Current state (2026-12-17)
+
+- **Labels used in the report:** codebook v2.0, GLM-5.3 through the z.ai API, prompt `prompts/cb3.txt`, reasoning effort high, greedy decoding. All 747 sample specs have a cb3 label: runs `v2_trial_cb3_…`, `v2_test_cb3_…`, `v2_rest_cb3_…` and `v2_pilot_double_cb3_…` in `runs/`.
+- **Evaluation:** on the v2 test set (W001–W060) against both coders, with the four criteria C1–C4 fixed on 2026-12-05 (called A1–A4 in the report, where C1/C2 name the coders). implementation_extent passes all four; requirements_extent fails C2. How the labels are used follows from that (decision bullets below).
+- **History:** the Design table and the log after the decision bullets record the codebook v1 phase (Gemma, open-weight models, Gemini 4 Hydrogen, GLM-5.3-Flash on the v1 dev set). None of those labels is used in the report. The v2 prompt choice (cb2 → cb3, cb4 tried) is in `../v2_trial/README.md`.
+
+## Design (codebook v1 phase)
 
 | Set | Items | Reference | Use |
 |---|---|---|---|
@@ -55,7 +61,10 @@ as a third coder (team decision of 2026-11-28).
 | Version | Task text and schema | Status |
 |---|---|---|
 | v1 | `TASK_V1`, `SCHEMA` in `s11` | Gemma 4 12B run on all 737 items (`colab/outputs_gemma-4-12B-it-qat-q4-0-gguf.jsonl`). Dev against T: requirements_extent κ 0.00 (75% agreement), implementation_extent κ 0.04 (25%). The model rated 580 of 717 test+rest items implementation `none`, with the rationale "the body consists of SHALL statements and scenarios": it classified lines by form, not by Rule 4 / 4a. The test split has **not** been evaluated. |
-| v2 | `TASK_V2`, `SCHEMA_V2` | Same frozen codebook v1. The task text restates Rules 4 and 4a (a SHALL or THEN line is classified by content; reminders of what the codebook already counts as implementation; no new rules). The schema makes the model quote the implementation lines (`implementation_lines`) and compute both shares before rating, and the ratings must agree with the counts. To be run on dev first. |
+| v2 | `TASK_V2`, `SCHEMA_V2` | Same frozen codebook v1. The task text restates Rules 4 and 4a (a SHALL or THEN line is classified by content; reminders of what the codebook already counts as implementation; no new rules). The schema makes the model quote the implementation lines (`implementation_lines`) and compute both shares before rating, and the ratings must agree with the counts. Run on dev with three open-weight models (results below); not used for the final labels. |
+| cb2 | `prompts/cb2.txt` | Codebook v2 draft. GLM-5.3 on the v2 trial set (V01–V20); see `../v2_trial/README.md`. |
+| cb3 | `prompts/cb3.txt` | Codebook v2.0. Chosen on the trial set on 2026-12-06, then run once on the test set and on all other sample specs. **The prompt behind every LLM label in the report.** |
+| cb4 | `prompts/cb4.txt` | Codebook v2.0; the model lists the numbers of the Q1-yes and Q2-yes lines instead of estimating counts. Trial set only; not chosen (`../v2_trial/README.md`). |
 
 Tuning stays on dev. The test split is evaluated once, with the prompt that is frozen after dev. The recheck labels (`pilot/recheck`, `pilot/recheck2`) were made only to check the codebook (team, 2026-11-23). They serve here as a tuning signal and are never reported as human coding. The human labels of the study are the double-coding sheets (`double/`), so only the test evaluation (`numbers.json`, `llm_test`) is reported; `llm_dev` is internal. Known noise in the dev labels: the 10 recheck-1 items were coded before Rules 4a and 4b existed (e.g. P12 counts `@trace` comments that the model never sees).
 
@@ -72,7 +81,7 @@ Run v2 on dev:
 4. If v2 is frozen: re-export with `--splits dev test rest` and run all items. Temperature 0 and a fixed seed should reproduce the dev labels, but GPU runs are not guaranteed to be bit-identical, so the dev run that is reported is the one from the final full run.
 - `s11` also keeps an Anthropic backend (`--provider anthropic`), not used for now.
 
-**Z.ai backend (`--provider zai`, added 2026-11-29, not yet run).** Candidate replacement for Gemini 4 Hydrogen, which needs a reasoning model and was blocked by the free-tier quota. Models: `glm-5.3-flash` (USD 0.15 / 0.03 cached / 0.50 per 1M input/output tokens) and `glm-5.3` (1.4 / 0.26 / 4.4). Prices are from docs.z.ai, read 2026-11-29, and stored in each manifest. Estimates for v1 on dev (20 items): about USD 0.04 for Flash and 0.37 for GLM-5.3, assuming 3,500 reasoning and output tokens per item, like Hydrogen. All 737 items: about USD 2–4 for Flash and 18–40 for GLM-5.3.
+**Z.ai backend (`--provider zai`, added 2026-11-29; later used for every codebook v2 run).** Candidate replacement for Gemini 4 Hydrogen, which needs a reasoning model and was blocked by the free-tier quota. Models: `glm-5.3-flash` (USD 0.15 / 0.03 cached / 0.50 per 1M input/output tokens) and `glm-5.3` (1.4 / 0.26 / 4.4). Prices are from docs.z.ai, read 2026-11-29, and stored in each manifest. Estimates for v1 on dev (20 items): about USD 0.04 for Flash and 0.37 for GLM-5.3, assuming 3,500 reasoning and output tokens per item, like Hydrogen. All 737 items: about USD 2–4 for Flash and 18–40 for GLM-5.3.
 - Key in `ZAI_API_KEY` (`.env`). Endpoint in `ZAI_BASE_URL`: pay-as-you-go `https://api.z.ai/api/paas/v4` (default) or Coding Plan `https://api.z.ai/api/coding/paas/v4`.
 - Differences from Gemini, to be reported: thinking cannot be disabled, only `reasoning_effort` set (`--effort low|high|max`; the API default is max, and the run_id carries `_effort-<level>`); no seed, so greedy decoding (`do_sample: false`) is used instead; only `json_object` output, so the JSON schema is checked client-side and a violation is stored as `schema_invalid`.
 - Cost guards: `--budget-usd` is required, and the run stops before any call whose worst-case cost (its input plus `max_tokens` of output) could exceed the budget. The budget is counted across `--resume` from the `cost_usd` stored per item. `--dry-run` prints an expected and a worst-case cost. `--limit N` is for smoke tests. A billed failure (`max_tokens`, `schema_invalid`, `invalid_json`) is not re-sent on resume unless `--retry-failed` is given. There are at most 3 attempts on 429, 5xx or network errors. A 401/402/403 or a balance error stops the run. The response is streamed, so a long reasoning phase does not hit the read timeout after it was billed.
