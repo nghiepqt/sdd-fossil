@@ -1,9 +1,10 @@
 """RQ1 figures, drawn from results/numbers.json only (run s00 and s06 first).
 
 - rq1_never_revised_by_role: share of OpenSpec spec files never revised after creation, by lifecycle role
-  (s00, numbers.json "headline.openspec_role_never_revised"), with Wilson 95% CIs.
-- rq1_living_composition: the living specs split by revision type (never revised / archive merges only /
-  edited by another commit; s06) and by placeholder at the snapshot (numbers.json
+  (s00, numbers.json "headline.openspec_role_never_revised"), with Wilson 95% CIs. SpecMine's role
+  change_proposal is labelled "Delta spec", the term of the papers.
+- rq1_living_composition: the living specs split by revision type (never revised / merge-only /
+  edited; s06) and by placeholder at the snapshot (numbers.json
   "revision_split.type_by_placeholder"). Never revised + placeholder = fossil.
 Outputs: results/figures/<name>.pdf (vector, one IEEE column) and .png (preview).
 """
@@ -41,7 +42,7 @@ def finish(fig, ax, name):
 def by_role(nums):
     roles = nums["headline"]["openspec_role_never_revised"]
     rows = [("Living spec\n(specs/)", roles["living"]),
-            ("Change proposal\n(changes/)", roles["change_proposal"]),
+            ("Delta spec\n(changes/<name>/)", roles["change_proposal"]),
             ("Archived spec\n(changes/archive/)", roles["archived"])]
     fig, ax = plt.subplots(figsize=(3.4, 1.35))
     for y, (label, r) in enumerate(rows):
@@ -63,7 +64,7 @@ def by_role(nums):
 
 def living_composition(nums):
     t = nums["revision_split"]["type_by_placeholder"]
-    rows = [("Never revised", "none"), ("Archive merges\nonly", "merge_only"), ("Edited", "edited")]
+    rows = [("Never revised", "none"), ("Merge-only", "merge_only"), ("Edited", "edited")]
     fig, ax = plt.subplots(figsize=(3.4, 1.55))
     out = {}
     for y, (label, key) in enumerate(rows):

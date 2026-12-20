@@ -23,7 +23,9 @@ Features (all fixed at creation unless noted):
 
 Robustness (V recomputed): specs >= 90 days old; at most CAP specs per repository and group (N_DRAWS random
 draws with a fixed seed: median and range of V); the TOP_REPOS repositories with the most specs in the two
-groups left out.
+groups left out. Section "active_threshold": repo_active redefined with a push at least T days after creation,
+for each T in ACTIVE_THRESHOLDS, on specs at least T days old (the oldest living spec is under one year old,
+so T = 365 cannot be tested).
 
 Writes section "rq4" of results/numbers.json, results/tables/rq4.csv and results/figures/rq4_effect_sizes.pdf/.png.
 """
@@ -39,6 +41,7 @@ from common import DERIVED, FIGURES, RESULTS, update_numbers
 
 SEED = 20261126
 CAP, N_DRAWS, TOP_REPOS, OLD_DAYS = 3, 20, 10, 90
+ACTIVE_THRESHOLDS = (30, 90, 180)   # days; 30 is the definition of s13
 FEATURES = ("creator", "bulk_class", "created_in_archive_commit", "repo_active", "size_class",
             "size_class_creation", "repo_size_class", "repo_authors")
 NO_NAIVE = {"size_class_creation"}
@@ -140,6 +143,7 @@ def main():
                          "v_cap_median": round(rec["robust_cap"]["median"], 4),
                          "v_drop_top": round(rec["robust_drop_top"]["cramers_v"], 4)})
     res["size_creation"] = size_creation(raw, df, two)
+    res["active_threshold"] = active_threshold(raw)
     update_numbers("rq4", res)
     (RESULTS / "tables").mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).to_csv(RESULTS / "tables" / "rq4.csv", index=False)
@@ -155,6 +159,19 @@ def main():
               f"{r['robust_old']['cramers_v']:8.3f}{r['robust_cap']['median']:8.3f}"
               f"{r['robust_drop_top']['cramers_v']:8.3f}   {sh}")
     print("size at creation:", {k: v for k, v in res["size_creation"].items() if k != "fetch_status"})
+
+
+def active_threshold(raw):
+    """Repository activity with a push at least T days after creation, on specs at least T days old."""
+    out = {}
+    for t in ACTIVE_THRESHOLDS:
+        d = raw[raw.age_days >= t].copy()
+        d["active_t"] = np.where(d.days_repo_push_after_creation >= t, "yes", "no")
+        out[str(t)] = {"n": {g: int((d["group"] == g).sum()) for g in ("edited", "fossil", "merge_only")},
+                       "share_yes": {g: float((d.loc[d["group"] == g, "active_t"] == "yes").mean())
+                                     for g in ("edited", "fossil", "merge_only")},
+                       "cramers_v": cramers_v(d, "active_t", "edited", "fossil")["cramers_v"]}
+    return out
 
 
 def size_creation(raw, df, two):

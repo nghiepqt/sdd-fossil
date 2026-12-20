@@ -6807,6 +6807,47 @@
     }
   },
   "rq4": {
+    "active_threshold": {
+      "180": {
+        "cramers_v": 0.17081493419567625,
+        "n": {
+          "edited": 674,
+          "fossil": 1299,
+          "merge_only": 664
+        },
+        "share_yes": {
+          "edited": 0.35311572700296734,
+          "fossil": 0.19707467282525018,
+          "merge_only": 0.23343373493975902
+        }
+      },
+      "30": {
+        "cramers_v": 0.23295809342141227,
+        "n": {
+          "edited": 10113,
+          "fossil": 10321,
+          "merge_only": 12303
+        },
+        "share_yes": {
+          "edited": 0.7498269554039355,
+          "fossil": 0.5257242515260149,
+          "merge_only": 0.6161098918962855
+        }
+      },
+      "90": {
+        "cramers_v": 0.19239900767121007,
+        "n": {
+          "edited": 5615,
+          "fossil": 4576,
+          "merge_only": 5870
+        },
+        "share_yes": {
+          "edited": 0.5125556544968833,
+          "fossil": 0.32124125874125875,
+          "merge_only": 0.4122657580919932
+        }
+      }
+    },
     "definitions": {
       "cap_per_repo": 3,
       "draws": 20,

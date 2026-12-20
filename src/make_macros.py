@@ -146,6 +146,8 @@ def build(n):
         m |= {"numRevisions": i(rs["revisions"]), "numArchiveMerges": i(rs["archive_merges"]),
               "numOtherEdits": i(rs["other_edits"]),
               "pctArchiveMerges": pct(rs["merge_share"]["p"]), "ciArchiveMerges": ci(rs["merge_share"]),
+              "numTypePhFreeUnrevised": i(t["none"]["no_placeholder"]["k"]),
+              "pctTypePhFreeUnrevised": pct(t["none"]["no_placeholder"]["p"]),
               "numTypeMergeOnly": i(t["merge_only"]["total"]["k"]),
               "pctTypeMergeOnly": pct(t["merge_only"]["total"]["p"]),
               "numTypeEdited": i(t["edited"]["total"]["k"]),
@@ -222,6 +224,12 @@ def build(n):
                   r["robust_drop_top"]["cramers_v"]]
             m |= {f"vFour{word}": v2(r["test"]["cramers_v"]), f"vFour{word}Min": v2(min(vs)),
                   f"vFour{word}Max": v2(max(vs)), f"vNaive{word}": v2(r["naive_baseline"]["cramers_v"])}
+        for t, word in (("30", "Thirty"), ("90", "Ninety"), ("180", "OneEighty")):
+            at = q.get("active_threshold", {}).get(t)
+            if at:
+                m |= {f"vActive{word}": v2(at["cramers_v"]),
+                      **{f"pctActive{word}{g}": pct(at["share_yes"][k])
+                         for k, g in (("edited", "Edited"), ("fossil", "Fossil"), ("merge_only", "MergeOnly"))}}
         sh = q["features"]
         top_size = q["definitions"]["levels"]["size_class"][-1]
         m |= {"pctEditedActive": pct(sh["repo_active"]["shares"]["edited"]["yes"], 0),
