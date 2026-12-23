@@ -43,3 +43,4 @@ labels/llm/logs/
 
 # Literature review PDFs and notes
 lit_review/
+/data/derived/msr_v2/

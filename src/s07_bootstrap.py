@@ -13,7 +13,7 @@ Writes section "bootstrap" of results/numbers.json.
 import numpy as np
 from statsmodels.stats.proportion import proportion_confint
 
-from common import DERIVED, SNAPSHOT_END, connect, update_numbers
+from common import DERIVED, connect, prevalence_eligible, update_numbers
 
 SEED = 20261115
 B = 1000
@@ -35,7 +35,7 @@ METRICS = {
 def main():
     con = connect()
     rev = DERIVED / "living_revisions.parquet"
-    old = f"CAST(l.file_first_commit_at AS TIMESTAMP) <= TIMESTAMP '{SNAPSHOT_END}' - INTERVAL 90 DAY"
+    old = prevalence_eligible("l.file_first_commit_at", 90)
     per_repo = con.sql(f"""
         WITH r AS (SELECT file_url_sha16, count(*) FILTER (WHERE is_merge) AS merges,
                           count(*) FILTER (WHERE NOT is_merge) AS other_edits

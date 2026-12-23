@@ -3,6 +3,7 @@
 Raw data (read-only) lives in data/raw/ and is fetched by src/fetch_data.sh.
 """
 import json
+import os
 from pathlib import Path
 
 import duckdb
@@ -11,6 +12,12 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 DERIVED = ROOT / "data" / "derived"
 RESULTS = ROOT / "results"
+# The submitted course report and MSR v1 share the original outputs.
+MSR_V2 = os.environ.get("SPECMINE_MSR_V2") == "1"
+if MSR_V2:
+    DERIVED = DERIVED / "msr_v2"
+    RESULTS = RESULTS / "msr_v2"
+    DERIVED.mkdir(parents=True, exist_ok=True)
 FIGURES = RESULTS / "figures"
 NUMBERS = RESULTS / "numbers.json"
 SPECS_JSONL = RAW / "zenodo" / "specs.jsonl.gz"
@@ -25,6 +32,19 @@ PLACEHOLDER_REGEX = r"TBD - created by archiving change .*?\. Update Purpose aft
 PLACEHOLDER_LOOSE_REGEX = r"(?i)TBD.{0,200}?Update Purpose after archive"
 
 
+def calendar_days(start, end=None):
+    """SQL for UTC calendar boundaries. The crawl end is an inclusive date."""
+    end = end or f"DATE '{SNAPSHOT_END}'"
+    return f"date_diff('day', CAST({start} AS TIMESTAMPTZ)::DATE, CAST({end} AS TIMESTAMPTZ)::DATE)"
+
+
+def prevalence_eligible(start, days):
+    """Retain the submitted course cutoff only in the historical analysis."""
+    if MSR_V2:
+        return f"{calendar_days(start)} >= {days}"
+    return f"CAST({start} AS TIMESTAMP) <= TIMESTAMP '{SNAPSHOT_END}' - INTERVAL {days} DAY"
+
+
 def connect() -> duckdb.DuckDBPyConnection:
     """Open an in-memory DuckDB with one view per raw table and the analysis cohort.
 
@@ -32,6 +52,7 @@ def connect() -> duckdb.DuckDBPyConnection:
     AND a content-features row (i.e. content was fetched). This is the 468,163-spec set.
     """
     con = duckdb.connect()
+    con.execute("SET TimeZone = 'UTC'")
     for t in ("spec_files", "spec_file_commits", "spec_content_features", "repo_trees"):
         con.sql(f"CREATE VIEW {t} AS SELECT * FROM read_parquet('{RAW / (t + '.parquet')}')")
     con.sql(

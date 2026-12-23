@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 from statsmodels.stats.proportion import proportion_confint
 
-from common import DERIVED, SNAPSHOT_END, connect, update_numbers
+from common import DERIVED, connect, prevalence_eligible, update_numbers
 
 SEED = 20261110
 N_SAMPLE = 10
@@ -101,7 +101,7 @@ def main():
     n_living = one("SELECT count(*) FROM spec_types")[0]
     table = crosstab(con, "TRUE", n_living)
 
-    old_cut = f"CAST(file_first_commit_at AS TIMESTAMP) <= TIMESTAMP '{SNAPSHOT_END}' - INTERVAL 90 DAY"
+    old_cut = prevalence_eligible("file_first_commit_at", 90)
     n_old = one(f"SELECT count(*) FROM spec_types WHERE {old_cut}")[0]
     table_old = crosstab(con, old_cut, n_old)
 

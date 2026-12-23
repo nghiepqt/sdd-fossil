@@ -22,7 +22,7 @@ Definitions (team defaults of 2026-11-26; also in README.md, "Key definitions"):
 """
 import pandas as pd
 
-from common import DERIVED, SNAPSHOT_END, connect, update_numbers
+from common import DERIVED, SNAPSHOT_END, calendar_days, connect, update_numbers
 
 ACTIVE_DAYS = 30
 AGENT_RE = (r"(?i)\b(claude|anthropic|copilot|cursor|codex|openai|chatgpt|gpt-[0-9]|opencode|gemini|jules|devin|"
@@ -64,7 +64,7 @@ def main():
     actor, tool = actor_sql("c")
     con.sql(f"""CREATE TABLE commits AS
         SELECT c.file_url_sha16, c.repo_name, c.seq_from_oldest, c.commit_sha,
-               CAST(c.authored_at AS TIMESTAMP) AS authored_at,
+               CAST(c.authored_at AS TIMESTAMPTZ)::TIMESTAMP AS authored_at,
                coalesce(c.author_id::VARCHAR, lower(c.author_name)) AS author_key,
                c.author_login IS NULL AS author_unlinked,
                {actor} AS actor, {tool} AS agent_tool
@@ -107,23 +107,20 @@ def main():
                     WHEN l.revisions = 0 THEN 'never_no_placeholder'
                     WHEN coalesce(r.other_edits, 0) = 0 THEN 'merge_only' ELSE 'edited' END AS "group",
                l.revisions, coalesce(r.merges, 0) AS merges, coalesce(r.other_edits, 0) AS other_edits,
-               CAST(l.file_first_commit_at AS TIMESTAMP) AS created_at,
-               date_diff('day', CAST(l.file_first_commit_at AS TIMESTAMP), TIMESTAMP '{SNAPSHOT_END}') AS age_days,
+               CAST(l.file_first_commit_at AS TIMESTAMPTZ)::TIMESTAMP AS created_at,
+               {calendar_days('l.file_first_commit_at')} AS age_days,
                cr.creator, cr.creator_agent_tool, cr.creator_unlinked,
                b.bulk_n,
                CASE WHEN b.bulk_n = 1 THEN '1' WHEN b.bulk_n <= 4 THEN '2-4' WHEN b.bulk_n <= 9 THEN '5-9'
                     ELSE '10+' END AS bulk_class,
                a.sha IS NOT NULL AS created_in_archive_commit,
-               date_diff('day', CAST(l.file_first_commit_at AS TIMESTAMP), r.first_revision_at) AS days_to_first_revision,
-               date_diff('day', CAST(l.file_first_commit_at AS TIMESTAMP), r.first_edit_at) AS days_to_first_edit,
+               {calendar_days('l.file_first_commit_at', 'r.first_revision_at')} AS days_to_first_revision,
+               {calendar_days('l.file_first_commit_at', 'r.first_edit_at')} AS days_to_first_edit,
                r.first_edit_actor, coalesce(r.edits_agent, 0) AS edits_agent,
                coalesce(r.edits_bot, 0) AS edits_bot, coalesce(r.edits_human, 0) AS edits_human,
-               date_diff('day', CAST(l.file_first_commit_at AS TIMESTAMP), CAST(l.repo_pushed_at AS TIMESTAMP))
-                   AS days_repo_push_after_creation,
-               CASE WHEN date_diff('day', CAST(l.file_first_commit_at AS TIMESTAMP), TIMESTAMP '{SNAPSHOT_END}')
-                         < {ACTIVE_DAYS} THEN NULL
-                    ELSE date_diff('day', CAST(l.file_first_commit_at AS TIMESTAMP),
-                                   CAST(l.repo_pushed_at AS TIMESTAMP)) >= {ACTIVE_DAYS} END AS repo_active,
+               {calendar_days('l.file_first_commit_at', 'l.repo_pushed_at')} AS days_repo_push_after_creation,
+               CASE WHEN age_days >= {ACTIVE_DAYS}
+                    THEN days_repo_push_after_creation >= {ACTIVE_DAYS} END AS repo_active,
                rp.repo_n_living, rp.repo_n_spec_authors, l.repo_stars, l.repo_fork = 1 AS repo_fork,
                cf.n_bytes, cf.n_lines, cf.n_words, cf.n_headings, cf.n_shall, cf.n_scenario_blocks,
                cf.n_code_fences, cf.n_delta_headers, cf.n_todo, cf.is_tiny = 1 AS is_tiny, cf.lang

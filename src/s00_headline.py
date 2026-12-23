@@ -5,7 +5,7 @@ data/derived/openspec_living.parquet (one row per OpenSpec living spec in the co
 """
 from statsmodels.stats.proportion import proportion_confint
 
-from common import DERIVED, SNAPSHOT_END, connect, update_numbers
+from common import DERIVED, SNAPSHOT_END, connect, prevalence_eligible, update_numbers
 
 
 def wilson(k, n):
@@ -65,7 +65,7 @@ def main():
         GROUP BY 1 ORDER BY 2 DESC LIMIT 1""")
     # Living specs created within 30/60/90 days of the snapshot end.
     young = {f"living_younger_than_{d}d": one(f"""SELECT count(*) FROM living
-        WHERE CAST(file_first_commit_at AS TIMESTAMP) > TIMESTAMP '{SNAPSHOT_END}' - INTERVAL {d} DAY""")[0]
+        WHERE NOT ({prevalence_eligible('file_first_commit_at', d)})""")[0]
         for d in (30, 60, 90)}
 
     # Never-revised share per OpenSpec role (data check: archived histories restart at the git mv).
@@ -76,7 +76,7 @@ def main():
     for d in (30, 60, 90):
         m, nv, fs = one(f"""SELECT count(*), count(*) FILTER (WHERE revisions = 0),
             count(*) FILTER (WHERE fossil_class = 'fossil') FROM living
-            WHERE CAST(file_first_commit_at AS TIMESTAMP) <= TIMESTAMP '{SNAPSHOT_END}' - INTERVAL {d} DAY""")
+            WHERE ({prevalence_eligible('file_first_commit_at', d)})""")
         age_filtered[f"min_age_{d}d"] = {"living": m, "never_revised": wilson(nv, m), "fossil": wilson(fs, m)}
     update_numbers("age_filtered", age_filtered)
 

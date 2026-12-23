@@ -26,7 +26,7 @@ import shutil
 import numpy as np
 import pandas as pd
 
-from common import DERIVED, NUMBERS, ROOT, SNAPSHOT_END, connect, update_numbers
+from common import DERIVED, NUMBERS, ROOT, calendar_days, connect, update_numbers
 
 SEED = 20261114
 CAP = 3
@@ -52,7 +52,7 @@ def frame(con):
                           count(*) FILTER (WHERE NOT is_merge) AS other_edits
                    FROM read_parquet('{rev}') GROUP BY 1)
         SELECT l.file_url_sha16, l.repo_name, l.file_path, sf.file_url, l.file_first_commit_at,
-               date_diff('day', CAST(l.file_first_commit_at AS TIMESTAMP), TIMESTAMP '{SNAPSHOT_END}') AS age_days,
+               {calendar_days('l.file_first_commit_at')} AS age_days,
                l.revisions, coalesce(r.merges, 0) AS merges, coalesce(r.other_edits, 0) AS other_edits,
                l.placeholder, c.re_archive_any, l.n_bytes, l.n_scenario_blocks,
                CASE WHEN l.fossil_class = 'fossil' AND c.re_archive_any THEN 'fossil'
